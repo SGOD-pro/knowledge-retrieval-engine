@@ -218,10 +218,39 @@ def get_existing_qdrant_points(client: Any, collection_name: str, point_ids: lis
                 with_vectors=False,
             )
             for p in points:
-                existing.add(str(p.id))
+                pid = getattr(p, "id", None) or (p.get("id") if isinstance(p, dict) else None)
+                if pid is not None:
+                    existing.add(str(pid))
     except Exception as e:
         logger.warning("Could not query existing Qdrant points (%s); will attempt write", e)
     return existing
+
+
+def get_existing_qdrant_vectors(
+    client: Any, collection_name: str, point_ids: list[str]
+) -> dict[str, dict[str, list[float]]]:
+    """Query Qdrant collection to retrieve existing point vectors."""
+    vectors_by_id: dict[str, dict[str, list[float]]] = {}
+    if not point_ids or client is None:
+        return vectors_by_id
+    try:
+        batch_size = 100
+        for i in range(0, len(point_ids), batch_size):
+            chunk_batch = point_ids[i : i + batch_size]
+            points = client.retrieve(
+                collection_name=collection_name,
+                ids=chunk_batch,
+                with_payload=False,
+                with_vectors=True,
+            )
+            for p in points:
+                pid = str(getattr(p, "id", None) or (p.get("id") if isinstance(p, dict) else ""))
+                vec = getattr(p, "vector", None) or (p.get("vector") if isinstance(p, dict) else None)
+                if pid and vec and isinstance(vec, dict):
+                    vectors_by_id[pid] = vec
+    except Exception as e:
+        logger.warning("Could not query existing Qdrant vectors (%s)", e)
+    return vectors_by_id
 
 
 def embed_chunks_safe(chunks: list[Chunk], provider: str = "prod") -> list[Chunk]:
@@ -396,14 +425,52 @@ def ingest_mixed_180_corpus(
         existing_point_ids = get_existing_qdrant_points(
             doc_repo.qclient, doc_repo.collection_name, expected_point_ids
         )
+        existing_vectors = get_existing_qdrant_vectors(
+            doc_repo.qclient, doc_repo.collection_name, list(existing_point_ids)
+        )
         missing_count = len(expected_point_ids) - len(existing_point_ids)
 
-        if missing_count == 0 and len(expected_point_ids) > 0:
-            logger.info("All %d points for %s already exist in Qdrant, skipping vector upsert", len(expected_point_ids), fname)
-            embedded_chunks = raw_chunks
+        from dataclasses import replace
+        chunks_with_recovered_embeddings: list[Chunk] = []
+        for c in raw_chunks:
+            p_id = str(uuid.uuid5(uuid.NAMESPACE_OID, str(c.id)))
+            if p_id in existing_vectors:
+                vecs = existing_vectors[p_id]
+                fast_vec = vecs.get("embedding_fast")
+                full_vec = vecs.get("embedding_full")
+                if fast_vec and full_vec and len(fast_vec) == 384 and len(full_vec) == 1024:
+                    c = replace(
+                        c,
+                        embedding_fast=fast_vec,
+                        embedding_full=full_vec,
+                        metadata={
+                            **(c.metadata or {}),
+                            "fast_model": "BAAI/bge-small-en-v1.5",
+                            "full_model": "amazon.titan-embed-text-v2:0",
+                            "embedding_provider": "prod",
+                        },
+                    )
+            chunks_with_recovered_embeddings.append(c)
+
+        if (
+            missing_count == 0
+            and len(expected_point_ids) > 0
+            and len(existing_vectors) == len(expected_point_ids)
+        ):
+            logger.info(
+                "All %d points for %s already exist in Qdrant with vectors, skipping provider embedding",
+                len(expected_point_ids),
+                fname,
+            )
+            embedded_chunks = chunks_with_recovered_embeddings
         else:
-            logger.info("%d of %d points missing in Qdrant for %s", missing_count, len(expected_point_ids), fname)
-            embedded_chunks = embed_chunks_safe(raw_chunks, provider="prod")
+            logger.info(
+                "%d of %d points missing or unrecovered in Qdrant for %s",
+                missing_count,
+                len(expected_point_ids),
+                fname,
+            )
+            embedded_chunks = embed_chunks_safe(chunks_with_recovered_embeddings, provider="prod")
 
         doc = Document(
             id=doc_id,
