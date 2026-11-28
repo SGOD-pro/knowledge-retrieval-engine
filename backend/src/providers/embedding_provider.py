@@ -44,7 +44,7 @@ def get_embedding_dimension(provider: str | None = None) -> int:
 
 
 def embed_text_with_provenance(
-    text: str, provider: str | None = None, max_retries: int = 5
+    text: str, provider: str | None = None, max_retries: int = 8
 ) -> tuple[list[float], str]:
     """Generate a 1024-dim embedding vector using Bedrock API with producing model tracking."""
     dim = FULL_EMBEDDING_DIM
@@ -110,7 +110,7 @@ def embed_text_with_provenance(
         except Exception as e:
             last_err = e
             if "ThrottlingException" in str(e) or "Too many requests" in str(e):
-                wait_time = (2**attempt) * 1.5
+                wait_time = min(20.0, (2**attempt) * 1.5)
                 logger.warning(
                     "embed_text: Throttled (attempt %d/%d), sleeping %.1fs...",
                     attempt + 1,
@@ -164,7 +164,7 @@ def _deterministic_vector(text: str, dim: int) -> list[float]:
 
 
 def embed_batch_with_provenance(
-    texts: Sequence[str], provider: str | None = None, max_retries: int = 3
+    texts: Sequence[str], provider: str | None = None, max_retries: int = 8
 ) -> tuple[list[list[float]], str]:
     """Batch API embeddings with producing model provenance tracking from actual execution."""
     if not texts:
@@ -175,11 +175,11 @@ def embed_batch_with_provenance(
     def _embed_single(text: str) -> tuple[list[float], str]:
         return embed_text_with_provenance(text, provider=provider, max_retries=max_retries)
 
-    workers = min(4, max(3, len(texts) // 25))
+    workers = min(2, len(texts))
     pool = ThreadPoolExecutor(max_workers=workers)
     try:
         futures = [pool.submit(_embed_single, t) for t in texts]
-        results = [fut.result(timeout=45.0) for fut in futures]
+        results = [fut.result(timeout=120.0) for fut in futures]
     finally:
         pool.shutdown(wait=False, cancel_futures=True)
 
@@ -192,7 +192,7 @@ def embed_batch_with_provenance(
 
 
 def embed_batch(
-    texts: Sequence[str], provider: str | None = None, max_retries: int = 3
+    texts: Sequence[str], provider: str | None = None, max_retries: int = 8
 ) -> list[list[float]]:
     """Generate batch embeddings via Bedrock API."""
     vecs, _ = embed_batch_with_provenance(texts, provider=provider, max_retries=max_retries)

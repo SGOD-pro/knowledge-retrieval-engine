@@ -38,12 +38,12 @@ sys.path.insert(0, str(BACKEND_DIR))
 
 from config import settings
 from db.table_store import get_shared_table_store
-from db.workspace_boundary_repo import (
+from db.workspace_boundary_repo import get_workspace_boundary_repo
+from src.schemas.contracts.boundary import (
     DocumentSnapshot,
+    SheetInventoryEntry,
     WorkbookSheetInventory,
-    get_workspace_boundary_repo,
 )
-from schemas.contracts.boundary import SheetInventoryEntry
 from ingestion.csv_table_ingester import ingest_csv_to_table_store
 from ingestion.format_router import route
 from ingestion.parse_service import generate_deterministic_doc_id, parse_file
