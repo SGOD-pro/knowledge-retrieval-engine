@@ -218,9 +218,21 @@ def verify_coverage(
     try:
         from modules.documents.documents_repository import DocumentsRepository
         d_repo = DocumentsRepository()
-        chunks = d_repo.list_chunks_by_workspace(workspace_id)
-    except Exception:
-        pass
+        chunks = d_repo.get_all_chunks(workspace_id=workspace_id)
+    except Exception as e:
+        defects.append(f"Repository chunk read failure for workspace '{workspace_id}': {e}")
+
+    # Check evidence version consistency across loaded chunks
+    for c in chunks:
+        did = str(getattr(c, "document_id", "") or "")
+        snap = snapshots_by_doc_id.get(did)
+        if snap:
+            exp_ver = getattr(snap, "version", "")
+            c_ver = getattr(c, "document_version", None)
+            if c_ver and exp_ver and str(c_ver) != str(exp_ver):
+                defects.append(
+                    f"Chunk '{getattr(c, 'id', '')}' has wrong version '{c_ver}', expected '{exp_ver}'"
+                )
 
     unresolved_items: list[dict[str, Any]] = []
     resolved_count = 0
@@ -240,7 +252,7 @@ def verify_coverage(
                 "expected_state": exp_st,
                 "unscorable_reasons": reasons,
             })
-            if exp_st in ("COMPLETE", "PARTIAL") and snapshots_list:
+            if exp_st in ("COMPLETE", "PARTIAL"):
                 defects.append(f"Question {qid} ({exp_st}) has unresolved evidence locations: {reasons}")
         else:
             resolved_count += 1

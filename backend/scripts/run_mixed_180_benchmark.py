@@ -149,6 +149,7 @@ def run_mixed_180(
     workspace_id: str,
     shuffle_seed: int | None = None,
     limit: int | None = None,
+    question_ids: list[str] | None = None,
     staged_dir: Path | None = None,
     base_url: str | None = None,
     auth_token: str = "test_token_alice",
@@ -163,6 +164,21 @@ def run_mixed_180(
     val_summary = validate_180_dataset(q_only_p, bench_p, docs_p, staged_dir=staged_dir)
     engine_reqs = load_engine_requests(q_only_p)
     bench_by_id = {q["id"]: q for q in json.loads(bench_p.read_text(encoding="utf-8"))["questions"]}
+
+    if question_ids:
+        normalized_qids = {
+            qid if qid.startswith("KRE180-") else f"KRE180-{qid}"
+            for qid in question_ids
+        }
+        req_by_id = {r["id"]: r for r in engine_reqs}
+        ordered_reqs = []
+        for qid in question_ids:
+            norm_id = qid if qid.startswith("KRE180-") else f"KRE180-{qid}"
+            if norm_id in req_by_id and req_by_id[norm_id] not in ordered_reqs:
+                ordered_reqs.append(req_by_id[norm_id])
+            elif qid in req_by_id and req_by_id[qid] not in ordered_reqs:
+                ordered_reqs.append(req_by_id[qid])
+        engine_reqs = ordered_reqs if ordered_reqs else [r for r in engine_reqs if r["id"] in normalized_qids]
 
     test_suite_sha256 = _file_sha256(bench_p)
     corpus_manifest_sha256 = _file_sha256(docs_p)
@@ -207,6 +223,9 @@ def run_mixed_180(
                 grade["skipped_paid_query"] = True
                 grade["failure_category"] = "ingestion_failure"
                 grade["citations"] = []
+                grade["synthesis_calls"] = 0
+                grade["token_usage"] = {"input_tokens": 0, "output_tokens": 0}
+                grade["retrieval_candidates"] = None
                 results.append(grade)
                 continue
 
@@ -262,7 +281,11 @@ def run_mixed_180(
                 for c in (resp.get("citations") or [])
                 if isinstance(c, dict)
             ]
-            grade["retrieval_candidates"] = resp.get("retrieval_candidates") or {}
+            grade["retrieval_candidates"] = resp.get("retrieval_candidates")
+            grade["reranked_chunk_ids"] = resp.get("reranked_chunk_ids")
+            grade["pre_rerank_chunk_ids"] = resp.get("pre_rerank_chunk_ids")
+            grade["synthesis_calls"] = resp.get("synthesis_calls", resp.get("generation_calls", 0))
+            grade["token_usage"] = resp.get("token_usage") or resp.get("usage") or {"input_tokens": 0, "output_tokens": 0}
             results.append(grade)
     finally:
         if closer is not None:
@@ -300,28 +323,78 @@ def run_mixed_180(
 
     for r in scorable:
         cands = r.get("retrieval_candidates")
-        if isinstance(cands, list) and cands:
+        reranked_ids = r.get("reranked_chunk_ids")
+        pre_rerank_ids = r.get("pre_rerank_chunk_ids")
+
+        telemetry_present = False
+        cand_ids: list[str] = []
+
+        if isinstance(reranked_ids, list) and reranked_ids:
+            cand_ids = [str(c) for c in reranked_ids]
+            telemetry_present = True
+        elif isinstance(cands, list):
             cand_ids = [c if isinstance(c, str) else str(c.get("chunk_id", "")) for c in cands]
-            resolved_for_q = resolved_by_qid.get(r["id"], {})
+            telemetry_present = True
+        elif isinstance(cands, dict) and cands:
+            telemetry_present = True
+            for k in ("ranked_chunk_ids", "reranked", "pre_rerank", "rrf", "vector", "bm25", "structured_rows"):
+                if k in cands and isinstance(cands[k], list):
+                    cand_ids = [str(x) for x in cands[k]]
+                    break
+        elif isinstance(pre_rerank_ids, list) and pre_rerank_ids:
+            cand_ids = [str(c) for c in pre_rerank_ids]
+            telemetry_present = True
+        elif isinstance(cands, list) and len(cands) == 0:
+            cand_ids = []
+            telemetry_present = True
+        elif isinstance(cands, dict) and "ranked_chunk_ids" in cands:
+            cand_ids = [str(x) for x in cands.get("ranked_chunk_ids", [])]
+            telemetry_present = True
+
+        if telemetry_present:
+            resolved_for_q = precheck_by_id.get(r["id"], {})
             target_ids = set(resolved_for_q.get("resolved_chunk_ids") or [])
             if target_ids:
-                top5 = cand_ids[:5]
-                top3 = cand_ids[:3]
-                recalls.append(1.0 if any(cid in target_ids for cid in top5) else 0.0)
-                precisions.append(sum(1 for cid in top3 if cid in target_ids) / 3.0)
-                mrr_val = 0.0
-                for rank, cid in enumerate(top5, 1):
-                    if cid in target_ids:
-                        mrr_val = 1.0 / rank
-                        break
-                mrrs.append(mrr_val)
-                dcg = sum(1.0 / math.log2(rank + 1) for rank, cid in enumerate(top5, 1) if cid in target_ids)
-                ndcgs.append(min(1.0, dcg / 1.0))
+                if cand_ids:
+                    top5 = cand_ids[:5]
+                    top3 = cand_ids[:3]
+                    recalls.append(1.0 if any(cid in target_ids for cid in top5) else 0.0)
+                    precisions.append(sum(1 for cid in top3 if cid in target_ids) / 3.0)
+                    mrr_val = 0.0
+                    for rank, cid in enumerate(top5, 1):
+                        if cid in target_ids:
+                            mrr_val = 1.0 / rank
+                            break
+                    mrrs.append(mrr_val)
+                    dcg = sum(1.0 / math.log2(rank + 1) for rank, cid in enumerate(top5, 1) if cid in target_ids)
+                    ndcgs.append(min(1.0, dcg / 1.0))
+                else:
+                    recalls.append(0.0)
+                    precisions.append(0.0)
+                    mrrs.append(0.0)
+                    ndcgs.append(0.0)
 
+    measured_questions_count = len(recalls)
     grounded_recall_5 = round(sum(recalls) / len(recalls), 4) if recalls else "unmeasured"
     precision_3 = round(sum(precisions) / len(precisions), 4) if precisions else "unmeasured"
     mrr_5 = round(sum(mrrs) / len(mrrs), 4) if mrrs else "unmeasured"
     ndcg_5 = round(sum(ndcgs) / len(ndcgs), 4) if ndcgs else "unmeasured"
+
+    total_synthesis_calls = sum(r.get("synthesis_calls", 0) for r in results)
+    total_input_tokens = sum(r.get("token_usage", {}).get("input_tokens", 0) for r in results)
+    total_output_tokens = sum(r.get("token_usage", {}).get("output_tokens", 0) for r in results)
+    total_tokens = sum(
+        r.get("token_usage", {}).get("total_tokens", r.get("token_usage", {}).get("input_tokens", 0) + r.get("token_usage", {}).get("output_tokens", 0))
+        for r in results
+    )
+
+    llm_active_count = sum(
+        1
+        for r in results
+        if not r.get("skipped_paid_query", False)
+        and (r.get("synthesis_calls", 0) > 0 or r.get("token_usage", {}).get("output_tokens", 0) > 0)
+    )
+    llm_activation_rate = round(llm_active_count / max(1, len(results)), 4)
 
     summary = {
         # Baseline reference and comparator requirement fields
@@ -343,6 +416,11 @@ def run_mixed_180(
         "total": len(results),
         "scorable": len(scorable),
         "unscorable": len(results) - len(scorable),
+        "measured_questions_count": measured_questions_count,
+        "total_synthesis_calls": total_synthesis_calls,
+        "total_input_tokens": total_input_tokens,
+        "total_output_tokens": total_output_tokens,
+        "total_tokens": total_tokens,
         # Accuracy & nested metrics for benchmark_comparator
         "answer_accuracy": ans_text_acc,
         "grounded_accuracy": grounded_acc,
@@ -355,16 +433,8 @@ def run_mixed_180(
             "precision_at_3": precision_3,
             "mrr_at_5": mrr_5,
             "ndcg_at_5": ndcg_5,
-            "llm_activation_rate": round(
-                sum(
-                    1
-                    for r in results
-                    if not r.get("skipped_paid_query", False)
-                    and r.get("executed_path") in ("full", "synthesis")
-                )
-                / max(1, len(results)),
-                4,
-            ),
+            "measured_questions_count": measured_questions_count,
+            "llm_activation_rate": llm_activation_rate,
         },
         # Effective runtime settings
         "runtime_settings": {
@@ -406,6 +476,12 @@ def main() -> None:
     parser.add_argument("--workspace-id", required=True)
     parser.add_argument("--shuffle-seed", type=int, default=None)
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument(
+        "--question-id",
+        action="append",
+        default=None,
+        help="Specific question ID(s) to execute (repeatable, e.g. --question-id Q109 --question-id Q053)",
+    )
     parser.add_argument("--staged-dir", default=None)
     parser.add_argument("--base-url", default=None)
     parser.add_argument("--auth-token", default="test_token_alice")
@@ -417,6 +493,7 @@ def main() -> None:
         workspace_id=args.workspace_id,
         shuffle_seed=args.shuffle_seed,
         limit=args.limit,
+        question_ids=args.question_id,
         staged_dir=Path(args.staged_dir) if args.staged_dir else None,
         base_url=args.base_url,
         auth_token=args.auth_token,

@@ -296,12 +296,12 @@ def resolve_180_locators(
                 else:
                     unscorable_reasons.append(f"unresolved_cell:{doc_name}:{sheet}:{loc['cell']}")
             else:
-                structured_targets.append({"document": doc_name, "document_id": active_did, "locator": loc})
+                structured_targets.append({"document": doc_name, "document_id": active_did, "version": active_ver, "locator": loc})
                 resolved_docs.add(doc_name)
                 structured_docs.add(doc_name)
 
         elif any(k in loc for k in ("filter", "column", "columns", "operation", "selection")):
-            structured_targets.append({"document": doc_name, "document_id": active_did, "locator": loc})
+            structured_targets.append({"document": doc_name, "document_id": active_did, "version": active_ver, "locator": loc})
             resolved_docs.add(doc_name)
             structured_docs.add(doc_name)
 
@@ -445,30 +445,102 @@ def grade_180_record(
     else:
         cit_ok = False
 
-    # Enforce field and row precision when specified
+    # Enforce authoritative lineage, active version, field, operation, and row precision
     if cit_ok and citations and has_struct:
         for struct_t in resolved.get("structured_targets") or []:
+            doc_name = struct_t.get("document")
+            exp_ver = str(struct_t.get("version") or "")
             loc = struct_t.get("locator") or {}
+
+            # Citations for this document
+            target_cits = [
+                c for c in citations
+                if isinstance(c, dict) and (not c.get("document_filename") or str(c.get("document_filename")) == doc_name)
+            ]
+            if not target_cits:
+                target_cits = [c for c in citations if isinstance(c, dict)]
+
+            for cit in target_cits:
+                # 1. Authoritative Lineage: Reject filename-only citations without structured lineage
+                c_id = str(cit.get("chunk_id") or "")
+                has_lineage = (bool(c_id) and c_id != doc_name) or any(
+                    cit.get(k) is not None
+                    for k in (
+                        "operator",
+                        "operation",
+                        "target_column",
+                        "column",
+                        "field",
+                        "predicate_columns",
+                        "predicate_values",
+                        "row_ids",
+                        "selection_hash",
+                        "selection_count",
+                    )
+                ) or bool(cit.get("evidence_type") == "structured_aggregate") or bool(
+                    cit.get("location_reference") and ("row" in str(cit.get("location_reference")).lower() or "cell" in str(cit.get("location_reference")).lower())
+                )
+                if not has_lineage:
+                    cit_ok = False
+                    break
+
+                # 2. Version Check: Stale document version rejected
+                cit_ver = str(cit.get("document_version") or "")
+                if exp_ver and cit_ver and not (cit_ver == exp_ver or cit_ver[:32] == exp_ver[:32]):
+                    cit_ok = False
+                    break
+
+            if not cit_ok:
+                break
+
+            # 3. Field / Column Precision
             exp_cols: list[str] = []
             if "column" in loc:
                 exp_cols.append(str(loc["column"]).lower())
             if "columns" in loc:
                 exp_cols.extend([str(c).lower() for c in loc["columns"]])
             if exp_cols:
-                for cit in citations:
+                has_matching_col = False
+                for cit in target_cits:
                     cited_col = str(cit.get("column") or cit.get("field") or cit.get("target_column") or "").lower()
-                    if cited_col and not any(ec == cited_col or ec in cited_col or cited_col in ec for ec in exp_cols):
+                    if cited_col and any(ec == cited_col or ec in cited_col or cited_col in ec for ec in exp_cols):
+                        has_matching_col = True
+                        break
+                if not has_matching_col:
+                    cit_ok = False
+                    break
+
+            # 4. Operation Precision
+            exp_op = str(loc.get("operation") or "").lower()
+            if exp_op and exp_op not in ("sheet_inventory", "argmax"):
+                for cit in target_cits:
+                    cit_op = str(cit.get("operator") or cit.get("operation") or "").lower()
+                    if cit_op and cit_op != exp_op:
                         cit_ok = False
                         break
+            if not cit_ok:
+                break
+
+            # 5. Row / Filter Precision
             exp_cell = loc.get("cell")
-            if exp_cell and cit_ok:
+            if exp_cell:
                 exp_row = _cell_row_index(exp_cell)
-                for cit in citations:
+                for cit in target_cits:
                     c_id = str(cit.get("chunk_id") or "")
                     c_loc = str(cit.get("location_reference") or "")
                     if exp_row is not None:
                         row_m = re.findall(r"row\s*(\d+)", f"{c_id} {c_loc}".lower())
                         if row_m and not any(int(r) in (exp_row, max(1, exp_row - 1)) for r in row_m):
+                            cit_ok = False
+                            break
+
+            exp_filter = loc.get("filter")
+            if exp_filter and isinstance(exp_filter, dict):
+                for fk, fv in exp_filter.items():
+                    exp_val_str = str(fv).lower()
+                    for cit in target_cits:
+                        p_vals = [str(v).lower() for v in (cit.get("predicate_values") or [])]
+                        if p_vals and not any(exp_val_str == pv or exp_val_str in pv or pv in exp_val_str for pv in p_vals):
                             cit_ok = False
                             break
 
