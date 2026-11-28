@@ -175,7 +175,7 @@ def embed_batch_with_provenance(
     def _embed_single(text: str) -> tuple[list[float], str]:
         return embed_text_with_provenance(text, provider=provider, max_retries=max_retries)
 
-    workers = min(2, len(texts))
+    workers = min(6, len(texts))
     pool = ThreadPoolExecutor(max_workers=workers)
     try:
         futures = [pool.submit(_embed_single, t) for t in texts]

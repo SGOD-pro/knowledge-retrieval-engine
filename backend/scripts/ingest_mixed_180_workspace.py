@@ -410,7 +410,15 @@ def ingest_mixed_180_corpus(
         }
 
     # 3. Vector Ingestion with Resumption
-    for fname, fpath in file_paths.items():
+    # Prioritize files needed for locator resolution (PDF, PPTX, DOCX, XLS, and smaller CSVs)
+    ordered_files = sorted(
+        file_paths.items(),
+        key=lambda item: (
+            1 if item[0] in ("survay.csv", "machine-readable-business-employment-data-mar-2026-quarter.csv") else 0,
+            item[0],
+        ),
+    )
+    for fname, fpath in ordered_files:
         doc_id = generate_deterministic_doc_id(fname, workspace_id=workspace_id)
         suffix = fpath.suffix.replace(".", "").lower()
 
