@@ -2263,6 +2263,26 @@ def run_llm(state: PipelineState):
                 final_cited_chunks.append(best_extra)
                 cited_ids_set.add(str(best_extra.id))
 
+        # Also include any chunk from the same cited document in compressed_ids that directly grounds answer numbers and query subject
+        all_ans_nums = extract_numbers_normalized(ans_check_str)
+        if all_ans_nums:
+            cited_dids = {str(getattr(cc, "document_id", "") or "") for cc in final_cited_chunks if getattr(cc, "document_id", None)}
+            query_terms = {w for w in re.findall(r"[a-z0-9]{4,}", state.get("query", "").lower()) if w not in _aug_stop}
+            for cand in retained_pool_aug:
+                if str(cand.id) in cited_ids_set:
+                    continue
+                cand_did = str(getattr(cand, "document_id", "") or "")
+                if cand_did not in cited_dids:
+                    continue
+                cand_txt = getattr(cand, "text", "") or ""
+                cand_nums = extract_numbers_normalized(cand_txt)
+                if all_ans_nums <= cand_nums:
+                    cand_low = cand_txt.lower()
+                    hits = sum(1 for t in query_terms if t in cand_low)
+                    if hits >= min(2, len(query_terms)):
+                        final_cited_chunks.append(cand)
+                        cited_ids_set.add(str(cand.id))
+
     if ans != "NOT_FOUND" and final_cited_chunks and len(subgoal_specs_llm) > 1:
         from services.evaluation.benchmark_scorer import _verify_cited_derived_calculations
         from services.retrieval.deterministic_executor import verify_two_operand_comparison

@@ -77,7 +77,8 @@ def extract_signed_numeric_claims(text: str) -> list[dict[str, Any]]:
 
         start_idx = max(0, m.start() - 30)
         context = cleaned[start_idx:m.end()].lower()
-        is_negated = bool(re.search(r"\b(?:not|no|never|neither|n't)\b", context))
+        context_no_abbr = re.sub(r"\b(?:bill|case|ref|doc|item|part|serial)\s+no\.?\b|\bno\.(?=\s*\d|\s*[a-z])", "", context)
+        is_negated = bool(re.search(r"\b(?:not|never|neither|n't)\b|\bno\b(?!\.)", context_no_abbr))
 
         claims.append({
             "value": val,

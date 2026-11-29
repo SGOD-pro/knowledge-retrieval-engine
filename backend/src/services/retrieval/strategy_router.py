@@ -90,8 +90,13 @@ class StrategyRouter:
             try:
                 from db.table_store import get_shared_table_store
                 t_store = get_shared_table_store()
-                if t_store and t_store.list_tables(workspace_id):
-                    has_table_target = True
+                if t_store:
+                    tbls = t_store.list_tables(workspace_id)
+                    for t in tbls:
+                        t_norm = t.lower().replace("_", " ")
+                        if t.lower() in q_lower or (len(t_norm) > 3 and t_norm in q_lower):
+                            has_table_target = True
+                            break
             except Exception:
                 pass
         plan_is_structured = bool(
@@ -101,7 +106,7 @@ class StrategyRouter:
             )
         )
 
-        if ((has_table_agg and has_table_target and not is_qualitative) or plan_is_structured):
+        if has_table_target and not is_qualitative and (has_table_agg or plan_is_structured):
             return SelectedStrategies(
                 primary=["structured_table"],
                 fallback=["vector_rerank"],

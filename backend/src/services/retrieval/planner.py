@@ -316,14 +316,19 @@ class Planner:
             flags["format_flag"]
             or bool(re.search(r'\b(?:csv|table|tabular|survey|dataset|workbook|sheet|spreadsheet|rows?|records?)\b', q_lower))
             or bool(re.search(r'\b(?:from|between) \d{4} (?:to|and) \d{4}\b', q_lower))
-            or bool(re.search(r'\b(?:percentage|percent|ratio)\b|\bhow many\b|\btotal\b.*\b(?:across|all)\b', q_lower))
+            or bool(re.search(r'\b(?:percentage|percent|ratio)\b|\bhow many(?:\s+\w+){0,2}\s+(?:rows|records|entries|items|bills|cases|instances)\b|\btotal\b.*\b(?:across|all)\b', q_lower))
         )
         if not has_table_or_file and not is_internal_doc_table and workspace_id:
             try:
                 from db.table_store import get_shared_table_store
                 t_store = get_shared_table_store()
-                if t_store and t_store.list_tables(workspace_id):
-                    has_table_or_file = True
+                if t_store:
+                    tbls = t_store.list_tables(workspace_id)
+                    for t in tbls:
+                        t_norm = t.lower().replace("_", " ")
+                        if t.lower() in q_lower or (len(t_norm) > 3 and t_norm in q_lower):
+                            has_table_or_file = True
+                            break
             except Exception:
                 pass
 

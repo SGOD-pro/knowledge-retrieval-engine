@@ -271,6 +271,30 @@ class StructuredQueryService:
         sheet_name = getattr(meta, "sheet_name", None) if meta else None
         if sheet_name:
             aliases.append(str(sheet_name))
+
+        # 1. Structured table metadata and schema-level declared aliases
+        if meta:
+            t_title = getattr(meta, "title", None)
+            if t_title:
+                aliases.append(str(t_title))
+            t_caption = getattr(meta, "caption", None)
+            if t_caption:
+                aliases.append(str(t_caption))
+            schema = getattr(meta, "schema", None)
+            s_meta = getattr(schema, "metadata", None) or {}
+            if isinstance(s_meta, dict):
+                for k in ("aliases", "dataset_aliases", "source_aliases"):
+                    val = s_meta.get(k)
+                    if isinstance(val, (list, tuple, set)):
+                        aliases.extend(str(x) for x in val)
+                    elif isinstance(val, str) and val.strip():
+                        aliases.append(val)
+                for k in ("alias", "dataset_alias", "dataset_name", "source_name", "title"):
+                    val = s_meta.get(k)
+                    if isinstance(val, str) and val.strip():
+                        aliases.append(val)
+
+        # 2. Authoritative boundary repo source registration and snapshot provenance
         try:
             brepo = self._get_boundary_repo()
             doc_id = getattr(meta, "document_id", None) if meta else None
@@ -283,8 +307,44 @@ class StructuredQueryService:
                     if stem:
                         aliases.append(stem)
                         aliases.append(stem.replace("_", " ").replace("-", " "))
+                if hasattr(brepo, "get_source"):
+                    src_item = brepo.get_source(workspace_id, doc_id)
+                    if src_item and getattr(src_item, "title", None):
+                        s_title = str(src_item.title)
+                        aliases.append(s_title)
+                        aliases.append(s_title.replace("_", " ").replace("-", " "))
+                if hasattr(brepo, "list_sources"):
+                    for s in brepo.list_sources(workspace_id):
+                        if getattr(s, "source_id", None) in (doc_id, tid) and getattr(s, "title", None):
+                            aliases.append(str(s.title))
         except Exception:
             pass
+
+        # 3. Ingestion manifest metadata
+        try:
+            doc_id = getattr(meta, "document_id", None) if meta else None
+            if doc_id and hasattr(self.store, "get_ingestion_manifest"):
+                man = self.store.get_ingestion_manifest(doc_id, workspace_id, ver)
+                if isinstance(man, dict):
+                    for k in ("aliases", "dataset_aliases"):
+                        val = man.get(k)
+                        if isinstance(val, (list, tuple, set)):
+                            aliases.extend(str(x) for x in val)
+                        elif isinstance(val, str) and val.strip():
+                            aliases.append(val)
+                    for k in ("title", "dataset_name", "dataset_alias"):
+                        val = man.get(k)
+                        if isinstance(val, str) and val.strip():
+                            aliases.append(val)
+        except Exception:
+            pass
+
+        # Also register stripped variants without trailing file or dataset keywords
+        for a in list(aliases):
+            a_clean = re.sub(r"\s+(?:dataset|table|csv|file)$", "", str(a).strip(), flags=re.IGNORECASE)
+            if a_clean and a_clean != a:
+                aliases.append(a_clean)
+
         return [a.lower().strip() for a in aliases if a and a.strip()]
 
     def _bind_table(
@@ -544,7 +604,7 @@ class StructuredQueryService:
             raise UnsupportedQueryError(f"Premise verification query '{query[:60]}' cannot be answered by a blind aggregate")
 
         # 6. Pattern 3: Standard Aggregates (sum, avg, count)
-        if bool(re.search(r'\b(?:total|sum|average|avg|count)\b|\bhow many (?:rows|records|entries|items)\b', q_lower)):
+        if bool(re.search(r'\b(?:total|sum|average|avg|count)\b|\bhow many(?:\s+\w+){0,2}\s+(?:rows|records|entries|items|bills|cases|instances)\b', q_lower)):
             return self._execute_aggregate(
                 query=query,
                 table_id=table_id,
@@ -752,6 +812,8 @@ class StructuredQueryService:
         for p_str in re.findall(r'\(([^)]+)\)', query):
             p_clean = p_str.strip()
             p_lower = p_clean.lower()
+            if p_lower.startswith(("not ", "except ", "excluding ", "without ", "rather than ")):
+                continue
             if p_lower not in SKIP_FILTER_WORDS and not re.fullmatch(r'20\d{2}|19\d{2}', p_clean):
                 if not table_name or (p_lower != table_name and p_lower not in (table_csv, table_xlsx)):
                     explicit_requirements.append(p_clean)
@@ -1465,7 +1527,7 @@ class StructuredQueryService:
         q_lower = query.lower()
         if is_lookup:
             op = AggregateOp.SUM
-        elif bool(re.search(r'\bcount\b|\bhow many (?:rows|records|entries|items)\b', q_lower)):
+        elif bool(re.search(r'\bcount\b|\bhow many(?:\s+\w+){0,2}\s+(?:rows|records|entries|items|bills|cases|instances)\b', q_lower)):
             op = AggregateOp.COUNT
         elif bool(re.search(r'\b(?:sum|total)\b', q_lower)):
             op = AggregateOp.SUM
