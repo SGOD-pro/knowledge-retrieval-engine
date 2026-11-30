@@ -124,7 +124,7 @@ def extract_and_persist_page_index(
 
         if path is not None:
             file_path = Path(path)
-            if file_path.exists():
+            if file_path.exists() and file_path.suffix.lower() == ".pdf":
                 outline_items, pypdf_pages = extract_pypdf_outline(file_path)
                 if pypdf_pages > 0 and not total_pages:
                     calc_total_pages = pypdf_pages

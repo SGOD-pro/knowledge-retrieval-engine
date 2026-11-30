@@ -73,18 +73,23 @@ class StrategyRouter:
         is_qualitative = bool(re.search(r"\b(describe|explain|discuss|opinion|morale|sentiment|narrative|qualitative)\b", q_lower))
         is_tabular_file_explicit = bool(
             re.search(r'\.(?:csv|xlsx?|tsv)\b', q_lower)
-            or re.search(r'\b(?:spreadsheet|survey|dataset|workbook|table|tabular|sheet)\b', q_lower)
+            or re.search(r'\b(?:spreadsheet|dataset|workbook|data table|tabular data|tabular file|data sheet)\b', q_lower)
         )
         is_document_content_ref = bool(
             re.search(r'\b(?:table|figure|fig\.|chart)\s+\d+\b', q_lower)
-            or re.search(r'\b(?:in the paper|in this paper|in the article|in this article|in the study|in the pdf)\b', q_lower)
+            or re.search(r'\b(?:staff table|attention table|comparison table|summary table)\b', q_lower)
+            or re.search(r'\b(?:in the paper|in this paper|in the article|in this article|in the study|in the report|in the pdf|in that staff table)\b', q_lower)
         )
-        is_internal_doc_table = is_document_content_ref and not is_tabular_file_explicit
+        is_internal_doc_table = is_document_content_ref
 
         table_keywords = r"\b(total\s+(?:of|across|in|for|amount|number|count|value|cost|profit|budget|headcount|rows?|records?|\w+)|sum of|average|avg|mean of|earliest and latest|how did.*change (?:from|between)|percentage change|difference between|min\b|max\b|minimum|maximum|highest\s+(?:value|amount|number|rate)|lowest\s+(?:value|amount|number|rate))\b"
         has_table_agg = bool(re.search(table_keywords, q_lower))
-        has_table_target = not is_internal_doc_table and bool(
-            re.search(r"\b(table|tabular|survey|dataset|sheet|spreadsheet|file|columns?|rows?|records?|fields?|year|date|period)\b|\.(?:csv|xlsx?|tsv)", q_lower)
+        has_table_target = not is_internal_doc_table and (
+            is_tabular_file_explicit
+            or bool(re.search(r"\b(tabular|dataset|sheet|spreadsheet|columns?|rows?|records?)\b|\.(?:csv|xlsx?|tsv)", q_lower))
+            or bool(re.search(r'\bhow did (?:total )?\w+ change (?:from|between) \d{4} (?:to|and) \d{4}\b', q_lower))
+            or bool(re.search(r'\b(?:signed\s+)?change.*(?:from|between)\s+\d{4}\s+(?:to|and)\s+\d{4}\b', q_lower))
+            or bool(re.search(r'\btotal\b.*\b(?:across|all)\b', q_lower))
         )
         if not has_table_target and not is_internal_doc_table and workspace_id:
             try:

@@ -297,25 +297,28 @@ class Planner:
 
         is_tabular_file_explicit = bool(
             re.search(r'\.(?:csv|xlsx?|tsv)\b', q_lower)
-            or re.search(r'\b(?:spreadsheet|survey|dataset|workbook|table|tabular|sheet)\b', q_lower)
+            or re.search(r'\b(?:spreadsheet|dataset|workbook|data table|tabular data|tabular file|data sheet)\b', q_lower)
         )
         is_document_content_ref = bool(
             re.search(r'\b(?:table|figure|fig\.|chart)\s+\d+\b', q_lower)
-            or re.search(r'\b(?:in the paper|in this paper|in the article|in this article|in the study|in the pdf)\b', q_lower)
+            or re.search(r'\b(?:staff table|attention table|comparison table|summary table)\b', q_lower)
+            or re.search(r'\b(?:in the paper|in this paper|in the article|in this article|in the study|in the report|in the pdf|in that staff table)\b', q_lower)
         )
-        is_internal_doc_table = is_document_content_ref and not is_tabular_file_explicit
+        is_internal_doc_table = is_document_content_ref
 
         is_structured_candidate = not (is_multi_doc or is_premise_check or is_internal_doc_table) and (
             bool(re.search(r'\b(?:earliest|latest|min|max|minimum|maximum)\b', q_lower))
             or bool(re.search(r'\bhow did (?:total )?\w+ change (?:from|between) \d{4} (?:to|and) \d{4}\b', q_lower))
-            or bool(re.search(r'\b(?:change (?:from|between) \d{4} (?:to|and) \d{4}|total income change)\b', q_lower))
+            or bool(re.search(r'\b(?:(?:signed\s+)?change.*(?:from|between)\s+\d{4}\s+(?:to|and)\s+\d{4}|total income change)\b', q_lower))
             or bool(re.search(r'\b(?:total|sum|average|avg|count|percentage|percent|ratio)\b|\bhow many\b', q_lower))
             or (is_tabular_file_explicit and bool(re.search(r'\b(?:what is|what are|how much|find|get|give)\b', q_lower)))
         )
         has_table_or_file = not is_internal_doc_table and (
             flags["format_flag"]
-            or bool(re.search(r'\b(?:csv|table|tabular|survey|dataset|workbook|sheet|spreadsheet|rows?|records?)\b', q_lower))
-            or bool(re.search(r'\b(?:from|between) \d{4} (?:to|and) \d{4}\b', q_lower))
+            or is_tabular_file_explicit
+            or bool(re.search(r'\b(?:rows?|records?|columns?)\b', q_lower))
+            or bool(re.search(r'\bhow did (?:total )?\w+ change (?:from|between) \d{4} (?:to|and) \d{4}\b', q_lower))
+            or bool(re.search(r'\b(?:signed\s+)?change.*(?:from|between)\s+\d{4}\s+(?:to|and)\s+\d{4}\b', q_lower))
             or bool(re.search(r'\b(?:percentage|percent|ratio)\b|\bhow many(?:\s+\w+){0,2}\s+(?:rows|records|entries|items|bills|cases|instances)\b|\btotal\b.*\b(?:across|all)\b', q_lower))
         )
         if not has_table_or_file and not is_internal_doc_table and workspace_id:

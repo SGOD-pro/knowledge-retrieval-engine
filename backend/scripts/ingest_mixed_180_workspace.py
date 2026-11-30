@@ -493,6 +493,21 @@ def ingest_mixed_180_corpus(
         # Persist document metadata and missing Qdrant points
         doc_repo.save(doc)
 
+        # Publish PageIndex artifacts for structural formats
+        if suffix in ("pdf", "pptx", "docx"):
+            try:
+                from ingestion.page_index_service import extract_and_persist_page_index
+                extract_and_persist_page_index(
+                    path=fpath,
+                    document_id=doc_id,
+                    workspace_id=workspace_id,
+                    document_version=doc_ver,
+                    chunks=embedded_chunks,
+                    boundary_repo=boundary_repo,
+                )
+            except Exception as e:
+                logger.warning("Failed to extract page index for %s: %s", fname, e)
+
         # Register normal workspace ownership
         raw_bytes = fpath.read_bytes()
         ws_repo.add_document_to_workspace(

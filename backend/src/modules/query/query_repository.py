@@ -166,6 +166,7 @@ class QueryRepository:
                 query=query_embedding,
                 using=embedding_column,
                 query_filter=qfilter,
+                search_params=qmodels.SearchParams(exact=True),
                 limit=limit,
                 with_payload=True,
             )

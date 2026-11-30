@@ -2,6 +2,7 @@
 
 import hashlib
 import logging
+import re
 import time
 from typing import Any
 
@@ -115,6 +116,18 @@ def execute(state: dict[str, Any]) -> dict[str, Any]:
     except AmbiguousBindingError as e:
         latency_ms = (time.perf_counter() - t0) * 1000.0
         logger.warning("structured_aggregate.ambiguous_binding query='%s' error=%s", query[:60], e)
+        q_low = query.lower()
+        has_explicit_tabular = bool(
+            re.search(r'\.(?:csv|xlsx?|tsv)\b', q_low)
+            or re.search(r'\b(?:dataset|spreadsheet|table\b(?! \d)|tabular)\b', q_low)
+        )
+        if not has_explicit_tabular:
+            logger.info("structured_aggregate.ambiguous_without_table — falling back to general retrieval")
+            return {
+                "executed_path": "structured_aggregate_fallback",
+                "reranker_mode": RerankerMode.BYPASSED.value,
+                "stage_timings": _merge_timings(existing_timings, svc, latency_ms),
+            }
         return {
             "final_answer": f"Clarification needed: {e}",
             "executed_path": "structured_aggregate_ambiguous",
@@ -140,7 +153,12 @@ def execute(state: dict[str, Any]) -> dict[str, Any]:
         }
     except UnresolvedFilterError as e:
         latency_ms = (time.perf_counter() - t0) * 1000.0
-        if getattr(e, "was_truncated", False):
+        q_low = query.lower()
+        has_explicit_tabular = bool(
+            re.search(r'\.(?:csv|xlsx?|tsv)\b', q_low)
+            or re.search(r'\b(?:dataset|spreadsheet|table\b(?! \d)|tabular)\b', q_low)
+        )
+        if getattr(e, "was_truncated", False) or not has_explicit_tabular:
             logger.info(
                 "structured_aggregate.truncated_filter table=%s filters=%s — falling back to general retrieval",
                 e.table_id, e.filter_values

@@ -135,6 +135,8 @@ SKIP_FILTER_WORDS: set[str] = {
     "sum", "total", "average", "avg", "count", "min", "max", "minimum", "maximum",
     "value", "is", "are", "was", "were", "where", "which", "present", "actually",
     "does", "do", "calculate", "compute", "find", "get", "show", "tell",
+    "dollars", "dollar", "millions", "million", "thousands", "thousand",
+    "billions", "billion", "units", "unit", "signed", "difference",
 }
 
 
@@ -577,7 +579,7 @@ class StructuredQueryService:
             )
 
         # 5. Pattern 2: Entity Metric Delta / Change between two periods
-        if bool(re.search(r'\b(?:how did .* change|change from \d{4} to \d{4})\b', q_lower)):
+        if bool(re.search(r'\b(?:how did .* change|(?:signed\s+)?change.*(?:from|between)\s+\d{4}\s+(?:to|and)\s+\d{4}|difference.*(?:from|between)\s+\d{4}\s+(?:to|and)\s+\d{4})\b', q_lower)):
             return self._execute_metric_delta(
                 query=query,
                 table_id=table_id,
@@ -795,9 +797,11 @@ class StructuredQueryService:
         # 1b. "in <Entity>" trailing entity phrase (e.g., "vacant in SIDDHA?", "in NATURE CURE & YOGA?")
         for m_in in re.finditer(r'\bin\s+([A-Z][A-Za-z0-9& -]{2,})\s*(?:\?|$)', query):
             t_in = m_in.group(1).strip()
+            t_in = re.split(r'\b(?:for|from|to|between|in|where)\b', t_in, flags=re.IGNORECASE)[0].strip()
             t_in_low = t_in.lower()
-            if t_in_low not in SKIP_FILTER_WORDS and not re.fullmatch(r'20\d{2}|19\d{2}', t_in):
-                if not table_name or (t_in_low != table_name and t_in_low not in (table_csv, table_xlsx)):
+            t_table_norm = table_name.replace("_", " ") if table_name else ""
+            if t_in_low and t_in_low not in SKIP_FILTER_WORDS and not re.fullmatch(r'20\d{2}|19\d{2}', t_in):
+                if not table_name or (t_in_low != table_name and t_in_low != t_table_norm and t_in_low not in (table_csv, table_xlsx)):
                     explicit_requirements.append(t_in)
 
         # 2. Quoted strings
@@ -851,7 +855,7 @@ class StructuredQueryService:
 
         # 1. Phrases between intent verbs
         candidates += re.findall(
-            r'(?:how did|what did|change in|measure of|value of)\s+([a-zA-Z0-9_ ]+?)\s+(?:change|from|between)',
+            r'(?:how did|what did|(?:signed\s+)?change in|measure of|value of)\s+([a-zA-Z0-9_ ]+?)\s+(?:change|for|from|between)',
             query,
             re.IGNORECASE,
         )
@@ -1472,19 +1476,21 @@ class StructuredQueryService:
                 )
         else:
             pct_change = round(abs_delta / abs(v1) * Decimal("100"), 2)
+            is_signed = "signed" in query.lower()
+            signed_prefix = f"The signed change is {delta:,}{unit_label}. " if is_signed else ""
             if delta < 0:
                 answer_text = (
-                    f"It fell by {abs_delta:,}{unit_label}, from {v1:,} to {v2:,}, "
+                    f"{signed_prefix}It fell by {abs_delta:,}{unit_label}, from {v1:,} to {v2:,}, "
                     f"a decline of approximately {pct_change:.2f}%."
                 )
             elif delta > 0:
                 answer_text = (
-                    f"It increased by {abs_delta:,}{unit_label}, from {v1:,} to {v2:,}, "
+                    f"{signed_prefix}It increased by {abs_delta:,}{unit_label}, from {v1:,} to {v2:,}, "
                     f"an increase of approximately {pct_change:.2f}%."
                 )
             else:
                 answer_text = (
-                    f"It remained unchanged at {v1:,}{unit_label} (change of 0, 0.00% change)."
+                    f"{signed_prefix}It remained unchanged at {v1:,}{unit_label} (change of 0, 0.00% change)."
                 )
 
         selected_ids = [r1.row_id, r2.row_id]
@@ -1499,7 +1505,7 @@ class StructuredQueryService:
             predicate_values=pred_vals,
             selection_count=2,
             total_rows_in_table=total_rows,
-            result_value=abs_delta,
+            result_value=delta if is_signed else abs_delta,
             secondary_value=pct_change,
             row_ids=selected_ids,
             row_indices=selected_idx,
