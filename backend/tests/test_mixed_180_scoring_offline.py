@@ -10,7 +10,7 @@ from schemas.models import Chunk
 
 
 def test_scorer_version():
-    assert SCORER_VERSION == "2.2.0"
+    assert SCORER_VERSION == "2.3.0"
 
 
 def test_q066_date_equivalence_and_negative_controls():
@@ -126,7 +126,7 @@ def test_q101_verified_calculation_operands():
     # Passing with verified operands 46 / 105 = 43.81%
     resp_pass = {
         "answer": "The percentage of VACANT to SANCTION is 43.81% (46 / 105).",
-        "citations": [{"document_filename": "MO_Post_2024_25.csv", "document_version": "v1", "operator": "ratio"}],
+        "citations": [{"document_filename": "MO_Post_2024_25.csv", "document_version": "v1", "operator": "ratio", "operands": [46, 105], "row_ids": ["row1"]}],
         "executed_path": "structured_aggregate",
     }
     g_pass = grade_180_record(bench_item, resp_pass, resolved)
@@ -386,7 +386,7 @@ def test_q119_signed_change_and_negative_controls():
     # Passing signed change
     resp_pass = {
         "answer": "The signed change is -4,191 Dollars (millions). It fell by 4,191 Dollars (millions), from 980,268 to 976,077, a decline of approximately 0.43%.",
-        "citations": [{"document_filename": "survay.csv", "document_version": "v1", "operator": "compare"}],
+        "citations": [{"document_filename": "survay.csv", "document_version": "v1", "operator": "compare", "operands": [980268, 976077], "row_ids": ["row1", "row2"]}],
         "executed_path": "structured_aggregate",
     }
     g_pass = grade_180_record(bench_item, resp_pass, resolved)
@@ -502,3 +502,106 @@ def test_q139_compound_multi_source_scoring():
     assert grade["answer_correct"] is True
     assert grade["grounded_correct"] is True
     assert grade["reason"] == "grounded_and_verified"
+
+
+def test_predicate_field_and_missing_predicate_controls():
+    from services.evaluation.mixed_180_evaluator import SCORER_VERSION
+
+    assert SCORER_VERSION == "2.3.0"
+
+    bench_item = {
+        "id": "KRE180-PRED-TEST",
+        "question": "What is the sum of Value for Year 2026?",
+        "preferred_answer": "500",
+        "expected_state": "COMPLETE",
+    }
+    resolved = {
+        "unscorable_reasons": [],
+        "resolved_chunk_ids": set(),
+        "resolved_documents": {"data.csv"},
+        "structured_targets": [
+            {"document": "data.csv", "version": "v1", "locator": {"filter": {"Year": "2026"}}}
+        ],
+        "structured_documents": {"data.csv"},
+    }
+
+    # Positive control: exact field and value
+    resp_ok = {
+        "answer": "The sum for Value is 500.",
+        "citations": [{
+            "document_filename": "data.csv",
+            "document_version": "v1",
+            "operator": "sum",
+            "predicate_columns": ["Year"],
+            "predicate_values": ["2026"],
+        }],
+        "executed_path": "structured_aggregate",
+    }
+    assert grade_180_record(bench_item, resp_ok, resolved)["grounded_correct"] is True
+
+    # Negative control 1: missing predicates
+    resp_missing = {
+        "answer": "The sum for Value is 500.",
+        "citations": [{
+            "document_filename": "data.csv",
+            "document_version": "v1",
+            "operator": "sum",
+        }],
+        "executed_path": "structured_aggregate",
+    }
+    assert grade_180_record(bench_item, resp_missing, resolved)["grounded_correct"] is False
+
+    # Negative control 2: wrong field (Branch=2026 instead of Year=2026)
+    resp_wrong_field = {
+        "answer": "The sum for Value is 500.",
+        "citations": [{
+            "document_filename": "data.csv",
+            "document_version": "v1",
+            "operator": "sum",
+            "predicate_columns": ["Branch"],
+            "predicate_values": ["2026"],
+        }],
+        "executed_path": "structured_aggregate",
+    }
+    assert grade_180_record(bench_item, resp_wrong_field, resolved)["grounded_correct"] is False
+
+
+def test_paired_ratio_operand_controls():
+    bench_item = {
+        "id": "VERIFY-RATIO-1",
+        "question": "What is the ratio of Assets to Liabilities?",
+        "preferred_answer": "2.0",
+        "expected_state": "COMPLETE",
+    }
+    resolved = {
+        "unscorable_reasons": [],
+        "resolved_chunk_ids": {"doc1:page:1"},
+        "resolved_documents": {"balance.pdf"},
+        "per_doc_chunk_ids": {"balance.pdf": {"doc1:page:1"}},
+        "structured_targets": [],
+        "structured_documents": set(),
+    }
+
+    # Positive control: valid operands backed by cited evidence
+    r_valid = grade_180_record(
+        bench_item,
+        {
+            "answer": "The ratio is 2.0 (500 / 250).",
+            "citations": [{"chunk_id": "doc1:page:1", "document_filename": "balance.pdf"}],
+            "cited_evidence": "Total Assets: 500; Total Liabilities: 250.",
+        },
+        resolved,
+    )
+    assert r_valid["grounded_correct"] is True
+
+    # Negative control: invented operands yielding same ratio 2.0
+    r_invented = grade_180_record(
+        bench_item,
+        {
+            "answer": "The ratio is 2.0 (200 / 100).",
+            "citations": [{"chunk_id": "doc1:page:1", "document_filename": "balance.pdf"}],
+            "cited_evidence": "Total Assets: 500; Total Liabilities: 250.",
+        },
+        resolved,
+    )
+    assert r_invented["grounded_correct"] is False

@@ -11,7 +11,7 @@ from typing import Any
 from services.evaluation.benchmark_scorer import content_match, extract_numbers_normalized
 
 SUPPORTED_STATES = frozenset({"COMPLETE", "NO_SUPPORT", "PARTIAL", "CLARIFICATION_REQUIRED", "FAILED"})
-SCORER_VERSION = "2.2.0"
+SCORER_VERSION = "2.3.0"
 
 _MONTH_NAMES = {
     1: "January", 2: "February", 3: "March", 4: "April",
@@ -170,8 +170,8 @@ def extract_verified_operands(
         ev_text_low = cited_evidence.lower()
 
     def _operand_grounded(val: float) -> bool:
-        if cited_evidence is None:
-            return True
+        if not cited_evidence:
+            return False
         val_str = str(int(val)) if val.is_integer() else str(val)
         if val_str in ev_nums:
             return True
@@ -194,8 +194,11 @@ def extract_verified_operands(
                     f"{pct:.1f}",
                     f"{pct:.0f}",
                     str(int(round(pct))),
-                    f"{ratio:.2f}",
                     f"{ratio:.4f}",
+                    f"{ratio:.2f}",
+                    f"{ratio:.1f}",
+                    f"{ratio:.0f}",
+                    str(int(ratio)) if ratio.is_integer() else str(ratio),
                 }
                 if candidates & pref_nums:
                     if _operand_grounded(a) and _operand_grounded(b):
@@ -656,7 +659,9 @@ def grade_180_record(
             evidence_parts.append(str(chunk.text))
         elif isinstance(chunk, dict) and chunk.get("text"):
             evidence_parts.append(str(chunk["text"]))
-    cited_evidence_str = " ".join(evidence_parts) if evidence_parts else None
+    if response.get("cited_evidence"):
+        evidence_parts.append(str(response["cited_evidence"]))
+    cited_evidence_str = " ".join(evidence_parts)
 
     verified_operands = extract_verified_operands(ans, pref_nums, cited_evidence=cited_evidence_str)
     numeric_signs_ok = verify_numeric_and_sign_agreement(pref_norm, ans_norm, question=bench_item.get("question", ""))
@@ -794,13 +799,18 @@ def grade_180_record(
                         exp_vals = [str(x).lower().strip() for x in fv]
                     else:
                         exp_vals = [str(fv).lower().strip()]
+                    fk_norm = str(fk).lower().strip()
                     for cit in target_cits:
-                        cit_pred_cols = [str(c).lower() for c in (cit.get("predicate_columns") or [])]
-                        cit_pred_vals = [str(v).lower() for v in (cit.get("predicate_values") or [])]
+                        cit_pred_cols = [str(c).lower().strip() for c in (cit.get("predicate_columns") or [])]
+                        cit_pred_vals = [str(v).lower().strip() for v in (cit.get("predicate_values") or [])]
+                        if not cit_pred_vals:
+                            cit_ok = False
+                            break
                         for ev in exp_vals:
                             matched_ev = False
                             for p_col, pv in zip(cit_pred_cols or ["" for _ in cit_pred_vals], cit_pred_vals):
-                                if ev == pv or ev in pv or pv in ev:
+                                col_matches = bool(p_col) and (fk_norm == p_col or fk_norm in p_col or p_col in fk_norm)
+                                if col_matches and (ev == pv or ev in pv or pv in ev):
                                     matched_ev = True
                                     break
                                 t_id = str(cit.get("table_id") or doc_name or "")
@@ -817,7 +827,7 @@ def grade_180_record(
                                 ):
                                     matched_ev = True
                                     break
-                            if cit_pred_vals and not matched_ev:
+                            if not matched_ev:
                                 cit_ok = False
                                 break
 
