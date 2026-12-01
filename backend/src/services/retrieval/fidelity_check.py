@@ -29,11 +29,12 @@ def _context_is_tabular(context_chunks: list[str]) -> bool:
 
     structured_count = 0
     for l in lines:
-        pipe_count = l.count("|")
-        comma_count = l.count(",")
-        colon_count = l.count(":")
+        l_body = re.sub(r"^\[[^\]]+\]\s*", "", l)
+        pipe_count = l_body.count("|")
+        comma_count = l_body.count(",")
+        colon_count = l_body.count(":")
         # Multi-column table row (at least 3 columns) or multiple Key: Value pairs
-        if pipe_count >= 2 or comma_count >= 2 or (colon_count >= 2 and len(l) < 200):
+        if pipe_count >= 2 or comma_count >= 2 or (colon_count >= 2 and len(l_body) < 200):
             structured_count += 1
 
     ratio = structured_count / max(1, len(lines))
@@ -131,6 +132,36 @@ def check_fidelity(
                 if not metric_matched:
                     raise CoverageError("Missing required financial metric in retained context.")
 
+    _STOPWORDS = {
+        "what", "is", "the", "a", "an", "in", "on", "at", "to", "for",
+        "of", "and", "or", "with", "by", "from", "as", "are", "how", "many", "does",
+        "was", "were", "did", "when", "where", "which", "who", "default", "period",
+    }
+    raw_q = set(re.findall(r"\w+", query.lower()))
+    query_words = {w for w in raw_q if w not in _STOPWORDS and len(w) > 2} or raw_q
+    matched_words = set()
+    for chunk_text in context_chunks:
+        chunk_words = set(re.findall(r"\w+", chunk_text.lower()))
+        matched_words.update(
+            qw for qw in query_words
+            if any(qw == cw or (len(qw) > 3 and qw.rstrip("s") == cw.rstrip("s")) for cw in chunk_words)
+        )
+    coverage = len(matched_words) / max(1, len(query_words))
+
+    # Requirement-level entity check: if an explicit non-initial proper noun (e.g. Kafka)
+    # is absent from retained context and lexical coverage is low, flag a coverage gap
+    # without imposing a blanket keyword veto on valid paraphrases.
+    joined_low = joined_ctx.lower()
+    words_with_pos = list(re.finditer(r"\b([A-Z][A-Za-z0-9_-]{2,})\b", query))
+    req_entities = {
+        m.group(1).lower()
+        for m in words_with_pos
+        if m.start() > 0 and m.group(1).lower() not in _STOPWORDS
+    }
+    for ent in sorted(req_entities):
+        if not re.search(rf"\b{re.escape(ent)}\b", joined_low) and coverage < 0.35:
+            raise CoverageError(f"Missing required entity '{ent}' in retained context.")
+
     try:
         import numpy as np
 
@@ -164,20 +195,6 @@ def check_fidelity(
 
     threshold = settings.FIDELITY_THRESHOLD
     if max_sim < threshold:
-        _STOPWORDS = {
-            "what", "is", "the", "a", "an", "in", "on", "at", "to", "for",
-            "of", "and", "or", "with", "by", "from", "as", "are", "how", "many", "does",
-        }
-        raw_q = set(re.findall(r"\w+", query.lower()))
-        query_words = {w for w in raw_q if w not in _STOPWORDS and len(w) > 2} or raw_q
-        matched_words = set()
-        for chunk_text in context_chunks:
-            chunk_words = set(re.findall(r"\w+", chunk_text.lower()))
-            matched_words.update(
-                qw for qw in query_words
-                if any(qw == cw or (len(qw) > 3 and qw.rstrip('s') == cw.rstrip('s')) for cw in chunk_words)
-            )
-        coverage = len(matched_words) / max(1, len(query_words))
         if coverage >= 0.5:
             return max(max_sim, coverage)
 
