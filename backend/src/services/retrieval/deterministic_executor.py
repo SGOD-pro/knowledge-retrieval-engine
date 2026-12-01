@@ -809,6 +809,15 @@ def verify_two_operand_comparison(
 
     b1 = _bind_subgoal_operand(subgoal_specs[0], chunks)
     b2 = _bind_subgoal_operand(subgoal_specs[1], chunks)
+    if b1 is None and b2 is None:
+        has_num_sg = any(
+            "current ratio" in str(sg.get("query_text") or "").lower()
+            or bool(re.search(r"(?<![A-Za-z0-9-])([A-Za-z]\d{1,4})\b", str(sg.get("query_text") or "")))
+            or "percentage point" in q_low
+            for sg in subgoal_specs
+        )
+        if not has_num_sg:
+            return True, "not_applicable", set()
     if b1 is None or b2 is None:
         return False, "unresolved_comparison_operands", set()
 
@@ -941,7 +950,7 @@ def evaluate_two_operand_comparison(
         txt = str(sg.get("query_text") or "")
         return bool(
             "current ratio" in txt.lower()
-            or re.search(r"\b[A-Za-z]\d{1,4}\b", txt)
+            or re.search(r"(?<![A-Za-z0-9-])([A-Za-z]\d{1,4})\b", txt)
             or "percentage point" in q_low
         )
 

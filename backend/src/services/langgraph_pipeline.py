@@ -2359,7 +2359,7 @@ def run_llm(state: PipelineState):
             for sg in subgoal_specs_llm:
                 q_low = str(sg.get("query_text") or "").lower()
                 req_years = {y for y in re.findall(r"\b(19\d{2}|20\d{2})\b", q_low)}
-                req_codes = re.findall(r"\b([A-Za-z]\d{1,4})\b", str(sg.get("query_text") or ""))
+                req_codes = re.findall(r"(?<![A-Za-z0-9-])([A-Za-z]\d{1,4})\b", str(sg.get("query_text") or ""))
                 matched_sg = False
                 for c in final_cited_chunks:
                     c_txt = str(getattr(c, "text", "") or "")
