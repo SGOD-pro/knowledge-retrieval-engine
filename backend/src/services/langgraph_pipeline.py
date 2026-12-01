@@ -1653,6 +1653,8 @@ def run_fidelity(state: PipelineState):
             query,
             [compressed],
             query_embedding=state.get("query_embedding"),
+            chunks=state.get("top_chunks") or state.get("candidate_chunks"),
+            structured_evidence=state.get("deterministic_result"),
         )
         latency_ms = (time.perf_counter() - t0) * 1000.0
         existing = state.get("stage_timings", {})

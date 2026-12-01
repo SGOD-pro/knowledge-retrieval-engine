@@ -2,48 +2,62 @@ import logging
 import re
 import time
 
+from typing import Any
+
 from config import settings
 
 logger = logging.getLogger(__name__)
 
 _TABULAR_FORMATS = {"csv", "xlsx", "xls"}
-_TABULAR_ELEMENT_TYPES = {"table_row", "cell", "table", "header_row"}
+_TABULAR_ELEMENT_TYPES = {"table_row", "cell", "table", "header_row", "row"}
 
 
 class CoverageError(Exception):
     """Raised when context compression drops critical query entities."""
 
 
-def _context_is_tabular(context_chunks: list[str]) -> bool:
-    """Heuristic: if the joined context looks like structured tabular data
-    (many pipe/comma delimited short lines with multiple fields or key-value rows),
-    treat it as tabular and skip cosine similarity gating.
+def _chunk_is_tabular(chunk: Any) -> bool:
+    if isinstance(chunk, dict):
+        fmt = str(chunk.get("source_format") or "").strip().lower()
+        etype = str(chunk.get("element_type") or "").strip().lower()
+        meta = chunk.get("metadata") or {}
+    else:
+        fmt = str(getattr(chunk, "source_format", "") or "").strip().lower()
+        etype = str(getattr(chunk, "element_type", "") or "").strip().lower()
+        meta = getattr(chunk, "metadata", None) or {}
+    if fmt in _TABULAR_FORMATS or etype in _TABULAR_ELEMENT_TYPES:
+        return True
+    if isinstance(meta, dict):
+        m_etype = str(meta.get("element_type") or "").strip().lower()
+        m_fmt = str(meta.get("source_format") or "").strip().lower()
+        if m_fmt in _TABULAR_FORMATS or m_etype in _TABULAR_ELEMENT_TYPES or meta.get("is_tabular") is True:
+            return True
+    return False
 
-    Requires BOTH high structured-line ratio AND multi-field consistency
-    to avoid false-positiving on standard prose with commas.
+
+def _context_is_tabular(
+    context_chunks: list[str],
+    chunks: list[Any] | None = None,
+    structured_evidence: Any = None,
+) -> bool:
+    """Verify whether the retained context comes from structured tabular sources
+    using ingestion metadata or structured execution evidence rather than
+    punctuation heuristics.
     """
-    joined = "\n".join(context_chunks)
-    lines = [l.strip() for l in joined.splitlines() if l.strip()]
-    if not lines:
+    if structured_evidence:
+        return True
+    if not chunks:
         return False
-
-    structured_count = 0
-    for l in lines:
-        l_body = re.sub(r"^\[[^\]]+\]\s*", "", l)
-        pipe_count = l_body.count("|")
-        comma_count = l_body.count(",")
-        # Verified table structure: pipe-delimited multi-column rows, or multi-line CSV rows
-        if pipe_count >= 2 or (len(lines) >= 2 and comma_count >= 2):
-            structured_count += 1
-
-    ratio = structured_count / max(1, len(lines))
-    return ratio >= 0.5
+    tabular_count = sum(1 for c in chunks if _chunk_is_tabular(c))
+    return (tabular_count / len(chunks)) >= 0.5
 
 
 def check_fidelity(
     query: str,
     context_chunks: list[str],
     query_embedding: list[float] | None = None,
+    chunks: list[Any] | None = None,
+    structured_evidence: Any = None,
 ) -> float:
     """
     Stage 7: Fidelity Check.
@@ -90,7 +104,7 @@ def check_fidelity(
             raise CoverageError(f"Missing required entity '{ent}' in retained context.")
 
     # --- Tabular bypass: never gate on cosine similarity for verified structured tables ---
-    if _context_is_tabular(context_chunks):
+    if _context_is_tabular(context_chunks, chunks=chunks, structured_evidence=structured_evidence):
         logger.info("fidelity_check.tabular_bypass — skipping embedding gate")
         return 1.0
 

@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from unittest.mock import patch
+
 import pytest
 
 from schemas.models import Chunk
 from services.retrieval.deterministic_executor import evaluate_two_operand_comparison
-from services.retrieval.fidelity_check import CoverageError, check_fidelity
+from services.retrieval.fidelity_check import CoverageError, _context_is_tabular, check_fidelity
 from services.retrieval.subgoal_decomposer import decompose_query
 
 
@@ -59,3 +61,61 @@ def test_h4_supported_timeline_with_colons_passes_fidelity():
     )
     score = check_fidelity(q, [ctx])
     assert score > 0.0
+
+
+def test_multiline_prose_with_commas_or_pipes_does_not_bypass_fidelity():
+    prose_commas = [
+        "[doc1:p:0] During peak load, the inverter, battery, and controller operate in sync.",
+        "[doc2:p:0] For maintenance, operators inspect cables, fuses, and cooling fans.",
+    ]
+    prose_pipes = [
+        "[doc1:p:0] Status note: primary | secondary | standby modes are documented here.",
+        "[doc2:p:0] Escalation note: tier1 | tier2 | tier3 contacts are listed below.",
+    ]
+    assert _context_is_tabular(prose_commas) is False
+    assert _context_is_tabular(prose_pipes) is False
+
+    # With unrelated low-similarity embeddings, fidelity must raise CoverageError instead of returning 1.0
+    with patch("providers.embedding_provider.embed_text", return_value=[0.0, 1.0]):
+        with pytest.raises(CoverageError):
+            check_fidelity(
+                "What is the maximum operating temperature?",
+                prose_commas,
+                query_embedding=[1.0, 0.0],
+            )
+        with pytest.raises(CoverageError):
+            check_fidelity(
+                "What is the maximum operating temperature?",
+                prose_pipes,
+                query_embedding=[1.0, 0.0],
+            )
+
+
+def test_genuine_table_metadata_bypasses_embedding_but_enforces_requirements():
+    table_chunk = Chunk(
+        id="doc_wh:row:0",
+        document_id="doc_wh",
+        source_format="csv",
+        element_type="table_row",
+        text="Warehouse: north | Quantity: 30",
+    )
+    assert _context_is_tabular([table_chunk.text], chunks=[table_chunk]) is True
+
+    # Supported query on genuine table metadata bypasses embedding similarity gate
+    with patch("providers.embedding_provider.embed_text", side_effect=AssertionError("should bypass embedding")):
+        score = check_fidelity(
+            "What is the Quantity for Warehouse north?",
+            [table_chunk.text],
+            query_embedding=[1.0, 0.0],
+            chunks=[table_chunk],
+        )
+        assert score == 1.0
+
+    # Unsupported lookalike with missing required entity must still fail even on genuine table metadata
+    with pytest.raises(CoverageError):
+        check_fidelity(
+            "What is the default Prometheus scrape interval in seconds?",
+            [table_chunk.text],
+            query_embedding=[1.0, 0.0],
+            chunks=[table_chunk],
+        )
