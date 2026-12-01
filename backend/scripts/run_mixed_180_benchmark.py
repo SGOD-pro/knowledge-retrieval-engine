@@ -46,6 +46,52 @@ def _file_sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def _json_safe(obj: Any) -> Any:
+    """Convert sets and model objects into deterministic JSON-serializable structures."""
+    if isinstance(obj, set):
+        return sorted(_json_safe(v) for v in obj)
+    if isinstance(obj, dict):
+        return {str(k): _json_safe(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_json_safe(v) for v in obj]
+    if hasattr(obj, "model_dump"):
+        return _json_safe(obj.model_dump())
+    if hasattr(obj, "to_dict"):
+        return _json_safe(obj.to_dict())
+    return obj
+
+
+def replay_saved_180_results(
+    results_path: Path,
+    benchmark_path: Path,
+) -> list[dict[str, Any]]:
+    """Regrade saved mixed_180_results.json offline without workspace reads or provider calls."""
+    records = json.loads(results_path.read_text(encoding="utf-8"))
+    bench_data = json.loads(benchmark_path.read_text(encoding="utf-8"))
+    bench_by_id = {q["id"]: q for q in bench_data["questions"]}
+    replayed: list[dict[str, Any]] = []
+    for rec in records:
+        qid = rec["id"]
+        b_item = bench_by_id[qid]
+        raw_res = rec.get("resolved_evidence")
+        if isinstance(raw_res, dict):
+            resolved = dict(raw_res)
+            for set_key in ("resolved_chunk_ids", "resolved_documents", "structured_documents"):
+                if set_key in resolved and resolved[set_key] is not None:
+                    resolved[set_key] = set(resolved[set_key])
+            if isinstance(resolved.get("per_doc_chunk_ids"), dict):
+                resolved["per_doc_chunk_ids"] = {
+                    str(k): set(v or []) for k, v in resolved["per_doc_chunk_ids"].items()
+                }
+        else:
+            resolved = {
+                "unscorable_reasons": rec.get("unscorable_reasons") or [],
+                "scorable": rec.get("scorable", True),
+            }
+        replayed.append(grade_180_record(b_item, rec, resolved))
+    return replayed
+
+
 def _git_head_sha() -> str:
     try:
         return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=str(ROOT_DIR), text=True).strip()
@@ -181,6 +227,7 @@ def run_mixed_180(
         engine_reqs = ordered_reqs if ordered_reqs else [r for r in engine_reqs if r["id"] in normalized_qids]
 
     test_suite_sha256 = _file_sha256(bench_p)
+    questions_only_sha256 = _file_sha256(q_only_p)
     corpus_manifest_sha256 = _file_sha256(docs_p)
     git_status = _git_working_tree_status()
     effective_head = git_status["head_sha"]
@@ -222,7 +269,9 @@ def run_mixed_180(
                 grade["executed_path"] = None
                 grade["skipped_paid_query"] = True
                 grade["failure_category"] = "ingestion_failure"
+                grade["answer"] = ""
                 grade["citations"] = []
+                grade["resolved_evidence"] = _json_safe(resolved)
                 grade["synthesis_calls"] = 0
                 grade["token_usage"] = {"input_tokens": 0, "output_tokens": 0}
                 grade["retrieval_candidates"] = None
@@ -273,14 +322,17 @@ def run_mixed_180(
             grade["failure_category"] = _classify_failure(grade, http_error)
             grade["answer"] = resp.get("answer")
             grade["citations"] = [
-                {
-                    "chunk_id": c.get("chunk_id"),
-                    "document_filename": c.get("document_filename"),
-                    "document_version": c.get("document_version"),
-                }
+                _json_safe(c)
                 for c in (resp.get("citations") or [])
                 if isinstance(c, dict)
             ]
+            if resp.get("cited_evidence") is not None:
+                grade["cited_evidence"] = _json_safe(resp.get("cited_evidence"))
+            if resp.get("cited_chunks"):
+                grade["cited_chunks"] = _json_safe(resp.get("cited_chunks"))
+            elif resp.get("retained_evidence_items"):
+                grade["retained_evidence_items"] = _json_safe(resp.get("retained_evidence_items"))
+            grade["resolved_evidence"] = _json_safe(resolved)
             grade["retrieval_candidates"] = resp.get("retrieval_candidates")
             grade["reranked_chunk_ids"] = resp.get("reranked_chunk_ids")
             grade["pre_rerank_chunk_ids"] = resp.get("pre_rerank_chunk_ids")
@@ -401,9 +453,10 @@ def run_mixed_180(
         "commit_sha": effective_head,
         "baseline_commit_sha": effective_baseline_commit,
         "test_suite_sha256": test_suite_sha256,
+        "questions_only_sha256": questions_only_sha256,
         "corpus_manifest_sha256": corpus_manifest_sha256,
         "workspace_id": workspace_id,
-        "runner_version": "2.3.0",
+        "runner_version": "2.4.0",
         "scorer_version": SCORER_VERSION,
         "embedding_model": get_embedding_model(),
         "llm_model": get_llm_model(),
