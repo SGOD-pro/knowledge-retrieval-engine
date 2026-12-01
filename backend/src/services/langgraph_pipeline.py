@@ -1226,6 +1226,41 @@ def run_reranker(state: PipelineState):
                 else:
                     top_chunks.append(row_cand)
 
+    # Ensure publication date / cover / acronym definition questions retain page 1 evidence if present in candidates
+    q_low = str(state.get("query", "") or "").lower()
+    is_metadata_query = any(
+        kw in q_low
+        for kw in (
+            "dated", "published", "publication", "when was", "stand for",
+            "meaning of", "full form", "acronym", "cover", "report name", "title",
+        )
+    )
+    if is_metadata_query and isinstance(top_chunks, list) and top_chunks and merged:
+        candidate_dids = {str(getattr(c, "document_id", "") or "") for c in top_chunks if getattr(c, "document_id", None)}
+        for did in candidate_dids:
+            has_p1 = any(
+                str(getattr(c, "document_id", "") or "") == did and getattr(c, "page_number", None) == 1
+                for c in top_chunks
+            )
+            if not has_p1:
+                p1_cands = [
+                    c for c in merged
+                    if str(getattr(c, "document_id", "") or "") == did and getattr(c, "page_number", None) == 1
+                ]
+                if p1_cands:
+                    best_p1 = p1_cands[0]
+                    if len(top_chunks) >= 6:
+                        replaced = False
+                        for idx in range(len(top_chunks) - 1, -1, -1):
+                            if str(getattr(top_chunks[idx], "document_id", "") or "") == did and (getattr(top_chunks[idx], "page_number", None) or 0) > 1:
+                                top_chunks[idx] = best_p1
+                                replaced = True
+                                break
+                        if not replaced:
+                            top_chunks[-1] = best_p1
+                    else:
+                        top_chunks.append(best_p1)
+
     # Ensure multi-requirement queries preserve at least one supporting chunk per requirement within top_k=6
     subgoal_specs = state.get("subgoal_specs") or []
     snapshot_sources = state.get("snapshot_sources") or {}
@@ -1234,6 +1269,8 @@ def run_reranker(state: PipelineState):
         _req_stop = {
             "the", "and", "for", "with", "from", "that", "this", "what", "how", "many",
             "compare", "value", "values", "using", "across", "between", "same", "scale",
+            "relevant", "related", "mentioned", "given", "give", "name", "state", "find",
+            "identify", "to", "in", "of", "on", "at", "by", "is", "are", "was", "were",
         }
         from services.evaluation.benchmark_scorer import extract_numbers_normalized
 
@@ -1244,7 +1281,12 @@ def run_reranker(state: PipelineState):
             src_stem = re.sub(r"\.(?:csv|xlsx?|tsv|pdf)$", "", src_name, flags=re.IGNORECASE)
             ref_low = ref_name.strip().lower()
             ref_stem = re.sub(r"\.(?:csv|xlsx?|tsv|pdf)$", "", ref_low, flags=re.IGNORECASE)
-            return ref_low == src_name or (bool(ref_stem) and ref_stem == src_stem)
+            if ref_low == src_name or (bool(ref_stem) and ref_stem == src_stem):
+                return True
+            ref_words = [w for w in re.findall(r"[a-z0-9]{4,}", ref_low)]
+            if ref_words and any(w in src_stem for w in ref_words):
+                return True
+            return False
 
         def _sg_score(cand: Any, sg: dict[str, Any], used_docs: set[str] | None = None) -> tuple[float, float, float, float, float, float]:
             did = str(getattr(cand, "document_id", "") or "")
@@ -1265,7 +1307,8 @@ def run_reranker(state: PipelineState):
 
             # Period/year match
             req_years = {y for y in re.findall(r"\b(19\d{2}|20\d{2})\b", q_low)}
-            cand_years = {y for y in re.findall(r"\b(19\d{2}|20\d{2})\b", txt_low)}
+            src_name = str(snapshot_sources.get(did, "") or "").lower()
+            cand_years = {y for y in re.findall(r"\b(19\d{2}|20\d{2})\b", txt_low)} | {y for y in re.findall(r"\b(19\d{2}|20\d{2})\b", src_name)}
             if req_years:
                 if req_years <= cand_years:
                     period_match = 1.0
@@ -1302,7 +1345,7 @@ def run_reranker(state: PipelineState):
                 if t not in _req_stop
             ]
             overlap = (sum(1 for t in toks if t in txt_low) / max(1, len(toks))) if toks else 0.0
-            return (src_match, distinct_bonus, operand_match, period_match, overlap, float(getattr(cand, "reranker_score", 0.0) or 0.0))
+            return (src_match, distinct_bonus, operand_match, overlap, period_match, float(getattr(cand, "reranker_score", 0.0) or 0.0))
 
         protected_ids: set[str] = set()
         used_source_docs: set[str] = set()

@@ -10,7 +10,7 @@ from schemas.models import Chunk
 
 
 def test_scorer_version():
-    assert SCORER_VERSION == "2.1.0"
+    assert SCORER_VERSION == "2.2.0"
 
 
 def test_q066_date_equivalence_and_negative_controls():
@@ -144,10 +144,134 @@ def test_q101_verified_calculation_operands():
     # Negative control: unrelated unsupported number in text
     resp_unsupported = {
         "answer": "The percentage of VACANT to SANCTION is 43.81% with 999 unposted.",
-        "citations": [{"document_filename": "MO_Post_2024_25.csv", "document_version": "v1", "operator": "ratio"}],
+        "citations": [{"document_filename": "MO_Post_2024_25.csv", "document_version": "v1", "operator": "ratio", "operands": ["46", "105"]}],
         "executed_path": "structured_aggregate",
     }
     assert grade_180_record(bench_item, resp_unsupported, resolved)["answer_correct"] is False
+
+    # Negative control: invented operands that yield the correct ratio but are absent from cited evidence
+    resp_invented_operands = {
+        "answer": "The percentage of VACANT to SANCTION is 43.81% (460 / 1050).",
+        "citations": [
+            {
+                "document_filename": "MO_Post_2024_25.csv",
+                "document_version": "v1",
+                "operator": "ratio",
+                "operands": ["46", "105"],
+                "text": "The count of vacant was 46 out of 105 total sanctioned.",
+            }
+        ],
+        "executed_path": "structured_aggregate",
+    }
+    g_invented = grade_180_record(bench_item, resp_invented_operands, resolved)
+    assert g_invented["answer_correct"] is False
+    assert g_invented["grounded_correct"] is False
+
+
+def test_grader_negative_wrong_fields():
+    """Negative control: citation matches wrong schema field, must be rejected."""
+    bench_item = {
+        "id": "KRE180-Q115",
+        "question": "What is the total income in 2025 for all industries?",
+        "preferred_answer": "976077",
+        "expected_state": "COMPLETE",
+    }
+    resolved = {
+        "unscorable_reasons": [],
+        "resolved_chunk_ids": set(),
+        "resolved_documents": {"survay.csv"},
+        "structured_targets": [
+            {
+                "document": "survay.csv",
+                "version": "v1",
+                "locator": {
+                    "filter": {"Variable_code": "H01"},
+                    "column": "Value",
+                },
+            }
+        ],
+        "structured_documents": {"survay.csv"},
+    }
+    # Citation supplies wrong column/field in predicate (Variable_category instead of Variable_code)
+    resp_wrong_field = {
+        "answer": "The sum for Value is 976077.",
+        "citations": [
+            {
+                "document_filename": "survay.csv",
+                "document_version": "v1",
+                "operator": "sum",
+                "column": "Value",
+                "predicate_columns": ["Variable_category"],
+                "predicate_values": ["Financial performance"],
+                "table_id": "survay",
+            }
+        ],
+        "executed_path": "structured_aggregate",
+    }
+    grade = grade_180_record(bench_item, resp_wrong_field, resolved)
+    assert grade["grounded_correct"] is False
+    assert grade["reason"] == "citation_locator_mismatch"
+
+
+def test_grader_negative_wrong_currencies():
+    """Negative control: answer states wrong currencies (e.g. British Pounds or Yen), must be rejected."""
+    bench_item = {
+        "id": "KRE180-Q043",
+        "question": "What were quarterly services net sales for June 2026?",
+        "preferred_answer": "30,739 million USD.",
+        "expected_state": "COMPLETE",
+    }
+    resolved = {
+        "unscorable_reasons": [],
+        "resolved_chunk_ids": {"c_sec_4"},
+        "resolved_documents": {"SEC-Form-10Q.pdf"},
+        "per_doc_chunk_ids": {"SEC-Form-10Q.pdf": {"c_sec_4"}},
+    }
+    # Negative control: British Pounds
+    resp_pounds = {
+        "answer": "Quarterly services net sales for June 2026 were £30,739 million.",
+        "citations": [{"chunk_id": "c_sec_4", "document_filename": "SEC-Form-10Q.pdf"}],
+    }
+    assert grade_180_record(bench_item, resp_pounds, resolved)["answer_correct"] is False
+
+    # Negative control: Japanese Yen
+    resp_yen = {
+        "answer": "Quarterly services net sales for June 2026 were ¥30,739 million.",
+        "citations": [{"chunk_id": "c_sec_4", "document_filename": "SEC-Form-10Q.pdf"}],
+    }
+    assert grade_180_record(bench_item, resp_yen, resolved)["answer_correct"] is False
+
+
+def test_grader_negative_missing_structured_lineage():
+    """Negative control: filename-only citation without structured lineage must be rejected."""
+    bench_item = {
+        "id": "KRE180-Q109",
+        "question": "How many bills received assent in 1976?",
+        "preferred_answer": "24",
+        "expected_state": "COMPLETE",
+    }
+    resolved = {
+        "unscorable_reasons": [],
+        "resolved_chunk_ids": set(),
+        "resolved_documents": {"rs_status_bill_passed_assent-1952-2016.csv"},
+        "structured_targets": [
+            {
+                "document": "rs_status_bill_passed_assent-1952-2016.csv",
+                "version": "v1",
+                "locator": {"column": "Bill No.", "filter": {"Year": 1976}},
+            }
+        ],
+        "structured_documents": {"rs_status_bill_passed_assent-1952-2016.csv"},
+    }
+    # Filename-only citation without operator, column, predicate_values, or row_ids
+    resp_bare_filename = {
+        "answer": "The count for Bill No. is 24.",
+        "citations": [{"document_filename": "rs_status_bill_passed_assent-1952-2016.csv", "document_version": "v1"}],
+        "executed_path": "structured_aggregate",
+    }
+    grade = grade_180_record(bench_item, resp_bare_filename, resolved)
+    assert grade["grounded_correct"] is False
+    assert grade["reason"] == "citation_locator_mismatch"
 
 
 def test_docx_provenance_matching():
@@ -284,3 +408,97 @@ def test_q119_signed_change_and_negative_controls():
         "executed_path": "structured_aggregate",
     }
     assert grade_180_record(bench_item, resp_wrong_val, resolved)["answer_correct"] is False
+
+
+def test_q071_staff_table_compression_and_grading():
+    from schemas.models import Chunk
+    from services.retrieval.compressor import compress_chunks
+
+    c34 = Chunk(
+        id="781fb8e7-79a0-5c1b-bfb6-113e6faf9b57:page:34:element:28",
+        document_id="781fb8e7-79a0-5c1b-bfb6-113e6faf9b57",
+        source_format="pdf",
+        element_type="narrative_text",
+        text="""2.4 The recruitment of staff in NFRA via deputation / short term contract, etc. was vigorously pursued
+and as on 31.3.2021 the staff working in NFRA was as follows:
+Serial Number Designation Number
+7. Secretary 1
+8. Executive Director 1
+9. Chief General Manager 1
+10. Assistant General Manager 1
+11. Manager 1
+12. Assistant Manager 4
+Total 9 29""",
+        metadata={"page_number": 34},
+    )
+    c_deap = Chunk(
+        id="7383f935-50e3-503e-8c76-daf71ce50802:page:67:element:65",
+        document_id="7383f935-50e3-503e-8c76-daf71ce50802",
+        source_format="pdf",
+        element_type="narrative_text",
+        text="Matters relating to Staffing: each Regional Office should be manned by two Assistant Managers.",
+        metadata={"page_number": 67},
+    )
+
+    q = "How many assistant managers are included in that staff table?"
+    compressed = compress_chunks(q, [c_deap, c34])
+    assert "Assistant Manager 4" in compressed
+
+    bench_item = {
+        "id": "KRE180-Q071",
+        "question": q,
+        "preferred_answer": "4.",
+        "expected_state": "COMPLETE",
+    }
+    resolved = {
+        "unscorable_reasons": [],
+        "resolved_chunk_ids": {c34.id},
+        "resolved_documents": {"2022050694-NFRA-Annual-Report.pdf"},
+        "per_doc_chunk_ids": {"2022050694-NFRA-Annual-Report.pdf": {c34.id}},
+        "structured_targets": [],
+        "structured_documents": set(),
+    }
+    grade = grade_180_record(
+        bench_item,
+        {"answer": "4", "citations": [{"chunk_id": c34.id, "document_filename": "2022050694-NFRA-Annual-Report.pdf"}]},
+        resolved,
+    )
+    assert grade["answer_correct"] is True
+    assert grade["grounded_correct"] is True
+
+
+def test_q139_compound_multi_source_scoring():
+    bench_item = {
+        "id": "KRE180-Q139",
+        "question": "Name the 2018 AI strategy sector relevant to the 2025 electric mobility article, and give the latter article’s 2030 target.",
+        "preferred_answer": "Smart mobility and transportation; 30% EV share of total vehicle sales by 2030.",
+        "expected_state": "COMPLETE",
+    }
+    resolved = {
+        "unscorable_reasons": [],
+        "resolved_chunk_ids": {
+            "0613a3f2-bfae-5873-b964-1a4226ba2623:page:7:element:5:s0",
+            "147f1a56-51df-5dcc-8e9e-778723b96fdc:page:2:element:1:s0",
+        },
+        "resolved_documents": {
+            "National-Strategy-for-Artificial-Intelligence.pdf",
+            "Newsletter-NITI-SandhanOct-25.pdf",
+        },
+        "per_doc_chunk_ids": {
+            "National-Strategy-for-Artificial-Intelligence.pdf": {"0613a3f2-bfae-5873-b964-1a4226ba2623:page:7:element:5:s0"},
+            "Newsletter-NITI-SandhanOct-25.pdf": {"147f1a56-51df-5dcc-8e9e-778723b96fdc:page:2:element:1:s0"},
+        },
+        "structured_targets": [],
+        "structured_documents": set(),
+    }
+    resp = {
+        "answer": "The 2018 AI strategy sector relevant to the 2025 electric mobility article is Smart Mobility and Transportation. The 2030 target for electric mobility in the latter article is achieving a 30% EV share in total vehicle sales.",
+        "citations": [
+            {"chunk_id": "0613a3f2-bfae-5873-b964-1a4226ba2623:page:7:element:5:s0", "document_filename": "National-Strategy-for-Artificial-Intelligence.pdf"},
+            {"chunk_id": "147f1a56-51df-5dcc-8e9e-778723b96fdc:page:2:element:1:s0", "document_filename": "Newsletter-NITI-SandhanOct-25.pdf"},
+        ],
+    }
+    grade = grade_180_record(bench_item, resp, resolved)
+    assert grade["answer_correct"] is True
+    assert grade["grounded_correct"] is True
+    assert grade["reason"] == "grounded_and_verified"

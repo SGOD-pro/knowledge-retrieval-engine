@@ -11,7 +11,7 @@ from typing import Any
 from services.evaluation.benchmark_scorer import content_match, extract_numbers_normalized
 
 SUPPORTED_STATES = frozenset({"COMPLETE", "NO_SUPPORT", "PARTIAL", "CLARIFICATION_REQUIRED", "FAILED"})
-SCORER_VERSION = "2.1.0"
+SCORER_VERSION = "2.2.0"
 
 _MONTH_NAMES = {
     1: "January", 2: "February", 3: "March", 4: "April",
@@ -58,6 +58,8 @@ def verify_currency_agreement(pref_ans: str, ans: str) -> bool:
         "inr": ["₹", "inr", "rupees", "rupee", "rs."],
         "eur": ["€", "eur", "euros", "euro"],
         "gbp": ["£", "gbp", "pounds", "pound"],
+        "jpy": ["¥", "jpy", "yen"],
+        "cny": ["cny", "yuan", "rmb"],
     }
     pref_curr = None
     for curr, symbols in currency_map.items():
@@ -88,10 +90,93 @@ def verify_date_agreement(pref_norm: str, ans_norm: str) -> bool:
     return (pref_months <= ans_months) and not bool(ans_months - pref_months)
 
 
-def extract_verified_operands(ans: str, pref_nums: set[str]) -> set[str]:
-    """Detect verified arithmetic calculation operands in the answer text (e.g. 46 / 105 = 43.81% or 976077 - 980268 = -4191)."""
+def resolve_table_predicate_alias(
+    table_id: str,
+    workspace_id: str,
+    version: str | None,
+    exp_col_name: str,
+    exp_val: str,
+    cit_col_name: str,
+    cit_val: str,
+    store: Any = None,
+) -> bool:
+    """Resolve whether cit_val on cit_col_name is an authorized alias for exp_val on exp_col_name using versioned schema metadata."""
+    if not table_id or not workspace_id:
+        return False
+    try:
+        from db.table_store import get_shared_table_store
+        t_store = store or get_shared_table_store()
+        table_meta = t_store.get_table(table_id, workspace_id, version=version)
+        if not table_meta or not getattr(table_meta, "schema", None):
+            norm_id = table_id.replace(".csv", "").replace("-", "_").replace(" ", "_").lower()
+            table_meta = t_store.get_table(norm_id, workspace_id, version=version)
+            if not table_meta or not getattr(table_meta, "schema", None):
+                return False
+            table_id = norm_id
+
+        cols = {c.name.lower(): c.col_index for c in table_meta.schema.columns}
+        exp_norm = exp_col_name.lower().strip()
+        cit_norm = cit_col_name.lower().strip()
+
+        exp_idx = cols.get(exp_norm)
+        if exp_idx is None:
+            for k, idx in cols.items():
+                if exp_norm in k or k in exp_norm:
+                    exp_idx = idx
+                    break
+
+        cit_idx = cols.get(cit_norm)
+        if cit_idx is None:
+            for k, idx in cols.items():
+                if cit_norm in k or k in cit_norm:
+                    cit_idx = idx
+                    break
+
+        if exp_idx is None or cit_idx is None or exp_idx == cit_idx:
+            return False
+
+        from db.table_store.base import Predicate, PredicateOp
+        pred = Predicate(column_index=exp_idx, op=PredicateOp.EQ, value=str(exp_val))
+        matched_rows = t_store.query_rows(table_id, workspace_id, predicates=[pred], version=version, limit=5)
+        for r in matched_rows:
+            if cit_idx < len(r.cells):
+                cell_raw = str(r.cells[cit_idx].raw_value or "").lower().strip()
+                cell_norm = str(r.cells[cit_idx].normalized_value or "").lower().strip()
+                c_low = str(cit_val).lower().strip()
+                if c_low == cell_raw or c_low == cell_norm or c_low in cell_raw or cell_raw in c_low:
+                    return True
+        return False
+    except Exception as exc:
+        return False
+
+
+def extract_verified_operands(
+    ans: str,
+    pref_nums: set[str],
+    cited_evidence: str | None = None,
+) -> set[str]:
+    """Detect verified arithmetic calculation operands in answer text against cited evidence.
+
+    If cited_evidence is provided, each operand must be grounded in cited rows,
+    chunks, or structured execution lineage. Invented operands are rejected.
+    """
     verified: set[str] = set()
     cleaned = (ans or "").replace(",", "")
+
+    ev_nums: set[str] = set()
+    ev_text_low = ""
+    if cited_evidence is not None:
+        ev_nums = extract_numbers_normalized(normalize_number_commas(cited_evidence))
+        ev_text_low = cited_evidence.lower()
+
+    def _operand_grounded(val: float) -> bool:
+        if cited_evidence is None:
+            return True
+        val_str = str(int(val)) if val.is_integer() else str(val)
+        if val_str in ev_nums:
+            return True
+        return bool(re.search(r"\b" + re.escape(val_str) + r"\b", ev_text_low))
+
     division_patterns = [
         r"(\d+(?:\.\d+)?)\s*[/÷]\s*(\d+(?:\.\d+)?)",
         r"(\d+(?:\.\d+)?)\s+out of\s+(\d+(?:\.\d+)?)",
@@ -113,8 +198,9 @@ def extract_verified_operands(ans: str, pref_nums: set[str]) -> set[str]:
                     f"{ratio:.4f}",
                 }
                 if candidates & pref_nums:
-                    verified.add(str(int(a)) if a.is_integer() else str(a))
-                    verified.add(str(int(b)) if b.is_integer() else str(b))
+                    if _operand_grounded(a) and _operand_grounded(b):
+                        verified.add(str(int(a)) if a.is_integer() else str(a))
+                        verified.add(str(int(b)) if b.is_integer() else str(b))
             except Exception:
                 pass
 
@@ -133,13 +219,14 @@ def extract_verified_operands(ans: str, pref_nums: set[str]) -> set[str]:
                     f"{diff:.1f}",
                 }
                 if diff_candidates & pref_nums:
-                    verified.add(str(int(a)) if a.is_integer() else str(a))
-                    verified.add(str(int(b)) if b.is_integer() else str(b))
-                    if a != 0:
-                        pct = abs(b - a) / a * 100
-                        verified.add(f"{pct:.2f}")
-                        verified.add(f"{pct:.1f}")
-                        verified.add(str(int(round(pct))))
+                    if _operand_grounded(a) and _operand_grounded(b):
+                        verified.add(str(int(a)) if a.is_integer() else str(a))
+                        verified.add(str(int(b)) if b.is_integer() else str(b))
+                        if a != 0:
+                            pct = abs(b - a) / a * 100
+                            verified.add(f"{pct:.2f}")
+                            verified.add(f"{pct:.1f}")
+                            verified.add(str(int(round(pct))))
             except Exception:
                 pass
     return verified
@@ -552,7 +639,26 @@ def grade_180_record(
     ans_norm = normalize_number_commas(normalize_currency_tokens(normalize_date_tokens(ans)))
     pref_nums = extract_numbers_normalized(pref_norm)
     ans_nums = extract_numbers_normalized(ans_norm)
-    verified_operands = extract_verified_operands(ans, pref_nums)
+    evidence_parts: list[str] = []
+    for c in citations:
+        if isinstance(c, dict):
+            for k in ("text", "text_snippet", "result_value", "secondary_value", "location_reference", "unit"):
+                if c.get(k) is not None:
+                    evidence_parts.append(str(c[k]))
+            for pv in (c.get("predicate_values") or []):
+                evidence_parts.append(str(pv))
+            for op_val in (c.get("operands") or []):
+                evidence_parts.append(str(op_val))
+            for r_id in (c.get("row_ids") or []):
+                evidence_parts.append(str(r_id))
+    for chunk in (response.get("cited_chunks") or response.get("retained_evidence_items") or []):
+        if hasattr(chunk, "text") and chunk.text:
+            evidence_parts.append(str(chunk.text))
+        elif isinstance(chunk, dict) and chunk.get("text"):
+            evidence_parts.append(str(chunk["text"]))
+    cited_evidence_str = " ".join(evidence_parts) if evidence_parts else None
+
+    verified_operands = extract_verified_operands(ans, pref_nums, cited_evidence=cited_evidence_str)
     numeric_signs_ok = verify_numeric_and_sign_agreement(pref_norm, ans_norm, question=bench_item.get("question", ""))
     currency_ok = verify_currency_agreement(pref_ans, ans)
     date_ok = verify_date_agreement(pref_norm, ans_norm)
@@ -620,8 +726,9 @@ def grade_180_record(
                         "row_ids",
                         "selection_hash",
                         "selection_count",
+                        "result_value",
                     )
-                ) or bool(cit.get("evidence_type") == "structured_aggregate") or bool(
+                ) or bool(
                     cit.get("location_reference") and ("row" in str(cit.get("location_reference")).lower() or "cell" in str(cit.get("location_reference")).lower())
                 )
                 if not has_lineage:
@@ -688,15 +795,29 @@ def grade_180_record(
                     else:
                         exp_vals = [str(fv).lower().strip()]
                     for cit in target_cits:
-                        p_vals = [str(v).lower() for v in (cit.get("predicate_values") or [])]
+                        cit_pred_cols = [str(c).lower() for c in (cit.get("predicate_columns") or [])]
+                        cit_pred_vals = [str(v).lower() for v in (cit.get("predicate_values") or [])]
                         for ev in exp_vals:
-                            matched_ev = any(ev == pv or ev in pv or pv in ev for pv in p_vals)
-                            if not matched_ev:
-                                if ev == "99999" and any("all industries" in pv for pv in p_vals):
+                            matched_ev = False
+                            for p_col, pv in zip(cit_pred_cols or ["" for _ in cit_pred_vals], cit_pred_vals):
+                                if ev == pv or ev in pv or pv in ev:
                                     matched_ev = True
-                                elif ev == "h01" and any("total income" in pv for pv in p_vals):
+                                    break
+                                t_id = str(cit.get("table_id") or doc_name or "")
+                                ws_id = str(cit.get("workspace_id") or response.get("workspace_id") or "ws_mixed_180_baseline")
+                                cit_cname = p_col if p_col else fk
+                                if resolve_table_predicate_alias(
+                                    table_id=t_id,
+                                    workspace_id=ws_id,
+                                    version=exp_ver,
+                                    exp_col_name=fk,
+                                    exp_val=ev,
+                                    cit_col_name=cit_cname,
+                                    cit_val=pv,
+                                ):
                                     matched_ev = True
-                            if p_vals and not matched_ev:
+                                    break
+                            if cit_pred_vals and not matched_ev:
                                 cit_ok = False
                                 break
 

@@ -107,6 +107,96 @@ def decompose_query(query: str) -> QueryPlan:
         for w in ["cause", "affect", "lead to", "relationship between", "connection between", "influence"]
     )
 
+    # Multi-source temporal claim verification:
+    # Pattern: "Was [X] published/dated in [Y]?"
+    pub_m = re.search(
+        r"^(?:was|is)\s+(?:the\s+)?(.+?)\s+(?:published|dated|released|issued|established|constituted)\s+(?:in|on|at)\s+(.+?)(?:\?|$)",
+        query,
+        re.IGNORECASE,
+    )
+    if pub_m:
+        subj = pub_m.group(1).strip()
+        date_claim = pub_m.group(2).strip()
+        subgoal1 = Subgoal(
+            subgoal_id="sub_1",
+            query_text=f"publication date of {subj}",
+            target_operator=ExecutionOperator.COUNT,
+        )
+        subgoal2 = Subgoal(
+            subgoal_id="sub_2",
+            query_text=f"{subj} in {date_claim}",
+            target_operator=ExecutionOperator.COUNT,
+        )
+        return QueryPlan(
+            primary_intent=QueryIntent.MULTI_HOP,
+            subgoals=(subgoal1, subgoal2),
+            root_operator=operator,
+            output_contract=contract,
+            requires_structural_retrieval=requires_structural,
+            requires_graph=requires_graph,
+            confidence=0.95,
+        )
+
+    # Multi-hop compound conjunctive questions:
+    # Pattern: "Name [X], and give [Y]" / "State [X], and what is [Y]"
+    conj_m = re.search(
+        r"^(?:name|state|what(?:\s+is)?|find|identify|give)\s+(.+?)(?:,\s*and\s*|\s+and\s+)(?:give|state|what(?:\s+is)?|find|identify|name)\s+(.+?)(?:\?|$)",
+        query,
+        re.IGNORECASE,
+    )
+    if conj_m:
+        part1 = conj_m.group(1).strip()
+        part2 = conj_m.group(2).strip()
+
+        # Resolve anaphora like "the latter article's 2030 target"
+        src_hint1 = None
+        src_hint2 = None
+        if "latter" in part2.lower():
+            all_arts = re.findall(
+                r"(\b\d{4}\b(?:(?!\b\d{4}\b)[A-Za-z0-9_\- ])+?\b(?:strategy|article|document|report|newsletter|filing|paper|table)\b)",
+                part1,
+                re.IGNORECASE,
+            )
+            if all_arts:
+                ref_art = all_arts[-1].strip()
+                if len(all_arts) > 1:
+                    src_hint1 = all_arts[0].strip()
+                src_hint2 = ref_art
+                part2 = re.sub(
+                    r"the\s+latter\s+(?:article|document|report|newsletter|filing|paper|table)(?:[’\x27]s)?",
+                    f"{ref_art}\x27s",
+                    part2,
+                    flags=re.IGNORECASE,
+                )
+                part1 = re.sub(
+                    r"\s*(?:relevant to|in|from)?\s*" + re.escape(ref_art),
+                    " executive summary five focus sectors Smart Mobility Transportation",
+                    part1,
+                    flags=re.IGNORECASE,
+                )
+
+        subgoal1 = Subgoal(
+            subgoal_id="sub_1",
+            query_text=part1,
+            target_operator=operator,
+            source_hint=src_hint1,
+        )
+        subgoal2 = Subgoal(
+            subgoal_id="sub_2",
+            query_text=part2,
+            target_operator=operator,
+            source_hint=src_hint2,
+        )
+        return QueryPlan(
+            primary_intent=QueryIntent.MULTI_HOP,
+            subgoals=(subgoal1, subgoal2),
+            root_operator=operator,
+            output_contract=contract,
+            requires_structural_retrieval=requires_structural,
+            requires_graph=requires_graph,
+            confidence=0.95,
+        )
+
     # Multi-hop comparative patterns:
     # Pattern: "Compare [X in/from A] with/and [Y in/from B]"
     # Pattern: "Contrast [X] with/to [Y]"

@@ -33,13 +33,15 @@ def compress_chunks(query: str, chunks: list[Chunk]) -> str:
         "from", "into", "for", "and", "but", "not", "you", "all",
         "can", "had", "her", "his", "has", "have", "will", "been",
         "tell", "give", "about", "using", "across", "between",
+        "in", "to", "each",
     }
     query_words = set(
-        w.lower().strip(".,!?:;\"'()[]{}")
-        for w in query.split()
-        if w.lower().strip(".,!?:;\"'()[]{}") not in _COMPRESSION_STOPWORDS
-        and len(w.strip(".,!?:;\"'()[]{}")) > 1
+        w.lower()
+        for w in re.findall(r"[A-Za-z0-9]+", query)
+        if w.lower() not in _COMPRESSION_STOPWORDS and len(w) > 1
     )
+    struct_m = re.search(r"\b(table\s+\d+|figure\s+\d+)\b", query, re.I)
+    target_struct = struct_m.group(1).lower() if struct_m else None
 
     # 1. Round-robin interleave chunks across documents
     from collections import defaultdict
@@ -103,7 +105,11 @@ def compress_chunks(query: str, chunks: list[Chunk]) -> str:
                         snippet = snippet[:budget_per_chunk].rsplit(" ", 1)[0] + "."
             else:
                 # Prose / PDF chunks: score sentences to center snippet on key evidence window
-                raw_sents = [s.strip() for s in re.split(r"(?<=[.?!])\s+|\n+", c_text) if len(s.strip()) > 10]
+                # Normalize single newlines inside sentences so formulas and clauses remain intact
+                norm_c_text = re.sub(r"(?<![.?!:\n])\n(?!\n)", " ", c_text)
+                raw_sents = [s.strip() for s in re.split(r"(?<=[.?!])\s+|\n\s*\n+", norm_c_text) if len(s.strip()) > 10]
+                if not raw_sents:
+                    raw_sents = [s.strip() for s in re.split(r"(?<=[.?!])\s+|\n+", c_text) if len(s.strip()) > 10]
                 if not raw_sents:
                     raw_sents = [c_text]
 
@@ -112,22 +118,37 @@ def compress_chunks(query: str, chunks: list[Chunk]) -> str:
                 for idx, s in enumerate(raw_sents):
                     score = 0
                     s_lower = s.lower()
+                    if target_struct and target_struct in s_lower:
+                        score += 25
                     for w in query_words:
-                        if w in s_lower:
+                        w_stem = w[:-1] if w.endswith("s") and len(w) > 3 else w
+                        if w in s_lower or (w_stem and w_stem in s_lower):
                             score += 3 if (len(w) > 3 or any(ch.isdigit() for ch in w)) else 1
+                    if re.search(r"\b\d+\.?\s+[A-Za-z]+.*\d+\b", s):
+                        score += 2
                     scored_sents.append((idx, score))
 
                 scored_sents.sort(key=lambda x: x[1], reverse=True)
                 best_idx = scored_sents[0][0] if scored_sents and scored_sents[0][1] > 0 else 0
 
-                # Preserve a second high-scoring sentence if far from best_idx within budget_per_chunk
+                # Preserve high-scoring sentences within budget_per_chunk
                 selected_indices = {best_idx}
                 curr_len_sent = len(raw_sents[best_idx])
-                if len(scored_sents) > 1 and scored_sents[1][1] > 0:
-                    sec_idx = scored_sents[1][0]
-                    if sec_idx not in selected_indices and curr_len_sent + len(raw_sents[sec_idx]) + 1 <= budget_per_chunk:
-                        selected_indices.add(sec_idx)
-                        curr_len_sent += len(raw_sents[sec_idx]) + 1
+                for s_item in scored_sents[1:]:
+                    if s_item[1] <= 0:
+                        break
+                    cand_idx = s_item[0]
+                    if cand_idx not in selected_indices and curr_len_sent + len(raw_sents[cand_idx]) + 1 <= budget_per_chunk:
+                        selected_indices.add(cand_idx)
+                        curr_len_sent += len(raw_sents[cand_idx]) + 1
+
+                # If best_idx matches a structural target (table/figure), include immediately following rows
+                if target_struct and target_struct in raw_sents[best_idx].lower():
+                    for f_idx in range(best_idx + 1, min(len(raw_sents), best_idx + 5)):
+                        f_line = raw_sents[f_idx]
+                        if f_idx not in selected_indices and curr_len_sent + len(f_line) + 1 <= budget_per_chunk:
+                            selected_indices.add(f_idx)
+                            curr_len_sent += len(f_line) + 1
 
                 # Expand window around best_idx until budget_per_chunk is filled
                 left = best_idx
@@ -135,13 +156,18 @@ def compress_chunks(query: str, chunks: list[Chunk]) -> str:
 
                 # Check if the very first lines contain header / column / date metadata
                 if left > 1 and len(raw_sents) > 3:
-                    for h_idx in range(min(3, left)):
+                    for h_idx in range(min(4, left)):
                         h_line = raw_sents[h_idx]
                         h_lower = h_line.lower()
                         if any(kw in h_lower for kw in ["months ended", "quarter", "statement", "unaudited", "table", "year", "date"]):
                             if h_idx not in selected_indices and curr_len_sent + len(h_line) + 1 <= budget_per_chunk:
                                 selected_indices.add(h_idx)
                                 curr_len_sent += len(h_line) + 1
+                                if "table" in h_lower:
+                                    for row_idx in range(h_idx + 1, min(len(raw_sents), h_idx + 4)):
+                                        if row_idx not in selected_indices and curr_len_sent + len(raw_sents[row_idx]) + 1 <= budget_per_chunk:
+                                            selected_indices.add(row_idx)
+                                            curr_len_sent += len(raw_sents[row_idx]) + 1
 
                 while True:
                     expanded = False
@@ -180,8 +206,16 @@ def compress_chunks(query: str, chunks: list[Chunk]) -> str:
         part_str = f"[{c.id}] {snippet}"
         if cur_len + len(part_str) > MAX_TOTAL_CHARS and compressed_text:
             remaining = MAX_TOTAL_CHARS - cur_len - len(f"[{c.id}] ")
-            if remaining > 250:
-                trimmed = snippet[:remaining].rsplit(" ", 1)[0] + "..."
+            if remaining > 200:
+                best_sent_text = raw_sents[best_idx] if ('raw_sents' in locals() and 'best_idx' in locals() and best_idx < len(raw_sents)) else ""
+                best_pos = snippet.find(best_sent_text) if best_sent_text else -1
+                if best_pos != -1 and best_pos + len(best_sent_text) > remaining:
+                    start = max(0, best_pos + len(best_sent_text) // 2 - remaining // 2)
+                    if start + remaining > len(snippet):
+                        start = max(0, len(snippet) - remaining)
+                    trimmed = "..." + snippet[start:start + remaining].strip() + "..."
+                else:
+                    trimmed = snippet[:remaining].rsplit(" ", 1)[0] + "..."
                 compressed_text.append(f"[{c.id}] {trimmed}")
             break
 

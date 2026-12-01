@@ -377,7 +377,9 @@ def ingest_mixed_180_corpus(
 
         sheet_inv = None
         if suffix in ("xls", "xlsx"):
-            sheet_inv = extract_excel_sheet_inventory(fpath, doc_ver)
+            raw_inv = extract_excel_sheet_inventory(fpath, doc_ver)
+            if raw_inv:
+                sheet_inv = WorkbookSheetInventory.model_validate(raw_inv.model_dump())
 
         if suffix == "csv":
             matching_cfg = next((c for c in CSV_TABLE_CONFIGS if c[0] == fname), None)
@@ -420,6 +422,8 @@ def ingest_mixed_180_corpus(
     )
     for fname, fpath in ordered_files:
         doc_id = generate_deterministic_doc_id(fname, workspace_id=workspace_id)
+        fhash = file_hashes.get(fname) or hashlib.sha256(fpath.read_bytes()).hexdigest()
+        doc_ver = fhash[:32]
         suffix = fpath.suffix.replace(".", "").lower()
 
         logger.info("Parsing %s for vector ingestion...", fname)
