@@ -676,6 +676,7 @@ class DynamoDBTableStore:
 
         query_kwargs: dict[str, Any] = {
             "KeyConditionExpression": Key("PK").eq(table_pk) & sk_expr,
+            "ConsistentRead": True,
         }
 
         while True:
@@ -881,6 +882,7 @@ class DynamoDBTableStore:
         else:
             query_kwargs: dict[str, Any] = {
                 "KeyConditionExpression": Key("PK").eq(table_pk) & Key("SK").begins_with("ROW#"),
+                "ConsistentRead": True,
             }
 
             while True:
@@ -1028,6 +1030,7 @@ class DynamoDBTableStore:
 
         query_kwargs: dict[str, Any] = {
             "KeyConditionExpression": Key("PK").eq(table_pk) & sk_expr,
+            "ConsistentRead": True,
         }
         rows: list[TableRow] = []
         scanned = 0
@@ -1152,6 +1155,7 @@ class DynamoDBTableStore:
 
         query_kwargs: dict[str, Any] = {
             "KeyConditionExpression": Key("PK").eq(table_pk) & Key("SK").begins_with("ROW#"),
+            "ConsistentRead": True,
         }
 
         while True:

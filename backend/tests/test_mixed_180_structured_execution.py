@@ -897,3 +897,220 @@ def test_partial_gsi1_two_of_three_matches_through_normal_callers():
     assert res_sum is not None
     assert res_sum.result_value == Decimal("600")
     assert res_sum.selection_count == 3
+
+
+def test_source_binding_unique_similar_missing_and_workbook_sheet(tmp_path, monkeypatch: pytest.MonkeyPatch):
+    """Fresh fixtures through QueryService: unique source, similar sources, missing named source, and named workbook sheet."""
+    import asyncio
+    import hashlib
+    from unittest.mock import patch
+    import openpyxl
+    from fastapi import UploadFile
+    from modules.documents.documents_service import DocumentsService
+    from modules.query.query_service import QueryRequest, QueryService
+
+    mem_store = MemoryTableStore()
+    mem_brepo = InMemoryWorkspaceBoundaryRepository()
+    ws = "ws_source_binding_fresh"
+    mem_brepo.create_workspace("Source Binding Fresh", "owner_test", workspace_id=ws)
+    _patch_structured_stores(monkeypatch, mem_store, mem_brepo)
+
+    class _MemDocRepo:
+        def __init__(self):
+            self.docs = {}
+        def save(self, doc):
+            self.docs[doc.id] = doc
+        def add_document_to_workspace(self, ws_id, doc, raw_bytes=None):
+            pass
+        def update_document_status(self, doc_id, status, **kwargs):
+            pass
+
+    hr25_path = tmp_path / "HR_Records_2025.csv"
+    hr25_path.write_text(
+        "Department,Headcount,Status\n"
+        "Engineering,45,active\n"
+        "Operations,30,active\n",
+        encoding="utf-8",
+    )
+    hr25_ver = hashlib.sha256(hr25_path.read_bytes()).hexdigest()[:32]
+
+    xlsx_path = tmp_path / "regional_ops.xlsx"
+    wb = openpyxl.Workbook()
+    ws1 = wb.active
+    ws1.title = "East"
+    ws1.append(["Plant", "Output"])
+    ws1.append(["E1", 120])
+    ws2 = wb.create_sheet("West")
+    ws2.append(["Plant", "Output"])
+    ws2.append(["W1", 310])
+    ws2.append(["W2", 90])
+    wb.save(xlsx_path)
+    wb_ver = hashlib.sha256(xlsx_path.read_bytes()).hexdigest()[:32]
+
+    dsvc = DocumentsService(repo=_MemDocRepo())
+    with patch("ingestion.embed_service.embed_chunks_dual", side_effect=lambda chunks, **kw: chunks):
+        with open(hr25_path, "rb") as fh:
+            asyncio.run(dsvc.ingest_direct(file=UploadFile(filename="HR_Records_2025.csv", file=fh), workspace_id=ws))
+        with open(xlsx_path, "rb") as fh:
+            asyncio.run(dsvc.ingest_direct(file=UploadFile(filename="regional_ops.xlsx", file=fh), workspace_id=ws))
+
+    qsvc = QueryService()
+
+    # 1. Uniquely named source via initialism + plural + "total <col> count"
+    out_sum = qsvc.execute_query(
+        QueryRequest(
+            query="Across all departments in the human resources records CSV, what is the total headcount count?",
+            workspace_id=ws,
+            cache=False,
+        )
+    )
+    assert out_sum["executed_path"] == "structured_aggregate"
+    assert out_sum.get("synthesis_calls", 0) == 0
+    assert "75" in out_sum["answer"]
+    assert out_sum["citations"][0]["document_filename"] == "HR_Records_2025.csv"
+    assert out_sum["citations"][0]["document_version"] == hr25_ver
+    assert out_sum["citations"][0]["table_id"] == "hr_records_2025"
+
+    # 1b. Filtered COUNT on uniquely named source with 0 matching rows
+    out_cnt = qsvc.execute_query(
+        QueryRequest(
+            query="How many records in the human resources records CSV have Department = NONEXISTENT?",
+            workspace_id=ws,
+            cache=False,
+        )
+    )
+    assert out_cnt["executed_path"] == "structured_aggregate"
+    assert out_cnt.get("synthesis_calls", 0) == 0
+    assert "Count is 0" in out_cnt["answer"]
+
+    # 2. Explicitly named workbook sheet
+    out_sheet = qsvc.execute_query(
+        QueryRequest(
+            query="What is the total Output in West of regional_ops.xlsx?",
+            workspace_id=ws,
+            cache=False,
+        )
+    )
+    assert out_sheet["executed_path"] == "structured_aggregate"
+    assert out_sheet.get("synthesis_calls", 0) == 0
+    assert "400" in out_sheet["answer"]
+    assert out_sheet["citations"][0]["document_version"] == wb_ver
+    assert out_sheet["citations"][0]["table_id"] == "regional_ops__west"
+
+    # 3. Missing named source with unrelated tables present -> must NOT bind to unrelated tables
+    out_missing = qsvc.execute_query(
+        QueryRequest(
+            query="How many records in the payroll summary CSV have Status = active?",
+            workspace_id=ws,
+            cache=False,
+        )
+    )
+    assert out_missing["executed_path"] == "structured_aggregate_fallback"
+    assert not any(c.get("table_id") == "hr_records_2025" for c in (out_missing.get("citations") or []))
+
+    # 4. Two similar source names -> ambiguous reference stays explicit, exact filename still resolves
+    hr24_path = tmp_path / "HR_Records_2024.csv"
+    hr24_path.write_text("Department,Headcount,Status\nEngineering,40,active\n", encoding="utf-8")
+    with (
+        open(hr24_path, "rb") as fh,
+        patch("ingestion.embed_service.embed_chunks_dual", side_effect=lambda chunks, **kw: chunks),
+    ):
+        asyncio.run(dsvc.ingest_direct(file=UploadFile(filename="HR_Records_2024.csv", file=fh), workspace_id=ws))
+
+    out_sim_ambig = qsvc.execute_query(
+        QueryRequest(
+            query="Across all departments in the human resources records CSV, what is the total headcount count?",
+            workspace_id=ws,
+            cache=False,
+        )
+    )
+    assert out_sim_ambig["executed_path"] != "structured_aggregate"
+    assert not any(c.get("table_id") in ("hr_records_2024", "hr_records_2025") for c in (out_sim_ambig.get("citations") or []))
+    with pytest.raises(AmbiguousBindingError, match="hr_records_2024.*hr_records_2025|hr_records_2025.*hr_records_2024"):
+        StructuredQueryService(store=mem_store, boundary_repo=mem_brepo).execute(
+            "Across all departments in the human resources records CSV, what is the total headcount count?",
+            ws,
+        )
+
+    out_sim_exact = qsvc.execute_query(
+        QueryRequest(
+            query="What is the total Headcount in HR_Records_2025.csv?",
+            workspace_id=ws,
+            cache=False,
+        )
+    )
+    assert out_sim_exact["executed_path"] == "structured_aggregate"
+    assert out_sim_exact.get("synthesis_calls", 0) == 0
+    assert "75" in out_sim_exact["answer"]
+    assert out_sim_exact["citations"][0]["document_version"] == hr25_ver
+
+
+def test_dynamodb_consistent_read_and_zero_count_evidence_preservation(monkeypatch: pytest.MonkeyPatch):
+    """Verify ConsistentRead=True on sequential/sharded base queries and zero-count evidence preservation."""
+    import json as _json
+    from db.table_store.base import AggregateOp, Predicate, PredicateOp
+    from db.table_store.dynamodb_store import DynamoDBTableStore
+    from services.retrieval.run_structured_aggregate import execute as run_structured_exec
+
+    recorded_base_kwargs: list[dict[str, Any]] = []
+
+    class _RecordingTable:
+        def get_item(self, Key: dict[str, Any]) -> dict[str, Any]:
+            if Key.get("SK") == "ACTIVE_VERSION":
+                return {"Item": {"active_version": "v1", "coverage_complete": True, "cell_index_complete": True, "indexed_columns": [0]}}
+            return {}
+
+        def query(self, **kwargs: Any) -> dict[str, Any]:
+            if kwargs.get("IndexName") == "GSI1":
+                return {"Items": []}
+            recorded_base_kwargs.append(dict(kwargs))
+            cells = [
+                {"cell_id": "c0", "row_index": 1, "col_index": 0, "coordinate": "R1C1", "raw_value": "A", "normalized_value": "A", "inferred_dtype": "string"},
+                {"cell_id": "c1", "row_index": 1, "col_index": 1, "coordinate": "R1C2", "raw_value": "50", "normalized_value": 50, "inferred_dtype": "integer"},
+            ]
+            return {"Items": [{"row_id": "r1", "row_index": 1, "cells_json": _json.dumps(cells), "is_header": False}]}
+
+    rec_tbl = _RecordingTable()
+    ddb = DynamoDBTableStore(table_name="kre-table", client=object(), resource=object())
+    ddb._resource = type("R", (), {"Table": lambda self, name: rec_tbl})()
+
+    for hint in (None, 1000):
+        ddb.query_rows("t1", "ws_cr", predicates=[Predicate(0, PredicateOp.EQ, "A")], version="v1", total_rows_hint=hint)
+        ddb.execute_single_pass_query("t1", "ws_cr", 1, AggregateOp.SUM, predicates=[Predicate(0, PredicateOp.EQ, "A")], version="v1", total_rows_hint=hint)
+
+    assert len(recorded_base_kwargs) >= 4
+    assert all(kw.get("ConsistentRead") is True for kw in recorded_base_kwargs)
+
+    # Zero-count COUNT preserves empty selection in citations and retained_evidence_items; AVG on 0 rows stays refusal
+    mem_store = MemoryTableStore()
+    mem_brepo = InMemoryWorkspaceBoundaryRepository()
+    ws = "ws_zero_cnt_ev"
+    mem_brepo.create_workspace("Zero Count WS", "owner_test", workspace_id=ws)
+    tbl = _build_test_table(
+        "dept_roster",
+        "doc_roster",
+        ["Department", "Headcount"],
+        [["Engineering", 10], ["Sales", 5]],
+        dtypes={"Headcount": InferredDtype.INTEGER},
+    )
+    _register_test_table(mem_store, tbl, ws, "v_roster_1")
+    _register_snapshot(mem_brepo, ws, "doc_roster", "dept_roster.csv", "v_roster_1")
+    _patch_structured_stores(monkeypatch, mem_store, mem_brepo)
+
+    out_cnt = run_structured_exec({"workspace_id": ws, "query": "How many records in dept_roster.csv have Department = LEGAL?"})
+    assert out_cnt["executed_path"] == "structured_aggregate"
+    assert out_cnt["terminal_state"] == "COMPLETE"
+    assert out_cnt["is_refusal"] is False
+    assert "Count is 0" in out_cnt["final_answer"]
+    assert len(out_cnt["citations"]) == 1
+    assert out_cnt["citations"][0]["selection_count"] == 0
+    assert out_cnt["citations"][0]["total_rows_in_table"] == 2
+    assert out_cnt["citations"][0]["document_version"] == "v_roster_1"
+    assert len(out_cnt["retained_evidence_items"]) == 1
+
+    out_avg = run_structured_exec({"workspace_id": ws, "query": "What is the average Headcount for Department = LEGAL in dept_roster.csv?"})
+    assert out_avg["executed_path"] == "structured_aggregate"
+    assert out_avg["terminal_state"] == "NO_SUPPORT"
+    assert out_avg["is_refusal"] is True
+    assert out_avg["citations"] == []
+    assert out_avg["retained_evidence_items"] == []

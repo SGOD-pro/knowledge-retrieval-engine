@@ -203,6 +203,15 @@ class StructuredQueryService:
                     continue
             if document_ids is not None and t_meta.document_id not in document_ids:
                 continue
+            if brepo and hasattr(brepo, "get_document_snapshot"):
+                try:
+                    snap_check = brepo.get_document_snapshot(workspace_id, str(t_meta.document_id))
+                    if snap_check is not None:
+                        snap_ver = getattr(snap_check, "version", None)
+                        if snap_ver and ver and str(snap_ver) != str(ver):
+                            continue
+                except Exception:
+                    pass
             if require_ready_snapshot:
                 if not self.store.has_coverage_complete_table(tid, workspace_id):
                     continue
@@ -500,6 +509,52 @@ class StructuredQueryService:
 
         return [a.lower().strip() for a in aliases if a and a.strip()]
 
+    @staticmethod
+    def _normalize_source_token(tok: str) -> str:
+        if len(tok) > 3 and tok.endswith("s") and not tok.endswith("ss"):
+            return tok[:-1]
+        return tok
+
+    @classmethod
+    def _explicit_ref_matches_aliases(
+        cls,
+        ref: str,
+        aliases: list[str],
+        generic_words: set[str],
+    ) -> bool:
+        ref_tokens = [
+            t for t in re.findall(r"[a-z0-9]+", ref.lower())
+            if t not in generic_words and (len(t) >= 2 or t.isdigit())
+        ]
+        if not ref_tokens:
+            return False
+
+        alias_tokens: set[str] = set()
+        for al in aliases:
+            for tok in re.findall(r"[a-z0-9]+", str(al).lower()):
+                if len(tok) >= 2 or tok.isdigit():
+                    alias_tokens.add(tok)
+                    alias_tokens.add(cls._normalize_source_token(tok))
+
+        i = 0
+        while i < len(ref_tokens):
+            matched_span = False
+            for j in range(len(ref_tokens), i + 1, -1):
+                if all(w.isalpha() for w in ref_tokens[i:j]):
+                    initialism = "".join(w[0] for w in ref_tokens[i:j])
+                    if len(initialism) >= 2 and initialism in alias_tokens:
+                        i = j
+                        matched_span = True
+                        break
+            if matched_span:
+                continue
+            tok = ref_tokens[i]
+            if tok in alias_tokens or cls._normalize_source_token(tok) in alias_tokens:
+                i += 1
+                continue
+            return False
+        return True
+
     def _bind_table(
         self,
         candidate_tables: list[tuple[str, Any, str]],
@@ -539,22 +594,59 @@ class StructuredQueryService:
             q_lower,
         ):
             explicit_refs.append(m.group(1).strip())
+        for m in re.finditer(
+            r"\b(?:in|from)\s+([a-z0-9_\-]+)\s+of\s+([a-z0-9_.\-]+(?:\s+[a-z0-9_.\-]+){0,2})(?=\s*(?:\?|$|,|\.))",
+            q_lower,
+        ):
+            sheet_tok, src_tok = m.group(1).strip(), m.group(2).strip()
+            combined_ref = f"{sheet_tok} {src_tok}"
+            matched_sheet_tbls = [
+                item for item in candidate_tables_sorted
+                if self._explicit_ref_matches_aliases(combined_ref, alias_map.get(item[0], []), generic_source_words)
+            ]
+            if matched_sheet_tbls:
+                for item in matched_sheet_tbls:
+                    if item not in explicit_matches:
+                        explicit_matches.append(item)
+            elif sheet_tok == "sheet1":
+                single_sheet_matches = [
+                    item for item in candidate_tables_sorted
+                    if "__" not in item[0]
+                    and self._explicit_ref_matches_aliases(src_tok, alias_map.get(item[0], []), generic_source_words)
+                ]
+                if single_sheet_matches:
+                    for item in single_sheet_matches:
+                        if item not in explicit_matches:
+                            explicit_matches.append(item)
+                else:
+                    explicit_refs.append(combined_ref)
+            elif re.match(r"^sheet\d*$", sheet_tok) or re.search(r"\.(?:csv|xlsx?|tsv)$", src_tok):
+                explicit_refs.append(combined_ref)
 
+        ref_candidate_matches: list[tuple[str, Any, str]] = []
+        seen_ref_tids: set[str] = set()
         for ref in explicit_refs:
             ref_tokens = [
-                t for t in re.findall(r"[a-z0-9]{2,}", ref)
-                if t not in generic_source_words
+                t for t in re.findall(r"[a-z0-9]+", ref)
+                if t not in generic_source_words and (len(t) >= 2 or t.isdigit())
             ]
             if not ref_tokens:
                 continue
-            ref_matched = any(
-                all(any(tok in al for al in alias_map.get(tid, [])) for tok in ref_tokens)
-                for tid, _, _ in candidate_tables_sorted
-            )
-            if not ref_matched:
+            matched_for_ref = [
+                item for item in candidate_tables_sorted
+                if self._explicit_ref_matches_aliases(ref, alias_map.get(item[0], []), generic_source_words)
+            ]
+            if not matched_for_ref:
                 raise AmbiguousBindingError(
                     f"Explicit source reference '{ref}' could not be resolved to an active table in workspace '{workspace_id}'."
                 )
+            for item in matched_for_ref:
+                if item[0] not in seen_ref_tids:
+                    seen_ref_tids.add(item[0])
+                    ref_candidate_matches.append(item)
+
+        if not explicit_matches and ref_candidate_matches:
+            explicit_matches = ref_candidate_matches
 
         if len(explicit_matches) == 1:
             return explicit_matches[0]
@@ -900,6 +992,33 @@ class StructuredQueryService:
                 if bool(re.search(rf"\b{re.escape(c_name)}\b", q_lower)) or bool(re.search(rf"\b{re.escape(c_name_spaces)}\b", q_lower)):
                     return col.col_index, col.name
 
+        # 1b. Numeric columns ranked by content-token overlap (e.g. "surveyed households" -> "Number of Households surveyed")
+        q_content_tokens = {
+            t for t in re.findall(r"[a-z0-9]+", q_lower)
+            if len(t) >= 3 and t not in {"the", "and", "for", "from", "with", "what", "how", "many", "total", "sum", "count", "average", "avg", "min", "max", "across", "rows", "records", "three", "two", "four"}
+        }
+        best_overlap: tuple[int, int, int, str] | None = None
+        for col in schema.columns:
+            if col.col_index in exclude:
+                continue
+            dtype_str = self._normalize_dtype(col.inferred_dtype)
+            if dtype_str not in {"decimal", "integer", "percentage", "currency"}:
+                continue
+            col_tokens = {
+                t for t in re.findall(r"[a-z0-9]+", col.name.lower())
+                if len(t) >= 3 and t not in {"the", "and", "for", "from", "with"}
+            }
+            if not col_tokens:
+                continue
+            overlap = len(col_tokens & q_content_tokens)
+            if overlap >= 2 and overlap * 2 >= len(col_tokens):
+                score_key = (overlap, -len(col_tokens), -col.col_index)
+                if best_overlap is None or score_key > best_overlap[:3]:
+                    best_overlap = (*score_key, col.name)
+        if best_overlap is not None:
+            col_idx = -best_overlap[2]
+            return col_idx, best_overlap[3]
+
         # 2. Any non-excluded column whose name is mentioned in query
         for col in sorted(schema.columns, key=lambda c: len(c.name), reverse=True):
             if col.col_index in exclude:
@@ -995,9 +1114,32 @@ class StructuredQueryService:
             t_in = re.split(r'\b(?:are|is|was|were|have|has|had|for|from|to|between|in|where)\b', t_in, flags=re.IGNORECASE)[0].strip()
             t_in_low = t_in.lower()
             t_table_norm = table_name.replace("_", " ") if table_name else ""
+            # Skip workbook/sheet locators like "Sheet1 of NFHS-5"
+            is_sheet_locator = False
+            if "__" in table_name and " of " in t_in_low:
+                sheet_part = table_name.split("__", 1)[1].replace("_", " ")
+                src_part = table_name.split("__", 1)[0].replace("_", " ")
+                left, right = [p.strip() for p in t_in_low.split(" of ", 1)]
+                right_tokens = [tok for tok in re.findall(r"[a-z0-9]+", right) if len(tok) >= 2 or tok.isdigit()]
+                src_tokens = set(re.findall(r"[a-z0-9]+", src_part))
+                if left == sheet_part and right_tokens and all(tok in src_tokens for tok in right_tokens):
+                    is_sheet_locator = True
+            if is_sheet_locator:
+                continue
             if t_in_low and t_in_low not in SKIP_FILTER_WORDS and not re.fullmatch(r'20\d{2}|19\d{2}', t_in):
                 if not table_name or (t_in_low != table_name and t_in_low != t_table_norm and t_in_low not in (table_csv, table_xlsx)):
                     explicit_requirements.append(t_in)
+
+        # 1c. "across [the] [count] <Entity> [district] rows/records" (e.g., "across the three Andaman and Nicobar Islands district rows")
+        for m_ac in re.finditer(
+            r'\bacross\s+(?:the\s+)?(?:(?:two|three|four|five|six|seven|eight|nine|ten|\d+)\s+)?([A-Z][A-Za-z0-9& -]{2,}?)(?:\s+(?:district\s+)?(?:rows?|records?|entries|items|districts?|states?)|\s*\?|\s*$)',
+            query,
+        ):
+            t_ac = m_ac.group(1).strip()
+            t_ac_low = t_ac.lower()
+            t_table_norm = table_name.replace("_", " ") if table_name else ""
+            if t_ac_low and t_ac_low not in SKIP_FILTER_WORDS and t_ac_low != table_name and t_ac_low != t_table_norm:
+                explicit_requirements.append(t_ac)
 
         # 2. Quoted strings
         for q_str in re.findall(r'["\']([^"\']+)["\']', query):
@@ -1202,6 +1344,7 @@ class StructuredQueryService:
 
         for cand in unique_candidates:
             cand_lower = cand.lower().strip()
+            cand_norm = re.sub(r"\s*&\s*", " and ", cand_lower).strip()
             bound = False
             for col in schema.columns:
                 if col.col_index in already_bound:
@@ -1211,7 +1354,8 @@ class StructuredQueryService:
                         cell_val = str(row.cells[col.col_index].normalized_value).strip()
                     except (IndexError, AttributeError):
                         continue
-                    if cell_val.lower() == cand_lower or cell_val == cand:
+                    cell_norm = re.sub(r"\s*&\s*", " and ", cell_val.lower()).strip()
+                    if cell_val.lower() == cand_lower or cell_val == cand or cell_norm == cand_norm:
                         typed_val = row.cells[col.col_index].normalized_value
                         predicates.append(Predicate(column_index=col.col_index, op=PredicateOp.EQ, value=typed_val))
                         pred_cols.append(col.name)
@@ -1244,15 +1388,25 @@ class StructuredQueryService:
                                     val_pred = Decimal(clean_cand)
                                 except Exception:
                                     continue
+                        val_variants: list[Any] = [val_pred]
+                        if not is_numeric:
+                            if " and " in cand_lower:
+                                val_variants.append(re.sub(r"\s+and\s+", " & ", cand, flags=re.IGNORECASE))
+                            elif "&" in cand_lower:
+                                val_variants.append(re.sub(r"\s*&\s*", " and ", cand))
                         try:
-                            matching = self.store.query_rows(
-                                table_id,
-                                workspace_id,
-                                predicates=[Predicate(column_index=col.col_index, op=PredicateOp.EQ, value=val_pred)],
-                                limit=1,
-                                version=version,
-                                max_scan_items=500,
-                            )
+                            matching = None
+                            for v_try in val_variants:
+                                matching = self.store.query_rows(
+                                    table_id,
+                                    workspace_id,
+                                    predicates=[Predicate(column_index=col.col_index, op=PredicateOp.EQ, value=v_try)],
+                                    limit=1,
+                                    version=version,
+                                    max_scan_items=500,
+                                )
+                                if matching:
+                                    break
                             if matching:
                                 matched_val = matching[0].cells[col.col_index].normalized_value
                                 predicates.append(Predicate(column_index=col.col_index, op=PredicateOp.EQ, value=matched_val))
@@ -1272,10 +1426,12 @@ class StructuredQueryService:
             has_truncated = False
             for req in explicit_requirements:
                 req_lower = req.lower()
+                req_norm = re.sub(r"\s*&\s*", " and ", req_lower).strip()
                 matched = any(
                     req_lower == str(pv).lower()
                     or req_lower in str(pv).lower()
                     or str(pv).lower() in req_lower
+                    or req_norm == re.sub(r"\s*&\s*", " and ", str(pv).lower()).strip()
                     for pv in pred_vals
                 )
                 if not matched:
@@ -1580,15 +1736,25 @@ class StructuredQueryService:
                                     val_pred = Decimal(clean_cand)
                                 except Exception:
                                     continue
+                        val_variants: list[Any] = [val_pred]
+                        if not is_numeric:
+                            if " and " in cand_lower:
+                                val_variants.append(re.sub(r"\s+and\s+", " & ", cand, flags=re.IGNORECASE))
+                            elif "&" in cand_lower:
+                                val_variants.append(re.sub(r"\s*&\s*", " and ", cand))
                         try:
-                            matching = self.store.query_rows(
-                                table_id,
-                                workspace_id,
-                                predicates=[Predicate(column_index=col.col_index, op=PredicateOp.EQ, value=val_pred)],
-                                limit=1,
-                                version=version,
-                                max_scan_items=500,
-                            )
+                            matching = None
+                            for v_try in val_variants:
+                                matching = self.store.query_rows(
+                                    table_id,
+                                    workspace_id,
+                                    predicates=[Predicate(column_index=col.col_index, op=PredicateOp.EQ, value=v_try)],
+                                    limit=1,
+                                    version=version,
+                                    max_scan_items=500,
+                                )
+                                if matching:
+                                    break
                             if matching:
                                 matched_val = str(matching[0].cells[col.col_index].normalized_value).strip()
                                 pred_obj = matching[0].cells[col.col_index].normalized_value
@@ -1795,9 +1961,22 @@ class StructuredQueryService:
         is_lookup: bool = False,
     ) -> StructuredQueryResult:
         q_lower = query.lower()
+        has_explicit_row_count = bool(
+            re.search(
+                r'\bhow many(?:\s+\w+){0,2}\s+(?:rows|records|entries|items|bills|cases|instances)\b'
+                r'|\bcount\s+of\s+(?:rows|records|entries|items|bills|cases|instances)\b'
+                r'|\b(?:row|record)\s+count\b',
+                q_lower,
+            )
+        )
+        has_numeric_col_mention = any(
+            self._normalize_dtype(c.inferred_dtype) in {"integer", "decimal"}
+            and re.search(rf'\b{re.escape(c.name.lower())}\b', q_lower)
+            for c in schema.columns
+        )
         if is_lookup:
             op = AggregateOp.SUM
-        elif bool(re.search(r'\bcount\b|\bhow many(?:\s+\w+){0,2}\s+(?:rows|records|entries|items|bills|cases|instances)\b', q_lower)):
+        elif has_explicit_row_count or (bool(re.search(r'\bcount\b', q_lower)) and not (bool(re.search(r'\b(?:sum|total)\b', q_lower)) and has_numeric_col_mention)):
             op = AggregateOp.COUNT
         elif bool(re.search(r'\b(?:sum|total)\b', q_lower)):
             op = AggregateOp.SUM
@@ -1828,7 +2007,7 @@ class StructuredQueryService:
             workspace_id=workspace_id,
             version=version,
             schema=schema,
-            target_col_idx=col_idx,
+            target_col_idx=None if op == AggregateOp.COUNT else col_idx,
         )
 
         exec_kwargs: dict[str, Any] = {

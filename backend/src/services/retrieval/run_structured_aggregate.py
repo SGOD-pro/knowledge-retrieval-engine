@@ -201,7 +201,7 @@ def execute(state: dict[str, Any]) -> dict[str, Any]:
     record_structured_aggregate()
 
     is_empty_non_count = (result.selection_count == 0 and result.operator != "count")
-    is_refusal = (result.selection_count == 0)
+    is_refusal = is_empty_non_count
     if is_refusal:
         citations = []
         retained_evidence_items = []
