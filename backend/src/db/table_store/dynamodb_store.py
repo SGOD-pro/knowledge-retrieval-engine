@@ -444,6 +444,37 @@ class DynamoDBTableStore:
         logger.info("DynamoDBTableStore published active version table=%s ver=%s coverage_complete=%s",
                     table_id, version, manifest.get("coverage_complete"))
 
+    def publish_document_manifest(
+        self,
+        document_id: str,
+        workspace_id: str,
+        version: str,
+        manifest: dict,
+    ) -> None:
+        """Publish document-level manifest (e.g. aggregated multi-sheet workbook coverage)."""
+        if not workspace_id:
+            raise ValueError("workspace_id must not be empty")
+        now = datetime.now(timezone.utc).isoformat()
+        serialized = dict(manifest)
+        serialized["updated_at_utc"] = now
+        serialized.setdefault("workspace_id", workspace_id)
+        serialized.setdefault("document_id", document_id)
+        serialized.setdefault("document_version", version)
+        self.table.put_item(
+            Item={
+                "PK": f"INGESTION#{workspace_id}#{document_id}",
+                "SK": f"MANIFEST#V#{version}",
+                **serialized,
+            }
+        )
+        self.table.put_item(
+            Item={
+                "PK": f"INGESTION#{workspace_id}#{document_id}",
+                "SK": "MANIFEST",
+                **serialized,
+            }
+        )
+
     def get_active_version(self, table_id: str, workspace_id: str) -> str | None:
         if not workspace_id:
             return None
@@ -695,11 +726,7 @@ class DynamoDBTableStore:
     def _get_indexed_columns(self, table_id: str, workspace_id: str, version: str) -> set[int]:
         """Return column indices indexed on GSI1 for this active table version, if complete and ready."""
         pk = f"TABLE#{workspace_id}#{table_id}"
-        resp = self._timed_ddb_call(
-            "query",
-            self.table.get_item,
-            Key={"PK": pk, "SK": "ACTIVE_VERSION"},
-        )
+        resp = self.table.get_item(Key={"PK": pk, "SK": "ACTIVE_VERSION"})
         item = resp.get("Item") or {}
         if str(item.get("active_version") or "") != str(version):
             return set()
@@ -779,6 +806,7 @@ class DynamoDBTableStore:
         limit: int | None = None,
         version: str | None = None,
         total_rows_hint: int | None = None,
+        is_unique_lookup: bool = False,
     ) -> tuple[Decimal | None, int, list[str], list[int], str]:
         """Single-pass paginated query over DynamoDB rows.
 
@@ -806,7 +834,7 @@ class DynamoDBTableStore:
                 indexed_pred = None
 
         gsi_res = None
-        if indexed_pred is not None:
+        if indexed_pred is not None and is_unique_lookup:
             gsi_res = self._run_gsi1_exact_lookup(
                 workspace_id=workspace_id,
                 table_id=table_id,
@@ -815,6 +843,16 @@ class DynamoDBTableStore:
                 all_predicates=list(predicates or []),
                 column_index=column_index,
             )
+            # An eventually consistent GSI cannot prove completeness for unique/missing, nor for
+            # callers requiring the full selection. Only >= 2 matches on an ambiguity-only lookup
+            # can short-circuit safely without scanning the base table.
+            if gsi_res is not None and gsi_res[3] <= 1:
+                with self._tel_lock:
+                    self.last_query_telemetry["dynamodb_fallback_reason"] = "gsi1_completeness_unproven"
+                gsi_res = None
+        elif indexed_pred is not None:
+            with self._tel_lock:
+                self.last_query_telemetry["dynamodb_fallback_reason"] = "gsi1_completeness_unproven"
 
         if gsi_res is not None:
             matched_ids, matched_indices, numeric_values, total_count = gsi_res
@@ -1036,7 +1074,7 @@ class DynamoDBTableStore:
         is_truncated = False
 
         eq_preds = [p for p in (predicates or []) if p.op == PredicateOp.EQ]
-        if eq_preds:
+        if eq_preds and limit is not None:
             try:
                 indexed_cols = self._get_indexed_columns(table_id, workspace_id, ver)
                 indexed_pred = next((p for p in eq_preds if p.column_index in indexed_cols), None)
@@ -1068,15 +1106,22 @@ class DynamoDBTableStore:
                                     is_subtotal=item.get("is_subtotal", False),
                                     is_empty=item.get("is_empty", False),
                                 ))
-                                if limit is not None and len(results) >= limit:
+                                if len(results) >= limit:
                                     break
-                            if limit is not None and len(results) >= limit:
+                            if len(results) >= limit:
                                 break
                             lk = resp.get("LastEvaluatedKey")
                             if not lk:
                                 break
                             q_kwargs["ExclusiveStartKey"] = lk
-                        return TableRowList(results, is_truncated=False, scanned_count=scanned_count)
+                        if len(results) >= limit:
+                            return TableRowList(results, is_truncated=True, scanned_count=scanned_count)
+                        # Fewer than `limit` matches on eventually consistent GSI1 cannot prove absence;
+                        # fall back to the pinned base-table version.
+                        with self._tel_lock:
+                            self.last_query_telemetry["dynamodb_fallback_reason"] = "gsi1_completeness_unproven"
+                        results = []
+                        scanned_count = 0
                     except ClientError as exc:
                         code = (exc.response.get("Error") or {}).get("Code", "")
                         if code in ("ValidationException", "ResourceNotFoundException"):
@@ -1086,6 +1131,9 @@ class DynamoDBTableStore:
                             scanned_count = 0
                         else:
                             raise
+        elif eq_preds and limit is None:
+            with self._tel_lock:
+                self.last_query_telemetry["dynamodb_fallback_reason"] = "gsi1_completeness_unproven"
 
         if total_rows_hint is not None and total_rows_hint >= 1000 and limit is None and max_scan_items is None:
             _ = self.table

@@ -218,7 +218,8 @@ def ingest_csv_to_table_store(
 
     if not force_reingest and existing_manifest:
         if (
-            existing_manifest.get("content_hash") == content_hash
+            existing_manifest.get("table_id") == table_id
+            and existing_manifest.get("content_hash") == content_hash
             and existing_manifest.get("parser_version") == PARSER_VERSION
             and existing_manifest.get("schema_version") == schema_version
             and existing_manifest.get("processing_finished")

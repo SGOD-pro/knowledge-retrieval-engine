@@ -422,15 +422,23 @@ def test_structured_routing_negative_controls(monkeypatch: pytest.MonkeyPatch):
 
 
 def test_dynamodb_exact_lookup_uses_gsi1_single_request_and_preserves_duplicates():
-    """Exact lookup uses GSI1 in 1 query request when indexed, preserving duplicate-match AmbiguousBindingError."""
+    """GSI1 completeness fallback: delayed/partial/oversized/missing fall back to pinned base table; paginated duplicates resolve via GSI1."""
     from db.table_store.dynamodb_store import DynamoDBTableStore
 
     class _FakeDynamoTable:
-        def __init__(self, items_by_gsi1: dict[str, list[dict[str, Any]]], active_ver: str, indexed_cols: list[int]):
+        def __init__(
+            self,
+            items_by_gsi1: dict[str, list[list[dict[str, Any]]]],
+            base_items: list[dict[str, Any]],
+            active_ver: str,
+            indexed_cols: list[int],
+        ):
             self.items_by_gsi1 = items_by_gsi1
+            self.base_items = base_items
             self.active_ver = active_ver
             self.indexed_cols = indexed_cols
-            self.query_calls = 0
+            self.gsi_query_calls = 0
+            self.base_query_calls = 0
 
         def get_item(self, Key: dict[str, Any]) -> dict[str, Any]:
             if Key.get("SK") == "ACTIVE_VERSION":
@@ -457,12 +465,19 @@ def test_dynamodb_exact_lookup_uses_gsi1_single_request_and_preserves_duplicates
             return {}
 
         def query(self, **kwargs: Any) -> dict[str, Any]:
-            self.query_calls += 1
-            assert kwargs.get("IndexName") == "GSI1"
-            # Extract GSI1PK value from KeyConditionExpression
-            expr = kwargs["KeyConditionExpression"]
-            gsi1_pk = expr._values[1]
-            return {"Items": self.items_by_gsi1.get(gsi1_pk, [])}
+            if kwargs.get("IndexName") == "GSI1":
+                self.gsi_query_calls += 1
+                expr = kwargs["KeyConditionExpression"]
+                gsi1_pk = expr._values[1]
+                pages = self.items_by_gsi1.get(gsi1_pk, [[]])
+                page_idx = kwargs.get("ExclusiveStartKey", {}).get("page", 0)
+                items = pages[page_idx] if page_idx < len(pages) else []
+                out: dict[str, Any] = {"Items": items}
+                if page_idx + 1 < len(pages):
+                    out["LastEvaluatedKey"] = {"page": page_idx + 1}
+                return out
+            self.base_query_calls += 1
+            return {"Items": self.base_items}
 
     import json as _json
     def _make_row_item(row_idx: int, series: str, period: str, val: int) -> dict[str, Any]:
@@ -476,20 +491,21 @@ def test_dynamodb_exact_lookup_uses_gsi1_single_request_and_preserves_duplicates
     ws = "ws_gsi1_test"
     tid = "emp_tbl"
     ver = "v_1"
-    gsi_key_unique = f"CELL#{ws}#{tid}#V#{ver}#C#0#V#bdcq.sea1aa"
-    gsi_key_dup = f"CELL#{ws}#{tid}#V#{ver}#C#0#V#bdcq.dup"
+    long_code = "L" * 2060
+    r1 = _make_row_item(1, "BDCQ.DELAYED", "2011.06", 80078)
+    r2 = _make_row_item(2, "BDCQ.PARTIAL_DUP", "2011.06", 100)
+    r3 = _make_row_item(3, "BDCQ.PARTIAL_DUP", "2011.06", 200)
+    r4 = _make_row_item(4, long_code, "2011.06", 400)
+    r5 = _make_row_item(5, "BDCQ.PAGED_DUP", "2011.06", 500)
+    r6 = _make_row_item(6, "BDCQ.PAGED_DUP", "2011.06", 600)
 
     fake_tbl = _FakeDynamoTable(
         items_by_gsi1={
-            gsi_key_unique: [
-                _make_row_item(1, "BDCQ.SEA1AA", "2011.06", 80078),
-                _make_row_item(2, "BDCQ.SEA1AA", "2025.03", 99703),
-            ],
-            gsi_key_dup: [
-                _make_row_item(3, "BDCQ.DUP", "2011.06", 100),
-                _make_row_item(4, "BDCQ.DUP", "2011.06", 200),
-            ],
+            f"CELL#{ws}#{tid}#V#{ver}#C#0#V#bdcq.delayed": [[]],  # delayed -> 0 in GSI1, 1 in base
+            f"CELL#{ws}#{tid}#V#{ver}#C#0#V#bdcq.partial_dup": [[r2]],  # partial -> 1 in GSI1, 2 in base
+            f"CELL#{ws}#{tid}#V#{ver}#C#0#V#bdcq.paged_dup": [[r5], [r6]],  # paginated across 2 GSI1 pages
         },
+        base_items=[r1, r2, r3, r4, r5, r6],
         active_ver=ver,
         indexed_cols=[0],
     )
@@ -498,40 +514,69 @@ def test_dynamodb_exact_lookup_uses_gsi1_single_request_and_preserves_duplicates
 
     from db.table_store.base import AggregateOp, Predicate, PredicateOp
 
-    store.reset_query_telemetry()
-    val, cnt, r_ids, r_idx, digest = store.execute_single_pass_query(
-        table_id=tid,
-        workspace_id=ws,
-        column_index=2,
-        op=AggregateOp.SUM,
-        predicates=[
-            Predicate(column_index=0, op=PredicateOp.EQ, value="BDCQ.SEA1AA"),
-            Predicate(column_index=1, op=PredicateOp.EQ, value=Decimal("2011.06")),
-        ],
+    # 1. Paginated duplicate (>= 2 matches): unique lookup short-circuits via GSI1 (0 base scans),
+    # while full-selection callers (query_rows limit=None, non-lookup SUM) fall back to base table.
+    fake_tbl.gsi_query_calls = 0
+    fake_tbl.base_query_calls = 0
+    _, cnt_pg_lookup, r_ids_pg_lookup, _, _ = store.execute_single_pass_query(
+        tid,
+        ws,
+        2,
+        AggregateOp.SUM,
+        predicates=[Predicate(0, PredicateOp.EQ, "BDCQ.PAGED_DUP")],
         version=ver,
-        total_rows_hint=26059,
+        is_unique_lookup=True,
     )
-    assert val == Decimal("80078")
-    assert cnt == 1
-    assert r_ids == ["row_1"]
-    assert fake_tbl.query_calls == 1
-    assert store.last_query_telemetry["dynamodb_query_pages"] == 2  # 1 ACTIVE_VERSION check + 1 GSI1 query
+    assert cnt_pg_lookup == 2
+    assert r_ids_pg_lookup == ["row_5", "row_6"]
+    assert fake_tbl.gsi_query_calls == 2
+    assert fake_tbl.base_query_calls == 0
 
-    # Duplicate match still triggers count > 1 (AmbiguousBindingError in StructuredQueryService)
-    val_dup, cnt_dup, r_ids_dup, _, _ = store.execute_single_pass_query(
-        table_id=tid,
-        workspace_id=ws,
-        column_index=2,
-        op=AggregateOp.SUM,
-        predicates=[
-            Predicate(column_index=0, op=PredicateOp.EQ, value="BDCQ.DUP"),
-            Predicate(column_index=1, op=PredicateOp.EQ, value=Decimal("2011.06")),
-        ],
-        version=ver,
-        total_rows_hint=26059,
+    qr_pg = store.query_rows(tid, ws, predicates=[Predicate(0, PredicateOp.EQ, "BDCQ.PAGED_DUP")], version=ver)
+    val_pg, cnt_pg, r_ids_pg, _, _ = store.execute_single_pass_query(
+        tid, ws, 2, AggregateOp.SUM, predicates=[Predicate(0, PredicateOp.EQ, "BDCQ.PAGED_DUP")], version=ver
     )
-    assert cnt_dup == 2
-    assert r_ids_dup == ["row_3", "row_4"]
+    assert len(qr_pg) == 2
+    assert cnt_pg == 2
+    assert val_pg == Decimal("1100")
+    assert r_ids_pg == ["row_5", "row_6"]
+    assert fake_tbl.base_query_calls == 2
+
+    # 2. Delayed entry (0 in GSI1, 1 in base) falls back to base table for unique result
+    qr_del = store.query_rows(tid, ws, predicates=[Predicate(0, PredicateOp.EQ, "BDCQ.DELAYED")], version=ver)
+    val_del, cnt_del, r_ids_del, _, _ = store.execute_single_pass_query(
+        tid, ws, 2, AggregateOp.SUM, predicates=[Predicate(0, PredicateOp.EQ, "BDCQ.DELAYED")], version=ver
+    )
+    assert len(qr_del) == 1
+    assert cnt_del == 1
+    assert val_del == Decimal("80078")
+    assert r_ids_del == ["row_1"]
+
+    # 3. Partial duplicate (1 in GSI1, 2 in base) falls back to base table to preserve ambiguity
+    qr_pdup = store.query_rows(tid, ws, predicates=[Predicate(0, PredicateOp.EQ, "BDCQ.PARTIAL_DUP")], version=ver)
+    _, cnt_pdup, r_ids_pdup, _, _ = store.execute_single_pass_query(
+        tid, ws, 2, AggregateOp.SUM, predicates=[Predicate(0, PredicateOp.EQ, "BDCQ.PARTIAL_DUP")], version=ver
+    )
+    assert len(qr_pdup) == 2
+    assert cnt_pdup == 2
+    assert r_ids_pdup == ["row_2", "row_3"]
+
+    # 4. Missing row (0 in GSI1, 0 in base) falls back to base table and returns 0
+    qr_miss = store.query_rows(tid, ws, predicates=[Predicate(0, PredicateOp.EQ, "BDCQ.MISSING")], version=ver)
+    _, cnt_miss, _, _, _ = store.execute_single_pass_query(
+        tid, ws, 2, AggregateOp.SUM, predicates=[Predicate(0, PredicateOp.EQ, "BDCQ.MISSING")], version=ver
+    )
+    assert len(qr_miss) == 0
+    assert cnt_miss == 0
+
+    # 5. Oversized key (>2048 bytes) skips GSI1 and resolves via base table
+    qr_over = store.query_rows(tid, ws, predicates=[Predicate(0, PredicateOp.EQ, long_code)], version=ver)
+    val_over, cnt_over, _, _, _ = store.execute_single_pass_query(
+        tid, ws, 2, AggregateOp.SUM, predicates=[Predicate(0, PredicateOp.EQ, long_code)], version=ver
+    )
+    assert len(qr_over) == 1
+    assert cnt_over == 1
+    assert val_over == Decimal("400")
 
     # Partial index (cell_index_complete=False) or stale version must NOT use GSI1
     assert store._get_indexed_columns(tid, ws, "stale_v0") == set()
@@ -543,7 +588,9 @@ def test_dynamodb_exact_lookup_uses_gsi1_single_request_and_preserves_duplicates
                 res["Item"]["cell_index_complete"] = False
             return res
 
-    partial_tbl = _PartialIndexTable(fake_tbl.items_by_gsi1, active_ver=ver, indexed_cols=[0])
+    partial_tbl = _PartialIndexTable(
+        fake_tbl.items_by_gsi1, base_items=fake_tbl.base_items, active_ver=ver, indexed_cols=[0]
+    )
     partial_store = DynamoDBTableStore(table_name="kre-table", client=object(), resource=object())
     partial_store._resource = type("R", (), {"Table": lambda self, name: partial_tbl})()
     assert partial_store._get_indexed_columns(tid, ws, ver) == set()
@@ -688,3 +735,165 @@ def test_dynamodb_parallel_sk_ranges_and_gsi1_write_population():
     assert "GSI1PK" not in put_items[0]
     assert put_items[1]["GSI1PK"]["S"] == "CELL#ws_idx#t_idx#V#v1#C#0#V#abc.1"
     assert put_items[1]["GSI1SK"]["S"] == "ROW#0000000001"
+
+
+def test_two_sheet_workbook_ingest_direct_through_query_service(tmp_path, monkeypatch: pytest.MonkeyPatch):
+    """Two-sheet .xlsx ingested via DocumentsService.ingest_direct publishes workbook coverage and resolves both sheets via QueryService."""
+    import asyncio
+    import hashlib
+    from unittest.mock import patch
+    import openpyxl
+    from fastapi import UploadFile
+    from modules.documents.documents_service import DocumentsService
+    from modules.query.query_service import QueryRequest, QueryService
+
+    xlsx_path = tmp_path / "multi_report.xlsx"
+    wb = openpyxl.Workbook()
+    ws1 = wb.active
+    ws1.title = "Revenue"
+    ws1.append(["Region", "Amount"])
+    ws1.append(["North", 150])
+    ws1.append(["South", 250])
+    ws2 = wb.create_sheet("Costs")
+    ws2.append(["Region", "Expense"])
+    ws2.append(["North", 40])
+    ws2.append(["South", 60])
+    wb.save(xlsx_path)
+    wb_ver = hashlib.sha256(xlsx_path.read_bytes()).hexdigest()[:32]
+
+    mem_store = MemoryTableStore()
+    mem_brepo = InMemoryWorkspaceBoundaryRepository()
+    ws = "ws_multi_xlsx_e2e"
+    mem_brepo.create_workspace("Multi XLSX WS", "owner_test", workspace_id=ws)
+    _patch_structured_stores(monkeypatch, mem_store, mem_brepo)
+
+    class _MemDocRepo:
+        def __init__(self):
+            self.docs = {}
+        def save(self, doc):
+            self.docs[doc.id] = doc
+        def add_document_to_workspace(self, ws_id, doc, raw_bytes=None):
+            pass
+        def update_document_status(self, doc_id, status, **kwargs):
+            pass
+
+    dsvc = DocumentsService(repo=_MemDocRepo())
+    with open(xlsx_path, "rb") as fh, \
+         patch("ingestion.embed_service.embed_chunks_dual", side_effect=lambda chunks, **kw: chunks):
+        up = UploadFile(filename="multi_report.xlsx", file=fh)
+        ingest_res = asyncio.run(dsvc.ingest_direct(file=up, workspace_id=ws))
+
+    doc_id = ingest_res["document_id"]
+    snaps = mem_brepo.list_document_snapshots(ws)
+    assert len(snaps) == 1
+    assert snaps[0].version == wb_ver
+    assert snaps[0].persisted_rows == 4
+    assert snaps[0].total_rows == 4
+    assert snaps[0].incomplete_coverage_flag is False
+
+    man = mem_store.get_ingestion_manifest(doc_id, ws)
+    assert man is not None
+    assert len(man["tables"]) == 2
+    assert {t["table_id"] for t in man["tables"]} == {"multi_report__revenue", "multi_report__costs"}
+
+    qsvc = QueryService()
+    out_rev = qsvc.execute_query(QueryRequest(query="What is the total Amount in Revenue of multi_report.xlsx?", workspace_id=ws, cache=False))
+    assert out_rev["executed_path"] == "structured_aggregate"
+    assert out_rev.get("synthesis_calls", 0) == 0
+    assert "400" in out_rev["answer"]
+    assert out_rev["citations"][0]["document_version"] == wb_ver
+    assert out_rev["citations"][0]["table_id"] == "multi_report__revenue"
+
+    out_cost = qsvc.execute_query(QueryRequest(query="What is the total Expense in Costs of multi_report.xlsx?", workspace_id=ws, cache=False))
+    assert out_cost["executed_path"] == "structured_aggregate"
+    assert out_cost.get("synthesis_calls", 0) == 0
+    assert "100" in out_cost["answer"]
+    assert out_cost["citations"][0]["document_version"] == wb_ver
+    assert out_cost["citations"][0]["table_id"] == "multi_report__costs"
+
+    out_ambig = qsvc.execute_query(QueryRequest(query="What is the total Amount in multi_report.xlsx?", workspace_id=ws, cache=False))
+    assert out_ambig["executed_path"] == "structured_aggregate_ambiguous"
+
+
+def test_partial_gsi1_two_of_three_matches_through_normal_callers():
+    """When GSI1 returns 2 valid matches while base table has 3, unique lookup is ambiguous and full-selection callers return all 3."""
+    import json as _json
+    from db.table_store.base import Predicate, PredicateOp
+    from db.table_store.dynamodb_store import DynamoDBTableStore
+
+    ws = "ws_gsi1_2of3"
+    tid = "emp_tbl"
+    doc_id = "doc_emp_2of3"
+    ver = "v_pinned_3"
+
+    def _make_row(row_idx: int, series: str, val: int) -> dict[str, Any]:
+        cells = [
+            {"cell_id": f"c0_{row_idx}", "row_index": row_idx, "col_index": 0, "coordinate": f"R{row_idx}C1", "raw_value": series, "normalized_value": series, "inferred_dtype": "string"},
+            {"cell_id": f"c1_{row_idx}", "row_index": row_idx, "col_index": 1, "coordinate": f"R{row_idx}C2", "raw_value": str(val), "normalized_value": val, "inferred_dtype": "integer"},
+        ]
+        return {"row_id": f"row_{row_idx}", "row_index": row_idx, "cells_json": _json.dumps(cells), "is_header": False}
+
+    r1 = _make_row(1, "BDCQ.THREE", 100)
+    r2 = _make_row(2, "BDCQ.THREE", 200)
+    r3 = _make_row(3, "BDCQ.THREE", 300)
+
+    cols = [
+        {"col_index": 0, "name": "Series_reference", "inferred_dtype": "string"},
+        {"col_index": 1, "name": "Data_value", "inferred_dtype": "integer"},
+    ]
+    schema_json = _json.dumps({"columns": cols, "header_rows": [0], "header_topology": "single_row", "confidence": 1.0})
+
+    class _TwoOfThreeTable:
+        def get_item(self, Key: dict[str, Any]) -> dict[str, Any]:
+            sk = Key.get("SK")
+            if sk == "ACTIVE_VERSION":
+                return {
+                    "Item": {
+                        "active_version": ver,
+                        "coverage_complete": True,
+                        "cell_index_complete": True,
+                        "indexed_columns": [0],
+                    }
+                }
+            if sk == "SCHEMA":
+                return {"Item": {"document_id": doc_id, "schema_json": schema_json}}
+            if sk == "MANIFEST":
+                return {"Item": {"manifest_json": _json.dumps({"coverage_complete": True, "source_rows": 3, "persisted_rows": 3})}}
+            return {}
+
+        def query(self, **kwargs: Any) -> dict[str, Any]:
+            if kwargs.get("IndexName") == "GSI1":
+                return {"Items": [r1, r2]}  # partial GSI1: only 2 of 3
+            return {"Items": [r1, r2, r3]}  # authoritative base table: all 3
+
+    fake_tbl = _TwoOfThreeTable()
+    store = DynamoDBTableStore(table_name="kre-table", client=object(), resource=object())
+    store._resource = type("R", (), {"Table": lambda self, name: fake_tbl})()
+    store.list_tables = lambda workspace_id: [tid]  # type: ignore[method-assign]
+
+    b_repo = InMemoryWorkspaceBoundaryRepository()
+    b_repo.create_workspace("2of3 WS", "owner_test", workspace_id=ws)
+    _register_snapshot(b_repo, ws, doc_id, "emp_tbl.csv", ver)
+
+    svc = StructuredQueryService(store=store, boundary_repo=b_repo)
+
+    # 1. Unique lookup -> must raise AmbiguousBindingError
+    with pytest.raises(AmbiguousBindingError):
+        svc.execute("What is the Data_value for Series_reference = BDCQ.THREE in emp_tbl?", ws)
+
+    # 2. query_rows (full selection) -> must return all 3 rows from base table
+    rows = store.query_rows(tid, ws, predicates=[Predicate(0, PredicateOp.EQ, "BDCQ.THREE")], version=ver)
+    assert len(rows) == 3
+    assert [r.row_id for r in rows] == ["row_1", "row_2", "row_3"]
+
+    # 3. COUNT -> must return 3 (not 2)
+    res_count = svc.execute("How many rows have Series_reference = BDCQ.THREE in emp_tbl?", ws)
+    assert res_count is not None
+    assert res_count.result_value == Decimal("3")
+    assert res_count.selection_count == 3
+
+    # 4. SUM -> must return 600 (100 + 200 + 300, not 300)
+    res_sum = svc.execute("What is the total Data_value for Series_reference = BDCQ.THREE in emp_tbl?", ws)
+    assert res_sum is not None
+    assert res_sum.result_value == Decimal("600")
+    assert res_sum.selection_count == 3

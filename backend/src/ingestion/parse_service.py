@@ -154,78 +154,114 @@ def ingest_document(
                     res.rejected_rows,
                     res.coverage_complete,
                 )
-            elif doc.source_format == "xls":
+            elif doc.source_format in ("xls", "xlsx"):
                 import csv as _csv
                 import hashlib as _hashlib
                 import tempfile as _tempfile
-                import xlrd as _xlrd
 
                 wb_ver = _hashlib.sha256(path.read_bytes()).hexdigest()[:32]
-                wb = _xlrd.open_workbook(str(path))
-                sheet_names = wb.sheet_names()
-                for sname in sheet_names:
-                    ws = wb.sheet_by_name(sname)
-                    if ws.nrows == 0:
-                        continue
+                sheet_tables: list[dict[str, Any]] = []
+                total_source_rows = 0
+                total_persisted_rows = 0
+                total_rejected_rows = 0
+                all_rejection_reasons: list[str] = []
+                all_complete = True
+
+                def _ingest_sheet(sname: str, write_rows_fn: Any, total_sheets: int) -> None:
+                    nonlocal total_source_rows, total_persisted_rows, total_rejected_rows, all_complete
                     with _tempfile.NamedTemporaryFile("w", suffix=".csv", newline="", delete=True, encoding="utf-8") as tmp:
                         writer = _csv.writer(tmp)
-                        for rx in range(ws.nrows):
-                            row_vals = [
-                                int(v) if isinstance(v, float) and v.is_integer() else v
-                                for v in (ws.cell_value(rx, cx) for cx in range(ws.ncols))
-                            ]
-                            if rx == 0 or any(v is not None and str(v).strip() != "" for v in row_vals):
-                                writer.writerow(["" if v is None else v for v in row_vals])
+                        if not write_rows_fn(writer):
+                            return
                         tmp.flush()
-                        t_name = base_name if len(sheet_names) == 1 else f"{base_name}__{sname.lower().replace(' ', '_')}"
+                        t_name = base_name if total_sheets == 1 else f"{base_name}__{sname.lower().replace(' ', '_')}"
                         res = ingest_csv_to_table_store(
                             Path(tmp.name), doc.id, workspace_id, store, table_name=t_name, version_override=wb_ver
                         )
+                        total_source_rows += res.source_rows
+                        total_persisted_rows += res.persisted_rows
+                        total_rejected_rows += res.rejected_rows
+                        all_rejection_reasons.extend(res.rejection_reasons)
+                        all_complete = all_complete and res.coverage_complete
+                        sheet_tables.append({
+                            "table_id": res.table_id,
+                            "sheet_name": sname,
+                            "source_rows": res.source_rows,
+                            "persisted_rows": res.persisted_rows,
+                            "rejected_rows": res.rejected_rows,
+                            "coverage_complete": res.coverage_complete,
+                        })
                         logger.info(
-                            "parse_service.xls_sheet_ingested doc_id=%s sheet=%s source=%d persisted=%d",
+                            "parse_service.excel_sheet_ingested doc_id=%s sheet=%s table=%s source=%d persisted=%d",
                             doc.id,
                             sname,
+                            res.table_id,
                             res.source_rows,
                             res.persisted_rows,
                         )
-            else:
-                import csv as _csv
-                import hashlib as _hashlib
-                import tempfile as _tempfile
-                import openpyxl as _openpyxl
 
-                wb_ver = _hashlib.sha256(path.read_bytes()).hexdigest()[:32]
-                wb = _openpyxl.load_workbook(path, data_only=True, read_only=True)
-                try:
-                    sheet_names = wb.sheetnames
+                if doc.source_format == "xls":
+                    import xlrd as _xlrd
+
+                    wb = _xlrd.open_workbook(str(path))
+                    sheet_names = wb.sheet_names()
                     for sname in sheet_names:
-                        ws = wb[sname]
-                        rows_iter = ws.iter_rows(values_only=True)
-                        first_row = next(rows_iter, None)
-                        while first_row is not None and not any(v is not None and str(v).strip() != "" for v in first_row):
-                            first_row = next(rows_iter, None)
-                        if first_row is None:
-                            continue
-                        with _tempfile.NamedTemporaryFile("w", suffix=".csv", newline="", delete=True, encoding="utf-8") as tmp:
-                            writer = _csv.writer(tmp)
-                            writer.writerow(["" if v is None else str(v) for v in first_row])
-                            for r in rows_iter:
-                                if any(v is not None and str(v).strip() != "" for v in r):
-                                    writer.writerow(["" if v is None else v for v in r])
-                            tmp.flush()
-                            t_name = base_name if len(sheet_names) == 1 else f"{base_name}__{sname.lower().replace(' ', '_')}"
-                            res = ingest_csv_to_table_store(
-                                Path(tmp.name), doc.id, workspace_id, store, table_name=t_name, version_override=wb_ver
-                            )
-                            logger.info(
-                                "parse_service.excel_sheet_ingested doc_id=%s sheet=%s source=%d persisted=%d",
-                                doc.id,
-                                sname,
-                                res.source_rows,
-                                res.persisted_rows,
-                            )
-                finally:
-                    wb.close()
+                        ws = wb.sheet_by_name(sname)
+                        def _write_xls(writer: Any, _ws: Any = ws) -> bool:
+                            if _ws.nrows == 0:
+                                return False
+                            for rx in range(_ws.nrows):
+                                row_vals = [
+                                    int(v) if isinstance(v, float) and v.is_integer() else v
+                                    for v in (_ws.cell_value(rx, cx) for cx in range(_ws.ncols))
+                                ]
+                                if rx == 0 or any(v is not None and str(v).strip() != "" for v in row_vals):
+                                    writer.writerow(["" if v is None else v for v in row_vals])
+                            return True
+                        _ingest_sheet(sname, _write_xls, len(sheet_names))
+                else:
+                    import openpyxl as _openpyxl
+
+                    wb = _openpyxl.load_workbook(path, data_only=True, read_only=True)
+                    try:
+                        sheet_names = wb.sheetnames
+                        for sname in sheet_names:
+                            ws = wb[sname]
+                            def _write_xlsx(writer: Any, _ws: Any = ws) -> bool:
+                                rows_iter = _ws.iter_rows(values_only=True)
+                                first_row = next(rows_iter, None)
+                                while first_row is not None and not any(v is not None and str(v).strip() != "" for v in first_row):
+                                    first_row = next(rows_iter, None)
+                                if first_row is None:
+                                    return False
+                                writer.writerow(["" if v is None else str(v) for v in first_row])
+                                for r in rows_iter:
+                                    if any(v is not None and str(v).strip() != "" for v in r):
+                                        writer.writerow(["" if v is None else v for v in r])
+                                return True
+                            _ingest_sheet(sname, _write_xlsx, len(sheet_names))
+                    finally:
+                        wb.close()
+
+                if sheet_tables and hasattr(store, "publish_document_manifest"):
+                    store.publish_document_manifest(
+                        document_id=doc.id,
+                        workspace_id=workspace_id,
+                        version=wb_ver,
+                        manifest={
+                            "table_id": sheet_tables[-1]["table_id"],
+                            "tables": sheet_tables,
+                            "document_id": doc.id,
+                            "workspace_id": workspace_id,
+                            "document_version": wb_ver,
+                            "source_rows": total_source_rows,
+                            "persisted_rows": total_persisted_rows,
+                            "rejected_rows": total_rejected_rows,
+                            "rejection_reasons": all_rejection_reasons[:100],
+                            "coverage_complete": all_complete,
+                            "processing_finished": True,
+                        },
+                    )
         except Exception as e:
             logger.error("parse_service.structured_ingest_failed doc_id=%s error=%s", doc.id, e)
             raise

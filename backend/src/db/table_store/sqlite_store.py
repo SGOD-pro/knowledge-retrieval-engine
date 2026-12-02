@@ -448,37 +448,33 @@ class SQLiteTableStore:
                     1 if manifest.get("coverage_complete") else 0,
                 ),
             )
-            # If table was stored via legacy tables, populate versioned_schemas and versioned_rows for this published version
-            if version != "legacy":
-                cur_check = self._conn.execute(
-                    "SELECT 1 FROM versioned_schemas WHERE workspace_id = ? AND table_id = ? AND version = ?",
-                    (workspace_id, table_id, version),
-                )
-                if not cur_check.fetchone():
-                    cur_tbl = self._conn.execute(
-                        "SELECT schema_json, col_count FROM tables WHERE workspace_id = ? AND table_id = ?",
-                        (workspace_id, table_id),
-                    )
-                    tbl_row = cur_tbl.fetchone()
-                    if tbl_row:
-                        self._conn.execute(
-                            """
-                            INSERT OR REPLACE INTO versioned_schemas
-                            (workspace_id, table_id, version, document_id, parser_version, schema_version, schema_json, col_count, ingested_at_utc)
-                            VALUES (?, ?, ?, ?, '1.0.0', '1.0.0', ?, ?, ?)
-                            """,
-                            (workspace_id, table_id, version, document_id, tbl_row["schema_json"], tbl_row["col_count"], now),
-                        )
-                        self._conn.execute(
-                            """
-                            INSERT OR REPLACE INTO versioned_rows
-                            (workspace_id, table_id, version, row_id, row_index, is_header, is_subtotal, is_empty, cells_json)
-                            SELECT workspace_id, table_id, ?, row_id, row_index, is_header, 0, 0, cells_json
-                            FROM table_rows
-                            WHERE workspace_id = ? AND table_id = ?
-                            """,
-                            (version, workspace_id, table_id),
-                        )
+
+    def publish_document_manifest(
+        self,
+        document_id: str,
+        workspace_id: str,
+        version: str,
+        manifest: dict,
+    ) -> None:
+        if not workspace_id:
+            raise ValueError("workspace_id must not be empty")
+        full_manifest = dict(manifest)
+        full_manifest.setdefault("workspace_id", workspace_id)
+        full_manifest.setdefault("document_id", document_id)
+        full_manifest.setdefault("document_version", version)
+        with self._conn:
+            self._conn.execute(
+                "UPDATE manifests SET is_latest = 0 WHERE workspace_id = ? AND document_id = ?",
+                (workspace_id, document_id),
+            )
+            self._conn.execute(
+                """
+                INSERT OR REPLACE INTO manifests
+                (workspace_id, document_id, version, manifest_json, is_latest)
+                VALUES (?, ?, ?, ?, 1)
+                """,
+                (workspace_id, document_id, version, json.dumps(full_manifest)),
+            )
 
     def get_active_version(self, table_id: str, workspace_id: str) -> str | None:
         if not workspace_id:

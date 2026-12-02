@@ -559,6 +559,18 @@ class StructuredQueryService:
         if len(explicit_matches) == 1:
             return explicit_matches[0]
         if len(explicit_matches) > 1:
+            doc_ids_matched = {str(getattr(item[1], "document_id", "") or "") for item in explicit_matches} - {""}
+            if len(doc_ids_matched) == 1:
+                sheet_hits = []
+                for item in explicit_matches:
+                    tid = item[0]
+                    if "__" in tid:
+                        sheet_part = tid.split("__", 1)[1].lower()
+                        sheet_spaces = sheet_part.replace("_", " ")
+                        if re.search(rf"\b{re.escape(sheet_part)}\b", q_lower) or re.search(rf"\b{re.escape(sheet_spaces)}\b", q_lower):
+                            sheet_hits.append(item)
+                if len(sheet_hits) == 1:
+                    return sheet_hits[0]
             competing = [item[0] for item in explicit_matches]
             raise AmbiguousBindingError(
                 f"Ambiguous table binding: multiple active tables match explicit source reference ({', '.join(competing)}) "
@@ -1829,11 +1841,14 @@ class StructuredQueryService:
         }
         if total_rows and total_rows > 0:
             exec_kwargs["total_rows_hint"] = total_rows
+        if is_lookup:
+            exec_kwargs["is_unique_lookup"] = True
         try:
             try:
                 val, count, r_ids, r_idx, digest = self.store.execute_single_pass_query(**exec_kwargs)
             except TypeError:
                 exec_kwargs.pop("total_rows_hint", None)
+                exec_kwargs.pop("is_unique_lookup", None)
                 val, count, r_ids, r_idx, digest = self.store.execute_single_pass_query(**exec_kwargs)
         except Exception as e:
             raise StorageFailureError(f"Failed to execute structured aggregate on '{table_id}': {e}") from e

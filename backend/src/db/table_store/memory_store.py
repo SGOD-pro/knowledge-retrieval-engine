@@ -136,6 +136,22 @@ class MemoryTableStore:
             self._workspace_catalogue[workspace_id] = set()
         self._workspace_catalogue[workspace_id].add(table_id)
 
+    def publish_document_manifest(
+        self,
+        document_id: str,
+        workspace_id: str,
+        version: str,
+        manifest: dict,
+    ) -> None:
+        if not workspace_id:
+            raise ValueError("workspace_id must not be empty")
+        full_manifest = dict(manifest)
+        full_manifest.setdefault("workspace_id", workspace_id)
+        full_manifest.setdefault("document_id", document_id)
+        full_manifest.setdefault("document_version", version)
+        self._manifests[(workspace_id, document_id, version)] = full_manifest
+        self._latest_manifests[(workspace_id, document_id)] = full_manifest
+
     def get_active_version(self, table_id: str, workspace_id: str) -> str | None:
         return self._active_versions.get((workspace_id, table_id))
 
