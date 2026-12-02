@@ -484,6 +484,7 @@ class QueryService:
             "planned_path": planned_path,
             "executed_path": executed_path,
             "status": status,
+            "terminal_state": getattr(response, "terminal_state", None),
             "error_code": error_code,
             "structured_aggregate": getattr(response, "structured_aggregate", False),
             "faithfulness": faithfulness,

@@ -1114,3 +1114,43 @@ def test_dynamodb_consistent_read_and_zero_count_evidence_preservation(monkeypat
     assert out_avg["is_refusal"] is True
     assert out_avg["citations"] == []
     assert out_avg["retained_evidence_items"] == []
+
+
+def test_underspecified_clarification_paraphrases_and_specified_controls():
+    """Blind paraphrases lacking qualifiers trigger CLARIFICATION_REQUIRED with 0 synthesis; specified controls pass."""
+    from types import SimpleNamespace
+    from services.langgraph_pipeline import run_llm
+
+    snaps = {
+        "d1": "alpha_report_2025.pdf",
+        "d2": "beta_paper_2024.pdf",
+        "d3": "gamma_survey.csv",
+    }
+    chunks = [
+        SimpleNamespace(id="c1", document_id="d1", document_filename="alpha_report_2025.pdf", text="Total income was 100 in 2025; Apple Q2 2026 revenue was $90B."),
+        SimpleNamespace(id="c2", document_id="d2", document_filename="beta_paper_2024.pdf", text="Attention accuracy reached 88.5% on ImageNet and 78.0% on CIFAR."),
+    ]
+
+    for q in (
+        "Give the total income.",
+        "What accuracy did the attention model get?",
+        "How much was the quarter's revenue?",
+    ):
+        res = run_llm({
+            "query": q,
+            "compressed_text": "Total income 100. Attention accuracy 88.5%. Revenue $90B.",
+            "top_chunks": chunks,
+            "snapshot_sources": snaps,
+            "synthesis_calls": 0,
+        })
+        assert res["executed_path"] == "clarification_required", (q, res)
+        assert res["status"] == "clarification_needed", (q, res)
+        assert res["terminal_state"] == "CLARIFICATION_REQUIRED", (q, res)
+        assert res["usage"] == {"input_tokens": 0, "output_tokens": 0}
+        assert "Clarification needed:" in res["final_answer"]
+
+    # Fully specified controls must NOT trigger clarification
+    from services.langgraph_pipeline import _detect_underspecified_clarification
+    assert _detect_underspecified_clarification("What was Apple's June 2026 quarterly revenue?", chunks, snaps) is None
+    assert _detect_underspecified_clarification("What is the total income in 2025 in gamma_survey.csv?", chunks, snaps) is None
+    assert _detect_underspecified_clarification("In beta_paper_2024.pdf, what was the attention accuracy?", chunks, snaps) is None

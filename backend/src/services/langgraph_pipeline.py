@@ -1785,6 +1785,79 @@ def _verify_prose_financial_support(
     return False, "prose_claim_mismatch"
 
 
+def _detect_underspecified_clarification(
+    query: str,
+    chunks: list[Any],
+    snapshot_sources: dict[str, str],
+) -> str | None:
+    """Detect short underspecified metric queries when authorized sources/evidence span competing interpretations.
+
+    ponytail: heuristic qualifier check over query tokens, authorized snapshot filenames, and retrieved
+    chunks (no extra LLM classifier call). Ceiling: assumes underspecified queries are short (<=10 words)
+    and lack explicit years, quarters, entities, or source filenames; upgrade path is a structured intent
+    disambiguator if longer multi-clause ambiguous prompts are added later.
+    """
+    q_clean = query.strip()
+    q_lower = q_clean.lower()
+    words = re.findall(r"[a-z0-9']+", q_lower)
+    if not words or len(words) > 10:
+        return None
+    if re.search(r"\b(?:19\d{2}|20\d{2})\b", q_lower):
+        return None
+    if re.search(r"\bq[1-4]\b|\b(?:first|second|third|fourth)\s+quarter\b|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b", q_lower):
+        return None
+    if re.search(r"\b(?:10-?q|10-?k|annual\s+report|arxiv)\b|\.(?:csv|xlsx?|pdf|docx?|pptx)\b", q_lower):
+        return None
+    for fname in (snapshot_sources or {}).values():
+        stem = re.sub(r"\.(?:csv|xlsx?|pdf|docx?|pptx)$", "", str(fname), flags=re.IGNORECASE).lower()
+        if stem and len(stem) >= 3 and (stem in q_lower or stem.replace("_", " ").replace("-", " ") in q_lower):
+            return None
+
+    # Any capitalized non-initial proper noun / entity / model / dataset name disambiguates
+    raw_words = re.findall(r"[A-Za-z0-9_.\-]+", q_clean)
+    if any(w[0].isupper() and any(ch.islower() for ch in w[1:]) for w in raw_words[1:]) or any(w.isupper() and len(w) >= 2 for w in raw_words[1:]):
+        return None
+
+    distinct_sources: set[str] = set()
+    snap_map = snapshot_sources or {}
+    for fname in snap_map.values():
+        if fname:
+            distinct_sources.add(str(fname))
+    for c in chunks or ():
+        doc_id = str(getattr(c, "document_id", "") or "")
+        src = snap_map.get(doc_id) or getattr(c, "document_filename", None)
+        if src:
+            distinct_sources.add(str(src))
+    if len(distinct_sources) < 2:
+        return None
+
+    sample_sources = ", ".join(sorted(distinct_sources)[:3])
+    combined_text = " ".join(str(getattr(c, "text", "") or "") for c in (chunks or ())[:8])
+
+    # 1. Income / revenue / financial metrics without year, entity/industry, or dataset/period
+    if re.search(r"\b(?:income|revenue|sales|profit|earnings|expenditure|eps)\b", q_lower):
+        if re.search(r"\bquarter(?:'s|s|ly)?\b", q_lower):
+            return (
+                "Clarification needed: please specify the company/entity and the period "
+                f"(quarter and year) for quarterly revenue (available sources include: {sample_sources})."
+            )
+        return (
+            "Clarification needed: please specify the year, industry or entity, and dataset/source "
+            f"(available sources include: {sample_sources})."
+        )
+
+    # 2. Evaluation metric (e.g. accuracy, F1, BLEU) without paper, model, benchmark, or specific metric
+    if re.search(r"\b(?:accuracy|f1|bleu|rouge|perplexity|error\s+rate|precision|recall)\b", q_lower):
+        distinct_pcts = set(re.findall(r"\b\d+(?:\.\d+)?%", combined_text))
+        if len(distinct_sources) >= 2 or len(distinct_pcts) >= 2:
+            return (
+                "Clarification needed: please specify which paper, model, benchmark, or specific metric "
+                f"you mean (available sources include: {sample_sources})."
+            )
+
+    return None
+
+
 def run_llm(state: PipelineState):
     if state.get("error"):
         return {}
@@ -1809,6 +1882,27 @@ def run_llm(state: PipelineState):
             "usage": {"input_tokens": 0, "output_tokens": 0},
             "executed_path": "full",
             "stage_timings": {**state.get("stage_timings", {}), "llm_ms": 0.0},
+        }
+
+    top_chunks = state.get("top_chunks", [])
+    snapshot_sources_llm = state.get("snapshot_sources") or {}
+    clarification_msg = _detect_underspecified_clarification(
+        state.get("query", ""),
+        top_chunks,
+        snapshot_sources_llm,
+    )
+    if clarification_msg:
+        return {
+            "final_answer": clarification_msg,
+            "citations": [],
+            "confidence_score": 0.0,
+            "faithfulness": None,
+            "citation_utilization_rate": None,
+            "usage": {"input_tokens": 0, "output_tokens": 0},
+            "executed_path": "clarification_required",
+            "status": "clarification_needed",
+            "terminal_state": "CLARIFICATION_REQUIRED",
+            "stage_timings": {**state.get("stage_timings", {}), "llm_ms": round((time.perf_counter() - t0) * 1000.0, 3)},
         }
 
     # M1 / L2: Early exit if context is empty
@@ -3667,7 +3761,7 @@ def delivery_gate(state: PipelineState) -> dict[str, Any]:
     # 2. Financial table metric binding verification (Spec 0004 / Q193)
     fin_binding = state.get("financial_binding")
     ans = state.get("final_answer", "")
-    if fin_binding and getattr(fin_binding, "is_active", False) and ans and ans != "NOT_FOUND":
+    if fin_binding and getattr(fin_binding, "is_active", False) and ans and ans != "NOT_FOUND" and state.get("terminal_state") != "CLARIFICATION_REQUIRED":
         from services.retrieval.table_metric_binding import verify_financial_cell_binding
 
         citations = state.get("citations", [])
