@@ -179,3 +179,34 @@ def test_cross_workspace_isolation(tmp_path: Path, memory_store: MemoryTableStor
     memory_store.invalidate_document_version("doc_1", "ws_alpha")
     assert "data" not in memory_store.list_tables("ws_alpha")
     assert "data" in memory_store.list_tables("ws_beta")
+
+
+def test_csv_ingestion_publishes_cell_index_metadata_for_string_and_numeric_tables(tmp_path: Path):
+    """Ingestion passes indexed_columns and sets cell_index_complete only when a string column exists."""
+    from db.table_store.memory_store import MemoryTableStore
+
+    class _IndexAwareStore(MemoryTableStore):
+        def __init__(self):
+            super().__init__()
+            self.recorded_indexed_cols: list[list[int] | None] = []
+
+        def write_row_batch_with_checkpoint(self, *args, indexed_columns=None, **kwargs):
+            self.recorded_indexed_cols.append(indexed_columns)
+            return super().write_row_batch_with_checkpoint(*args, **kwargs)
+
+    store = _IndexAwareStore()
+
+    csv_with_str = tmp_path / "with_str.csv"
+    csv_with_str.write_text("Code,Amount\nA1,100\nB2,200\n", encoding="utf-8")
+    res_str = ingest_csv_to_table_store(csv_with_str, "doc_str", "ws_idx_meta", store)
+    assert store.recorded_indexed_cols[-1] == [0]
+    man_str = store.get_ingestion_manifest("doc_str", "ws_idx_meta", version=res_str.document_version)
+    assert man_str["indexed_columns"] == [0]
+    assert man_str["cell_index_complete"] is True
+
+    csv_num_only = tmp_path / "num_only.csv"
+    csv_num_only.write_text("Year,Amount\n2024,100\n2025,200\n", encoding="utf-8")
+    res_num = ingest_csv_to_table_store(csv_num_only, "doc_num", "ws_idx_meta", store)
+    man_num = store.get_ingestion_manifest("doc_num", "ws_idx_meta", version=res_num.document_version)
+    assert man_num["indexed_columns"] == []
+    assert man_num["cell_index_complete"] is False

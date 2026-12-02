@@ -137,22 +137,95 @@ def ingest_document(
     chunks_list = list(doc.chunks)
 
     # Structured table ingestion (runs independently before embedding)
-    if doc.source_format == "csv":
+    if doc.source_format in ("csv", "xlsx", "xls"):
         try:
             from db.table_store import get_shared_table_store
             from ingestion.csv_table_ingester import ingest_csv_to_table_store
 
             store = get_shared_table_store()
-            t_name = Path(doc.filename).stem.lower() if doc.filename else None
-            res = ingest_csv_to_table_store(path, doc.id, workspace_id, store, table_name=t_name)
-            logger.info(
-                "parse_service.structured_ingested doc_id=%s source=%d persisted=%d rejected=%d complete=%s",
-                doc.id,
-                res.source_rows,
-                res.persisted_rows,
-                res.rejected_rows,
-                res.coverage_complete,
-            )
+            base_name = Path(doc.filename).stem.lower() if doc.filename else None
+            if doc.source_format == "csv":
+                res = ingest_csv_to_table_store(path, doc.id, workspace_id, store, table_name=base_name)
+                logger.info(
+                    "parse_service.structured_ingested doc_id=%s source=%d persisted=%d rejected=%d complete=%s",
+                    doc.id,
+                    res.source_rows,
+                    res.persisted_rows,
+                    res.rejected_rows,
+                    res.coverage_complete,
+                )
+            elif doc.source_format == "xls":
+                import csv as _csv
+                import hashlib as _hashlib
+                import tempfile as _tempfile
+                import xlrd as _xlrd
+
+                wb_ver = _hashlib.sha256(path.read_bytes()).hexdigest()[:32]
+                wb = _xlrd.open_workbook(str(path))
+                sheet_names = wb.sheet_names()
+                for sname in sheet_names:
+                    ws = wb.sheet_by_name(sname)
+                    if ws.nrows == 0:
+                        continue
+                    with _tempfile.NamedTemporaryFile("w", suffix=".csv", newline="", delete=True, encoding="utf-8") as tmp:
+                        writer = _csv.writer(tmp)
+                        for rx in range(ws.nrows):
+                            row_vals = [
+                                int(v) if isinstance(v, float) and v.is_integer() else v
+                                for v in (ws.cell_value(rx, cx) for cx in range(ws.ncols))
+                            ]
+                            if rx == 0 or any(v is not None and str(v).strip() != "" for v in row_vals):
+                                writer.writerow(["" if v is None else v for v in row_vals])
+                        tmp.flush()
+                        t_name = base_name if len(sheet_names) == 1 else f"{base_name}__{sname.lower().replace(' ', '_')}"
+                        res = ingest_csv_to_table_store(
+                            Path(tmp.name), doc.id, workspace_id, store, table_name=t_name, version_override=wb_ver
+                        )
+                        logger.info(
+                            "parse_service.xls_sheet_ingested doc_id=%s sheet=%s source=%d persisted=%d",
+                            doc.id,
+                            sname,
+                            res.source_rows,
+                            res.persisted_rows,
+                        )
+            else:
+                import csv as _csv
+                import hashlib as _hashlib
+                import tempfile as _tempfile
+                import openpyxl as _openpyxl
+
+                wb_ver = _hashlib.sha256(path.read_bytes()).hexdigest()[:32]
+                wb = _openpyxl.load_workbook(path, data_only=True, read_only=True)
+                try:
+                    sheet_names = wb.sheetnames
+                    for sname in sheet_names:
+                        ws = wb[sname]
+                        rows_iter = ws.iter_rows(values_only=True)
+                        first_row = next(rows_iter, None)
+                        while first_row is not None and not any(v is not None and str(v).strip() != "" for v in first_row):
+                            first_row = next(rows_iter, None)
+                        if first_row is None:
+                            continue
+                        with _tempfile.NamedTemporaryFile("w", suffix=".csv", newline="", delete=True, encoding="utf-8") as tmp:
+                            writer = _csv.writer(tmp)
+                            writer.writerow(["" if v is None else str(v) for v in first_row])
+                            for r in rows_iter:
+                                if any(v is not None and str(v).strip() != "" for v in r):
+                                    writer.writerow(["" if v is None else v for v in r])
+                            tmp.flush()
+                            t_name = base_name if len(sheet_names) == 1 else f"{base_name}__{sname.lower().replace(' ', '_')}"
+                            res = ingest_csv_to_table_store(
+                                Path(tmp.name), doc.id, workspace_id, store, table_name=t_name, version_override=wb_ver
+                            )
+                            logger.info(
+                                "parse_service.excel_sheet_ingested doc_id=%s sheet=%s source=%d persisted=%d",
+                                doc.id,
+                                sname,
+                                res.source_rows,
+                                res.persisted_rows,
+                            )
+                finally:
+                    wb.close()
         except Exception as e:
             logger.error("parse_service.structured_ingest_failed doc_id=%s error=%s", doc.id, e)
             raise
@@ -176,6 +249,7 @@ def ingest_document(
             workspace_id=doc.workspace_id,
             incomplete_coverage_flag=doc.incomplete_coverage_flag,
             exclusions=doc.exclusions,
+            sheet_inventory=doc.sheet_inventory,
         )
     except Exception as e:
         logger.error("parse_service.embed_failed doc_id=%s error=%s", doc.id, e)

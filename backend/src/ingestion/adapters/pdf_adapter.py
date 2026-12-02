@@ -152,6 +152,36 @@ class ChunkList(list):
 # Fallback: pypdf plain-text extraction (dev mode)
 # ---------------------------------------------------------------------------
 
+def _extract_page_visual_or_ocr(
+    path: Path, page_num: int, page: Any, document_id: str
+) -> str | None:
+    """Attempt OCR or configured visual extraction for a PDF page without usable text."""
+    try:
+        images = list(getattr(page, "images", []) or [])
+    except Exception:
+        images = []
+    if not images:
+        return None
+    # Try local pytesseract if installed
+    try:
+        import io
+        import pytesseract  # type: ignore[import]
+        from PIL import Image  # type: ignore[import]
+
+        texts = []
+        for img_obj in images:
+            im = Image.open(io.BytesIO(img_obj.data))
+            txt = (pytesseract.image_to_string(im) or "").strip()
+            if txt:
+                texts.append(txt)
+        if texts:
+            return "\n\n".join(texts)
+    except Exception as exc:
+        logger.debug("pdf_adapter.ocr_unavailable doc_id=%s page=%d error=%s", document_id, page_num, exc)
+
+    return None
+
+
 def _extract_with_pypdf(path: Path, document_id: str) -> tuple[list[dict], list[str]]:
     """Extract text via pypdf per page, isolating unreadable pages and recording exclusions."""
     try:
@@ -171,6 +201,21 @@ def _extract_with_pypdf(path: Path, document_id: str) -> tuple[list[dict], list[
             for page_num, page in enumerate(reader.pages, start=1):
                 try:
                     text = page.extract_text() or ""
+                    if not text.strip():
+                        ocr_text = _extract_page_visual_or_ocr(path, page_num, page, document_id)
+                        if ocr_text and ocr_text.strip():
+                            elements.append(
+                                {
+                                    "content": ocr_text.strip(),
+                                    "type": "ocr_page_text",
+                                    "page_number": page_num,
+                                }
+                            )
+                        else:
+                            msg = f"Page {page_num}: no usable text and OCR/visual extraction unavailable"
+                            logger.warning("pdf_adapter.page_no_text doc_id=%s %s", document_id, msg)
+                            exclusions.append(msg)
+                        continue
                     # Split into rough paragraphs on blank lines
                     paragraphs = [p.strip() for p in text.split("\n\n") if p.strip()]
                     if not paragraphs and text.strip():

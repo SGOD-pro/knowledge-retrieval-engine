@@ -159,6 +159,181 @@ class StructuredQueryService:
             except Exception:
                 return None
 
+    def _discover_authorized_tables(
+        self,
+        workspace_id: str,
+        document_ids: list[str] | None = None,
+        require_ready_snapshot: bool = False,
+    ) -> list[tuple[str, Any, str]]:
+        """Discover non-tombstoned, active-version tables in workspace_id."""
+        try:
+            available_tables = self.store.list_tables(workspace_id)
+        except Exception as e:
+            raise StorageFailureError(f"Failed to list tables for workspace {workspace_id}: {e}") from e
+
+        if not available_tables:
+            return []
+
+        brepo = self._get_boundary_repo()
+        if brepo and brepo.has_tombstone(workspace_id, "workspace", workspace_id):
+            logger.info("StructuredQueryService: workspace %s is tombstoned", workspace_id)
+            return []
+
+        snap_by_doc: dict[str, Any] = {}
+        has_workspace_snaps = False
+        if require_ready_snapshot and brepo and hasattr(brepo, "list_document_snapshots"):
+            try:
+                snaps = brepo.list_document_snapshots(workspace_id) or []
+                has_workspace_snaps = len(snaps) > 0
+                snap_by_doc = {str(s.document_id): s for s in snaps if getattr(s, "document_id", None)}
+            except Exception as e:
+                raise StorageFailureError(f"Failed to list document snapshots for workspace {workspace_id}: {e}") from e
+
+        candidate_tables: list[tuple[str, Any, str]] = []
+        for tid in available_tables:
+            ver = self.store.get_active_version(tid, workspace_id)
+            t_meta = self.store.get_table(tid, workspace_id, version=ver)
+            if not t_meta:
+                continue
+            if brepo:
+                try:
+                    if brepo.has_tombstone(workspace_id, "source", t_meta.document_id) or brepo.has_tombstone(workspace_id, "source", tid):
+                        continue
+                except Exception:
+                    continue
+            if document_ids is not None and t_meta.document_id not in document_ids:
+                continue
+            if require_ready_snapshot:
+                if not self.store.has_coverage_complete_table(tid, workspace_id):
+                    continue
+                if has_workspace_snaps:
+                    snap = snap_by_doc.get(str(t_meta.document_id))
+                    if snap is None:
+                        continue
+                    if getattr(snap, "incomplete_coverage_flag", False):
+                        continue
+                    snap_ver = getattr(snap, "version", None)
+                    if snap_ver and ver and str(snap_ver) != str(ver):
+                        continue
+            candidate_tables.append((tid, t_meta, ver))
+
+        return candidate_tables
+
+    def _supports_operation_schema_only(
+        self,
+        query: str,
+        table_id: str,
+        schema: TableSchema,
+    ) -> bool:
+        """Check whether query matches a supported structured operation for schema without scanning rows."""
+        q_lower = query.lower()
+        if bool(re.search(r',\s*right\??', q_lower)) or "check against" in q_lower:
+            return False
+        # Group argmax/argmin or row-listing queries are not scalar aggregates in _execute_on_table
+        if re.search(r'\b(?:which|what)\b.*\bhas\s+the\s+(?:most|largest|highest|lowest|smallest)\b', q_lower):
+            return False
+        if re.search(r'^\s*(?:list|enumerate|show)\s+(?:every|all)\b', q_lower):
+            return False
+
+        if re.search(r'\b(?:earliest|latest|min|max|minimum|maximum)\b', q_lower):
+            return True
+        if re.search(r'\b(?:how did .* change|(?:signed\s+)?change.*(?:from|between)\s+\d{4}\s+(?:to|and)\s+\d{4}|difference.*(?:from|between)\s+\d{4}\s+(?:to|and)\s+\d{4})\b', q_lower):
+            return True
+        if re.search(r'\b(?:minus|plus)\b', q_lower):
+            return True
+        if re.search(r'\b(?:total|sum|average|avg|count)\b|\bhow many(?:\s+\w+){0,2}\s+(?:rows|records|entries|items|bills|cases|instances)\b', q_lower):
+            return True
+        if re.search(r'\b(?:percentage|percent|ratio)\b', q_lower):
+            return True
+        if re.search(r'\b(?:how many|how much|what is|what are|find|get|give)\b', q_lower):
+            filter_cands = self._extract_explicit_filter_requirements(query, table_id=table_id, schema=schema)
+            has_direct_col_val = any(
+                re.search(rf'\b{re.escape(c.name.lower())}\s*(?:is|=|==|:|\d)', q_lower)
+                or re.search(rf'\bfor\s+{re.escape(c.name.lower())}\s+\S+', q_lower)
+                for c in schema.columns
+            )
+            if not filter_cands and not has_direct_col_val:
+                return False
+            # Require the target metric column to match a column name/token in the query
+            # (avoid blind fallback to the first numeric column on narrative questions).
+            matched_metric_col = any(
+                (
+                    re.search(rf'\b{re.escape(c.name.lower())}\b', q_lower)
+                    or re.search(rf'\b{re.escape(c.name.lower().replace("_", " "))}\b', q_lower)
+                )
+                for c in schema.columns
+                if c.name.lower() not in ("year", "date", "period", "time")
+            )
+            if not matched_metric_col:
+                return False
+            exclude_metric_cols = {
+                c.col_index for c in schema.columns
+                if c.name.lower() in ("year", "date", "period", "time", "quarter") or "year" in c.name.lower()
+            }
+            try:
+                self._find_target_metric_column(
+                    query=query,
+                    schema=schema,
+                    exclude_col_indices=exclude_metric_cols,
+                )
+                return True
+            except UnsupportedQueryError:
+                return False
+        return False
+
+    def can_route_structured(
+        self,
+        query: str,
+        workspace_id: str,
+        document_ids: list[str] | None = None,
+    ) -> tuple[bool, str]:
+        """Lightweight routing preflight using the existing schema binder without scanning rows."""
+        if not workspace_id:
+            return False, "missing_workspace_id"
+
+        q_lower = query.lower()
+        has_explicit_tabular = bool(
+            re.search(r'\.(?:csv|xlsx?|tsv)\b', q_lower)
+            or re.search(r'\b(?:dataset|spreadsheet|table\b(?! \d)|tabular)\b', q_lower)
+        )
+
+        try:
+            candidate_tables = self._discover_authorized_tables(
+                workspace_id,
+                document_ids=document_ids,
+                require_ready_snapshot=True,
+            )
+        except StorageFailureError:
+            return False, "storage_failure"
+
+        if not candidate_tables:
+            return False, "no_ready_tables"
+
+        try:
+            bound_candidate = self._bind_table(candidate_tables, query, workspace_id)
+        except AmbiguousBindingError:
+            if has_explicit_tabular:
+                return True, "ambiguous_explicit_tabular"
+            return False, "ambiguous_without_explicit_tabular"
+
+        if not bound_candidate:
+            return False, "no_table_bound"
+
+        selected_tid, selected_meta, _ = bound_candidate
+        schema = getattr(selected_meta, "schema", None)
+        if not schema or not schema.columns:
+            return False, "missing_schema"
+
+        try:
+            self._check_ambiguous_binding(query, schema)
+        except AmbiguousBindingError:
+            return has_explicit_tabular, "ambiguous_column_binding"
+
+        if not self._supports_operation_schema_only(query, selected_tid, schema):
+            return False, "unsupported_structured_operation"
+
+        return True, "schema_bound_structured_execution"
+
     def execute(
         self,
         query: str,
@@ -174,38 +349,14 @@ class StructuredQueryService:
         t_lookup_start = time.perf_counter()
         try:
             # 1. Discover authorised candidate tables in workspace
-            try:
-                available_tables = self.store.list_tables(workspace_id)
-            except Exception as e:
-                raise StorageFailureError(f"Failed to list tables for workspace {workspace_id}: {e}") from e
-
-            if not available_tables:
-                logger.info("StructuredQueryService: no tables found in workspace %s", workspace_id)
-                return None
-
-            # Filter by document_ids if provided and exclude tombstoned/stale sources
-            candidate_tables = []
-            brepo = self._get_boundary_repo()
-
-            if brepo and brepo.has_tombstone(workspace_id, "workspace", workspace_id):
-                logger.info("StructuredQueryService: workspace %s is tombstoned", workspace_id)
-                return None
-
-            for tid in available_tables:
-                ver = self.store.get_active_version(tid, workspace_id)
-                t_meta = self.store.get_table(tid, workspace_id, version=ver)
-                if t_meta:
-                    if brepo:
-                        try:
-                            if brepo.has_tombstone(workspace_id, "source", t_meta.document_id) or brepo.has_tombstone(workspace_id, "source", tid):
-                                continue
-                        except Exception:
-                            pass
-                    if document_ids is None or t_meta.document_id in document_ids:
-                        candidate_tables.append((tid, t_meta, ver))
+            candidate_tables = self._discover_authorized_tables(
+                workspace_id,
+                document_ids=document_ids,
+                require_ready_snapshot=False,
+            )
 
             if not candidate_tables:
-                logger.info("StructuredQueryService: no candidate tables match document scope %s", document_ids)
+                logger.info("StructuredQueryService: no candidate tables in workspace %s (scope=%s)", workspace_id, document_ids)
                 return None
 
             # 2. Defensible table binding before execution
@@ -632,10 +783,15 @@ class StructuredQueryService:
         # 7b. Pattern 4b: Exact Single-Row / Filtered Metric Lookup (e.g. "how many ... vacant in <entity>")
         if bool(re.search(r'\b(?:how many|how much|what is|what are|find|get|give)\b', q_lower)):
             filter_cands = self._extract_explicit_filter_requirements(query, table_id=table_id, schema=schema)
-            if filter_cands:
+            has_direct_col_val = any(
+                re.search(rf'\b{re.escape(c.name.lower())}\s*(?:is|=|==|:|\d)', q_lower)
+                or re.search(rf'\bfor\s+{re.escape(c.name.lower())}\s+\S+', q_lower)
+                for c in schema.columns
+            )
+            if filter_cands or has_direct_col_val:
                 exclude_metric_cols = {
                     c.col_index for c in schema.columns
-                    if c.name.lower() in ("year", "date", "period", "time") or "year" in c.name.lower()
+                    if c.name.lower() in ("year", "date", "period", "time", "quarter") or "year" in c.name.lower()
                 }
                 try:
                     self._find_target_metric_column(
@@ -722,19 +878,23 @@ class StructuredQueryService:
         q_lower = query.lower()
 
         # 1. Prioritize numeric columns whose name is mentioned in query
-        for col in schema.columns:
+        for col in sorted(schema.columns, key=lambda c: len(c.name), reverse=True):
             if col.col_index in exclude:
                 continue
             dtype_str = self._normalize_dtype(col.inferred_dtype)
             if dtype_str in {"decimal", "integer", "percentage", "currency"}:
-                if bool(re.search(rf"\b{re.escape(col.name.lower())}\b", q_lower)):
+                c_name = col.name.lower()
+                c_name_spaces = c_name.replace("_", " ")
+                if bool(re.search(rf"\b{re.escape(c_name)}\b", q_lower)) or bool(re.search(rf"\b{re.escape(c_name_spaces)}\b", q_lower)):
                     return col.col_index, col.name
 
         # 2. Any non-excluded column whose name is mentioned in query
-        for col in schema.columns:
+        for col in sorted(schema.columns, key=lambda c: len(c.name), reverse=True):
             if col.col_index in exclude:
                 continue
-            if bool(re.search(rf"\b{re.escape(col.name.lower())}\b", q_lower)):
+            c_name = col.name.lower()
+            c_name_spaces = c_name.replace("_", " ")
+            if bool(re.search(rf"\b{re.escape(c_name)}\b", q_lower)) or bool(re.search(rf"\b{re.escape(c_name_spaces)}\b", q_lower)):
                 return col.col_index, col.name
 
         # 3. Numeric column matching typical metric names
@@ -781,23 +941,46 @@ class StructuredQueryService:
         table_csv = f"{table_name}.csv" if table_name else ""
         table_xlsx = f"{table_name}.xlsx" if table_name else ""
 
-        # 1. "for <target>"
-        for m in re.finditer(r'\bfor\s+([A-Za-z0-9_]+(?:\s+[A-Za-z0-9_]+)?)\b', query, re.IGNORECASE):
-            target = m.group(1).strip()
-            tokens = target.split()
-            if len(tokens) > 1 and tokens[0].lower() in {"the", "a", "an", "this", "that"}:
-                target = " ".join(tokens[1:]).strip()
-            if len(tokens) > 1 and tokens[-1].lower() in SKIP_FILTER_WORDS:
-                target = " ".join(tokens[:-1]).strip()
+        # 1. "for <target>" (stop before prepositions like in/from/where/with/and/to/between)
+        _stop_prep = r'(?:\s+\b(?:in|from|where|with|and|to|between|of|on|over|across|under|above|below)\b|[,\?]|$)'
+        for m in re.finditer(
+            rf'\bfor\s+([A-Za-z0-9_.]+(?:\s+(?!\b(?:in|from|where|with|and|to|between|of|on|over|across|under|above|below)\b)[A-Za-z0-9_.]+){{0,2}})(?={_stop_prep})',
+            query,
+            re.IGNORECASE,
+        ):
+            target = m.group(1).strip().rstrip(".")
+            tokens = [t.rstrip(".") for t in target.split() if t.rstrip(".")]
+            while len(tokens) > 1 and tokens[0].lower() in {"the", "a", "an", "this", "that"}:
+                tokens = tokens[1:]
+            while len(tokens) > 1 and tokens[-1].lower() in SKIP_FILTER_WORDS:
+                tokens = tokens[:-1]
+            # If descriptor words precede a specific code/decimal token (e.g. "employment series BDCQ.SEA1AA", "period 2011.06"),
+            # keep the specific code/decimal token rather than the descriptor phrase (never drop filters before a filename).
+            last_low = tokens[-1].lower() if tokens else ""
+            is_filename = bool(re.search(r'\.(?:csv|xlsx?|tsv)$', last_low))
+            is_code_or_decimal = bool(re.search(r'[._\-]|^\d|\d$', tokens[-1])) if tokens else False
+            col_words = {
+                w
+                for c in (schema.columns if schema else ())
+                for w in re.split(r'[^a-z0-9]+', c.name.lower())
+                if len(w) > 2
+            }
+            if len(tokens) > 1 and not is_filename and (
+                is_code_or_decimal
+                or tokens[0].lower() in col_words
+                or tokens[-2].lower() in col_words
+            ):
+                tokens = [tokens[-1]]
+            target = " ".join(tokens).strip()
             t_lower = target.lower().strip()
             if t_lower and t_lower not in SKIP_FILTER_WORDS and not re.fullmatch(r'20\d{2}|19\d{2}', target):
                 if not table_name or (t_lower != table_name and t_lower not in (table_csv, table_xlsx)):
                     explicit_requirements.append(target.strip())
 
-        # 1b. "in <Entity>" trailing entity phrase (e.g., "vacant in SIDDHA?", "in NATURE CURE & YOGA?")
+        # 1b. "in <Entity>" trailing entity phrase (e.g., "vacant in SIDDHA?", "in NATURE CURE & YOGA are vacant?")
         for m_in in re.finditer(r'\bin\s+([A-Z][A-Za-z0-9& -]{2,})\s*(?:\?|$)', query):
             t_in = m_in.group(1).strip()
-            t_in = re.split(r'\b(?:for|from|to|between|in|where)\b', t_in, flags=re.IGNORECASE)[0].strip()
+            t_in = re.split(r'\b(?:are|is|was|were|have|has|had|for|from|to|between|in|where)\b', t_in, flags=re.IGNORECASE)[0].strip()
             t_in_low = t_in.lower()
             t_table_norm = table_name.replace("_", " ") if table_name else ""
             if t_in_low and t_in_low not in SKIP_FILTER_WORDS and not re.fullmatch(r'20\d{2}|19\d{2}', t_in):
@@ -824,7 +1007,7 @@ class StructuredQueryService:
 
         # 4. "where <target>" if target is not a known schema column name
         if schema:
-            where_matches = re.findall(r'\bwhere\s+([A-Za-z0-9_]+)\b', query, re.IGNORECASE)
+            where_matches = re.findall(r'\bwhere\s+([A-Za-z0-9_/.\-]+)\b', query, re.IGNORECASE)
             for wm in where_matches:
                 wm_clean = wm.strip()
                 wm_lower = wm_clean.lower()
@@ -863,17 +1046,17 @@ class StructuredQueryService:
         # 2. Capitalized multi-word noun phrases
         candidates += re.findall(r'\b([A-Z][a-z]+(?: [a-z]* ?[A-Z]?[a-z]+){1,3})\b', query)
 
-        # 3. Single identifier tokens (capitalized, alphanumeric, or leading-zero codes)
+        # 3. Single identifier tokens (capitalized, alphanumeric, dotted codes, or leading-zero codes)
         candidates += [
-            w for w in re.findall(r'\b[A-Za-z0-9_]{2,}\b', query)
-            if w.lower() not in SKIP_FILTER_WORDS
-            and not re.fullmatch(r'20\d{2}|19\d{2}', w)
-            and (not table_name or (w.lower() != table_name and w.lower() not in (table_csv, table_xlsx)))
-            and (not schema or not any(c.name.lower() == w.lower() for c in schema.columns))
+            w.rstrip(".") for w in re.findall(r'\b[A-Za-z0-9_.]{2,}\b', query)
+            if w.rstrip(".").lower() not in SKIP_FILTER_WORDS
+            and not re.fullmatch(r'20\d{2}|19\d{2}', w.rstrip("."))
+            and (not table_name or (w.rstrip(".").lower() != table_name and w.rstrip(".").lower() not in (table_csv, table_xlsx)))
+            and (not schema or not any(c.name.lower() == w.rstrip(".").lower() for c in schema.columns))
         ]
 
         # 4. Non-stopword bi-grams and tri-grams
-        words = re.findall(r'\b[a-zA-Z0-9_]+\b', query)
+        words = [w.rstrip(".") for w in re.findall(r'\b[a-zA-Z0-9_.]+\b', query) if w.rstrip(".")]
         for i in range(len(words) - 1):
             w1, w2 = words[i], words[i + 1]
             if w1.lower() not in SKIP_FILTER_WORDS and w2.lower() not in SKIP_FILTER_WORDS:
@@ -922,19 +1105,20 @@ class StructuredQueryService:
         explicit_requirements: list[str] = []
         q_lower = query.lower()
 
-        # 1. Direct column-value pair matching (e.g. "where Industry is tech", "Year = 2024", "for Industry Agriculture")
-        for col in schema.columns:
+        # 1. Direct column-value pair matching (longest header first to preserve punctuation like State/UT vs State)
+        for col in sorted(schema.columns, key=lambda c: len(c.name), reverse=True):
             if col.col_index in already_bound:
                 continue
             c_name_lower = col.name.lower()
             patterns = [
-                rf"\b(?:where\s+)?{re.escape(c_name_lower)}\s*(?:is|=|==|:)\s*(?:['\"]([^'\"]+)['\"]|([A-Za-z0-9_.]+(?:\s+[A-Za-z0-9_.]+)*?))(?:\s+(?:\b(?:in|and|where|for|from|with)\b|\.csv|\.xlsx|\?|$)|$)",
-                rf"\bfor\s+{re.escape(c_name_lower)}\s+(?:['\"]([^'\"]+)['\"]|([A-Za-z0-9_.]+(?:\s+[A-Za-z0-9_.]+)*?))(?:\s+(?:\b(?:in|and|where|for|from|with)\b|\.csv|\.xlsx|\?|$)|$)",
+                rf"(?:^|\s)(?:where\s+)?{re.escape(c_name_lower)}\s*(?:is|=|==|:)\s*(?:['\"]([^'\"]+)['\"]|([A-Za-z0-9_.\-&/]+(?:\s+[A-Za-z0-9_.\-&/]+)*?))(?:\s+(?:\b(?:in|and|where|for|from|with)\b|\.csv|\.xlsx?|\?|$)|[,\?]|$)",
+                rf"(?:^|\s)for\s+{re.escape(c_name_lower)}\s+(?:['\"]([^'\"]+)['\"]|([A-Za-z0-9_.\-&/]+(?:\s+[A-Za-z0-9_.\-&/]+)*?))(?:\s+(?:\b(?:in|and|where|for|from|with)\b|\.csv|\.xlsx?|\?|$)|[,\?]|$)",
             ]
             for pat in patterns:
                 m = re.search(pat, q_lower)
                 if m:
-                    raw_val = (m.group(1) or m.group(2) or "").strip().strip("\"' ")
+                    grp_idx = 1 if m.group(1) is not None else 2
+                    raw_val = query[m.start(grp_idx):m.end(grp_idx)].strip().strip("\"' ").rstrip(".")
                     if raw_val and raw_val.lower() not in SKIP_FILTER_WORDS:
                         dtype_str = self._normalize_dtype(col.inferred_dtype)
                         if dtype_str in {"integer", "decimal"} and raw_val.isdigit():
@@ -952,8 +1136,8 @@ class StructuredQueryService:
                         already_bound.add(col.col_index)
                         break
 
-        # 2. Year-based filter extraction
-        years = sorted(list(set(int(y) for y in re.findall(r'\b(20\d{2}|19\d{2})\b', query))))
+        # 2. Year-based filter extraction (skip decimal tokens like 2027.03 or 2011.06)
+        years = sorted(list(set(int(y) for y in re.findall(r'(?<!\d\.)\b(20\d{2}|19\d{2})\b(?!\.\d)', query))))
         if years:
             year_col = next(
                 (c for c in schema.columns if c.name.lower() in ("year", "date", "period", "time") or "year" in c.name.lower()),
@@ -977,9 +1161,13 @@ class StructuredQueryService:
                     explicit_requirements.append(str(y))
 
         # 3. Explicit filter entity requirements from query keywords (e.g. "for <target>", quotes, parentheses)
-        explicit_requirements.extend(
-            self._extract_explicit_filter_requirements(query, table_id=table_id, schema=schema)
-        )
+        raw_explicit = self._extract_explicit_filter_requirements(query, table_id=table_id, schema=schema)
+        bound_pairs_lower = {
+            f"{pc.lower()} {str(pv).lower()}" for pc, pv in zip(pred_cols, pred_vals)
+        } | {str(pv).lower() for pv in pred_vals}
+        for req in raw_explicit:
+            if req.lower() not in bound_pairs_lower:
+                explicit_requirements.append(req)
 
         # 4. Probe-based candidate terms extraction
         candidate_terms = self._extract_candidate_filter_terms(query, table_id=table_id, schema=schema)
@@ -1103,8 +1291,14 @@ class StructuredQueryService:
     ) -> StructuredQueryResult:
         # Identify target column: check if query specifically mentions a column name
         q_lower = query.lower()
+        has_min_kw = bool(re.search(r'\b(?:earliest|min|minimum|lowest)\b', q_lower))
+        has_max_kw = bool(re.search(r'\b(?:latest|max|maximum|highest)\b', q_lower))
+        is_temporal_range_query = bool(re.search(r'\b(?:earliest|latest|years?\s+covered|periods?\s+covered|time\s+range)\b', q_lower))
+
         mentioned_col = None
-        for col in schema.columns:
+        for col in sorted(schema.columns, key=lambda c: len(c.name), reverse=True):
+            if not is_temporal_range_query and self._normalize_dtype(col.inferred_dtype) not in {"integer", "decimal", "currency", "percentage"}:
+                continue
             c_name = col.name.lower()
             c_name_spaces = c_name.replace("_", " ")
             if (
@@ -1121,12 +1315,21 @@ class StructuredQueryService:
 
         if mentioned_col:
             target_col_idx, target_col_name = mentioned_col
-        elif any(w in q_lower for w in ("earliest", "latest", "year", "date", "period")):
+        elif is_temporal_range_query or (
+            any(w in q_lower for w in ("year", "date", "period"))
+            and not re.search(r'\b(?:over|across|for)\s+all\b.*\b(?:years?|dates?|periods?)\b', q_lower)
+        ):
             target_col_idx, target_col_name = self._find_column_by_semantic_match(
                 ["year", "date", "period", "time"], schema
             )
         else:
-            target_col_idx, target_col_name = self._find_target_metric_column(query, schema)
+            exclude_temporal = {
+                c.col_index for c in schema.columns
+                if c.name.lower() in ("year", "date", "period", "time") or "year" in c.name.lower()
+            }
+            target_col_idx, target_col_name = self._find_target_metric_column(
+                query, schema, exclude_col_indices=exclude_temporal or None
+            )
 
         predicates, pred_cols, pred_vals = self._extract_and_bind_predicates(
             query=query,
@@ -1138,13 +1341,20 @@ class StructuredQueryService:
         )
 
         try:
-            rows = self.store.query_rows(
-                table_id=table_id,
-                workspace_id=workspace_id,
-                predicates=predicates,
-                limit=None,
-                version=version,
-            )
+            q_kwargs: dict[str, Any] = {
+                "table_id": table_id,
+                "workspace_id": workspace_id,
+                "predicates": predicates,
+                "limit": None,
+                "version": version,
+            }
+            if total_rows and total_rows > 0:
+                q_kwargs["total_rows_hint"] = total_rows
+            try:
+                rows = self.store.query_rows(**q_kwargs)
+            except TypeError:
+                q_kwargs.pop("total_rows_hint", None)
+                rows = self.store.query_rows(**q_kwargs)
         except Exception as e:
             raise StorageFailureError(f"Failed to query table store: {e}") from e
 
@@ -1154,6 +1364,8 @@ class StructuredQueryService:
         count = len(rows)
         min_val: Decimal | None = None
         max_val: Decimal | None = None
+        min_row: TableRow | None = None
+        max_row: TableRow | None = None
         combined_ids = sorted({r.row_id for r in rows})
         combined_idx = sorted({r.row_index for r in rows})
         selection_hash = hashlib.sha256(",".join(combined_ids).encode()).hexdigest()[:16]
@@ -1173,33 +1385,73 @@ class StructuredQueryService:
                     if d_val is not None:
                         if min_val is None or d_val < min_val:
                             min_val = d_val
+                            min_row = r
                         if max_val is None or d_val > max_val:
                             max_val = d_val
+                            max_row = r
+
+        def _extract_row_label(row_obj: TableRow | None) -> tuple[str | None, str | None]:
+            if row_obj is None:
+                return None, None
+            for c in schema.columns:
+                if c.col_index == target_col_idx:
+                    continue
+                if c.name.lower() in ("period", "year", "date", "quarter", "time") or "year" in c.name.lower():
+                    if c.col_index < len(row_obj.cells):
+                        raw_lv = row_obj.cells[c.col_index].raw_value
+                        norm_lv = row_obj.cells[c.col_index].normalized_value
+                        lv = raw_lv if raw_lv is not None else norm_lv
+                        if lv is not None and str(lv).strip():
+                            return c.name, str(lv).strip()
+            return None, None
 
         if min_val is None or max_val is None:
             if count == 0:
                 answer_text = f"No rows matched the requested filters in table '{table_id}' (0 matching rows). Minimum and maximum are undefined."
                 combined_ids = []
                 combined_idx = []
-                int_min = None
-                int_max = None
+                res_op = "max" if (has_max_kw and not has_min_kw) else ("min" if (has_min_kw and not has_max_kw) else "range")
+                res_val = None
+                sec_val = None
             else:
                 raise StorageFailureError(f"No valid numeric data found in column '{target_col_name}'")
         else:
             int_min = int(min_val) if min_val == int(min_val) else min_val
             int_max = int(max_val) if max_val == int(max_val) else max_val
-            answer_text = f"{int_min} and {int_max}."
+            if has_max_kw and not has_min_kw and not is_temporal_range_query:
+                res_op = "max"
+                res_val = int_max
+                lbl_col, lbl_val = _extract_row_label(max_row)
+                sec_val = lbl_val
+                if lbl_col and lbl_val:
+                    answer_text = f"The maximum {target_col_name} is {int_max} (at {lbl_col} {lbl_val})."
+                else:
+                    answer_text = f"The maximum {target_col_name} is {int_max}."
+            elif has_min_kw and not has_max_kw and not is_temporal_range_query:
+                res_op = "min"
+                res_val = int_min
+                lbl_col, lbl_val = _extract_row_label(min_row)
+                sec_val = lbl_val
+                if lbl_col and lbl_val:
+                    answer_text = f"The minimum {target_col_name} is {int_min} (at {lbl_col} {lbl_val})."
+                else:
+                    answer_text = f"The minimum {target_col_name} is {int_min}."
+            else:
+                res_op = "range"
+                res_val = int_min
+                sec_val = int_max
+                answer_text = f"{int_min} and {int_max}."
 
         return StructuredQueryResult(
             answer_text=answer_text,
-            operator="range",
+            operator=res_op,
             target_column=target_col_name,
             predicate_columns=pred_cols,
             predicate_values=pred_vals,
             selection_count=count,
             total_rows_in_table=total_rows,
-            result_value=int_min,
-            secondary_value=int_max,
+            result_value=res_val,
+            secondary_value=sec_val,
             row_ids=combined_ids,
             row_indices=combined_idx,
             selection_hash=selection_hash,
@@ -1549,7 +1801,7 @@ class StructuredQueryService:
         # Temporal columns excluded from target metric selection to prevent aggregating year/date values
         exclude_metric_cols = {
             c.col_index for c in schema.columns
-            if c.name.lower() in ("year", "date", "period", "time") or "year" in c.name.lower()
+            if c.name.lower() in ("year", "date", "period", "time", "quarter") or "year" in c.name.lower()
         }
 
         col_idx, col_name = self._find_target_metric_column(
@@ -1567,14 +1819,24 @@ class StructuredQueryService:
             target_col_idx=col_idx,
         )
 
-        val, count, r_ids, r_idx, digest = self.store.execute_single_pass_query(
-            table_id=table_id,
-            workspace_id=workspace_id,
-            column_index=col_idx,
-            op=op,
-            predicates=predicates,
-            version=version,
-        )
+        exec_kwargs: dict[str, Any] = {
+            "table_id": table_id,
+            "workspace_id": workspace_id,
+            "column_index": col_idx,
+            "op": op,
+            "predicates": predicates,
+            "version": version,
+        }
+        if total_rows and total_rows > 0:
+            exec_kwargs["total_rows_hint"] = total_rows
+        try:
+            try:
+                val, count, r_ids, r_idx, digest = self.store.execute_single_pass_query(**exec_kwargs)
+            except TypeError:
+                exec_kwargs.pop("total_rows_hint", None)
+                val, count, r_ids, r_idx, digest = self.store.execute_single_pass_query(**exec_kwargs)
+        except Exception as e:
+            raise StorageFailureError(f"Failed to execute structured aggregate on '{table_id}': {e}") from e
 
         if is_lookup and count > 1:
             raise AmbiguousBindingError(

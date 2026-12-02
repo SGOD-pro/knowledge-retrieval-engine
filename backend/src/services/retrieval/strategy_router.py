@@ -53,6 +53,9 @@ class StrategyRouter:
         workspace_metadata: dict[str, Any] | None = None,
         available_indexed_artifacts: dict[str, Any] | None = None,
         workspace_id: str | None = None,
+        table_store: Any | None = None,
+        boundary_repo: Any | None = None,
+        document_ids: list[str] | None = None,
     ) -> SelectedStrategies:
         """Analyze query and metadata to select evidence retrieval strategies."""
         q_lower = query.lower()
@@ -94,7 +97,7 @@ class StrategyRouter:
         if not has_table_target and not is_internal_doc_table and workspace_id:
             try:
                 from db.table_store import get_shared_table_store
-                t_store = get_shared_table_store()
+                t_store = table_store or get_shared_table_store()
                 if t_store:
                     tbls = t_store.list_tables(workspace_id)
                     for t in tbls:
@@ -111,13 +114,46 @@ class StrategyRouter:
             )
         )
 
-        if has_table_target and not is_qualitative and (has_table_agg or plan_is_structured):
+        is_multi_source = (
+            bool(plan and len(getattr(plan, "subgoals", ())) > 1)
+            or bool(re.search(r'\b(?:separately|without combining)\b', q_lower))
+            or bool(re.search(r'\b(?:using\s+\w+.*and|balance sheet.*and|uploaded.*and)\b', q_lower))
+        )
+
+        if has_table_target and not is_qualitative and not is_multi_source and (has_table_agg or plan_is_structured):
             return SelectedStrategies(
                 primary=["structured_table"],
                 fallback=["vector_rerank"],
                 reason="deterministic_table_aggregate_or_filtering",
                 max_parallel=1,
             )
+
+        # 2b. Schema-bound structured execution check using existing binder and readiness metadata
+        if workspace_id and not is_qualitative and not is_internal_doc_table and not is_multi_source:
+            try:
+                from db.table_store import get_shared_table_store
+                from db.workspace_boundary_repo import get_workspace_boundary_repo
+                from services.retrieval.structured_query_service import StructuredQueryService
+
+                store = table_store or get_shared_table_store()
+                brepo = boundary_repo
+                if brepo is None:
+                    try:
+                        brepo = get_workspace_boundary_repo()
+                    except Exception:
+                        brepo = None
+                if store:
+                    svc = StructuredQueryService(store, boundary_repo=brepo)
+                    can_route, route_reason = svc.can_route_structured(query, workspace_id, document_ids=document_ids)
+                    if can_route:
+                        return SelectedStrategies(
+                            primary=["structured_table"],
+                            fallback=["vector_rerank"],
+                            reason=route_reason,
+                            max_parallel=1,
+                        )
+            except Exception as e:
+                logger.debug("StrategyRouter.schema_bound_structured_check_failed: %s", e)
 
         # 3. Exact phrase / identifier / code lookup
         # Quoted string or alphanumeric codes like 'SEC-12345', '99999', 'H01'

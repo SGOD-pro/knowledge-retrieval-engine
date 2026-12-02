@@ -259,7 +259,7 @@ class DocumentsService:
                 boundary_repo = get_workspace_boundary_repo()
                 boundary_repo.create_source(workspace_id=workspace_id, title=filename, source_id=doc_id)
 
-                if getattr(document, "source_format", "").lower() == "csv":
+                if getattr(document, "source_format", "").lower() in ("csv", "xls", "xlsx"):
                     store = get_shared_table_store()
                     manifest = store.get_ingestion_manifest(doc_id, workspace_id) or {}
                     if manifest:
@@ -555,7 +555,7 @@ class DocumentsService:
                     boundary_repo = get_workspace_boundary_repo()
                     boundary_repo.create_source(workspace_id=workspace_id, title=file.filename or "unknown", source_id=doc.id)
 
-                    if suffix.replace(".", "").lower() == "csv":
+                    if suffix.replace(".", "").lower() in ("csv", "xls", "xlsx"):
                         store = get_shared_table_store()
                         manifest = store.get_ingestion_manifest(doc.id, workspace_id) or {}
                         if manifest:

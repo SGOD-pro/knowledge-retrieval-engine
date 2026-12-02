@@ -243,7 +243,14 @@ def route_query(state: PipelineState):
         plan = replace(plan, fast_path=False, use_structured_aggregate=False)
 
     router = StrategyRouter()
-    selected_strategies = router.route(state["query"], plan=plan, workspace_id=state.get("workspace_id", "default"))
+    selected_strategies = router.route(
+        state["query"],
+        plan=plan,
+        workspace_id=state.get("workspace_id", "default"),
+        table_store=state.get("table_store"),
+        boundary_repo=state.get("boundary_repo"),
+        document_ids=state.get("document_ids"),
+    )
 
     is_structured = getattr(plan, "use_structured_aggregate", False) or ("structured_table" in selected_strategies.primary)
 
@@ -1226,16 +1233,13 @@ def run_reranker(state: PipelineState):
                 else:
                     top_chunks.append(row_cand)
 
-    # Ensure publication date / cover / acronym definition questions retain page 1 evidence if present in candidates
+    # Retain page 1 evidence only when the query requests a metadata field or cover locator
+    # and the page 1 candidate actually contains matching metadata evidence.
     q_low = str(state.get("query", "") or "").lower()
-    is_metadata_query = any(
-        kw in q_low
-        for kw in (
-            "dated", "published", "publication", "when was", "stand for",
-            "meaning of", "full form", "acronym", "cover", "report name", "title",
-        )
-    )
-    if is_metadata_query and isinstance(top_chunks, list) and top_chunks and merged:
+    wants_date_meta = any(kw in q_low for kw in ("dated", "published", "publication", "when was"))
+    wants_cover_meta = any(kw in q_low for kw in ("cover", "report name", "title"))
+    wants_acronym_meta = any(kw in q_low for kw in ("stand for", "meaning of", "full form", "acronym"))
+    if (wants_date_meta or wants_cover_meta or wants_acronym_meta) and isinstance(top_chunks, list) and top_chunks and merged:
         candidate_dids = {str(getattr(c, "document_id", "") or "") for c in top_chunks if getattr(c, "document_id", None)}
         for did in candidate_dids:
             has_p1 = any(
@@ -1247,8 +1251,17 @@ def run_reranker(state: PipelineState):
                     c for c in merged
                     if str(getattr(c, "document_id", "") or "") == did and getattr(c, "page_number", None) == 1
                 ]
-                if p1_cands:
-                    best_p1 = p1_cands[0]
+                matching_p1 = []
+                for c in p1_cands:
+                    c_txt = str(getattr(c, "text", "") or "").lower()
+                    if wants_date_meta and re.search(r"\b(?:19\d{2}|20\d{2}|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\b", c_txt):
+                        matching_p1.append(c)
+                    elif wants_cover_meta and len(c_txt.strip()) > 10:
+                        matching_p1.append(c)
+                    elif wants_acronym_meta and re.search(r"\b[A-Z]{2,}\b", str(getattr(c, "text", "") or "")):
+                        matching_p1.append(c)
+                if matching_p1:
+                    best_p1 = matching_p1[0]
                     if len(top_chunks) >= 6:
                         replaced = False
                         for idx in range(len(top_chunks) - 1, -1, -1):

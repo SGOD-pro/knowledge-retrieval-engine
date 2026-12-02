@@ -17,7 +17,7 @@ import uuid
 
 from db.table_store.base import TableStore
 from ingestion.adapters.csv_adapter import infer_schema_from_header
-from schemas.structured_table import TableCell, TableRow, TableSchema
+from schemas.structured_table import InferredDtype, TableCell, TableRow, TableSchema
 
 logger = logging.getLogger(__name__)
 
@@ -88,6 +88,7 @@ def ingest_csv_to_table_store(
     exclusion_policy: str | None = None,
     table_name: str | None = None,
     schema_relations: Sequence[Any] | None = None,
+    version_override: str | None = None,
 ) -> CsvIngestionResult:
     """Ingest CSV file into TableStore using streaming, checkpoints, and versioned keys."""
     if not workspace_id:
@@ -95,7 +96,7 @@ def ingest_csv_to_table_store(
 
     # 1. Streamed content hash
     content_hash = _compute_streamed_hash(path)
-    document_version = content_hash[:32]
+    document_version = version_override or content_hash[:32]
     table_id = (table_name or path.stem).lower()
 
     # 2. Sample file to infer schema
@@ -122,6 +123,34 @@ def ingest_csv_to_table_store(
                     break
 
     schema = infer_schema_from_header(headers, sample_rows)
+    indexed_columns = [
+        c.col_index for c in schema.columns
+        if c.inferred_dtype == InferredDtype.STRING
+    ][:1]
+
+    def _write_batch(batch: list[TableRow], batch_idx: int) -> None:
+        kwargs = {
+            "table_id": table_id,
+            "workspace_id": workspace_id,
+            "document_id": document_id,
+            "version": document_version,
+            "rows": batch,
+            "checkpoint_batch": batch_idx,
+            "source_rows": source_row_count,
+            "attempted_rows": attempted_rows,
+            "persisted_rows": persisted_rows,
+            "rejected_rows": rejected_rows,
+            "parser_version": PARSER_VERSION,
+            "schema_version": schema_version,
+            "content_hash": content_hash,
+        }
+        if indexed_columns:
+            try:
+                store.write_row_batch_with_checkpoint(**kwargs, indexed_columns=indexed_columns)
+                return
+            except TypeError:
+                pass
+        store.write_row_batch_with_checkpoint(**kwargs)
 
     # Check if authoritative schema, foreign keys, or schema relations already exist for this exact table and version
     existing_schema = store.get_schema(table_id, workspace_id, version=document_version)
@@ -323,21 +352,7 @@ def ingest_csv_to_table_store(
                 current_batch_index = (source_row_count // batch_size)
                 persisted_rows += len(batch_rows)
                 try:
-                    store.write_row_batch_with_checkpoint(
-                        table_id=table_id,
-                        workspace_id=workspace_id,
-                        document_id=document_id,
-                        version=document_version,
-                        rows=batch_rows,
-                        checkpoint_batch=current_batch_index,
-                        source_rows=source_row_count,
-                        attempted_rows=attempted_rows,
-                        persisted_rows=persisted_rows,
-                        rejected_rows=rejected_rows,
-                        parser_version=PARSER_VERSION,
-                        schema_version=schema_version,
-                        content_hash=content_hash,
-                    )
+                    _write_batch(batch_rows, current_batch_index)
                 except Exception as e:
                     logger.error("Failed to write batch %d for table %s: %s",
                                  current_batch_index, table_id, e)
@@ -349,21 +364,7 @@ def ingest_csv_to_table_store(
             current_batch_index += 1
             persisted_rows += len(batch_rows)
             try:
-                store.write_row_batch_with_checkpoint(
-                    table_id=table_id,
-                    workspace_id=workspace_id,
-                    document_id=document_id,
-                    version=document_version,
-                    rows=batch_rows,
-                    checkpoint_batch=current_batch_index,
-                    source_rows=source_row_count,
-                    attempted_rows=attempted_rows,
-                    persisted_rows=persisted_rows,
-                    rejected_rows=rejected_rows,
-                    parser_version=PARSER_VERSION,
-                    schema_version=schema_version,
-                    content_hash=content_hash,
-                )
+                _write_batch(batch_rows, current_batch_index)
             except Exception as e:
                 logger.error("Failed to write final batch for table %s: %s", table_id, e)
                 raise StructuredIngestionFailure(f"Failed to persist final batch: {e}") from e
@@ -395,6 +396,8 @@ def ingest_csv_to_table_store(
         "completed_at_utc": now,
         "allow_rejections": allow_rejections,
         "exclusion_policy": exclusion_policy,
+        "indexed_columns": indexed_columns,
+        "cell_index_complete": bool(coverage_complete and indexed_columns),
     }
 
     # 7. Atomic publication of active version

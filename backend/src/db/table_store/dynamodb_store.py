@@ -4,12 +4,14 @@ Stores structured table schemas, rows, ingestion manifests, and checkpoints
 in DynamoDB (`kre-table`) using versioned keys and atomic TransactWriteItems batches.
 """
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from decimal import Decimal
 import hashlib
 import json
 import logging
 import random
+import threading
 import time
 from typing import Any
 import uuid
@@ -166,17 +168,19 @@ class DynamoDBTableStore:
         self.table_name = table_name or settings.DYNAMODB_TABLE_NAME
         self._client = client
         self._resource = resource
+        self._tel_lock = threading.Lock()
         self.last_query_telemetry: dict[str, Any] = {}
         self.reset_query_telemetry()
 
     def reset_query_telemetry(self) -> None:
-        self.last_query_telemetry = {
-            "dynamodb_query_pages": 0,
-            "dynamodb_scan_pages": 0,
-            "dynamodb_request_ms": 0.0,
-            "dynamodb_retry_count": 0,
-            "dynamodb_fallback_reason": None,
-        }
+        with self._tel_lock:
+            self.last_query_telemetry = {
+                "dynamodb_query_pages": 0,
+                "dynamodb_scan_pages": 0,
+                "dynamodb_request_ms": 0.0,
+                "dynamodb_retry_count": 0,
+                "dynamodb_fallback_reason": None,
+            }
 
     def _timed_ddb_call(self, op_type: str, fn: Any, **kwargs: Any) -> dict[str, Any]:
         t0 = time.perf_counter()
@@ -184,16 +188,18 @@ class DynamoDBTableStore:
             resp = fn(**kwargs)
         finally:
             elapsed_ms = (time.perf_counter() - t0) * 1000.0
-            self.last_query_telemetry["dynamodb_request_ms"] = round(
-                float(self.last_query_telemetry.get("dynamodb_request_ms", 0.0)) + elapsed_ms, 3
-            )
             page_key = "dynamodb_scan_pages" if op_type == "scan" else "dynamodb_query_pages"
-            self.last_query_telemetry[page_key] = int(self.last_query_telemetry.get(page_key, 0)) + 1
+            with self._tel_lock:
+                self.last_query_telemetry["dynamodb_request_ms"] = round(
+                    float(self.last_query_telemetry.get("dynamodb_request_ms", 0.0)) + elapsed_ms, 3
+                )
+                self.last_query_telemetry[page_key] = int(self.last_query_telemetry.get(page_key, 0)) + 1
         meta = resp.get("ResponseMetadata") if isinstance(resp, dict) else None
         if isinstance(meta, dict):
-            self.last_query_telemetry["dynamodb_retry_count"] = int(
-                self.last_query_telemetry.get("dynamodb_retry_count", 0)
-            ) + int(meta.get("RetryAttempts", 0) or 0)
+            with self._tel_lock:
+                self.last_query_telemetry["dynamodb_retry_count"] = int(
+                    self.last_query_telemetry.get("dynamodb_retry_count", 0)
+                ) + int(meta.get("RetryAttempts", 0) or 0)
         return resp
 
     @property
@@ -268,6 +274,7 @@ class DynamoDBTableStore:
         parser_version: str,
         schema_version: str,
         content_hash: str,
+        indexed_columns: list[int] | None = None,
     ) -> None:
         """Write a batch of rows and update ingestion checkpoint atomically.
 
@@ -300,6 +307,16 @@ class DynamoDBTableStore:
                     "is_subtotal": {"BOOL": r.is_subtotal},
                     "is_empty": {"BOOL": r.is_empty},
                 }
+                if indexed_columns and not r.is_header:
+                    idx_col = int(indexed_columns[0])
+                    if 0 <= idx_col < len(r.cells):
+                        raw_v = r.cells[idx_col].normalized_value if r.cells[idx_col].normalized_value is not None else r.cells[idx_col].raw_value
+                        if raw_v is not None and str(raw_v).strip():
+                            val_norm = str(raw_v).strip().lower()
+                            gsi1_pk_val = f"CELL#{workspace_id}#{table_id}#V#{version}#C#{idx_col}#V#{val_norm}"
+                            if len(gsi1_pk_val.encode("utf-8")) <= 2048:
+                                row_item["GSI1PK"] = {"S": gsi1_pk_val}
+                                row_item["GSI1SK"] = {"S": sk}
                 transact_items.append({
                     "Put": {
                         "TableName": self.table_name,
@@ -365,6 +382,12 @@ class DynamoDBTableStore:
         now = datetime.now(timezone.utc).isoformat()
 
         # 1. Active Version Pointer: PK = TABLE#{workspace_id}#{table_id}, SK = ACTIVE_VERSION
+        idx_cols = [int(c) for c in (manifest.get("indexed_columns") or [])][:1]
+        cell_idx_complete = bool(
+            manifest.get("coverage_complete", False)
+            and manifest.get("cell_index_complete", False)
+            and idx_cols
+        )
         active_item = {
             "PK": f"TABLE#{workspace_id}#{table_id}",
             "SK": "ACTIVE_VERSION",
@@ -377,6 +400,8 @@ class DynamoDBTableStore:
             "source_rows": int(manifest.get("source_rows", 0)),
             "persisted_rows": int(manifest.get("persisted_rows", 0)),
             "rejected_rows": int(manifest.get("rejected_rows", 0)),
+            "indexed_columns": idx_cols,
+            "cell_index_complete": cell_idx_complete,
             "published_at_utc": now,
         }
         self.table.put_item(Item=active_item)
@@ -584,34 +609,42 @@ class DynamoDBTableStore:
             return False
         return False
 
-    def execute_single_pass_query(
+    @staticmethod
+    def _build_sk_ranges(total_rows_hint: int) -> list[tuple[str, str | None]]:
+        """Partition ROW# sort keys into disjoint inclusive ranges covering all rows >= 0."""
+        num_shards = min(16, max(2, total_rows_hint // 2000))
+        step = max(1, (total_rows_hint + num_shards - 1) // num_shards)
+        ranges: list[tuple[str, str | None]] = []
+        for i in range(num_shards):
+            start_idx = 0 if i == 0 else i * step + 1
+            if i == num_shards - 1:
+                ranges.append((f"ROW#{start_idx:010d}", None))
+            else:
+                end_idx = (i + 1) * step
+                ranges.append((f"ROW#{start_idx:010d}", f"ROW#{end_idx:010d}"))
+        return ranges
+
+    def _run_single_pass_sk_range(
         self,
-        table_id: str,
-        workspace_id: str,
+        table_pk: str,
+        start_sk: str,
+        end_sk: str | None,
         column_index: int | None,
-        op: AggregateOp | None,
-        predicates: list[Predicate] | None = None,
-        limit: int | None = None,
-        version: str | None = None,
-    ) -> tuple[Decimal | None, int, list[str], list[int], str]:
-        """Single-pass paginated query over DynamoDB rows.
-
-        Computes count, aggregate accumulator, row_ids, row_indices, and digest
-        in ONE pass over paginated items, correctly handling the 1MB page boundary.
-        """
-        ver = version or self.get_active_version(table_id, workspace_id)
-        if not ver:
-            return None, 0, [], [], hashlib.sha256(b"").hexdigest()[:16]
-
-        table_pk = f"TABLE#{workspace_id}#{table_id}#V#{ver}"
-
+        predicates: list[Predicate] | None,
+        limit: int | None,
+    ) -> tuple[list[str], list[int], list[Decimal], int]:
         matched_ids: list[str] = []
         matched_indices: list[int] = []
         numeric_values: list[Decimal] = []
         total_count = 0
 
+        if end_sk is None:
+            sk_expr = Key("SK").between(start_sk, "ROW#~")
+        else:
+            sk_expr = Key("SK").between(start_sk, end_sk)
+
         query_kwargs: dict[str, Any] = {
-            "KeyConditionExpression": Key("PK").eq(table_pk) & Key("SK").begins_with("ROW#"),
+            "KeyConditionExpression": Key("PK").eq(table_pk) & sk_expr,
         }
 
         while True:
@@ -623,9 +656,8 @@ class DynamoDBTableStore:
                     continue
 
                 cells = _json_to_cells(item.get("cells_json", "[]"))
-                if predicates:
-                    if not all(self._matches_predicate(cells, p) for p in predicates):
-                        continue
+                if predicates and not all(self._matches_predicate(cells, p) for p in predicates):
+                    continue
 
                 r_id = item.get("row_id", "")
                 r_idx = int(item.get("row_index", 0))
@@ -657,6 +689,205 @@ class DynamoDBTableStore:
             if not last_key:
                 break
             query_kwargs["ExclusiveStartKey"] = last_key
+
+        return matched_ids, matched_indices, numeric_values, total_count
+
+    def _get_indexed_columns(self, table_id: str, workspace_id: str, version: str) -> set[int]:
+        """Return column indices indexed on GSI1 for this active table version, if complete and ready."""
+        pk = f"TABLE#{workspace_id}#{table_id}"
+        resp = self._timed_ddb_call(
+            "query",
+            self.table.get_item,
+            Key={"PK": pk, "SK": "ACTIVE_VERSION"},
+        )
+        item = resp.get("Item") or {}
+        if str(item.get("active_version") or "") != str(version):
+            return set()
+        if not bool(item.get("coverage_complete", False)) or not bool(item.get("cell_index_complete", False)):
+            return set()
+        raw_cols = item.get("indexed_columns") or []
+        return {int(c) for c in raw_cols}
+
+    def _run_gsi1_exact_lookup(
+        self,
+        workspace_id: str,
+        table_id: str,
+        version: str,
+        indexed_pred: Predicate,
+        all_predicates: list[Predicate],
+        column_index: int | None,
+    ) -> tuple[list[str], list[int], list[Decimal], int] | None:
+        """Query GSI1 for exact cell value match within an active table version."""
+        val_norm = str(indexed_pred.value).strip().lower()
+        if not val_norm:
+            return None
+        gsi1_pk = f"CELL#{workspace_id}#{table_id}#V#{version}#C#{indexed_pred.column_index}#V#{val_norm}"
+        if len(gsi1_pk.encode("utf-8")) > 2048:
+            return None
+        query_kwargs: dict[str, Any] = {
+            "IndexName": "GSI1",
+            "KeyConditionExpression": Key("GSI1PK").eq(gsi1_pk),
+        }
+        matched_ids: list[str] = []
+        matched_indices: list[int] = []
+        numeric_values: list[Decimal] = []
+        total_count = 0
+
+        try:
+            while True:
+                resp = self._timed_ddb_call("query", self.table.query, **query_kwargs)
+                for item in resp.get("Items", []):
+                    if item.get("is_header"):
+                        continue
+                    cells = _json_to_cells(item.get("cells_json", "[]"))
+                    if all_predicates and not all(self._matches_predicate(cells, p) for p in all_predicates):
+                        continue
+                    total_count += 1
+                    matched_ids.append(item.get("row_id", ""))
+                    matched_indices.append(int(item.get("row_index", 0)))
+                    if column_index is not None and column_index < len(cells):
+                        val = cells[column_index].normalized_value
+                        if val is not None:
+                            if isinstance(val, Decimal):
+                                numeric_values.append(val)
+                            else:
+                                try:
+                                    numeric_values.append(Decimal(str(val).replace(",", "").strip()))
+                                except Exception:
+                                    pass
+                last_key = resp.get("LastEvaluatedKey")
+                if not last_key:
+                    break
+                query_kwargs["ExclusiveStartKey"] = last_key
+        except ClientError as exc:
+            code = (exc.response.get("Error") or {}).get("Code", "")
+            if code in ("ValidationException", "ResourceNotFoundException"):
+                with self._tel_lock:
+                    self.last_query_telemetry["dynamodb_fallback_reason"] = "missing_gsi1"
+                return None
+            raise
+
+        return matched_ids, matched_indices, numeric_values, total_count
+
+    def execute_single_pass_query(
+        self,
+        table_id: str,
+        workspace_id: str,
+        column_index: int | None,
+        op: AggregateOp | None,
+        predicates: list[Predicate] | None = None,
+        limit: int | None = None,
+        version: str | None = None,
+        total_rows_hint: int | None = None,
+    ) -> tuple[Decimal | None, int, list[str], list[int], str]:
+        """Single-pass paginated query over DynamoDB rows.
+
+        Computes count, aggregate accumulator, row_ids, row_indices, and digest
+        in ONE pass over paginated items, correctly handling the 1MB page boundary.
+        """
+        ver = version or self.get_active_version(table_id, workspace_id)
+        if not ver:
+            return None, 0, [], [], hashlib.sha256(b"").hexdigest()[:16]
+
+        table_pk = f"TABLE#{workspace_id}#{table_id}#V#{ver}"
+
+        matched_ids: list[str] = []
+        matched_indices: list[int] = []
+        numeric_values: list[Decimal] = []
+        total_count = 0
+
+        eq_preds = [p for p in (predicates or []) if p.op == PredicateOp.EQ]
+        indexed_pred: Predicate | None = None
+        if eq_preds and limit is None:
+            try:
+                indexed_cols = self._get_indexed_columns(table_id, workspace_id, ver)
+                indexed_pred = next((p for p in eq_preds if p.column_index in indexed_cols), None)
+            except Exception:
+                indexed_pred = None
+
+        gsi_res = None
+        if indexed_pred is not None:
+            gsi_res = self._run_gsi1_exact_lookup(
+                workspace_id=workspace_id,
+                table_id=table_id,
+                version=ver,
+                indexed_pred=indexed_pred,
+                all_predicates=list(predicates or []),
+                column_index=column_index,
+            )
+
+        if gsi_res is not None:
+            matched_ids, matched_indices, numeric_values, total_count = gsi_res
+        elif total_rows_hint is not None and total_rows_hint >= 1000 and limit is None:
+            _ = self.table
+            sk_ranges = self._build_sk_ranges(total_rows_hint)
+            with ThreadPoolExecutor(max_workers=len(sk_ranges)) as pool:
+                futures = [
+                    pool.submit(
+                        self._run_single_pass_sk_range,
+                        table_pk,
+                        s_sk,
+                        e_sk,
+                        column_index,
+                        predicates,
+                        None,
+                    )
+                    for s_sk, e_sk in sk_ranges
+                ]
+                for fut in futures:
+                    s_ids, s_idx, s_nums, s_cnt = fut.result()
+                    matched_ids.extend(s_ids)
+                    matched_indices.extend(s_idx)
+                    numeric_values.extend(s_nums)
+                    total_count += s_cnt
+        else:
+            query_kwargs: dict[str, Any] = {
+                "KeyConditionExpression": Key("PK").eq(table_pk) & Key("SK").begins_with("ROW#"),
+            }
+
+            while True:
+                resp = self._timed_ddb_call("query", self.table.query, **query_kwargs)
+                items = resp.get("Items", [])
+
+                for item in items:
+                    if item.get("is_header"):
+                        continue
+
+                    cells = _json_to_cells(item.get("cells_json", "[]"))
+                    if predicates:
+                        if not all(self._matches_predicate(cells, p) for p in predicates):
+                            continue
+
+                    r_id = item.get("row_id", "")
+                    r_idx = int(item.get("row_index", 0))
+
+                    total_count += 1
+                    matched_ids.append(r_id)
+                    matched_indices.append(r_idx)
+
+                    if column_index is not None and column_index < len(cells):
+                        cell = cells[column_index]
+                        val = cell.normalized_value
+                        if val is not None:
+                            if isinstance(val, Decimal):
+                                numeric_values.append(val)
+                            else:
+                                try:
+                                    clean_str = str(val).replace(",", "").strip()
+                                    numeric_values.append(Decimal(clean_str))
+                                except Exception:
+                                    pass
+
+                    if limit is not None and total_count >= limit:
+                        break
+
+                if limit is not None and total_count >= limit:
+                    break
+
+                last_key = resp.get("LastEvaluatedKey")
+                if not last_key:
+                    break
+                query_kwargs["ExclusiveStartKey"] = last_key
 
         digest = hashlib.sha256(",".join(sorted(matched_ids)).encode()).hexdigest()[:16]
 
@@ -745,6 +976,46 @@ class DynamoDBTableStore:
                 )
         return None
 
+    def _run_query_rows_sk_range(
+        self,
+        table_pk: str,
+        start_sk: str,
+        end_sk: str | None,
+        predicates: list[Predicate] | None,
+    ) -> tuple[list[TableRow], int]:
+        if end_sk is None:
+            sk_expr = Key("SK").between(start_sk, "ROW#~")
+        else:
+            sk_expr = Key("SK").between(start_sk, end_sk)
+
+        query_kwargs: dict[str, Any] = {
+            "KeyConditionExpression": Key("PK").eq(table_pk) & sk_expr,
+        }
+        rows: list[TableRow] = []
+        scanned = 0
+        while True:
+            resp = self._timed_ddb_call("query", self.table.query, **query_kwargs)
+            for item in resp.get("Items", []):
+                scanned += 1
+                if item.get("is_header"):
+                    continue
+                cells = _json_to_cells(item.get("cells_json", "[]"))
+                if predicates and not all(self._matches_predicate(cells, p) for p in predicates):
+                    continue
+                rows.append(TableRow(
+                    row_id=item.get("row_id", ""),
+                    row_index=int(item.get("row_index", 0)),
+                    cells=cells,
+                    is_header=item.get("is_header", False),
+                    is_subtotal=item.get("is_subtotal", False),
+                    is_empty=item.get("is_empty", False),
+                ))
+            last_key = resp.get("LastEvaluatedKey")
+            if not last_key:
+                break
+            query_kwargs["ExclusiveStartKey"] = last_key
+        return rows, scanned
+
     def query_rows(
         self,
         table_id: str,
@@ -753,6 +1024,7 @@ class DynamoDBTableStore:
         limit: int | None = None,
         version: str | None = None,
         max_scan_items: int | None = None,
+        total_rows_hint: int | None = None,
     ) -> list[TableRow]:
         ver = version or self.get_active_version(table_id, workspace_id)
         if not ver:
@@ -762,6 +1034,73 @@ class DynamoDBTableStore:
         results: list[TableRow] = []
         scanned_count = 0
         is_truncated = False
+
+        eq_preds = [p for p in (predicates or []) if p.op == PredicateOp.EQ]
+        if eq_preds:
+            try:
+                indexed_cols = self._get_indexed_columns(table_id, workspace_id, ver)
+                indexed_pred = next((p for p in eq_preds if p.column_index in indexed_cols), None)
+            except Exception:
+                indexed_pred = None
+            if indexed_pred is not None:
+                val_norm = str(indexed_pred.value).strip().lower()
+                gsi1_pk = f"CELL#{workspace_id}#{table_id}#V#{ver}#C#{indexed_pred.column_index}#V#{val_norm}"
+                if val_norm and len(gsi1_pk.encode("utf-8")) <= 2048:
+                    q_kwargs: dict[str, Any] = {
+                        "IndexName": "GSI1",
+                        "KeyConditionExpression": Key("GSI1PK").eq(gsi1_pk),
+                    }
+                    try:
+                        while True:
+                            resp = self._timed_ddb_call("query", self.table.query, **q_kwargs)
+                            for item in resp.get("Items", []):
+                                scanned_count += 1
+                                if item.get("is_header"):
+                                    continue
+                                cells = _json_to_cells(item.get("cells_json", "[]"))
+                                if predicates and not all(self._matches_predicate(cells, p) for p in predicates):
+                                    continue
+                                results.append(TableRow(
+                                    row_id=item.get("row_id", ""),
+                                    row_index=int(item.get("row_index", 0)),
+                                    cells=cells,
+                                    is_header=item.get("is_header", False),
+                                    is_subtotal=item.get("is_subtotal", False),
+                                    is_empty=item.get("is_empty", False),
+                                ))
+                                if limit is not None and len(results) >= limit:
+                                    break
+                            if limit is not None and len(results) >= limit:
+                                break
+                            lk = resp.get("LastEvaluatedKey")
+                            if not lk:
+                                break
+                            q_kwargs["ExclusiveStartKey"] = lk
+                        return TableRowList(results, is_truncated=False, scanned_count=scanned_count)
+                    except ClientError as exc:
+                        code = (exc.response.get("Error") or {}).get("Code", "")
+                        if code in ("ValidationException", "ResourceNotFoundException"):
+                            with self._tel_lock:
+                                self.last_query_telemetry["dynamodb_fallback_reason"] = "missing_gsi1"
+                            results = []
+                            scanned_count = 0
+                        else:
+                            raise
+
+        if total_rows_hint is not None and total_rows_hint >= 1000 and limit is None and max_scan_items is None:
+            _ = self.table
+            sk_ranges = self._build_sk_ranges(total_rows_hint)
+            with ThreadPoolExecutor(max_workers=len(sk_ranges)) as pool:
+                futures = [
+                    pool.submit(self._run_query_rows_sk_range, table_pk, s_sk, e_sk, predicates)
+                    for s_sk, e_sk in sk_ranges
+                ]
+                for fut in futures:
+                    shard_rows, shard_scanned = fut.result()
+                    results.extend(shard_rows)
+                    scanned_count += shard_scanned
+            results.sort(key=lambda r: r.row_index)
+            return TableRowList(results, is_truncated=False, scanned_count=scanned_count)
 
         query_kwargs: dict[str, Any] = {
             "KeyConditionExpression": Key("PK").eq(table_pk) & Key("SK").begins_with("ROW#"),

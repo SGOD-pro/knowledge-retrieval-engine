@@ -168,12 +168,6 @@ def decompose_query(query: str) -> QueryPlan:
                     part2,
                     flags=re.IGNORECASE,
                 )
-                part1 = re.sub(
-                    r"\s*(?:relevant to|in|from)?\s*" + re.escape(ref_art),
-                    " executive summary five focus sectors Smart Mobility Transportation",
-                    part1,
-                    flags=re.IGNORECASE,
-                )
 
         subgoal1 = Subgoal(
             subgoal_id="sub_1",
