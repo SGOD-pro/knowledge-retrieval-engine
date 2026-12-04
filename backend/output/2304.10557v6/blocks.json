@@ -1,0 +1,2995 @@
+{
+  "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+  "filename": "2304.10557v6.pdf",
+  "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+  "published_version": "fe6014ad0994270a",
+  "document_status": "COMPLETE",
+  "blocks": [
+    {
+      "id": 67,
+      "type": "heading",
+      "page": 1,
+      "bbox": [
+        14.04,
+        223.8,
+        36.36,
+        568.2
+      ],
+      "content": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 63,
+      "type": "heading",
+      "page": 1,
+      "bbox": [
+        91.801,
+        672.384,
+        461.124,
+        707.855
+      ],
+      "content": "An Introduction to Transformers",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 64,
+      "type": "paragraph",
+      "page": 1,
+      "bbox": [
+        91.801,
+        610.844,
+        330.022,
+        661.355
+      ],
+      "content": "Richard E. Turner Department of Engineering, University of Cambridge, UK Microsoft Research, Cambridge, UK ret26@cam.ac.uk",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 65,
+      "type": "paragraph",
+      "page": 1,
+      "bbox": [
+        91.801,
+        478.411,
+        520.202,
+        600.583
+      ],
+      "content": "Abstract. The transformer is a neural network component that can be used to learn useful representations of sequences or sets of data-points [Vaswani et al., 2017]. The transformer has driven recent advances in natural language processing [Devlin et al., 2019], computer vision [Dosovitskiy et al., 2021], and spatio-temporal modelling [Bi et al., 2022]. There are many introductions to transformers, but most do not contain precise mathematical descriptions of the architecture and the intuitions behind the design choices are often also missing.1 Moreover, as research takes a winding path, the explanations for the components of the transformer can be idiosyncratic. In this note we aim for a mathematically precise, intuitive, and clean description of the transformer architecture. We will not discuss training as this is rather standard. We assume that the reader is familiar with fundamental topics in machine learning including multi-layer perceptrons, linear transformations, softmax functions and basic probability.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 66,
+      "type": "paragraph",
+      "page": 1,
+      "bbox": [
+        103.37,
+        140.091,
+        302.992,
+        152.304
+      ],
+      "content": "1See Phuong and Hutter [2022] for an exception to this.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 70,
+      "type": "heading",
+      "page": 2,
+      "bbox": [
+        56.693,
+        720.491,
+        168.562,
+        741.875
+      ],
+      "content": "1 Preliminaries",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 71,
+      "type": "paragraph",
+      "page": 2,
+      "bbox": [
+        56.693,
+        684.768,
+        385.225,
+        711.298
+      ],
+      "content": "Let’s start by talking about the form of the data that is input into a transformer, the goal of the transformer, and the form of its output.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 72,
+      "type": "list",
+      "page": 2,
+      "bbox": [
+        56.693,
+        383.949,
+        295.696,
+        671.962
+      ],
+      "content": null,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-8",
+      "type": "list item",
+      "page": 2,
+      "bbox": [
+        56.693,
+        657.705,
+        295.696,
+        671.962
+      ],
+      "content": "1.1 Input data format: sets or sequences of tokens",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 52,
+      "type": "paragraph",
+      "page": 2,
+      "bbox": [
+        56.693,
+        604.22,
+        385.23,
+        650.741
+      ],
+      "content": "In order to apply a transformer, data must be converted into a set or sequence1 of N tokens x(0)n of dimension D (see figure 1). The tokens can be collected into a matrix X(0) which is D × N.2 To give two concrete examples",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 53,
+      "type": "list",
+      "page": 2,
+      "bbox": [
+        68.87,
+        544.289,
+        385.228,
+        602.589
+      ],
+      "content": null,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-11",
+      "type": "list item",
+      "page": 2,
+      "bbox": [
+        68.87,
+        576.059,
+        385.227,
+        602.589
+      ],
+      "content": "1. a passage of text can be broken up into a sequence of words or sub-words, with each word being represented by a single unique vector,",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-12",
+      "type": "list item",
+      "page": 2,
+      "bbox": [
+        68.87,
+        544.289,
+        385.228,
+        570.82
+      ],
+      "content": "2. an image can be broken up into a set of patches and each patch can be mapped into a vector.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 54,
+      "type": "paragraph",
+      "page": 2,
+      "bbox": [
+        56.693,
+        497.687,
+        385.228,
+        536.172
+      ],
+      "content": "The embeddings can be fixed or they can be learned with the rest of the parameters of the model e.g. the vectors representing words can be optimised or a learned linear transform can be used to embed image patches (see figure 2).",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 55,
+      "type": "paragraph",
+      "page": 2,
+      "bbox": [
+        56.693,
+        411.012,
+        385.233,
+        497.318
+      ],
+      "content": "A sequence of tokens is a generic representation to use as an input – many different types of data can be “tokenised” and transformers are then immediately applicable rather than requiring a bespoke architectures for each modality as was previously the case (CNNs for images, RNNs for sequences, deepsets for sets etc.). Moreover, this means that you don’t need bespoke handcrafted architectures for mixing data of different modalities — you can just throw them all into a big set of tokens.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-15",
+      "type": "list item",
+      "page": 2,
+      "bbox": [
+        56.693,
+        383.949,
+        240.454,
+        398.206
+      ],
+      "content": "1.2 Goal: representations of sequences",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 73,
+      "type": "paragraph",
+      "page": 2,
+      "bbox": [
+        56.693,
+        277.174,
+        385.234,
+        376.819
+      ],
+      "content": "The transformer will ingest the input data X(0) and return a representation of the sequence in terms of another matrix X(M) which is also of size D × N. The slice xn = X:(,nM) will be a vector of features representing the sequence at the location of token n. These representations can be used for auto-regressive prediction of the next (n+1)th token, global classification of the entire sequence (by pooling across the whole representation), sequence-to-sequence or imageto-image prediction problems, etc. Here M denotes the number of layers in the transformer.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 74,
+      "type": "heading",
+      "page": 2,
+      "bbox": [
+        56.693,
+        242.433,
+        234.033,
+        263.817
+      ],
+      "content": "2 The transformer block",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 75,
+      "type": "paragraph",
+      "page": 2,
+      "bbox": [
+        56.693,
+        206.71,
+        385.227,
+        233.24
+      ],
+      "content": "The representation of the input sequence will be produced by iteratively applying a transformer block",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 76,
+      "type": "paragraph",
+      "page": 2,
+      "bbox": [
+        144.602,
+        185.07,
+        297.319,
+        200.1
+      ],
+      "content": "X(m) = transformer-block(X(m−1)).",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 77,
+      "type": "paragraph",
+      "page": 2,
+      "bbox": [
+        56.693,
+        67.788,
+        385.232,
+        178.004
+      ],
+      "content": "The block itself comprises two stages: one operating across the sequence and one operating across the features. The first stage refines each feature independently according to relationships between tokens across the sequence e.g. how much a word in a sequence at position n depends on previous words at position n′, or how much two different patches from an image are related to one another. This stage acts horizontally across rows of X(m−1). The second stage refines the features representing each token. This stage acts vertically across a column of X(m−1). By repeatedly applying the transformer block the representation at token n and feature d can be shaped by information at token n′ and feature d′.3",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 68,
+      "type": "image",
+      "page": 2,
+      "bbox": [
+        405.071,
+        578.982,
+        541.129,
+        652.037
+      ],
+      "content": null,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 69,
+      "type": "list",
+      "page": 2,
+      "bbox": [
+        405.071,
+        70.356,
+        575.156,
+        571.591
+      ],
+      "content": null,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-23",
+      "type": "list item",
+      "page": 2,
+      "bbox": [
+        405.071,
+        559.891,
+        575.152,
+        571.591
+      ],
+      "content": "Figure 1: The input to a transformer is N vectors",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 59,
+      "type": "paragraph",
+      "page": 2,
+      "bbox": [
+        405.071,
+        539.158,
+        575.157,
+        562.09
+      ],
+      "content": "x(0)n which are each D dimensional. These can be collected together into an array X(0).",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 60,
+      "type": "list",
+      "page": 2,
+      "bbox": [
+        405.071,
+        441.728,
+        575.159,
+        537.311
+      ],
+      "content": null,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-26",
+      "type": "list item",
+      "page": 2,
+      "bbox": [
+        405.071,
+        494.751,
+        575.159,
+        537.311
+      ],
+      "content": "1 Strictly speaking, the collection of tokens does not need to have an order and the transformer can handle them as a set (where order does not matter), rather than a sequence. See section 3.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-27",
+      "type": "list item",
+      "page": 2,
+      "bbox": [
+        405.071,
+        441.728,
+        575.156,
+        493.752
+      ],
+      "content": "2 Note that much of the literature uses the transposed notation whereby the data matrix is N×D, but I want sequences to run across the page and features down it in the schematics (a convention I use in other lecture notes).",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 61,
+      "type": "image",
+      "page": 2,
+      "bbox": [
+        405.071,
+        258.695,
+        541.13,
+        367.103
+      ],
+      "content": null,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-29",
+      "type": "list item",
+      "page": 2,
+      "bbox": [
+        405.071,
+        201.747,
+        575.156,
+        251.305
+      ],
+      "content": "Figure 2: Encoding an image: an example [Dosovitskiy et al., 2021]. An image is split into N patches. Each patch is reshaped into a vector by the vec operator. This vector is acted upon by a matrix W which maps the patch to a D dimen-",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 62,
+      "type": "paragraph",
+      "page": 2,
+      "bbox": [
+        405.071,
+        162.084,
+        575.159,
+        203.946
+      ],
+      "content": "sional vector x(0)n . These vectors are collected together into the input X(0). The matrix W can be learned with the rest of the transformer’s parameters.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-31",
+      "type": "list item",
+      "page": 2,
+      "bbox": [
+        405.071,
+        70.356,
+        575.156,
+        160.238
+      ],
+      "content": "3 The idea of interleaving processing across the sequence and across features is a common motif of many machine learning architectures including graph neural networks (interleaves processing across nodes and across features), Fourier neural operators (interleaves processing across space and across features), and bottleneck blocks in ResNets (interleaves processing across pixels and across features).",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 80,
+      "type": "heading",
+      "page": 3,
+      "bbox": [
+        56.693,
+        722.385,
+        279.536,
+        736.642
+      ],
+      "content": "2.1 Stage 1: self-attention across the sequence",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 81,
+      "type": "paragraph",
+      "page": 3,
+      "bbox": [
+        56.693,
+        676.77,
+        385.232,
+        715.256
+      ],
+      "content": "The output of the first stage of the transformer block is another D × N array, Y (m). The output is produced by aggregating information across the sequence independently for each feature using an operation called attention.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 82,
+      "type": "paragraph",
+      "page": 3,
+      "bbox": [
+        56.693,
+        648.487,
+        385.232,
+        676.535
+      ],
+      "content": "Attention. Specifically, the output vector at location n, denoted yn(m), is produced by a simple weighted average of the input features at location n′ =",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 83,
+      "type": "paragraph",
+      "page": 3,
+      "bbox": [
+        56.693,
+        632.595,
+        194.996,
+        651.241
+      ],
+      "content": "1...N, denoted x(nm′ −1), that is4",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 84,
+      "type": "paragraph",
+      "page": 3,
+      "bbox": [
+        166.51,
+        601.924,
+        197.071,
+        618.083
+      ],
+      "content": "yn(m) =",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 85,
+      "type": "paragraph",
+      "page": 3,
+      "bbox": [
+        205.162,
+        616.841,
+        211.473,
+        623.814
+      ],
+      "content": "N",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 87,
+      "type": "paragraph",
+      "page": 3,
+      "bbox": [
+        219.205,
+        600.499,
+        385.227,
+        619.144
+      ],
+      "content": "x(nm′ −1)A(nm′,n) . (1)",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 86,
+      "type": "paragraph",
+      "page": 3,
+      "bbox": [
+        199.838,
+        591.521,
+        217.545,
+        602.069
+      ],
+      "content": "n′=1",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 88,
+      "type": "paragraph",
+      "page": 3,
+      "bbox": [
+        56.693,
+        483.634,
+        385.231,
+        581.895
+      ],
+      "content": "Here the weighting is given by a so-called attention matrix A(nm′,n) which is of size5 N × N and normalises over its columns Nn′=1 A(nm′,n) = 1. Intuitively speaking A(nm′,n) will take a high value for locations in the sequence n′ which are of high relevance for location n. For irrelevant locations, it will take the value 0. For example, all patches of a visual scene coming from a single object might have high corresponding attention values. We can compactly write the relationship as a matrix multiplication,",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 89,
+      "type": "paragraph",
+      "page": 3,
+      "bbox": [
+        56.693,
+        439.798,
+        385.224,
+        476.746
+      ],
+      "content": "Y (m) = X(m−1)A(m), (2) and we illustrate it below in figure 3.6",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 90,
+      "type": "image",
+      "page": 3,
+      "bbox": [
+        57.858,
+        274.281,
+        384.058,
+        428.981
+      ],
+      "content": null,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 91,
+      "type": "caption",
+      "page": 3,
+      "bbox": [
+        56.693,
+        195.399,
+        385.23,
+        266.927
+      ],
+      "content": "Figure 3: The output of an element of the attention mechanism, Yd,n(m), is produced by the dot product of the input horizontally sliced through time Xd,(m: ) with a vertical slice from the attention matrix A(:,nm). Here the shading in the attention matrix represent the elements with a high value in white and those with a low value, near to 0, in black.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 92,
+      "type": "paragraph",
+      "page": 3,
+      "bbox": [
+        56.693,
+        142.94,
+        385.23,
+        181.425
+      ],
+      "content": "Self-attention. So far, so simple. But where does the attention matrix come from? The neat idea in the first stage of the transformer is that the attention matrix is generated from the input sequence itself – so-called self-attention.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 93,
+      "type": "paragraph",
+      "page": 3,
+      "bbox": [
+        56.693,
+        92.131,
+        385.228,
+        142.571
+      ],
+      "content": "A simple way of generating the attention matrix from the input would be to measure the similarity between two locations by the dot product between the features at those two locations and then use a softmax function to handle the normalisation i.e.7",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 95,
+      "type": "paragraph",
+      "page": 3,
+      "bbox": [
+        212.187,
+        81.548,
+        263.13,
+        96.982
+      ],
+      "content": "exp(x⊤n xn′)",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 94,
+      "type": "paragraph",
+      "page": 3,
+      "bbox": [
+        156.744,
+        74.81,
+        190.141,
+        90.242
+      ],
+      "content": "An,n′ =",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 99,
+      "type": "paragraph",
+      "page": 3,
+      "bbox": [
+        282.41,
+        76.523,
+        285.178,
+        86.486
+      ],
+      "content": ".",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 97,
+      "type": "paragraph",
+      "page": 3,
+      "bbox": [
+        204.62,
+        64.637,
+        258.57,
+        81.564
+      ],
+      "content": "N n′′=1 exp(x⊤",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 98,
+      "type": "paragraph",
+      "page": 3,
+      "bbox": [
+        252.343,
+        64.704,
+        281.214,
+        81.564
+      ],
+      "content": "n′′xn′)",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 79,
+      "type": "list",
+      "page": 3,
+      "bbox": [
+        405.071,
+        69.499,
+        575.161,
+        647.144
+      ],
+      "content": null,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-52",
+      "type": "list item",
+      "page": 3,
+      "bbox": [
+        405.071,
+        602.367,
+        575.157,
+        647.144
+      ],
+      "content": "4 Relationship to Convolutional Neural Networks (CNNs). The attention mechanism can recover convolutional filtering as a special case e.g. if x(0)n is a 1D regularly sampled time-series",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 51,
+      "type": "paragraph",
+      "page": 3,
+      "bbox": [
+        405.071,
+        495.305,
+        575.157,
+        604.979
+      ],
+      "content": "and A(nm′,n) = A(nm′−)n then the attention mechanism in eq. 1 becomes a convolution. Unlike normal CNNs, these filters have full temporal support. Later we will see that the filters themselves dynamically depend on the input, another difference from standard CNNs. We will also see a similarity: transformers will use multiple attention maps in each layer in the same way that CNNs use multiple filters (though typically transformers have fewer attention maps than CNNs have channels).",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-54",
+      "type": "list item",
+      "page": 3,
+      "bbox": [
+        405.071,
+        451.746,
+        575.155,
+        494.306
+      ],
+      "content": "5 The need for transformers to store and compute N×N attention arrays can be a major computational bottleneck, which makes processing of long sequences challenging.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-55",
+      "type": "list item",
+      "page": 3,
+      "bbox": [
+        405.071,
+        323.449,
+        575.161,
+        451.189
+      ],
+      "content": "6 When training transformers to perform autoregressive prediction, e.g. predicting the next word in a sequence based on the previous ones, a clever modification to the model can be used to accelerate training and inference. This involves applying the transformer to the whole sequence, and using masking in the attention mechanism (A(m) becomes an upper triangular matrix) to prevent future tokens affecting the representation at earlier tokens. Causal predictions can then be made for the entire sequence in one forward pass through the transformer. See section 4 for more information.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-56",
+      "type": "list item",
+      "page": 3,
+      "bbox": [
+        405.071,
+        69.499,
+        575.154,
+        109.561
+      ],
+      "content": "7 We temporarily suppress the superscripts here to ease the notation so A(n,nm)′ becomes An,n′ and similarly x(nm) becomes xn.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 102,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        56.693,
+        683.253,
+        385.232,
+        736.841
+      ],
+      "content": "However, this naïve approach entangles information about the similarity between locations in the sequence with the content of the sequence itself. An alternative is to perform the same operation on a linear transformation of the sequence, Uxn, so that8",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 104,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        202.32,
+        660.93,
+        275.765,
+        676.364
+      ],
+      "content": "exp(x⊤n U⊤Uxn′)",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 103,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        146.876,
+        654.192,
+        180.274,
+        669.624
+      ],
+      "content": "An,n′ =",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 106,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        194.752,
+        644.019,
+        248.702,
+        660.945
+      ],
+      "content": "N n′′=1 exp(x⊤",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 107,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        242.475,
+        644.086,
+        293.849,
+        660.945
+      ],
+      "content": "n′′U⊤Uxn′)",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 108,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        56.693,
+        542.087,
+        385.232,
+        640.348
+      ],
+      "content": "Typically, U will project to a lower dimensional space i.e. U is K×D dimensional with K < D. In this way only some of the features in the input sequence need be used to compute the similarity, the others being projected out, thereby decoupling the attention computation from the content. However, the numerator in this construction is symmetric. This could be a disadvantage. For example, we might want the word ‘caulking iron’ to be strongly associated with the word ‘tool’ (as it is a type of tool), but have the word ‘tool’ more weakly associated with the word ‘caulking iron’ (because most of us rarely encounter it).9",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 109,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        56.693,
+        515.188,
+        385.228,
+        541.718
+      ],
+      "content": "Fortunately, it is simple to generalise the attention mechanism above to be asymmetric by applying two different linear transformations to the original sequence,",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 111,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        197.446,
+        492.337,
+        272.31,
+        508.129
+      ],
+      "content": "exp x⊤n Uk⊤Uqxn′",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 116,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        297.151,
+        486.119,
+        385.226,
+        500.694
+      ],
+      "content": ". (3)",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 110,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        142.002,
+        484.993,
+        175.399,
+        500.425
+      ],
+      "content": "An,n′ =",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 113,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        189.878,
+        474.82,
+        246.181,
+        491.747
+      ],
+      "content": "N n′′=1 exp x⊤",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 114,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        239.954,
+        474.887,
+        264.383,
+        489.404
+      ],
+      "content": "n′′U⊤",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 115,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        257.07,
+        475.77,
+        290.394,
+        487.991
+      ],
+      "content": "k Uqxn′",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 117,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        56.693,
+        443.63,
+        385.228,
+        470.319
+      ],
+      "content": "The two quantities that are dot-producted together here qn = Uqxn and kn = Ukxn are typically known as the queries and the keys, respectively.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 118,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        56.693,
+        410.404,
+        385.225,
+        443.42
+      ],
+      "content": "Together equations 2 and 3 define the self-attention mechanism. Notice that the K × D matrices Uq and Uk are the only parameters of this mechanism.10",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 119,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        56.693,
+        354.125,
+        385.231,
+        416.521
+      ],
+      "content": "Multi-head self-attention (MHSA). In the self-attention mechanisms described above, there is one attention matrix which describes the similarity of two locations within the sequence. This can act as a bottleneck in the architecture – it would be useful for pairs of points to be similar in some ‘dimensions’ and different in others.11",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 120,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        56.693,
+        303.316,
+        385.233,
+        353.756
+      ],
+      "content": "In order to increase capacity of the first self-attention stage, the transformer block applies H sets of self-attention in parallel12 (termed H heads) and then linearly projects the results down to the D × N array required for further processing. This slight generalisation is called multi-head self-attention.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 122,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        219.486,
+        285.993,
+        226.011,
+        292.966
+      ],
+      "content": "H",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 124,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        232.051,
+        270.534,
+        385.229,
+        288.297
+      ],
+      "content": "Vh(m)X(m−1)A(hm), where (4)",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 121,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        94.045,
+        272.045,
+        212.874,
+        287.235
+      ],
+      "content": "Y (m) = MHSAθ(X(m−1)) =",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 123,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        215.639,
+        261.264,
+        230.39,
+        271.139
+      ],
+      "content": "h=1",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 127,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        292.441,
+        246.235,
+        298.668,
+        258.321
+      ],
+      "content": "⊤",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 126,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        236.333,
+        239.124,
+        285.992,
+        256.886
+      ],
+      "content": "exp kh,n(m)",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 128,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        300.826,
+        238.158,
+        320.379,
+        256.886
+      ],
+      "content": "qh,n(m)′",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 125,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        161.622,
+        225.774,
+        214.398,
+        243.536
+      ],
+      "content": "[A(hm)]n,n′ =",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 133,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        372.498,
+        227.444,
+        385.228,
+        242.019
+      ],
+      "content": "(5)",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 131,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        310.413,
+        219.535,
+        316.64,
+        231.621
+      ],
+      "content": "⊤",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 130,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        228.877,
+        211.458,
+        303.467,
+        230.187
+      ],
+      "content": "N n′′=1 exp kh,n(m)′′",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 132,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        318.798,
+        211.458,
+        338.351,
+        230.187
+      ],
+      "content": "qh,n(m)′",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 134,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        148.351,
+        188.569,
+        385.224,
+        206.331
+      ],
+      "content": "qh,n(m) = Uq(m,h)x(nm−1) and kh,n(m) = Uk(m,h)x(nm−1). (6)",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 135,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        56.693,
+        152.558,
+        385.229,
+        180.606
+      ],
+      "content": "Here the H matrices Vh(m) which are D ×D project the H self-attention stages down to the required output dimensionality D.13",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 136,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        56.693,
+        124.276,
+        385.228,
+        152.323
+      ],
+      "content": "The addition of the matrices Vh(m), and the fact that retaining just the diagonal elements of the attention matrix A(m) will interact the signal instantaneously",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 137,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        56.693,
+        76.455,
+        385.233,
+        126.896
+      ],
+      "content": "with itself, does mean there is some cross-feature processing in multi-head selfattention, as opposed to it containing purely cross-sequence processing. However, the stage has limited capacity for this type of processing and it is the job of the second stage to address this.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 101,
+      "type": "list",
+      "page": 4,
+      "bbox": [
+        405.071,
+        68.363,
+        575.158,
+        696.393
+      ],
+      "content": null,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-91",
+      "type": "list item",
+      "page": 4,
+      "bbox": [
+        405.071,
+        682.227,
+        572.557,
+        696.393
+      ],
+      "content": "8 Often you will see attention parameterised as",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 35,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        413.161,
+        658.437,
+        443.106,
+        672.127
+      ],
+      "content": "An,n′ =",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 36,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        464.102,
+        663.987,
+        528.531,
+        677.677
+      ],
+      "content": "exp(x⊤n U⊤Uxn′/",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 37,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        528.531,
+        667.878,
+        535.588,
+        681.698
+      ],
+      "content": "√",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 39,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        535.588,
+        666.384,
+        546.06,
+        677.677
+      ],
+      "content": "D)",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 41,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        457.17,
+        648.69,
+        545.98,
+        664.157
+      ],
+      "content": "N n′′=1 exp(x⊤n′′U⊤Uxn′/",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 42,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        545.979,
+        654.33,
+        553.036,
+        668.15
+      ],
+      "content": "√",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 44,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        553.036,
+        652.836,
+        563.508,
+        664.129
+      ],
+      "content": "D)",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 45,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        564.707,
+        661.168,
+        567.059,
+        669.139
+      ],
+      "content": ".",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 46,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        405.071,
+        608.271,
+        575.158,
+        648.365
+      ],
+      "content": "Dividing the exponents by the square-root of the dimensionality of the projected vector helps numerical stability, but in this presentation we absorb this term into U to improve clarity.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-101",
+      "type": "list item",
+      "page": 4,
+      "bbox": [
+        405.071,
+        497.382,
+        575.155,
+        554.514
+      ],
+      "content": "9 Some of this effect could be handled by the normalisation in the denominator, but asymmetric similarity allows more flexibility. However, I do not know of experimental evidence to support using Uq ̸= Uk.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-102",
+      "type": "list item",
+      "page": 4,
+      "bbox": [
+        405.071,
+        417.9,
+        575.155,
+        501.016
+      ],
+      "content": "10 Relationship to Recurrent Neural Networks (RNNs). It is illuminating to compare the temporal processing in the transformer to that of RNNs which recursively update a hidden state feature representation (x(1)n ) based on the current observation (x(0)n ) and the previous hidden state x(1)n = f(x(1)n−1; x(0)n ) =",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 47,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        405.071,
+        401.05,
+        575.155,
+        423.982
+      ],
+      "content": "f(f(x(1)n−2; x(0)n−1); x(0)n ). Here we’ve unrolled the RNN one step to show that observations",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 48,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        405.071,
+        380.316,
+        575.155,
+        403.249
+      ],
+      "content": "which are nearby to the hidden state (e.g. x(0)n ) are treated differently from observations that",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 49,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        405.071,
+        359.583,
+        575.155,
+        382.515
+      ],
+      "content": "are further away (e.g. x(0)n−1), as information is propagated by recurrent application of the func-",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 50,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        405.071,
+        312.261,
+        575.155,
+        361.819
+      ],
+      "content": "tion f(·). In contrast, in the transformer, selfattention treats all observations at all time-points in an identical manner, no matter how far away they are. This is one reason why they find it simpler to learn long-range relationships.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-107",
+      "type": "list item",
+      "page": 4,
+      "bbox": [
+        405.071,
+        259.68,
+        575.158,
+        311.704
+      ],
+      "content": "11 If attention matrices are viewed as a datadriven version of filters in a CNN, then the need for more filters / channels is clear. Typical choices for the number of heads H is 8 or 16, lower than typical numbers of channels in a CNN.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-108",
+      "type": "list item",
+      "page": 4,
+      "bbox": [
+        405.071,
+        211.455,
+        575.154,
+        259.123
+      ],
+      "content": "12 The computational cost of multi-head selfattention is usually dominated by the matrix multiplication involving the attention matrix and is therefore O(HDN2).",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-109",
+      "type": "list item",
+      "page": 4,
+      "bbox": [
+        405.071,
+        68.363,
+        575.157,
+        215.033
+      ],
+      "content": "13 The product of the matrices Vh(m)X(m−1) is related to the so-called values which are normally introduced in descriptions of self-attention along side queries and keys. In the usual presentation, there is a redundancy between the linear transform used to compute the values and the linear projection at the end of the multi-head selfattention, so we have not explicitly introduced them here. The standard presentation can be recovered by setting Vh to be a low-rank matrix Vh = UhUv,h where Uh is DxK and Uv,h is KxD. Typically K is set to K = D/H so that changing the number of heads leads to models with similar numbers of parameters and computational demands.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 140,
+      "type": "caption",
+      "page": 5,
+      "bbox": [
+        56.693,
+        691.87,
+        385.231,
+        736.841
+      ],
+      "content": "Figure 4 shows multi-head self-attention schematically. Multi-head attention comprises the following parameters θ = {Uq,h,Uk,h,Vh}Hh=1 i.e. 3H matrices of size K × D, K × D, and D × D respectively.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 141,
+      "type": "image",
+      "page": 5,
+      "bbox": [
+        103.51,
+        594.565,
+        338.41,
+        688.765
+      ],
+      "content": null,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 142,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        395.191,
+        594.505,
+        575.156,
+        646.76
+      ],
+      "content": "Figure 4: Multi-head self-attention applies H selfattention operations in parallel and then linearly projects the HD × N dimensional output down to D ×N by applying a linear transform, implemented here by the H matrices Vh.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 143,
+      "type": "heading",
+      "page": 5,
+      "bbox": [
+        56.693,
+        556.126,
+        296.552,
+        570.383
+      ],
+      "content": "2.2 Stage 2: multi-layer perceptron across features",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 144,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        56.693,
+        498.555,
+        385.231,
+        548.996
+      ],
+      "content": "The second stage of processing in the transformer block operates across features, refining the representation using a non-linear transform. To do this, we simply apply a multi-layer perceptron (MLP) to the vector of features at each location n in the sequence,",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 145,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        176.366,
+        485.472,
+        265.556,
+        501.631
+      ],
+      "content": "x(nm) = MLPθ(yn(m)).",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 146,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        56.693,
+        463.052,
+        384.731,
+        485.245
+      ],
+      "content": "Notice that the parameters of the MLP, θ, are the same for each location n.14 15",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 147,
+      "type": "heading",
+      "page": 5,
+      "bbox": [
+        56.693,
+        424.066,
+        385.226,
+        448.175
+      ],
+      "content": "2.3 The transformer block: Putting it all together with residual connections and layer normalisation",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 148,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        56.693,
+        366.496,
+        385.233,
+        416.936
+      ],
+      "content": "We can now stack MHSA and MLP layers to produce the transformer block. Rather than doing this directly, we make use of two ubiquitous transformations to produce a more stable model that trains more easily: residual connections and normalisation.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 149,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        56.693,
+        303.731,
+        385.234,
+        366.127
+      ],
+      "content": "Residual connections. The use of residual connections is widespread across machine learning as they make initialisation simple, have a sensible inductive bias towards simple functions, and stabilise learning [Szegedy et al., 2017]. Instead of directly specifying a function x(m) = fθ(x(m−1)), the idea is to parameterise it in terms of an identity mapping and a residual term",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 150,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        56.693,
+        206.242,
+        385.231,
+        299.905
+      ],
+      "content": "x(m) = x(m−1) + resθ(x(m−1)). Equivalently, this can be viewed as modelling the differences between the representation x(m) − x(m−1) = resθ(x(m−1)) and will work well when the function that is being modelled is close to identity. This type of parameterisation is used for both the MHSA and MLP stages in the transformer, with the idea that each applies a mild non-linear transformation to the representation. Over many layers, these mild non-linear transformations compose to form large transformations.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 151,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        56.693,
+        131.522,
+        385.227,
+        205.873
+      ],
+      "content": "Token normalisation. The use of normalisation, such as LayerNorm and BatchNorm, is also widespread across the deep learning community as a means to stabilise learning. There are many potential choices for how to compute normalisation statistics (see figure 5 for a discussion), but the standard approach is to use LayerNorm [Ba et al., 2016] which normalises each token separately, removing the mean and dividing by the standard deviation,16",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 153,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        124.129,
+        100.295,
+        156.375,
+        129.719
+      ],
+      "content": "1 var(xn)",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 156,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        159.231,
+        102.187,
+        359.365,
+        123.248
+      ],
+      "content": "(xd,n − mean(xn))γd + βd = LayerNorm(X)d,n",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 152,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        82.053,
+        108.514,
+        110.204,
+        122.979
+      ],
+      "content": "x¯d,n =",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 157,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        56.693,
+        67.629,
+        385.229,
+        94.583
+      ],
+      "content": "where mean(xn) = D1 Dd=1 xd,n and var(xn) = D1 Dd=1(xd,n − mean(xn))2. The two parameters γd and βd are a learned scale and shift.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 139,
+      "type": "list",
+      "page": 5,
+      "bbox": [
+        405.071,
+        109.376,
+        575.159,
+        478.655
+      ],
+      "content": null,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-127",
+      "type": "list item",
+      "page": 5,
+      "bbox": [
+        405.071,
+        388.773,
+        575.158,
+        478.655
+      ],
+      "content": "14 The MLPs used typically have one or two hidden-layers with dimension equal to the number of features D (or larger). The computational cost of this step is therefore roughly N×D×D. If the feature embedding size approaches the length of the sequence D ≈ N, the MLPs can start to dominate the computational complexity (e.g. this can be the case for vision transformers which embed large patches).",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-128",
+      "type": "list item",
+      "page": 5,
+      "bbox": [
+        405.071,
+        184.317,
+        575.159,
+        387.773
+      ],
+      "content": "15 Relationship to Graph Neural Networks (GNNs). At a high level, graph neural networks interleave two steps. First, a message passing step where each node receives messages from its neighbours which are then aggregated together. Second, a feature processing step where the incoming aggregated messages are used to update each node’s features. Through this lens, the transformer can be viewed as an unrolled GNN with each token corresponding to an edge of a fully connected graph. MHSA forms the message passing step, and the MLPs forming the feature update step. Each transformer block corresponds to one update of the GNN. Moreover, many methods for scaling transformers introduce sparse forms of attention where each token attends to only a restricted set of other tokens, that is they specify a sparse graph connectivity structure. Arguably, in this way transformers are more general as they can use different graphs at different layers in the transformer.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-129",
+      "type": "list item",
+      "page": 5,
+      "bbox": [
+        405.071,
+        109.376,
+        575.148,
+        133.007
+      ],
+      "content": "16 This is also known as z-scoring in some fields and is related to whitening.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 161,
+      "type": "image",
+      "page": 6,
+      "bbox": [
+        73.121,
+        587.471,
+        368.793,
+        735.307
+      ],
+      "content": null,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 162,
+      "type": "paragraph",
+      "page": 6,
+      "bbox": [
+        395.191,
+        587.807,
+        575.16,
+        658.594
+      ],
+      "content": "Figure 5: Transformers perform layer normalisation (left hand schematic) which normalises the mean and standard deviation of each individual token in each sequence in the batch. Batch normalisation (right hand schematic), which normalises over the sequence and batch dimension together, is found to be far less stable [Shen et al., 2020].",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 164,
+      "type": "paragraph",
+      "page": 6,
+      "bbox": [
+        56.693,
+        530.594,
+        385.23,
+        569.08
+      ],
+      "content": "As this transform normalises each token individually and as LayerNorm is sometimes applied differently in CNNs, see figure 6, I would prefer to call this normalisation TokenNorm.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 165,
+      "type": "paragraph",
+      "page": 6,
+      "bbox": [
+        56.693,
+        479.785,
+        385.229,
+        530.225
+      ],
+      "content": "This transform stops feature representations blowing up in magnitude as nonlinearities are repeatedly applied through neural networks.17 In transformers, LayerNorm is usually applied in the residual terms of both the MHSA and MLP stages.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 166,
+      "type": "paragraph",
+      "page": 6,
+      "bbox": [
+        56.693,
+        452.886,
+        385.763,
+        479.416
+      ],
+      "content": "Putting this all together, we have the standard transformer block shown schematically in figure 7.18",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 167,
+      "type": "image",
+      "page": 6,
+      "bbox": [
+        123.759,
+        243.587,
+        318.159,
+        442.067
+      ],
+      "content": null,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 168,
+      "type": "caption",
+      "page": 6,
+      "bbox": [
+        56.693,
+        186.313,
+        385.232,
+        236.753
+      ],
+      "content": "Figure 7: The transformer block. Residual connections are added to the multihead self-attention (MHSA) stage and the multi-layer perceptron (MLP) stage. Layer normalisation is also applied to the inputs of both the MHSA and the MLP. They are then stacked. This block can then be repeated M times.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 163,
+      "type": "list",
+      "page": 6,
+      "bbox": [
+        405.071,
+        202.769,
+        575.156,
+        516.676
+      ],
+      "content": null,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-138",
+      "type": "list item",
+      "page": 6,
+      "bbox": [
+        405.071,
+        455.187,
+        575.156,
+        516.676
+      ],
+      "content": "17 Whilst it is possible to control the nonlinearities and weights in neural networks to prevent explosion of the representation, the constraints this places on the activation functions can adversely affect learning. The LayerNorm approach is arguably simpler and simpler to train.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 30,
+      "type": "image",
+      "page": 6,
+      "bbox": [
+        405.071,
+        370.376,
+        566.637,
+        451.159
+      ],
+      "content": null,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 31,
+      "type": "paragraph",
+      "page": 6,
+      "bbox": [
+        405.071,
+        237.711,
+        575.159,
+        362.985
+      ],
+      "content": "Figure 6: In CNNs LayerNorm is ambiguous applied sometimes referring to normalising across both the features and the feature maps (i.e. across the height and width of the images) and sometimes just across the features (left hand schematic). As the height and width dimension in CNNs corresponds to the sequence dimension, 1 . . . N of transformers, the term ’LayerNorm’ is arguably used inconsistently (compare to figure 5). I would prefer to call the normalisation used in transformers ’token normalisation’ instead to avoid confusion. Batch normalisation (right hand schematic) is consistently defined.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-141",
+      "type": "list item",
+      "page": 6,
+      "bbox": [
+        405.071,
+        202.769,
+        575.154,
+        235.865
+      ],
+      "content": "18 The exact configuration of the normalisation and residual layers can differ, but here we show a standard setup [Xiong et al., 2020].",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 169,
+      "type": "heading",
+      "page": 6,
+      "bbox": [
+        56.693,
+        140.906,
+        202.496,
+        162.29
+      ],
+      "content": "3 Position encoding",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 170,
+      "type": "paragraph",
+      "page": 6,
+      "bbox": [
+        56.693,
+        69.318,
+        385.232,
+        131.713
+      ],
+      "content": "The transformer treats the data as a set — if you permute the columns of X(0) (i.e. re-order the tokens in the input sequence) you permute all the representations throughout the network X(m) in the same way. This is key for many applications since there may not be a natural way to order the original data into a sequence of tokens. For example, there is no single ‘correct’ order to map",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 173,
+      "type": "paragraph",
+      "page": 7,
+      "bbox": [
+        56.693,
+        722.266,
+        256.167,
+        736.841
+      ],
+      "content": "image patches into a one dimensional sequence.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 174,
+      "type": "paragraph",
+      "page": 7,
+      "bbox": [
+        56.693,
+        527.995,
+        385.234,
+        721.897
+      ],
+      "content": "However, this presents a problem since positional information is key in many problems and the transformer has thrown it out. The sequence ‘herbivores eat plants’ should not have the same representation (up to permutation) as ‘plants eat herbivores’. Nor should an image have the same representation as one comprising the same patches randomly permuted. Thankfully, there is a simple fix for this: the location of each token within the original dataset should be included in the token itself, or through the way it is processed. There are several options how to do this, one is to include this information directly into the embedding X(0). E.g. by simply adding the position embedding (surprisingly this works19) or concatenating. The position information can be fixed e.g. adding a vector of sinusoids of different frequencies and phases to encode position of a word in a sentence [Vaswani et al., 2017], or it can be a free parameter which is learned [Devlin et al., 2019], as it often done in image transformers. There are also approaches to include relative distance information between pairs of tokens by modifying the self-attention mechanism [Wu et al., 2021] which connects to equivariant transformers.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 175,
+      "type": "heading",
+      "page": 7,
+      "bbox": [
+        56.693,
+        493.928,
+        356.196,
+        515.312
+      ],
+      "content": "4 Application specific transformer variants",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 176,
+      "type": "paragraph",
+      "page": 7,
+      "bbox": [
+        56.693,
+        434.294,
+        385.233,
+        484.735
+      ],
+      "content": "For completeness we will give some simple examples for how the standard transformer architecture above is used and modified for specific applications. This includes adding a head to the transformer blocks to carry out the desired prediction task, but also modifications to the standard construction of the body.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 177,
+      "type": "heading",
+      "page": 7,
+      "bbox": [
+        56.693,
+        407.905,
+        242.851,
+        422.162
+      ],
+      "content": "4.1 Auto-regressive language modelling",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 178,
+      "type": "paragraph",
+      "page": 7,
+      "bbox": [
+        56.693,
+        338.38,
+        385.231,
+        400.775
+      ],
+      "content": "In auto-regressive language modelling the goal is to predict the next word wn in the sequence given the previous words w1:n−1, that is to return p(wn = w|w1:n−1). Two modifications are required to use the transformer for this task — a change to the body to make the architecture efficient and the addition of a head to make the predictions for the next word.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 179,
+      "type": "paragraph",
+      "page": 7,
+      "bbox": [
+        56.693,
+        215.839,
+        385.232,
+        338.011
+      ],
+      "content": "Modification to the body: auto-regressive masking. Applying the version of the transformer we have covered so far to auto-regressive prediction is computationally expensive, both during training and testing. To see this, note that AR prediction requires making a sequence of predictions: you start by predicting the first word p(w1 = w), then you predict the second given the first p(w2 = w|w1), then the third word given the first two p(w2 = w|w1,w2), and so on until you predict the last item in the sequence p(wN = w|w1:N−1). This requires applying the transformer N − 1 times with input sequences that grow by one word each time: w1,w1:2,...,w1:N−1. This is very costly at both training-time and test-time.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 180,
+      "type": "paragraph",
+      "page": 7,
+      "bbox": [
+        56.693,
+        153.074,
+        385.229,
+        215.47
+      ],
+      "content": "Fortunately, there is a neat way around this by enabling the transformer to support incremental updates whereby if you add a new token to an existing sequence, you do not change the representation for the old tokens. To make this property clear, I will define it mathematically: let the output of the incremental transformer applied to the first n words be denoted20",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 181,
+      "type": "paragraph",
+      "page": 7,
+      "bbox": [
+        56.693,
+        99.076,
+        385.225,
+        150.256
+      ],
+      "content": "X(n) = transformer-incremental(w1:n). Then the output of the incremental transformer when applied to n + 1 words is X(n+1) = transformer-incremental(w1:n+1).",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 182,
+      "type": "paragraph",
+      "page": 7,
+      "bbox": [
+        56.693,
+        67.788,
+        385.23,
+        95.835
+      ],
+      "content": "In the incremental transformer X(n) = X1:(nD,+1)1:n i.e. the representation of the old tokens has not changed by adding the new one. If we have this property",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 172,
+      "type": "list",
+      "page": 7,
+      "bbox": [
+        405.071,
+        122.049,
+        575.158,
+        612.153
+      ],
+      "content": null,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-155",
+      "type": "list item",
+      "page": 7,
+      "bbox": [
+        405.071,
+        597.987,
+        575.154,
+        612.153
+      ],
+      "content": "19 Vision transformers [Dosovitskiy et al., 2021]",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 23,
+      "type": "paragraph",
+      "page": 7,
+      "bbox": [
+        405.071,
+        520.024,
+        575.155,
+        599.743
+      ],
+      "content": "use x(0)n = Wpn + en where pn is the nth vectorised patch, en is the learned position embedding, and W is the patch embedding matrix. Arguably it would be more intuitive to append the position embedding to the patch embedding. However, if we use the concatenation approach and consider what happens after applying a linear transform,",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 24,
+      "type": "paragraph",
+      "page": 7,
+      "bbox": [
+        413.818,
+        501.083,
+        418.75,
+        509.054
+      ],
+      "content": "V",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 25,
+      "type": "paragraph",
+      "page": 7,
+      "bbox": [
+        431.729,
+        495.953,
+        450.285,
+        513.886
+      ],
+      "content": "Wpn en",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 26,
+      "type": "paragraph",
+      "page": 7,
+      "bbox": [
+        462.821,
+        495.555,
+        516.381,
+        513.886
+      ],
+      "content": "= V11 V12 V21 V22",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 27,
+      "type": "paragraph",
+      "page": 7,
+      "bbox": [
+        537.663,
+        495.953,
+        556.219,
+        513.886
+      ],
+      "content": "Wpn en",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 28,
+      "type": "list",
+      "page": 7,
+      "bbox": [
+        462.821,
+        458.586,
+        545.334,
+        493.959
+      ],
+      "content": null,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-162",
+      "type": "list item",
+      "page": 7,
+      "bbox": [
+        462.821,
+        472.641,
+        545.334,
+        493.959
+      ],
+      "content": "= V11Wpn + V12en V21Wpn + V22en",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-163",
+      "type": "list item",
+      "page": 7,
+      "bbox": [
+        462.821,
+        458.586,
+        512.861,
+        471.039
+      ],
+      "content": "= W′pn + e′n",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 29,
+      "type": "paragraph",
+      "page": 7,
+      "bbox": [
+        405.071,
+        425.199,
+        575.154,
+        455.828
+      ],
+      "content": "we recover the additive construction, which is one hint as to why the additive construction works.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-165",
+      "type": "list item",
+      "page": 7,
+      "bbox": [
+        405.071,
+        122.049,
+        575.158,
+        164.609
+      ],
+      "content": "20 Note that I’m overloading the notation here: previously superscripts denoted layers in the transformer, but here I’m using them to denote the number of items in the input sequence.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 185,
+      "type": "paragraph",
+      "page": 8,
+      "bbox": [
+        56.693,
+        679.915,
+        385.233,
+        736.841
+      ],
+      "content": "then 1. at test-time auto-regressive generation can use incremental updates to compute the new representation efficiently, 2. at training time we can make the N auto-regressive predictions for the whole sequence p(w1 = w)p(w2 = w|w1)p(w2 = w|w1,w2)...p(wN = w|w1:N−1) in a single forwards pass.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 186,
+      "type": "paragraph",
+      "page": 8,
+      "bbox": [
+        56.693,
+        587.771,
+        385.233,
+        686.032
+      ],
+      "content": "Unfortunately, the standard transformer introduced above does not have this property due to the form of the attention used. Every token attends to every other token, so if we add a new token to the sequence then the representation for every token changes throughout the transformer. However, if we mask the attention matrix so that it is upper-triangular An,n′ = 0 when n > n′ then the representation of each word only depends on the previous words.21 This then gives us the incremental property as none of the other operations in the transformer operate across the sequence.22",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 187,
+      "type": "paragraph",
+      "page": 8,
+      "bbox": [
+        56.693,
+        560.872,
+        385.231,
+        587.402
+      ],
+      "content": "Adding a head. We’re now almost set to perform auto-regressive language modelling. We apply the masked transformer block M times to the input se-",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 188,
+      "type": "paragraph",
+      "page": 8,
+      "bbox": [
+        56.693,
+        523.623,
+        385.233,
+        563.625
+      ],
+      "content": "quence of words. We then take the representation at token n − 1, that is x(nM−1) which captures causal information in the sequence at this point, and generate the probability of the next word through a softmax operation",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 190,
+      "type": "paragraph",
+      "page": 8,
+      "bbox": [
+        274.532,
+        477.429,
+        350.407,
+        516.413
+      ],
+      "content": "exp(gw⊤x(nM−1)) W w=1 exp(gw⊤x(nM−1))",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 189,
+      "type": "paragraph",
+      "page": 8,
+      "bbox": [
+        87.551,
+        486.463,
+        260.056,
+        509.041
+      ],
+      "content": "p(wn = w|w1:n−1) = p(wn = w|x(nM−1)) =",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 192,
+      "type": "paragraph",
+      "page": 8,
+      "bbox": [
+        351.603,
+        493.536,
+        354.371,
+        503.499
+      ],
+      "content": ".",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 193,
+      "type": "paragraph",
+      "page": 8,
+      "bbox": [
+        56.693,
+        448.858,
+        385.226,
+        475.388
+      ],
+      "content": "Here W is the vocabulary size, the wth word is w and {gw}Ww=1 are softmax weights that will be learned.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 194,
+      "type": "heading",
+      "page": 8,
+      "bbox": [
+        56.693,
+        421.745,
+        170.216,
+        436.002
+      ],
+      "content": "4.2 Image classification",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 195,
+      "type": "paragraph",
+      "page": 8,
+      "bbox": [
+        56.693,
+        364.175,
+        385.231,
+        414.616
+      ],
+      "content": "For image classification the goal is to predict the label y given the input image which has been tokenised into the sequence X(0), that is p(y|X(0)). One way of computing this distribution would be to apply the standard transformer body M times to the tokenised image patches before aggregating the final layer of the",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 196,
+      "type": "paragraph",
+      "page": 8,
+      "bbox": [
+        56.693,
+        338.881,
+        385.225,
+        366.928
+      ],
+      "content": "transformer, X(M), across the sequence e.g. by spatial pooling h = Nn=1 x(nM) in order to form a feature representation for the entire image. The representation",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 197,
+      "type": "paragraph",
+      "page": 8,
+      "bbox": [
+        56.693,
+        314.971,
+        385.233,
+        341.501
+      ],
+      "content": "h could then be used to perform softmax classification. An alternative approach is found to perform better [Dosovitskiy et al., 2021]. Instead we introduce a",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 198,
+      "type": "paragraph",
+      "page": 8,
+      "bbox": [
+        56.693,
+        251.155,
+        385.232,
+        317.17
+      ],
+      "content": "new fixed (learned) token at the start n = 0 of the input sequence x(0)0 . At the head we use the n = 0 vector, x(0M), to perform the softmax classification. This approach has the advantage that the transformer maintains and refines a global representation of the sequence at each layer m of the transformer that is appropriate for classification.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 199,
+      "type": "heading",
+      "page": 8,
+      "bbox": [
+        56.693,
+        224.042,
+        168.957,
+        238.299
+      ],
+      "content": "4.3 More complex uses",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 200,
+      "type": "paragraph",
+      "page": 8,
+      "bbox": [
+        56.693,
+        166.472,
+        385.232,
+        216.912
+      ],
+      "content": "The transformer block can also be used as part of more complicated systems e.g. in encoder-decoder architectures for sequence-to-sequence modelling for translation [Devlin et al., 2019, Vaswani et al., 2017] or in masked auto-encoders for self-supervised vision systems [He et al., 2021].",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 201,
+      "type": "heading",
+      "page": 8,
+      "bbox": [
+        56.693,
+        131.681,
+        154.691,
+        153.065
+      ],
+      "content": "5 Conclusion",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 202,
+      "type": "paragraph",
+      "page": 8,
+      "bbox": [
+        56.693,
+        95.958,
+        385.231,
+        122.488
+      ],
+      "content": "This concludes this basic introduction to transformers which aspired to be mathematically precise and to provide intuitions behind the design decisions.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 203,
+      "type": "paragraph",
+      "page": 8,
+      "bbox": [
+        56.693,
+        69.059,
+        385.232,
+        95.589
+      ],
+      "content": "We have not talked about loss functions or training in any detail, but this is because rather standard deep learning approaches are used for these. Briefly,",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 184,
+      "type": "list",
+      "page": 8,
+      "bbox": [
+        405.071,
+        531.071,
+        575.158,
+        624.662
+      ],
+      "content": null,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-185",
+      "type": "list item",
+      "page": 8,
+      "bbox": [
+        405.071,
+        591.567,
+        575.152,
+        624.662
+      ],
+      "content": "21 Notice that this masking operation also encodes position information since you can infer the order of the tokens from the mask.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "blk-186",
+      "type": "list item",
+      "page": 8,
+      "bbox": [
+        405.071,
+        531.071,
+        575.158,
+        592.56
+      ],
+      "content": "22 This restriction to the attention will cause a loss of representational power. It’s an open question as to how significant this is and whether increasing the capacity of the model can mitigate it e.g. by using higher dimensional tokens, i.e. increasing D.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 205,
+      "type": "paragraph",
+      "page": 9,
+      "bbox": [
+        56.693,
+        674.446,
+        385.233,
+        736.841
+      ],
+      "content": "transformers are typically trained using the Adam optimiser. They are often slow to train compared to other architectures and typically get more unstable as training progresses. Gradient clipping, decaying learning rate schedules, and increasing batch sizes through training help to mitigate these instabilities, but often they still persist.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 206,
+      "type": "paragraph",
+      "page": 9,
+      "bbox": [
+        56.693,
+        615.132,
+        385.23,
+        665.573
+      ],
+      "content": "Acknowledgements. We thank Dr. Max Patacchiola, Sasha Shysheya, John Bronskill, Runa Eschenhagen and Jess Riedel for feedback on previous versions of this note. Richard E. Turner is supported by Microsoft, Google, Amazon, ARM, Improbable and EPSRC grant EP/T005386/1.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 207,
+      "type": "heading",
+      "page": 9,
+      "bbox": [
+        56.693,
+        580.342,
+        130.325,
+        601.726
+      ],
+      "content": "References",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 208,
+      "type": "paragraph",
+      "page": 9,
+      "bbox": [
+        56.693,
+        547.607,
+        385.227,
+        574.138
+      ],
+      "content": "Jimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E Hinton. Layer normalization. arXiv preprint arXiv:1607.06450, 2016.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 209,
+      "type": "paragraph",
+      "page": 9,
+      "bbox": [
+        56.693,
+        503.772,
+        385.233,
+        542.257
+      ],
+      "content": "Kaifeng Bi, Lingxi Xie, Hengheng Zhang, Xin Chen, Xiaotao Gu, and Qi Tian. Pangu-weather: A 3d high-resolution model for fast and accurate global weather forecast, 2022.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 210,
+      "type": "paragraph",
+      "page": 9,
+      "bbox": [
+        56.693,
+        412.046,
+        385.232,
+        498.422
+      ],
+      "content": "Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. BERT: Pre-training of deep bidirectional transformers for language understanding. In Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers), pages 4171–4186, Minneapolis, Minnesota, June 2019. Association for Computational Linguistics. doi: 10.18653/v1/N19-1423. URL https://aclanthology.org/N19-1423.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 211,
+      "type": "paragraph",
+      "page": 9,
+      "bbox": [
+        56.693,
+        320.389,
+        385.231,
+        406.765
+      ],
+      "content": "Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, Jakob Uszkoreit, and Neil Houlsby. An image is worth 16x16 words: Transformers for image recognition at scale. In 9th International Conference on Learning Representations, ICLR 2021, Virtual Event, Austria, May 3-7, 2021. OpenReview.net, 2021. URL https: //openreview.net/forum?id=YicbFdNTTy.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 212,
+      "type": "paragraph",
+      "page": 9,
+      "bbox": [
+        56.693,
+        288.579,
+        385.226,
+        315.109
+      ],
+      "content": "Kaiming He, Xinlei Chen, Saining Xie, Yanghao Li, Piotr Dollár, and Ross Girshick. Masked autoencoders are scalable vision learners, 2021.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 213,
+      "type": "paragraph",
+      "page": 9,
+      "bbox": [
+        56.693,
+        256.698,
+        385.231,
+        283.228
+      ],
+      "content": "Mary Phuong and Marcus Hutter. Formal algorithms for transformers. arXiv preprint arXiv:2207.09238, 2022.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 214,
+      "type": "paragraph",
+      "page": 9,
+      "bbox": [
+        56.693,
+        176.927,
+        385.228,
+        251.348
+      ],
+      "content": "Sheng Shen, Zhewei Yao, Amir Gholami, Michael Mahoney, and Kurt Keutzer. PowerNorm: Rethinking batch normalization in transformers. In Hal Daumé III and Aarti Singh, editors, Proceedings of the 37th International Conference on Machine Learning, volume 119 of Proceedings of Machine Learning Research, pages 8741–8751. PMLR, 13–18 Jul 2020. URL https: //proceedings.mlr.press/v119/shen20e.html.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 215,
+      "type": "paragraph",
+      "page": 9,
+      "bbox": [
+        56.693,
+        121.206,
+        385.23,
+        171.647
+      ],
+      "content": "Christian Szegedy, Sergey Ioffe, Vincent Vanhoucke, and Alexander Alemi. Inception-v4, inception-resnet and the impact of residual connections on learning. In Proceedings of the AAAI conference on artificial intelligence, volume 31, 2017.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 216,
+      "type": "paragraph",
+      "page": 9,
+      "bbox": [
+        56.693,
+        77.371,
+        385.233,
+        115.856
+      ],
+      "content": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Lukasz Kaiser, and Illia Polosukhin. Attention is all you need. In I. Guyon, U. Von Luxburg, S. Bengio, H. Wallach,",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 218,
+      "type": "paragraph",
+      "page": 10,
+      "bbox": [
+        66.656,
+        686.331,
+        385.232,
+        736.841
+      ],
+      "content": "R. Fergus, S. Vishwanathan, and R. Garnett, editors, Advances in Neural Information Processing Systems, volume 30. Curran Associates, Inc., 2017. URL https://proceedings.neurips.cc/paper_files/paper/ 2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 219,
+      "type": "paragraph",
+      "page": 10,
+      "bbox": [
+        56.693,
+        606.63,
+        385.231,
+        681.051
+      ],
+      "content": "K. Wu, H. Peng, M. Chen, J. Fu, and H. Chao. Rethinking and improving relative position encoding for vision transformer. In 2021 IEEE/CVF International Conference on Computer Vision (ICCV), pages 10013–10021, Los Alamitos, CA, USA, oct 2021. IEEE Computer Society. doi: 10.1109/ ICCV48922.2021.00988. URL https://doi.ieeecomputersociety.org/ 10.1109/ICCV48922.2021.00988.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": 220,
+      "type": "paragraph",
+      "page": 10,
+      "bbox": [
+        56.693,
+        514.973,
+        385.232,
+        601.349
+      ],
+      "content": "Ruibin Xiong, Yunchang Yang, Di He, Kai Zheng, Shuxin Zheng, Chen Xing, Huishuai Zhang, Yanyan Lan, Liwei Wang, and Tieyan Liu. On layer normalization in the transformer architecture. In Hal Daumé III and Aarti Singh, editors, Proceedings of the 37th International Conference on Machine Learning, volume 119 of Proceedings of Machine Learning Research, pages 10524– 10533. PMLR, 13–18 Jul 2020. URL https://proceedings.mlr.press/ v119/xiong20b.html.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    }
+  ],
+  "headings": [
+    {
+      "id": "heading-1",
+      "level": 1,
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+      "line": 1,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "heading-3",
+      "level": 1,
+      "text": "An Introduction to Transformers",
+      "line": 3,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "heading-11",
+      "level": 2,
+      "text": "1 Preliminaries",
+      "line": 11,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "heading-32",
+      "level": 2,
+      "text": "2 The transformer block",
+      "line": 32,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "heading-63",
+      "level": 3,
+      "text": "2.1 Stage 1: self-attention across the sequence",
+      "line": 63,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "heading-222",
+      "level": 3,
+      "text": "2.2 Stage 2: multi-layer perceptron across features",
+      "line": 222,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "heading-230",
+      "level": 3,
+      "text": "2.3 The transformer block: Putting it all together with residual connections and layer normalisation",
+      "line": 230,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "heading-282",
+      "level": 2,
+      "text": "3 Position encoding",
+      "line": 282,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "heading-290",
+      "level": 2,
+      "text": "4 Application specific transformer variants",
+      "line": 290,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "heading-294",
+      "level": 3,
+      "text": "4.1 Auto-regressive language modelling",
+      "line": 294,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "heading-343",
+      "level": 3,
+      "text": "4.2 Image classification",
+      "line": 343,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "heading-353",
+      "level": 3,
+      "text": "4.3 More complex uses",
+      "line": 353,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "heading-357",
+      "level": 2,
+      "text": "5 Conclusion",
+      "line": 357,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    },
+    {
+      "id": "heading-371",
+      "level": 3,
+      "text": "References",
+      "line": 371,
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "published_version": "fe6014ad0994270a"
+    }
+  ],
+  "figures": {
+    "68": {
+      "figure_id": "68",
+      "page": 2,
+      "description": "The figure shows a diagram of an input vector X^(0) with N columns, each representing a token. The vector of features for the nth token is labeled as x^(0)\\_n.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4"
+    },
+    "61": {
+      "figure_id": "61",
+      "page": 2,
+      "description": "The figure shows a process of transforming an image into a vector representation. It starts with an image divided into N patches, each represented as a vector. These vectors are then combined into a matrix X(0) with D rows and N columns. The equation x\\_n(0) = W vec shows the relationship between the nth patch and its vector representation.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4"
+    },
+    "90": {
+      "figure_id": "90",
+      "page": 3,
+      "description": "The figure shows three matrices labeled as Y(m), X(m-1), and A(m). The matrix Y(m) has dimensions D x N, the matrix X(m-1) has dimensions D x N, and the matrix A(m) has dimensions N x N. The matrix Y(m) is multiplied by a scalar d and then added to the matrix X(m-1) to produce the matrix A(m).",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4"
+    },
+    "141": {
+      "figure_id": "141",
+      "page": 5,
+      "description": "The figure shows a mathematical equation with matrices and vectors. The equation is Y(m) = sum from h=1 to H of Vh times X(m-1) times Ah(m). The dimensions of the matrices and vectors are shown below the equation.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4"
+    },
+    "161": {
+      "figure_id": "161",
+      "page": 6,
+      "description": "The figure shows two 3D cube diagrams labeled \"LayerNorm for transformers (TokenNorm)\" and \"BatchNorm for transformers\". Each cube has dimensions labeled as 'feature', 'batch', and 'sequence'. The left cube has a shaded area labeled 'd=1' and 'd=D', while the right cube has a shaded area labeled 'd=D'. The sequence dimension is labeled 'n=1' to 'n=N' in both cubes.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4"
+    },
+    "167": {
+      "figure_id": "167",
+      "page": 6,
+      "description": "The figure shows a flowchart of a mathematical model with equations and labeled components. The equations are: X(m) = Y(m) + MLP(Y(m)), Y(m) = LayerNorm(Y(m)), Y(m) = X(m-1) + MHSA(X(m-1)), and X(m-1) = LayerNorm(X(m-1)). The components are labeled as MLP, MHSA, and Norm.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4"
+    },
+    "30": {
+      "figure_id": "30",
+      "page": 6,
+      "description": "The figure is a diagram comparing two types of normalization techniques for CNNs: LayerNorm and BatchNorm. The left side shows LayerNorm for CNNs, represented by a cube with dimensions labeled as 'd=1', 'd=D', and 'batch'. The right side shows BatchNorm for CNNs, also represented by a cube with dimensions labeled as 'd=1', 'd=D', 'n=1', and 'n=N'. The cubes are divided into smaller squares, with the left side having a shaded area indicating the normalization process.",
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4"
+    }
+  }
+}

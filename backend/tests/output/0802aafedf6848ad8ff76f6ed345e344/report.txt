@@ -1,0 +1,17 @@
+Phase 1 Report [OFFLINE/STUBBED] job=0802aafedf6848ad8ff76f6ed345e344 doc=1706.03762v7 version=replay-v1
+  End to end=5273.01ms; repair wall=5273.01ms (upload=0.00, odl=0.00, detect=1493.32, render=3773.09, model=4.80, verify=0.54, publish=1.04)
+  Memory: peak_rss=98.32 MiB (process_ru_maxrss), peak_temp_disk=359.7 KiB
+  Rendering: pages_rendered=6, crops_sent=7
+  Calls: attempted=8, ok=8, failed=0, retried=0, uncertain=0
+  Cost (rate_card=2025-05-01, region=ap-south-1): repair=$0.00073700, odl=unknown, storage=unknown
+    - apac.amazon.nova-lite-v1:0 [formula]: calls=1 (rejected=0), in=1200, out=110, total=1310, cost=$0.00009840
+    - apac.amazon.nova-lite-v1:0 [image]: calls=3 (rejected=0), in=4200, out=60, total=4260, cost=$0.00026640
+    - apac.amazon.nova-lite-v1:0 [key_value]: calls=3 (rejected=0), in=4800, out=240, total=5040, cost=$0.00034560
+    - apac.amazon.nova-micro-v1:0 [heading]: calls=1 (rejected=0), in=400, out=90, total=490, cost=$0.00002660
+  Tokens: input=10600, output=500, total=11100
+  Publication: COMPLETE
+    formula: detected=1, queued=1, sent=1, accepted=1, unresolved=0
+    heading: detected=12, queued=10, sent=10, accepted=12, unresolved=0
+    image: detected=3, queued=3, sent=3, accepted=3, unresolved=0
+    key_value: detected=3, queued=3, sent=3, accepted=3, unresolved=0
+    table: detected=2, queued=0, sent=0, accepted=2, unresolved=0

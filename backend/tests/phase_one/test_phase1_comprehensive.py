@@ -8,6 +8,7 @@ from threading import Barrier
 from unittest.mock import MagicMock
 
 from PIL import Image
+from botocore.exceptions import ClientError
 from pypdf import PdfReader, PdfWriter
 import pytest
 
@@ -232,6 +233,68 @@ def test_broken_positional_encoding_equation_detected_and_repaired(tmp_path):
     )
     assert "$$PE_{(pos, 2i)}" in result.markdown
     assert not result.unresolved
+
+
+@pytest.mark.parametrize(
+    ("failure", "call_limit", "expected_reason", "attempts"),
+    [
+        ("tool_exception", 2, None, 2),
+        ("malformed_tool_use", 2, None, 2),
+        ("other_model_error", 2, "region_request_failed", 1),
+        ("tool_exception", 1, "budget_exceeded", 1),
+        ("invalid_table", 2, "ungrounded_numeric_value", 2),
+    ],
+)
+def test_region_retries_malformed_tool_use_with_budgeted_text_json(
+    tmp_path, failure, call_limit, expected_reason, attempts,
+):
+    pdf_path = _make_pdf_from_quadrant_image(tmp_path / "regions.pdf")
+    is_table = failure == "invalid_table"
+    kind, suspect = ("table", "Model Score 12") if is_table else ("formula", "PE(pos,2i)")
+    replacement = "| Model | Score |\n| --- | --- |\n| Demo | 99 |" if is_table else "$$PE(pos,2i)$$"
+    markdown = "# Paper\n\nSource text.\n"
+    extraction = ODLExtractionResult(
+        "regions", markdown,
+        [{"type": kind, "id": f"{kind}-474", "damaged": True, "content": suspect,
+          "page number": 1, "bounding box": [10, 20, 90, 80]}],
+        [], {}, {"pages": [1]}, source_version="v1",
+    )
+    requests = []
+
+    class Runtime:
+        def converse(self, **kwargs):
+            requests.append(kwargs)
+            if "toolConfig" in kwargs:
+                if failure == "malformed_tool_use":
+                    return {**_bedrock_ok(""), "stopReason": "malformed_tool_use"}
+                message = (
+                    "The model is unavailable" if failure == "other_model_error"
+                    else "Model produced invalid sequence as part of ToolUse."
+                )
+                raise ClientError({"Error": {"Code": "ModelErrorException", "Message": message}}, "Converse")
+            meta = json.loads(kwargs["messages"][0]["content"][0]["text"])
+            return _bedrock_ok(json.dumps({
+                **meta, "status": "repaired", "replacement": replacement, "evidence_text": replacement,
+            }))
+
+    budget = Usage(calls=call_limit, input_tokens=20_000, output_tokens=10_000,
+                   cost_usd=Decimal("1.00"), image_requests=call_limit)
+    result = PDFRepair(lambda: BedrockClient(Runtime())).repair(
+        extraction, source_pdf=pdf_path, region="ap-south-1", budget=budget, stubbed=True,
+    )
+
+    assert len(requests) == attempts
+    if attempts == 2:
+        assert requests[1] == {key: value for key, value in requests[0].items() if key != "toolConfig"}
+    assert result.telemetry is not None
+    assert result.telemetry.calls_attempted == attempts
+    assert result.telemetry.calls_failed == 1
+    if expected_reason:
+        assert result.markdown == markdown
+        assert [(issue.target_id, issue.reason) for issue in result.unresolved] == [(f"{kind}-474", expected_reason)]
+    else:
+        assert replacement in result.markdown
+        assert result.document_status == "COMPLETE"
 
 
 def test_plausible_but_wrong_patch_is_rejected_and_billable_usage_recorded(tmp_path):

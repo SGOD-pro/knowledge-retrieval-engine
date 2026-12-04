@@ -1,0 +1,36 @@
+{
+  "status": "LIVE VERIFICATION PENDING",
+  "mode": "offline replay",
+  "candidate_sha": "81bfee9f7ceac1b74c9b0e1885de92182226b7d6",
+  "source_sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+  "odl_sha256": "f1b4a1c627fdaf79b9dae966b272e54dbe135c28d8b3953b14c0a12dafa780f9",
+  "offline_formula_crop_pixels": [
+    351,
+    79
+  ],
+  "checks": {
+    "both_complete_equations": true,
+    "figures_and_captions": true,
+    "source_visual_details": true,
+    "headings_and_prose": true,
+    "complete_repaired_tables_and_model_calls": true,
+    "written_publication_and_provenance": true
+  },
+  "calls": {
+    "heading": 1,
+    "image": 3,
+    "key_value": 3,
+    "formula": 1
+  },
+  "total_calls": 8,
+  "baseline_job": "8d32947b3a874982a0f01b69e96e2e7a",
+  "baseline_calls": 9,
+  "baseline_calls_by_kind": {
+    "formula": 1,
+    "image": 3,
+    "key_value": 3,
+    "heading": 2
+  },
+  "calls_delta": -1,
+  "budget": null
+}

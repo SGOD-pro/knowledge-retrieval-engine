@@ -42,18 +42,18 @@ def _blocks(elements: object) -> list[dict]:
     return elements
 
 
-def _iter_blocks(blocks: list[dict], parent_page: int | None = None) -> Iterator[tuple[dict, int | None]]:
+def iter_blocks(blocks: list[dict], parent_page: int | None = None) -> Iterator[tuple[dict, int | None]]:
     for block in blocks:
         page = element_page(block) or parent_page
         yield block, page
         for key in ("kids", "list items"):
             children = block.get(key)
             if isinstance(children, list):
-                yield from _iter_blocks([child for child in children if isinstance(child, dict)], page)
+                yield from iter_blocks([child for child in children if isinstance(child, dict)], page)
 
 
 def _pages(blocks: list[dict]) -> set[int]:
-    return {page for _, page in _iter_blocks(blocks) if page is not None}
+    return {page for _, page in iter_blocks(blocks) if page is not None}
 
 
 def _collect_unresolved_images(
@@ -72,7 +72,7 @@ def _collect_unresolved_images(
                     known_refs.add(val.partition("?")[0])
 
     unresolved: list[dict] = []
-    for index, (block, page) in enumerate(_iter_blocks(blocks)):
+    for index, (block, page) in enumerate(iter_blocks(blocks)):
         if block.get("type") not in ("image", "figure", "picture"):
             continue
         ref = block.get("source")
@@ -171,7 +171,7 @@ class PDFExtractor:
         if confidential:
             assets = []
 
-        ordered_blocks = tuple(block for block, _ in _iter_blocks(elements))
+        ordered_blocks = tuple(block for block, _ in iter_blocks(elements))
         unresolved_images = _collect_unresolved_images(elements, assets, confidential=confidential)
         pages = sorted(_pages(elements))
         if isinstance(reported_pages, int) and reported_pages > 0 and len(pages) < reported_pages:

@@ -93,6 +93,7 @@ REGION_TOOL_CONFIG: dict[str, Any] = {
                         "source_version": {"type": "string"},
                         "kind": {"type": "string"},
                         "replacement": {"type": "string"},
+                        "evidence_text": {"type": "string"},
                     },
                     "required": ["status", "target_id", "workspace_id", "source_version", "kind", "replacement"],
                 },

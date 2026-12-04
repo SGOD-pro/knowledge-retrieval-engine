@@ -5,8 +5,9 @@ from bisect import bisect_right
 from collections import defaultdict
 from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import asdict, dataclass, field, replace
+from dataclasses import asdict, replace
 from decimal import Decimal
+from functools import partial
 import hashlib
 from html import escape
 from itertools import batched
@@ -15,21 +16,27 @@ import logging
 from pathlib import Path
 import re
 import resource
-from tempfile import NamedTemporaryFile
 from threading import Lock
 import time
 from typing import Any, Literal
-from urllib.parse import unquote, urlsplit
 from uuid import uuid4
 
 import requests
-from aws.bedrock import MAX_BEDROCK_IMAGE_BYTES, BedrockClient, BedrockError, BedrockImage, BedrockModelName
+from aws.bedrock import (
+    MAX_BEDROCK_IMAGE_BYTES,
+    BedrockClient,
+    BedrockError,
+    BedrockImage,
+    BedrockModelName,
+    BedrockResponse,
+    BedrockToolUseError,
+)
 from aws.infra import AWSClient
 from aws.payroll import BudgetExceeded, Pricing, Scope, Usage, UsageLedger
 from config import settings
 from phase1.figure_fragments import FragmentFigure, group_figure_fragments
 from phase1.page_audit import PageAuditRecord, detect_short_line_runs, select_page_scope
-from phase1.pdf_extractor import ODLExtractionResult, PDFExtractor, element_page
+from phase1.pdf_extractor import ODLExtractionResult, PDFExtractor, iter_blocks
 from phase1.pdf_renderer import CropRequest, PdfPageInfo, inspect_pdf_pages, normalize_odl_bbox, render_page_crops
 from phase1.positional_formula import display_equations, extracted_equations, source_equations
 from phase1.pricing import lookup_rate
@@ -44,10 +51,10 @@ from phase1.repair_models import (
 from phase1.repair_parser import (
     FRAGMENT_BATCH_TOOL_CONFIG,
     FRAGMENT_BATCH_TOOL_NAME,
-    HEADING_TOOL_CONFIG,
-    HEADING_TOOL_NAME,
-    REGION_TOOL_CONFIG,
-    REGION_TOOL_NAME,
+    HEADING_TOOL_CONFIG as _HEADING_TOOL_CONFIG,
+    HEADING_TOOL_NAME as _HEADING_TOOL_NAME,
+    REGION_TOOL_CONFIG as _REGION_TOOL_CONFIG,
+    REGION_TOOL_NAME as _REGION_TOOL_NAME,
     parse_repair_json,
 )
 from phase1.repair_verifier import verify_source_patch
@@ -59,6 +66,8 @@ __all__ = [
     "PDFRepairResult",
     "RepairIssue",
     "RepairPatch",
+    "main",
+    "parse_repair_json",
 ]
 
 logger = logging.getLogger(__name__)
@@ -118,139 +127,12 @@ _GENERIC_ALT = re.compile(
 _FORMULA_HINT = re.compile(r"(?:PE\(|=\s*(?:sin|cos|softmax|max|Concat|LayerNorm|FFN)\(|[=∑√∈∀∃])")
 _TABLE_CAPTION = re.compile(r"^ {0,3}(?:[-*]\s+)?Table\s+\d+\s*:", re.IGNORECASE)
 _FIGURE_CAPTION = re.compile(r"^ {0,3}(?:[-*+]\s+)?(Fig(?:ure|\.)\s+\d+\s*[:.].*)$", re.IGNORECASE)
-_FULL_FENCE = re.compile(r"^```(?:json)?[ \t]*\r?\n(.*?)\r?\n```$", re.DOTALL)
-_NUMBER_OR_UNIT = re.compile(r"\b\d+(?:\.\d+)?\b")
-
-_HEADING_TOOL_NAME = "submit_heading_repairs"
-_REGION_TOOL_NAME = "submit_region_repair"
-
-_HEADING_TOOL_CONFIG: dict[str, Any] = {
-    "tools": [{
-        "toolSpec": {
-            "name": _HEADING_TOOL_NAME,
-            "description": "Submit repaired heading levels and titles.",
-            "inputSchema": {
-                "json": {
-                    "type": "object",
-                    "properties": {
-                        "patches": {
-                            "type": "array",
-                            "items": {
-                                "type": "object",
-                                "properties": {
-                                    "target_id": {"type": "string"},
-                                    "level": {"type": "integer", "minimum": 0, "maximum": 6},
-                                    "title": {"type": "string"},
-                                },
-                                "required": ["target_id", "level", "title"],
-                            },
-                        },
-                    },
-                    "required": ["patches"],
-                },
-            },
-        },
-    }],
-    "toolChoice": {"tool": {"name": _HEADING_TOOL_NAME}},
-}
-
-_REGION_TOOL_CONFIG: dict[str, Any] = {
-    "tools": [{
-        "toolSpec": {
-            "name": _REGION_TOOL_NAME,
-            "description": "Submit a source-backed region repair patch or unreadable status.",
-            "inputSchema": {
-                "json": {
-                    "type": "object",
-                    "properties": {
-                        "status": {"type": "string", "enum": ["repaired", "unreadable"]},
-                        "target_id": {"type": "string"},
-                        "workspace_id": {"type": "string"},
-                        "source_version": {"type": "string"},
-                        "kind": {"type": "string"},
-                        "replacement": {"type": "string"},
-                        "evidence_text": {"type": "string"},
-                    },
-                    "required": ["status", "target_id", "workspace_id", "source_version", "kind", "replacement"],
-                },
-            },
-        },
-    }],
-    "toolChoice": {"tool": {"name": _REGION_TOOL_NAME}},
-}
-_S3_HOST = r"s3(?:[.-][a-z0-9-]+)*\.amazonaws\.com"
 _DESCRIPTION_LABEL = "> **Image description (AI-generated):**"
 _HEADING_BATCH_SIZE = 12
 
 
 def _escape_description(text: str) -> str:
     return re.sub(r"([\\`*_{\[\]}|])", r"\\\1", escape(text, quote=False))
-
-
-@dataclass(frozen=True, slots=True)
-class _Heading:
-    line: int
-    level: int
-    text: str
-    page: int | None
-    odl_level: int | None
-    target_id: str = ""
-    bbox: tuple[float, float, float, float] | list[float] | None = None
-
-    @property
-    def markdown(self) -> str:
-        return f"{'#' * self.level} {self.text}" if self.level else self.text
-
-    def repair_with(self, proposal: object) -> str | None:
-        if not isinstance(proposal, dict):
-            return None
-        level, title = proposal.get("level"), proposal.get("title")
-        if type(level) is not int or not 0 <= level <= 6 or not isinstance(title, str):
-            return None
-        if title == self.text:
-            return f"{'#' * level} {title}" if level else title
-        rest = self.text.removeprefix(title)
-        if level and title.strip() == title and title and rest != self.text and rest[:1].isspace():
-            return f"{'#' * level} {title}\n\n{rest.lstrip()}"
-        return None
-
-
-@dataclass(frozen=True, slots=True)
-class _DamagedRegion:
-    target_id: str
-    kind: Literal["table", "formula", "key_value", "missing_page"]
-    start_line: int  # 0-based inclusive
-    end_line: int    # 0-based exclusive
-    suspect_text: str
-    page: int | None
-    bbox: list[float] | tuple[float, float, float, float] | None = None
-
-
-@dataclass(frozen=True, slots=True)
-class _ImageAsset:
-    uri: str
-    url: str = field(compare=False, repr=False)
-
-    @classmethod
-    def from_odl(cls, data: dict[str, object]) -> "_ImageAsset | None":
-        uri, url = data.get("s3_uri"), data.get("url")
-        if not isinstance(uri, str) or not isinstance(url, str):
-            return None
-        try:
-            source, target = urlsplit(uri), urlsplit(url)
-            if (source.scheme != "s3" or not source.hostname or not source.path
-                    or target.scheme != "https" or target.username or target.password
-                    or target.port not in (None, 443)):
-                return None
-        except ValueError:
-            return None
-        host = target.hostname or ""
-        path = unquote(target.path)
-        source_path = unquote(source.path)
-        if (re.fullmatch(rf"{re.escape(source.hostname)}\.{_S3_HOST}", host) and path == source_path
-                or re.fullmatch(_S3_HOST, host) and path == f"/{source.hostname}{source_path}"):
-            return cls(uri, url)
-        return None
 
 
 def _download_image(url: str) -> bytes:
@@ -263,16 +145,6 @@ def _download_image(url: str) -> bytes:
             if len(data) > MAX_BEDROCK_IMAGE_BYTES:
                 raise ValueError("Figure exceeds the Bedrock size limit")
     return bytes(data)
-
-
-def _elements(blocks: list[dict], parent_page: int | None = None) -> Iterator[tuple[dict, int | None]]:
-    for block in blocks:
-        page = element_page(block) or parent_page
-        yield block, page
-        for key in ("kids", "list items"):
-            children = block.get(key)
-            if isinstance(children, list):
-                yield from _elements([child for child in children if isinstance(child, dict)], page)
 
 
 def _active_lines(lines: list[str]) -> Iterator[tuple[int, str]]:
@@ -290,101 +162,6 @@ def _active_lines(lines: list[str]) -> Iterator[tuple[int, str]]:
                 continue
         if not fence:
             yield index, text
-
-
-def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
-    obj: dict[str, Any] = {}
-    for k, v in pairs:
-        if k in obj:
-            raise ValueError(f"duplicate_key:{k}")
-        obj[k] = v
-    return obj
-
-
-def parse_repair_json(
-    reply_text: str,
-    *,
-    tool_use: dict[str, Any] | None = None,
-    expected_tool_name: str | None = None,
-) -> tuple[dict[str, Any] | None, str | None]:
-    """Parse toolUse.input or strict text JSON (plain or single full-response fence)."""
-    if tool_use is not None:
-        if expected_tool_name is not None and tool_use.get("name") != expected_tool_name:
-            return None, "wrong_tool_name"
-        payload = tool_use.get("input")
-        if not isinstance(payload, dict):
-            return None, "invalid_tool_input"
-        return payload, None
-
-    trimmed = reply_text.strip()
-    if not trimmed:
-        return None, "empty_response"
-
-    for candidate, mode in ((trimmed, "plain"), (None, "fence")):
-        if mode == "fence":
-            match = _FULL_FENCE.fullmatch(trimmed)
-            if not match:
-                return None, "non_json_or_trailing_prose"
-            candidate = match.group(1).strip()
-        try:
-            parsed = json.loads(candidate, object_pairs_hook=_reject_duplicate_keys)
-        except ValueError as exc:
-            msg = str(exc)
-            if msg.startswith("duplicate_key:"):
-                return None, "duplicate_key"
-            if mode == "plain" and _FULL_FENCE.fullmatch(trimmed):
-                continue
-            return None, "malformed_or_truncated_json"
-        if not isinstance(parsed, dict):
-            return None, "expected_json_object"
-        return parsed, None
-
-    return None, "malformed_or_truncated_json"
-
-
-def _verify_source_patch(
-    patch: RepairPatch,
-    original: str,
-    *,
-    expected_target_id: str,
-    expected_workspace_id: str,
-    expected_source_version: str,
-    custom_verifier: Callable[[RepairPatch, str], bool] | None = None,
-) -> bool:
-    """Validate scope, source version, format, and source-text/number/unit grounding."""
-    if (
-        patch.target_id != expected_target_id
-        or patch.workspace_id != expected_workspace_id
-        or patch.source_version != expected_source_version
-        or not patch.replacement.strip()
-    ):
-        return False
-
-    if custom_verifier is not None and not custom_verifier(patch, original):
-        return False
-
-    # Independent check: any new numbers in replacement must appear in original or evidence_text.
-    grounded_pool = f"{original} {patch.evidence_text or ''}"
-    orig_nums = set(_NUMBER_OR_UNIT.findall(grounded_pool))
-    new_nums = set(_NUMBER_OR_UNIT.findall(patch.replacement))
-    if patch.kind != "missing_page" and not new_nums.issubset(orig_nums):
-        return False
-
-    if patch.kind == "table":
-        lines = [ln.strip() for ln in patch.replacement.splitlines() if ln.strip()]
-        has_pipe = any(ln.startswith("|") and "|" in ln[1:] for ln in lines)
-        has_sep = any(re.fullmatch(r"\|[\s:\-|]+\|", ln) for ln in lines)
-        if not (has_pipe and has_sep):
-            return False
-
-    # Ensure non-trivial token overlap with original when original has text (prevents unrelated rewrites).
-    if patch.kind in ("heading", "formula", "key_value") and original.strip():
-        orig_tokens = {t.lower() for t in re.findall(r"[A-Za-z0-9]{2,}", original)}
-        rep_tokens = {t.lower() for t in re.findall(r"[A-Za-z0-9]{2,}", patch.replacement)}
-        if orig_tokens and not (orig_tokens & rep_tokens):
-            return False
-
-    return True
 
 
 def _peak_rss_bytes() -> int | None:
@@ -430,7 +207,32 @@ class _LedgerAdapter:
         image: BedrockImage | None = None,
         tool_config: dict[str, Any] | None = None,
         target_ids: tuple[str, ...] = (),
-    ):
+    ) -> BedrockResponse:
+        attempt = partial(
+            self._invoke_once, model=model, repair_kind=repair_kind, prompt=prompt, system=system,
+            max_output_tokens=max_output_tokens, image=image, target_ids=target_ids,
+        )
+        try:
+            return attempt(tool_config=tool_config)
+        except BedrockToolUseError:
+            if tool_config is None:
+                raise
+            logger.info("pdf_repair.retry_text_json model=%s kind=%s targets=%d", model.value, repair_kind, len(target_ids))
+            # Each attempt needs its own reservation and usage record, including failed tool calls.
+            return attempt(tool_config=None)
+
+    def _invoke_once(
+        self,
+        *,
+        model: BedrockModelName,
+        repair_kind: str,
+        prompt: str,
+        system: str,
+        max_output_tokens: int,
+        image: BedrockImage | None,
+        tool_config: dict[str, Any] | None,
+        target_ids: tuple[str, ...],
+    ) -> BedrockResponse:
         ticket = None
         reserved = None
         if self._ledger is not None:
@@ -469,6 +271,8 @@ class _LedgerAdapter:
                     rate.output_per_million if rate else Decimal(0),
                 )
                 actual = pricing.usage(in_tok, out_tok, image_requests=1 if image is not None else 0)
+            if tool_config is not None and reply.stop_reason == "malformed_tool_use":
+                raise BedrockToolUseError("Bedrock returned a malformed tool use stop reason")
             return reply
         except BedrockError:
             status = "failed"
@@ -567,7 +371,8 @@ class PDFRepair:
         pages_in_odl: set[int] = set()
         damaged_odl_blocks: list[tuple[dict, int | None]] = []
 
-        for idx, (block, page) in enumerate(_elements(extraction.elements)):
+        source_blocks = list(iter_blocks(extraction.elements))
+        for idx, (block, page) in enumerate(source_blocks):
             if page is not None:
                 pages_in_odl.add(page)
             btype = block.get("type")
@@ -619,7 +424,6 @@ class PDFRepair:
             return source_layouts[page]
 
         active = list(_active_lines(lines))
-        source_blocks = list(_elements(extraction.elements))
         parents = {
             number[1].rstrip(".").rpartition(".")[0]
             for _, raw in active
@@ -743,7 +547,10 @@ class PDFRepair:
                 if pg is None:
                     # Try matching page from any ODL element containing the caption prefix
                     prefix = cap_norm[:30]
-                    matches = [(b, p) for b, p in _elements(extraction.elements) if isinstance(b.get("content"), str) and b["content"].lstrip().startswith(prefix)]
+                    matches = [
+                        (block, page) for block, page in source_blocks
+                        if isinstance(block.get("content"), str) and block["content"].lstrip().startswith(prefix)
+                    ]
                     if len(matches) == 1:
                         blk, pg = matches[0]
                 table_id = f"table-{index + 1}"
@@ -1311,7 +1118,7 @@ class PDFRepair:
         page_report: tuple[PageAuditRecord, ...] = ()
         if physical_pages:
             odl_counts_by_page: dict[int, int] = defaultdict(int)
-            for _, pg in _elements(extraction.elements):
+            for _, pg in source_blocks:
                 if pg is not None:
                     odl_counts_by_page[pg] += 1
             defect_pages = {r.page for r in damaged_regions if r.page is not None}

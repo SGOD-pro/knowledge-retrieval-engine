@@ -1,0 +1,3427 @@
+{
+  "document_id": "5c032c4b-89aa-59c8-9175-e6f4b7334f5e",
+  "filename": "1706.03762v7.pdf",
+  "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+  "published_version": "0d7cf3728d6e7cec",
+  "document_status": "COMPLETE",
+  "blocks": [
+    {
+      "id": 94,
+      "type": "heading",
+      "page": 1,
+      "bbox": [
+        14.04,
+        237.0,
+        36.36,
+        578.08
+      ],
+      "content": "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 70,
+      "type": "paragraph",
+      "page": 1,
+      "bbox": [
+        124.313,
+        678.783,
+        487.895,
+        721.084
+      ],
+      "content": "Provided proper attribution is provided, Google hereby grants permission to reproduce the tables and figures in this paper solely for use in journalistic or scholarly works.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 72,
+      "type": "heading",
+      "page": 1,
+      "bbox": [
+        211.488,
+        624.087,
+        399.893,
+        646.484
+      ],
+      "content": "Attention Is All You Need",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 74,
+      "type": "heading",
+      "page": 1,
+      "bbox": [
+        132.908,
+        545.908,
+        203.889,
+        558.869
+      ],
+      "content": "Ashish Vaswani∗",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 75,
+      "type": "paragraph",
+      "page": 1,
+      "bbox": [
+        116.681,
+        523.9,
+        216.039,
+        547.601
+      ],
+      "content": "Google Brain avaswani@google.com",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 76,
+      "type": "heading",
+      "page": 1,
+      "bbox": [
+        239.062,
+        545.908,
+        304.842,
+        558.869
+      ],
+      "content": "Noam Shazeer∗",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 77,
+      "type": "paragraph",
+      "page": 1,
+      "bbox": [
+        230.692,
+        523.9,
+        309.133,
+        547.601
+      ],
+      "content": "Google Brain noam@google.com",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 78,
+      "type": "heading",
+      "page": 1,
+      "bbox": [
+        338.692,
+        545.908,
+        396.631,
+        558.869
+      ],
+      "content": "Niki Parmar∗",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 79,
+      "type": "paragraph",
+      "page": 1,
+      "bbox": [
+        323.787,
+        523.9,
+        407.457,
+        547.601
+      ],
+      "content": "Google Research nikip@google.com",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 80,
+      "type": "paragraph",
+      "page": 1,
+      "bbox": [
+        422.112,
+        523.9,
+        497.213,
+        558.869
+      ],
+      "content": "Jakob Uszkoreit∗ Google Research usz@google.com",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 81,
+      "type": "heading",
+      "page": 1,
+      "bbox": [
+        144.292,
+        495.911,
+        197.22,
+        508.872
+      ],
+      "content": "Llion Jones∗",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 82,
+      "type": "paragraph",
+      "page": 1,
+      "bbox": [
+        126.882,
+        473.902,
+        210.552,
+        497.604
+      ],
+      "content": "Google Research llion@google.com",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 83,
+      "type": "heading",
+      "page": 1,
+      "bbox": [
+        248.761,
+        495.911,
+        330.29,
+        508.872
+      ],
+      "content": "Aidan N. Gomez∗ †",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 84,
+      "type": "paragraph",
+      "page": 1,
+      "bbox": [
+        235.407,
+        473.902,
+        339.994,
+        497.604
+      ],
+      "content": "University of Toronto aidan@cs.toronto.edu",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 85,
+      "type": "heading",
+      "page": 1,
+      "bbox": [
+        394.125,
+        495.911,
+        459.924,
+        508.872
+      ],
+      "content": "Łukasz Kaiser∗",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 86,
+      "type": "paragraph",
+      "page": 1,
+      "bbox": [
+        364.849,
+        473.903,
+        485.115,
+        497.604
+      ],
+      "content": "Google Brain lukaszkaiser@google.com",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 87,
+      "type": "paragraph",
+      "page": 1,
+      "bbox": [
+        238.022,
+        434.814,
+        373.976,
+        458.874
+      ],
+      "content": "Illia Polosukhin∗ ‡ illia.polosukhin@gmail.com",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 88,
+      "type": "heading",
+      "page": 1,
+      "bbox": [
+        283.758,
+        393.142,
+        328.243,
+        408.696
+      ],
+      "content": "Abstract",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 89,
+      "type": "paragraph",
+      "page": 1,
+      "bbox": [
+        143.557,
+        215.509,
+        469.787,
+        380.24
+      ],
+      "content": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 Englishto-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 91,
+      "type": "paragraph",
+      "page": 1,
+      "bbox": [
+        108.0,
+        103.924,
+        504.314,
+        194.652
+      ],
+      "content": "∗Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea. Ashish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 92,
+      "type": "paragraph",
+      "page": 1,
+      "bbox": [
+        120.21,
+        82.026,
+        280.29,
+        104.002
+      ],
+      "content": "†Work performed while at Google Brain. ‡Work performed while at Google Research.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 93,
+      "type": "paragraph",
+      "page": 1,
+      "bbox": [
+        108.0,
+        49.603,
+        460.137,
+        60.408
+      ],
+      "content": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 95,
+      "type": "heading",
+      "page": 2,
+      "bbox": [
+        108.0,
+        705.96,
+        190.814,
+        721.514
+      ],
+      "content": "1 Introduction",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 96,
+      "type": "paragraph",
+      "page": 2,
+      "bbox": [
+        108.0,
+        638.919,
+        504.167,
+        694.559
+      ],
+      "content": "Recurrent neural networks, long short-term memory [13] and gated recurrent [7] neural networks in particular, have been firmly established as state of the art approaches in sequence modeling and transduction problems such as language modeling and machine translation [35, 2, 5]. Numerous efforts have since continued to push the boundaries of recurrent language models and encoder-decoder architectures [38, 24, 15].",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 97,
+      "type": "paragraph",
+      "page": 2,
+      "bbox": [
+        108.0,
+        546.167,
+        504.351,
+        634.534
+      ],
+      "content": "Recurrent models typically factor computation along the symbol positions of the input and output sequences. Aligning the positions to steps in computation time, they generate a sequence of hidden states ht, as a function of the previous hidden state ht−1 and the input for position t. This inherently sequential nature precludes parallelization within training examples, which becomes critical at longer sequence lengths, as memory constraints limit batching across examples. Recent work has achieved significant improvements in computational efficiency through factorization tricks [21] and conditional computation [32], while also improving model performance in case of the latter. The fundamental constraint of sequential computation, however, remains.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 98,
+      "type": "paragraph",
+      "page": 2,
+      "bbox": [
+        107.641,
+        497.051,
+        505.655,
+        541.782
+      ],
+      "content": "Attention mechanisms have become an integral part of compelling sequence modeling and transduction models in various tasks, allowing modeling of dependencies without regard to their distance in the input or output sequences [2, 19]. In all but a few cases [27], however, such attention mechanisms are used in conjunction with a recurrent network.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 99,
+      "type": "paragraph",
+      "page": 2,
+      "bbox": [
+        107.691,
+        447.935,
+        505.739,
+        492.666
+      ],
+      "content": "In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output. The Transformer allows for significantly more parallelization and can reach a new state of the art in translation quality after being trained for as little as twelve hours on eight P100 GPUs.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 100,
+      "type": "heading",
+      "page": 2,
+      "bbox": [
+        108.0,
+        415.647,
+        188.829,
+        431.201
+      ],
+      "content": "2 Background",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 101,
+      "type": "paragraph",
+      "page": 2,
+      "bbox": [
+        107.691,
+        304.969,
+        505.241,
+        404.246
+      ],
+      "content": "The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU [16], ByteNet [18] and ConvS2S [9], all of which use convolutional neural networks as basic building block, computing hidden representations in parallel for all input and output positions. In these models, the number of operations required to relate signals from two arbitrary input or output positions grows in the distance between positions, linearly for ConvS2S and logarithmically for ByteNet. This makes it more difficult to learn dependencies between distant positions [12]. In the Transformer this is reduced to a constant number of operations, albeit at the cost of reduced effective resolution due to averaging attention-weighted positions, an effect we counteract with Multi-Head Attention as described in section 3.2.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 102,
+      "type": "paragraph",
+      "page": 2,
+      "bbox": [
+        108.0,
+        255.853,
+        505.25,
+        300.584
+      ],
+      "content": "Self-attention, sometimes called intra-attention is an attention mechanism relating different positions of a single sequence in order to compute a representation of the sequence. Self-attention has been used successfully in a variety of tasks including reading comprehension, abstractive summarization, textual entailment and learning task-independent sentence representations [4, 27, 28, 22].",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 103,
+      "type": "paragraph",
+      "page": 2,
+      "bbox": [
+        108.0,
+        217.646,
+        505.654,
+        251.469
+      ],
+      "content": "End-to-end memory networks are based on a recurrent attention mechanism instead of sequencealigned recurrence and have been shown to perform well on simple-language question answering and language modeling tasks [34].",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 104,
+      "type": "paragraph",
+      "page": 2,
+      "bbox": [
+        107.691,
+        168.531,
+        505.657,
+        213.262
+      ],
+      "content": "To the best of our knowledge, however, the Transformer is the first transduction model relying entirely on self-attention to compute representations of its input and output without using sequencealigned RNNs or convolution. In the following sections, we will describe the Transformer, motivate self-attention and discuss its advantages over models such as [17, 18] and [9].",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 105,
+      "type": "heading",
+      "page": 2,
+      "bbox": [
+        108.0,
+        136.243,
+        226.093,
+        151.797
+      ],
+      "content": "3 Model Architecture",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 106,
+      "type": "paragraph",
+      "page": 2,
+      "bbox": [
+        108.0,
+        69.201,
+        505.743,
+        124.841
+      ],
+      "content": "Most competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35]. Here, the encoder maps an input sequence of symbol representations (x1,...,xn) to a sequence of continuous representations z = (z1,...,zn). Given z, the decoder then generates an output sequence (y1,...,ym) of symbols one element at a time. At each step the model is auto-regressive [10], consuming the previously generated symbols as additional input when generating the next.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 108,
+      "type": "image",
+      "page": 3,
+      "bbox": [
+        196.559,
+        397.582,
+        415.439,
+        719.998
+      ],
+      "content": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 109,
+      "type": "caption",
+      "page": 3,
+      "bbox": [
+        210.011,
+        376.9,
+        401.99,
+        388.904
+      ],
+      "content": "Figure 1: The Transformer - model architecture.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 110,
+      "type": "paragraph",
+      "page": 3,
+      "bbox": [
+        107.691,
+        323.03,
+        505.247,
+        356.852
+      ],
+      "content": "The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 111,
+      "type": "heading",
+      "page": 3,
+      "bbox": [
+        108.0,
+        297.965,
+        253.006,
+        310.926
+      ],
+      "content": "3.1 Encoder and Decoder Stacks",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 112,
+      "type": "paragraph",
+      "page": 3,
+      "bbox": [
+        107.641,
+        212.475,
+        505.657,
+        290.948
+      ],
+      "content": "Encoder: The encoder is composed of a stack of N = 6 identical layers. Each layer has two sub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, positionwise fully connected feed-forward network. We employ a residual connection [11] around each of the two sub-layers, followed by layer normalization [1]. That is, the output of each sub-layer is LayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension dmodel = 512.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 113,
+      "type": "paragraph",
+      "page": 3,
+      "bbox": [
+        108.0,
+        124.555,
+        504.001,
+        202.372
+      ],
+      "content": "Decoder: The decoder is also composed of a stack of N = 6 identical layers. In addition to the two sub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head attention over the output of the encoder stack. Similar to the encoder, we employ residual connections around each of the sub-layers, followed by layer normalization. We also modify the self-attention sub-layer in the decoder stack to prevent positions from attending to subsequent positions. This masking, combined with fact that the output embeddings are offset by one position, ensures that the predictions for position i can depend only on the known outputs at positions less than i.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 114,
+      "type": "heading",
+      "page": 3,
+      "bbox": [
+        108.0,
+        99.49,
+        170.814,
+        112.451
+      ],
+      "content": "3.2 Attention",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 115,
+      "type": "paragraph",
+      "page": 3,
+      "bbox": [
+        107.641,
+        69.201,
+        505.249,
+        92.114
+      ],
+      "content": "An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors. The output is computed as a weighted sum",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 117,
+      "type": "caption",
+      "page": 4,
+      "bbox": [
+        147.783,
+        710.446,
+        450.201,
+        722.45
+      ],
+      "content": "Scaled Dot-Product Attention Multi-Head Attention",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 119,
+      "type": "image",
+      "page": 4,
+      "bbox": [
+        346.772,
+        524.705,
+        467.012,
+        709.313
+      ],
+      "content": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 118,
+      "type": "image",
+      "page": 4,
+      "bbox": [
+        174.96,
+        570.679,
+        239.04,
+        697.975
+      ],
+      "content": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 120,
+      "type": "list",
+      "page": 4,
+      "bbox": [
+        108.0,
+        496.273,
+        503.997,
+        519.186
+      ],
+      "content": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-46",
+      "type": "list item",
+      "page": 4,
+      "bbox": [
+        108.0,
+        496.273,
+        503.997,
+        519.186
+      ],
+      "content": "Figure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several attention layers running in parallel.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 121,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        108.0,
+        453.558,
+        503.995,
+        476.471
+      ],
+      "content": "of the values, where the weight assigned to each value is computed by a compatibility function of the query with the corresponding key.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 122,
+      "type": "heading",
+      "page": 4,
+      "bbox": [
+        108.0,
+        429.9,
+        263.885,
+        442.861
+      ],
+      "content": "3.2.1 Scaled Dot-Product Attention",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 123,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        107.532,
+        379.141,
+        504.0,
+        423.872
+      ],
+      "content": "We call our particular attention \"Scaled Dot-Product Attention\" (Figure 2). The input consists of queries and keys of dimension dk, and values of dimension dv. We compute the dot products of the query with all keys, divide each by √dk, and apply a softmax function to obtain the weights on the values.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 125,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        108.0,
+        340.934,
+        504.17,
+        374.756
+      ],
+      "content": "In practice, we compute the attention function on a set of queries simultaneously, packed together into a matrix Q. The keys and values are also packed together into matrices K and V . We compute the matrix of outputs as:",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 127,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        355.609,
+        300.546,
+        377.365,
+        326.813
+      ],
+      "content": "QKT √dk",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 126,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        219.97,
+        308.737,
+        354.418,
+        318.7
+      ],
+      "content": "Attention(Q,K,V ) = softmax(",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 130,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        380.13,
+        308.429,
+        504.667,
+        320.433
+      ],
+      "content": ")V (1)",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 131,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        107.691,
+        271.218,
+        505.653,
+        294.131
+      ],
+      "content": "The two most commonly used attention functions are additive attention [2], and dot-product (multiplicative) attention. Dot-product attention is identical to our algorithm, except for the scaling factor",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 132,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        108.0,
+        257.159,
+        130.748,
+        272.313
+      ],
+      "content": "of √1d",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 136,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        108.0,
+        225.321,
+        504.001,
+        272.313
+      ],
+      "content": ". Additive attention computes the compatibility function using a feed-forward network with a single hidden layer. While the two are similar in theoretical complexity, dot-product attention is much faster and more space-efficient in practice, since it can be implemented using highly optimized matrix multiplication code.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 135,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        130.749,
+        256.599,
+        134.525,
+        261.58
+      ],
+      "content": "k",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 137,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        107.532,
+        173.054,
+        504.0,
+        220.936
+      ],
+      "content": "While for small values of dk the two mechanisms perform similarly, additive attention outperforms dot product attention without scaling for larger values of dk [3]. We suspect that for large values of dk, the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients 4. To counteract this effect, we scale the dot products by √1d",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 141,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        456.972,
+        176.205,
+        459.463,
+        188.209
+      ],
+      "content": ".",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 140,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        451.421,
+        172.495,
+        455.197,
+        177.476
+      ],
+      "content": "k",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 142,
+      "type": "heading",
+      "page": 4,
+      "bbox": [
+        108.0,
+        150.176,
+        230.59,
+        163.137
+      ],
+      "content": "3.2.2 Multi-Head Attention",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 143,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        107.641,
+        121.235,
+        505.241,
+        144.148
+      ],
+      "content": "Instead of performing a single attention function with dmodel-dimensional keys, values and queries, we found it beneficial to linearly project the queries, keys and values h times with different, learned",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 144,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        108.0,
+        98.978,
+        504.001,
+        122.33
+      ],
+      "content": "linear projections to dk, dk and dv dimensions, respectively. On each of these projected versions of queries, keys and values we then perform the attention function in parallel, yielding dv-dimensional",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 146,
+      "type": "paragraph",
+      "page": 4,
+      "bbox": [
+        107.776,
+        63.41,
+        504.002,
+        92.682
+      ],
+      "content": "4To illustrate why the dot products get large, assume that the components of q and k are independent random variables with mean 0 and variance 1. Then their dot product, q · k = di=1k qiki, has mean 0 and variance dk.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 148,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        108.0,
+        696.329,
+        503.997,
+        719.242
+      ],
+      "content": "output values. These are concatenated and once again projected, resulting in the final values, as depicted in Figure 2.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 149,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        108.0,
+        669.032,
+        503.997,
+        691.945
+      ],
+      "content": "Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions. With a single attention head, averaging inhibits this.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 150,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        186.94,
+        633.38,
+        410.922,
+        645.961
+      ],
+      "content": "MultiHead(Q,K,V ) = Concat(head1,...,headh)WO",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 151,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        224.497,
+        615.287,
+        425.06,
+        629.824
+      ],
+      "content": "where headi = Attention(QWiQ,KWiK,V WiV )",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 152,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        107.532,
+        569.128,
+        326.978,
+        588.709
+      ],
+      "content": "Where the projections are parameter matrices WiQ ∈ Rd",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 153,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        326.979,
+        569.128,
+        401.821,
+        587.897
+      ],
+      "content": "model×dk, WiK ∈ Rd",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 154,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        401.822,
+        569.128,
+        475.902,
+        587.897
+      ],
+      "content": "model×dk, WiV ∈ Rd",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 155,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        108.0,
+        556.896,
+        502.824,
+        587.761
+      ],
+      "content": "model×dv and WO ∈ Rhd",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 156,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        170.625,
+        563.444,
+        201.214,
+        575.665
+      ],
+      "content": "v×dmodel.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 157,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        108.0,
+        525.454,
+        504.002,
+        559.277
+      ],
+      "content": "In this work we employ h = 8 parallel attention layers, or heads. For each of these we use dk = dv = dmodel/h = 64. Due to the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionality.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 158,
+      "type": "list",
+      "page": 5,
+      "bbox": [
+        107.691,
+        482.228,
+        372.606,
+        513.645
+      ],
+      "content": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-76",
+      "type": "list item",
+      "page": 5,
+      "bbox": [
+        107.691,
+        482.228,
+        372.606,
+        513.645
+      ],
+      "content": "3.2.3 Applications of Attention in our Model The Transformer uses multi-head attention in three different ways:",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 159,
+      "type": "list",
+      "page": 5,
+      "bbox": [
+        135.397,
+        309.712,
+        505.242,
+        473.388
+      ],
+      "content": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-78",
+      "type": "list item",
+      "page": 5,
+      "bbox": [
+        135.397,
+        417.747,
+        505.242,
+        473.388
+      ],
+      "content": "• In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer, and the memory keys and values come from the output of the encoder. This allows every position in the decoder to attend over all positions in the input sequence. This mimics the typical encoder-decoder attention mechanisms in sequence-to-sequence models such as [38, 2, 9].",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-79",
+      "type": "list item",
+      "page": 5,
+      "bbox": [
+        135.397,
+        369.184,
+        504.003,
+        413.915
+      ],
+      "content": "• The encoder contains self-attention layers. In a self-attention layer all of the keys, values and queries come from the same place, in this case, the output of the previous layer in the encoder. Each position in the encoder can attend to all positions in the previous layer of the encoder.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-80",
+      "type": "list item",
+      "page": 5,
+      "bbox": [
+        135.397,
+        309.712,
+        504.003,
+        365.352
+      ],
+      "content": "• Similarly, self-attention layers in the decoder allow each position in the decoder to attend to all positions in the decoder up to and including that position. We need to prevent leftward information flow in the decoder to preserve the auto-regressive property. We implement this inside of scaled dot-product attention by masking out (setting to −∞) all values in the input of the softmax which correspond to illegal connections. See Figure 2.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 160,
+      "type": "heading",
+      "page": 5,
+      "bbox": [
+        108.0,
+        283.596,
+        292.866,
+        296.557
+      ],
+      "content": "3.3 Position-wise Feed-Forward Networks",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 161,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        108.0,
+        241.977,
+        504.343,
+        275.799
+      ],
+      "content": "In addition to attention sub-layers, each of the layers in our encoder and decoder contains a fully connected feed-forward network, which is applied to each position separately and identically. This consists of two linear transformations with a ReLU activation in between.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 162,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        226.901,
+        212.829,
+        504.667,
+        225.271
+      ],
+      "content": "FFN(x) = max(0,xW1 + b1)W2 + b2 (2)",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 163,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        107.532,
+        158.315,
+        505.745,
+        203.485
+      ],
+      "content": "While the linear transformations are the same across different positions, they use different parameters from layer to layer. Another way of describing this is as two convolutions with kernel size 1. The dimensionality of input and output is dmodel = 512, and the inner-layer has dimensionality dff = 2048.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 164,
+      "type": "heading",
+      "page": 5,
+      "bbox": [
+        108.0,
+        132.638,
+        240.024,
+        145.599
+      ],
+      "content": "3.4 Embeddings and Softmax",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 165,
+      "type": "paragraph",
+      "page": 5,
+      "bbox": [
+        108.0,
+        68.546,
+        505.744,
+        124.841
+      ],
+      "content": "Similarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output tokens to vectors of dimension dmodel. We also use the usual learned linear transformation and softmax function to convert the decoder output to predicted next-token probabilities. In our model, we share the same weight matrix between the two embedding layers and the pre-softmax linear transformation, similar to [30]. In the embedding layers, we multiply those weights by √dmodel.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 168,
+      "type": "list",
+      "page": 6,
+      "bbox": [
+        107.691,
+        688.628,
+        504.004,
+        722.45
+      ],
+      "content": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-88",
+      "type": "list item",
+      "page": 6,
+      "bbox": [
+        107.691,
+        688.628,
+        504.004,
+        722.45
+      ],
+      "content": "Table 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations for different layer types. n is the sequence length, d is the representation dimension, k is the kernel size of convolutions and r the size of the neighborhood in restricted self-attention.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "type": "table",
+      "content": "| Layer Type | Complexity per Layer | Sequential Operations | Maximum Path Length |\n| --- | --- | --- | --- |\n| Self-Attention | O(n^{2} · d) | O(1) | O(1) |\n| Recurrent | O(n · d^{2}) | O(n) | O(n) |\n| Convolutional | O(k · n · d^{2}) | O(1) | O(log_{k}(n)) |\n| Self-Attention (restricted) | O(r · n · d) | O(1) | O(n/r) |",
+      "headers": [
+        "Layer Type",
+        "Complexity per Layer",
+        "Sequential Operations",
+        "Maximum Path Length"
+      ],
+      "rows": [
+        [
+          {
+            "text": "Self-Attention",
+            "colspan": 1
+          },
+          {
+            "text": "O(n^{2} · d)",
+            "colspan": 1
+          },
+          {
+            "text": "O(1)",
+            "colspan": 1
+          },
+          {
+            "text": "O(1)",
+            "colspan": 1
+          }
+        ],
+        [
+          {
+            "text": "Recurrent",
+            "colspan": 1
+          },
+          {
+            "text": "O(n · d^{2})",
+            "colspan": 1
+          },
+          {
+            "text": "O(n)",
+            "colspan": 1
+          },
+          {
+            "text": "O(n)",
+            "colspan": 1
+          }
+        ],
+        [
+          {
+            "text": "Convolutional",
+            "colspan": 1
+          },
+          {
+            "text": "O(k · n · d^{2})",
+            "colspan": 1
+          },
+          {
+            "text": "O(1)",
+            "colspan": 1
+          },
+          {
+            "text": "O(log_{k}(n))",
+            "colspan": 1
+          }
+        ],
+        [
+          {
+            "text": "Self-Attention (restricted)",
+            "colspan": 1
+          },
+          {
+            "text": "O(r · n · d)",
+            "colspan": 1
+          },
+          {
+            "text": "O(1)",
+            "colspan": 1
+          },
+          {
+            "text": "O(n/r)",
+            "colspan": 1
+          }
+        ]
+      ],
+      "id": "table-170",
+      "page": 6,
+      "bbox": [
+        107.691,
+        688.628,
+        504.004,
+        722.45
+      ],
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 174,
+      "type": "heading",
+      "page": 6,
+      "bbox": [
+        108.0,
+        567.166,
+        215.198,
+        580.127
+      ],
+      "content": "3.5 Positional Encoding",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 175,
+      "type": "paragraph",
+      "page": 6,
+      "bbox": [
+        108.0,
+        493.244,
+        505.248,
+        559.793
+      ],
+      "content": "Since our model contains no recurrence and no convolution, in order for the model to make use of the order of the sequence, we must inject some information about the relative or absolute position of the tokens in the sequence. To this end, we add \"positional encodings\" to the input embeddings at the bottoms of the encoder and decoder stacks. The positional encodings have the same dimension dmodel as the embeddings, so that the two can be summed. There are many choices of positional encodings, learned and fixed [9].",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 176,
+      "type": "paragraph",
+      "page": 6,
+      "bbox": [
+        108.0,
+        476.855,
+        389.862,
+        488.859
+      ],
+      "content": "In this work, we use sine and cosine functions of different frequencies:",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "type": "formula",
+      "content": "$$\nPE_{(pos,2i)} = \\sin(pos/10000^{2i/d_{model}})\n$$\n\n$$\nPE_{(pos,2i+1)} = \\cos(pos/10000^{2i/d_{model}})\n$$",
+      "id": "formula-183",
+      "page": 6,
+      "bbox": [
+        225.694,
+        425.857,
+        386.306,
+        455.613
+      ],
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 182,
+      "type": "paragraph",
+      "page": 6,
+      "bbox": [
+        107.641,
+        360.05,
+        504.343,
+        416.128
+      ],
+      "content": "where pos is the position and i is the dimension. That is, each dimension of the positional encoding corresponds to a sinusoid. The wavelengths form a geometric progression from 2π to 10000 · 2π. We chose this function because we hypothesized it would allow the model to easily learn to attend by relative positions, since for any fixed offset k, PEpos+k can be represented as a linear function of PEpos.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 183,
+      "type": "paragraph",
+      "page": 6,
+      "bbox": [
+        107.532,
+        311.372,
+        504.002,
+        356.103
+      ],
+      "content": "We also experimented with using learned positional embeddings [9] instead, and found that the two versions produced nearly identical results (see Table 3 row (E)). We chose the sinusoidal version because it may allow the model to extrapolate to sequence lengths longer than the ones encountered during training.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 184,
+      "type": "heading",
+      "page": 6,
+      "bbox": [
+        108.0,
+        281.86,
+        225.041,
+        297.414
+      ],
+      "content": "4 Why Self-Attention",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 185,
+      "type": "paragraph",
+      "page": 6,
+      "bbox": [
+        106.834,
+        216.548,
+        505.654,
+        272.189
+      ],
+      "content": "In this section we compare various aspects of self-attention layers to the recurrent and convolutional layers commonly used for mapping one variable-length sequence of symbol representations (x1,...,xn) to another sequence of equal length (z1,...,zn), with xi,zi ∈ Rd, such as a hidden layer in a typical sequence transduction encoder or decoder. Motivating our use of self-attention we consider three desiderata.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 186,
+      "type": "paragraph",
+      "page": 6,
+      "bbox": [
+        108.0,
+        189.251,
+        504.0,
+        212.164
+      ],
+      "content": "One is the total computational complexity per layer. Another is the amount of computation that can be parallelized, as measured by the minimum number of sequential operations required.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 187,
+      "type": "paragraph",
+      "page": 6,
+      "bbox": [
+        107.691,
+        107.408,
+        504.001,
+        184.866
+      ],
+      "content": "The third is the path length between long-range dependencies in the network. Learning long-range dependencies is a key challenge in many sequence transduction tasks. One key factor affecting the ability to learn such dependencies is the length of the paths forward and backward signals have to traverse in the network. The shorter these paths between any combination of positions in the input and output sequences, the easier it is to learn long-range dependencies [12]. Hence we also compare the maximum path length between any two input and output positions in networks composed of the different layer types.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 188,
+      "type": "paragraph",
+      "page": 6,
+      "bbox": [
+        107.641,
+        69.201,
+        504.345,
+        103.023
+      ],
+      "content": "As noted in Table 1, a self-attention layer connects all positions with a constant number of sequentially executed operations, whereas a recurrent layer requires O(n) sequential operations. In terms of computational complexity, self-attention layers are faster than recurrent layers when the sequence",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 190,
+      "type": "paragraph",
+      "page": 7,
+      "bbox": [
+        107.751,
+        652.693,
+        504.004,
+        719.242
+      ],
+      "content": "length n is smaller than the representation dimensionality d, which is most often the case with sentence representations used by state-of-the-art models in machine translations, such as word-piece [38] and byte-pair [31] representations. To improve computational performance for tasks involving very long sequences, self-attention could be restricted to considering only a neighborhood of size r in the input sequence centered around the respective output position. This would increase the maximum path length to O(n/r). We plan to investigate this approach further in future work.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 191,
+      "type": "paragraph",
+      "page": 7,
+      "bbox": [
+        107.641,
+        559.941,
+        505.248,
+        648.308
+      ],
+      "content": "A single convolutional layer with kernel width k < n does not connect all pairs of input and output positions. Doing so requires a stack of O(n/k) convolutional layers in the case of contiguous kernels, or O(logk(n)) in the case of dilated convolutions [18], increasing the length of the longest paths between any two positions in the network. Convolutional layers are generally more expensive than recurrent layers, by a factor of k. Separable convolutions [6], however, decrease the complexity considerably, to O(k · n · d + n · d2). Even with k = n, however, the complexity of a separable convolution is equal to the combination of a self-attention layer and a point-wise feed-forward layer, the approach we take in our model.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 192,
+      "type": "paragraph",
+      "page": 7,
+      "bbox": [
+        107.641,
+        510.825,
+        504.004,
+        555.556
+      ],
+      "content": "As side benefit, self-attention could yield more interpretable models. We inspect attention distributions from our models and present and discuss examples in the appendix. Not only do individual attention heads clearly learn to perform different tasks, many appear to exhibit behavior related to the syntactic and semantic structure of the sentences.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 193,
+      "type": "list",
+      "page": 7,
+      "bbox": [
+        107.691,
+        455.606,
+        337.478,
+        494.387
+      ],
+      "content": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-110",
+      "type": "heading",
+      "page": 7,
+      "bbox": [
+        107.691,
+        455.606,
+        337.478,
+        494.387
+      ],
+      "content": "5 Training",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "h-213-body",
+      "type": "paragraph",
+      "page": 7,
+      "bbox": null,
+      "content": "This section describes the training regime for our models.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 194,
+      "type": "heading",
+      "page": 7,
+      "bbox": [
+        108.0,
+        428.229,
+        249.529,
+        441.19
+      ],
+      "content": "5.1 Training Data and Batching",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 195,
+      "type": "paragraph",
+      "page": 7,
+      "bbox": [
+        107.532,
+        342.469,
+        505.654,
+        419.928
+      ],
+      "content": "We trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared sourcetarget vocabulary of about 37000 tokens. For English-French, we used the significantly larger WMT 2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece vocabulary [38]. Sentence pairs were batched together by approximate sequence length. Each training batch contained a set of sentence pairs containing approximately 25000 source tokens and 25000 target tokens.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 196,
+      "type": "heading",
+      "page": 7,
+      "bbox": [
+        108.0,
+        315.093,
+        233.041,
+        328.054
+      ],
+      "content": "5.2 Hardware and Schedule",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 197,
+      "type": "paragraph",
+      "page": 7,
+      "bbox": [
+        107.532,
+        251.151,
+        504.001,
+        306.791
+      ],
+      "content": "We trained our models on one machine with 8 NVIDIA P100 GPUs. For our base models using the hyperparameters described throughout the paper, each training step took about 0.4 seconds. We trained the base models for a total of 100,000 steps or 12 hours. For our big models,(described on the bottom line of table 3), step time was 1.0 seconds. The big models were trained for 300,000 steps (3.5 days).",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 198,
+      "type": "heading",
+      "page": 7,
+      "bbox": [
+        108.0,
+        223.774,
+        174.132,
+        236.735
+      ],
+      "content": "5.3 Optimizer",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 199,
+      "type": "paragraph",
+      "page": 7,
+      "bbox": [
+        107.532,
+        192.56,
+        504.003,
+        215.473
+      ],
+      "content": "We used the Adam optimizer [20] with β1 = 0.9, β2 = 0.98 and ϵ = 10−9. We varied the learning rate over the course of training, according to the formula:",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 200,
+      "type": "paragraph",
+      "page": 7,
+      "bbox": [
+        162.892,
+        155.404,
+        504.667,
+        174.683
+      ],
+      "content": "lrate = d−model0.5 · min(step_num−0.5,step_num · warmup_steps−1.5) (3)",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 201,
+      "type": "paragraph",
+      "page": 7,
+      "bbox": [
+        107.691,
+        116.883,
+        505.244,
+        150.705
+      ],
+      "content": "This corresponds to increasing the learning rate linearly for the first warmup_steps training steps, and decreasing it thereafter proportionally to the inverse square root of the step number. We used warmup_steps = 4000.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 202,
+      "type": "heading",
+      "page": 7,
+      "bbox": [
+        107.532,
+        69.201,
+        331.989,
+        102.467
+      ],
+      "content": "5.4 Regularization",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "h-232-body",
+      "type": "paragraph",
+      "page": 7,
+      "bbox": null,
+      "content": "We employ three types of regularization during training:",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 204,
+      "type": "list",
+      "page": 8,
+      "bbox": [
+        107.691,
+        699.537,
+        504.003,
+        722.45
+      ],
+      "content": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-121",
+      "type": "list item",
+      "page": 8,
+      "bbox": [
+        107.691,
+        699.537,
+        504.003,
+        722.45
+      ],
+      "content": "Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the English-to-German and English-to-French newstest2014 tests at a fraction of the training cost.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "type": "table",
+      "content": "<table>\n<thead><tr><th>Model</th><th>BLEU EN-DE</th><th>BLEU EN-FR</th><th>Training Cost (FLOPs) EN-DE</th><th>Training Cost (FLOPs) EN-FR</th></tr></thead>\n<tbody>\n<tr><td>ByteNet [18]</td><td>23.75</td><td></td><td></td><td></td></tr>\n<tr><td>Deep-Att + PosUnk [39]</td><td></td><td>39.2</td><td></td><td>1.0 · 10^{20}</td></tr>\n<tr><td>GNMT + RL [38]</td><td>24.6</td><td>39.92</td><td>2.3 · 10^{19}</td><td>1.4 · 10^{20}</td></tr>\n<tr><td>ConvS2S [9]</td><td>25.16</td><td>40.46</td><td>9.6 · 10^{18}</td><td>1.5 · 10^{20}</td></tr>\n<tr><td>MoE [32]</td><td>26.03</td><td>40.56</td><td>2.0 · 10^{19}</td><td>1.2 · 10^{20}</td></tr>\n<tr><td>Deep-Att + PosUnk Ensemble [39]</td><td></td><td>40.4</td><td></td><td>8.0 · 10^{20}</td></tr>\n<tr><td>GNMT + RL Ensemble [38]</td><td>26.30</td><td>41.16</td><td>1.8 · 10^{20}</td><td>1.1 · 10^{21}</td></tr>\n<tr><td>ConvS2S Ensemble [9]</td><td>26.36</td><td>41.29</td><td>7.7 · 10^{19}</td><td>1.2 · 10^{21}</td></tr>\n<tr><td>Transformer (base model)</td><td>27.3</td><td>38.1</td><td colspan=\"2\">3.3 · 10^{18}</td></tr>\n<tr><td>Transformer (big)</td><td>28.4</td><td>41.8</td><td colspan=\"2\">2.3 · 10^{19}</td></tr>\n</tbody>\n</table>",
+      "headers": [
+        "Model",
+        "BLEU EN-DE",
+        "BLEU EN-FR",
+        "Training Cost (FLOPs) EN-DE",
+        "Training Cost (FLOPs) EN-FR"
+      ],
+      "rows": [
+        [
+          {
+            "text": "ByteNet [18]",
+            "colspan": 1
+          },
+          {
+            "text": "23.75",
+            "colspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1
+          }
+        ],
+        [
+          {
+            "text": "Deep-Att + PosUnk [39]",
+            "colspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1
+          },
+          {
+            "text": "39.2",
+            "colspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1
+          },
+          {
+            "text": "1.0 · 10^{20}",
+            "colspan": 1
+          }
+        ],
+        [
+          {
+            "text": "GNMT + RL [38]",
+            "colspan": 1
+          },
+          {
+            "text": "24.6",
+            "colspan": 1
+          },
+          {
+            "text": "39.92",
+            "colspan": 1
+          },
+          {
+            "text": "2.3 · 10^{19}",
+            "colspan": 1
+          },
+          {
+            "text": "1.4 · 10^{20}",
+            "colspan": 1
+          }
+        ],
+        [
+          {
+            "text": "ConvS2S [9]",
+            "colspan": 1
+          },
+          {
+            "text": "25.16",
+            "colspan": 1
+          },
+          {
+            "text": "40.46",
+            "colspan": 1
+          },
+          {
+            "text": "9.6 · 10^{18}",
+            "colspan": 1
+          },
+          {
+            "text": "1.5 · 10^{20}",
+            "colspan": 1
+          }
+        ],
+        [
+          {
+            "text": "MoE [32]",
+            "colspan": 1
+          },
+          {
+            "text": "26.03",
+            "colspan": 1
+          },
+          {
+            "text": "40.56",
+            "colspan": 1
+          },
+          {
+            "text": "2.0 · 10^{19}",
+            "colspan": 1
+          },
+          {
+            "text": "1.2 · 10^{20}",
+            "colspan": 1
+          }
+        ],
+        [
+          {
+            "text": "Deep-Att + PosUnk Ensemble [39]",
+            "colspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1
+          },
+          {
+            "text": "40.4",
+            "colspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1
+          },
+          {
+            "text": "8.0 · 10^{20}",
+            "colspan": 1
+          }
+        ],
+        [
+          {
+            "text": "GNMT + RL Ensemble [38]",
+            "colspan": 1
+          },
+          {
+            "text": "26.30",
+            "colspan": 1
+          },
+          {
+            "text": "41.16",
+            "colspan": 1
+          },
+          {
+            "text": "1.8 · 10^{20}",
+            "colspan": 1
+          },
+          {
+            "text": "1.1 · 10^{21}",
+            "colspan": 1
+          }
+        ],
+        [
+          {
+            "text": "ConvS2S Ensemble [9]",
+            "colspan": 1
+          },
+          {
+            "text": "26.36",
+            "colspan": 1
+          },
+          {
+            "text": "41.29",
+            "colspan": 1
+          },
+          {
+            "text": "7.7 · 10^{19}",
+            "colspan": 1
+          },
+          {
+            "text": "1.2 · 10^{21}",
+            "colspan": 1
+          }
+        ],
+        [
+          {
+            "text": "Transformer (base model)",
+            "colspan": 1
+          },
+          {
+            "text": "27.3",
+            "colspan": 1
+          },
+          {
+            "text": "38.1",
+            "colspan": 1
+          },
+          {
+            "text": "3.3 · 10^{18}",
+            "colspan": 2
+          }
+        ],
+        [
+          {
+            "text": "Transformer (big)",
+            "colspan": 1
+          },
+          {
+            "text": "28.4",
+            "colspan": 1
+          },
+          {
+            "text": "41.8",
+            "colspan": 1
+          },
+          {
+            "text": "2.3 · 10^{19}",
+            "colspan": 2
+          }
+        ]
+      ],
+      "id": "table-234",
+      "page": 8,
+      "bbox": [
+        107.691,
+        699.537,
+        504.003,
+        722.45
+      ],
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 214,
+      "type": "paragraph",
+      "page": 8,
+      "bbox": [
+        108.0,
+        475.179,
+        504.001,
+        520.707
+      ],
+      "content": "Residual Dropout We apply dropout [33] to the output of each sub-layer, before it is added to the sub-layer input and normalized. In addition, we apply dropout to the sums of the embeddings and the positional encodings in both the encoder and decoder stacks. For the base model, we use a rate of Pdrop = 0.1.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 215,
+      "type": "paragraph",
+      "page": 8,
+      "bbox": [
+        108.0,
+        439.364,
+        503.996,
+        462.636
+      ],
+      "content": "Label Smoothing During training, we employed label smoothing of value ϵls = 0.1 [36]. This hurts perplexity, as the model learns to be more unsure, but improves accuracy and BLEU score.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 216,
+      "type": "heading",
+      "page": 8,
+      "bbox": [
+        108.0,
+        407.461,
+        163.125,
+        423.015
+      ],
+      "content": "6 Results",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 217,
+      "type": "heading",
+      "page": 8,
+      "bbox": [
+        108.0,
+        383.689,
+        219.073,
+        396.65
+      ],
+      "content": "6.1 Machine Translation",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 218,
+      "type": "paragraph",
+      "page": 8,
+      "bbox": [
+        108.0,
+        308.874,
+        504.665,
+        375.424
+      ],
+      "content": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4. The configuration of this model is listed in the bottom line of Table 3. Training took 3.5 days on 8 P100 GPUs. Even our base model surpasses all previously published models and ensembles, at a fraction of the training cost of any of the competitive models.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 219,
+      "type": "paragraph",
+      "page": 8,
+      "bbox": [
+        108.0,
+        259.32,
+        505.245,
+        304.49
+      ],
+      "content": "On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model. The Transformer (big) model trained for English-to-French used dropout rate Pdrop = 0.1, instead of 0.3.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 220,
+      "type": "paragraph",
+      "page": 8,
+      "bbox": [
+        107.641,
+        199.734,
+        504.004,
+        255.374
+      ],
+      "content": "For the base models, we used a single model obtained by averaging the last 5 checkpoints, which were written at 10-minute intervals. For the big models, we averaged the last 20 checkpoints. We used beam search with a beam size of 4 and length penalty α = 0.6 [38]. These hyperparameters were chosen after experimentation on the development set. We set the maximum output length during inference to input length + 50, but terminate early when possible [38].",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 221,
+      "type": "list",
+      "page": 8,
+      "bbox": [
+        107.691,
+        150.618,
+        503.997,
+        195.349
+      ],
+      "content": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-133",
+      "type": "list item",
+      "page": 8,
+      "bbox": [
+        107.691,
+        150.618,
+        503.997,
+        195.349
+      ],
+      "content": "Table 2 summarizes our results and compares our translation quality and training costs to other model architectures from the literature. We estimate the number of floating point operations used to train a model by multiplying the training time, the number of GPUs used, and an estimate of the sustained single-precision floating-point capacity of each GPU 5.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 222,
+      "type": "heading",
+      "page": 8,
+      "bbox": [
+        108.0,
+        123.331,
+        203.94,
+        136.292
+      ],
+      "content": "6.2 Model Variations",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 223,
+      "type": "paragraph",
+      "page": 8,
+      "bbox": [
+        107.691,
+        92.152,
+        504.0,
+        115.065
+      ],
+      "content": "To evaluate the importance of different components of the Transformer, we varied our base model in different ways, measuring the change in performance on English-to-German translation on the",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 225,
+      "type": "paragraph",
+      "page": 8,
+      "bbox": [
+        120.653,
+        69.48,
+        453.556,
+        81.332
+      ],
+      "content": "5We used values of 2.8, 3.7, 6.0 and 9.5 TFLOPS for K80, K40, M40 and P100, respectively.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 227,
+      "type": "list",
+      "page": 9,
+      "bbox": [
+        107.691,
+        677.719,
+        504.003,
+        722.45
+      ],
+      "content": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-138",
+      "type": "list item",
+      "page": 9,
+      "bbox": [
+        107.691,
+        677.719,
+        504.003,
+        722.45
+      ],
+      "content": "Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base model. All metrics are on the English-to-German translation development set, newstest2013. Listed perplexities are per-wordpiece, according to our byte-pair encoding, and should not be compared to per-word perplexities.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 228,
+      "type": "table",
+      "page": 9,
+      "bbox": [
+        108.0,
+        407.628,
+        508.737,
+        662.327
+      ],
+      "content": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 229,
+      "type": "paragraph",
+      "page": 9,
+      "bbox": [
+        108.0,
+        356.986,
+        503.997,
+        379.899
+      ],
+      "content": "development set, newstest2013. We used beam search as described in the previous section, but no checkpoint averaging. We present these results in Table 3.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 230,
+      "type": "list",
+      "page": 9,
+      "bbox": [
+        108.0,
+        247.845,
+        505.241,
+        352.601
+      ],
+      "content": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-142",
+      "type": "list item",
+      "page": 9,
+      "bbox": [
+        108.0,
+        318.779,
+        505.241,
+        352.601
+      ],
+      "content": "In Table 3 rows (A), we vary the number of attention heads and the attention key and value dimensions, keeping the amount of computation constant, as described in Section 3.2.2. While single-head attention is 0.9 BLEU worse than the best setting, quality also drops off with too many heads.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-143",
+      "type": "list item",
+      "page": 9,
+      "bbox": [
+        108.0,
+        247.845,
+        505.241,
+        314.394
+      ],
+      "content": "In Table 3 rows (B), we observe that reducing the attention key size dk hurts model quality. This suggests that determining compatibility is not easy and that a more sophisticated compatibility function than dot product may be beneficial. We further observe in rows (C) and (D) that, as expected, bigger models are better, and dropout is very helpful in avoiding over-fitting. In row (E) we replace our sinusoidal positional encoding with learned positional embeddings [9], and observe nearly identical results to the base model.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 231,
+      "type": "heading",
+      "page": 9,
+      "bbox": [
+        108.0,
+        220.466,
+        255.974,
+        233.427
+      ],
+      "content": "6.3 English Constituency Parsing",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 232,
+      "type": "paragraph",
+      "page": 9,
+      "bbox": [
+        107.691,
+        167.433,
+        504.002,
+        212.164
+      ],
+      "content": "To evaluate if the Transformer can generalize to other tasks we performed experiments on English constituency parsing. This task presents specific challenges: the output is subject to strong structural constraints and is significantly longer than the input. Furthermore, RNN sequence-to-sequence models have not been able to attain state-of-the-art results in small-data regimes [37].",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 233,
+      "type": "paragraph",
+      "page": 9,
+      "bbox": [
+        107.532,
+        107.408,
+        505.244,
+        163.048
+      ],
+      "content": "We trained a 4-layer transformer with dmodel = 1024 on the Wall Street Journal (WSJ) portion of the Penn Treebank [25], about 40K training sentences. We also trained it in a semi-supervised setting, using the larger high-confidence and BerkleyParser corpora from with approximately 17M sentences [37]. We used a vocabulary of 16K tokens for the WSJ only setting and a vocabulary of 32K tokens for the semi-supervised setting.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 234,
+      "type": "paragraph",
+      "page": 9,
+      "bbox": [
+        107.532,
+        69.201,
+        503.998,
+        103.023
+      ],
+      "content": "We performed only a small number of experiments to select the dropout, both attention and residual (section 5.4), learning rates and beam size on the Section 22 development set, all other parameters remained unchanged from the English-to-German base translation model. During inference, we",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 236,
+      "type": "list",
+      "page": 10,
+      "bbox": [
+        107.691,
+        699.537,
+        503.995,
+        722.45
+      ],
+      "content": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-149",
+      "type": "list item",
+      "page": 10,
+      "bbox": [
+        107.691,
+        699.537,
+        503.995,
+        722.45
+      ],
+      "content": "Table 4: The Transformer generalizes well to English constituency parsing (Results are on Section 23 of WSJ)",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 237,
+      "type": "table",
+      "page": 10,
+      "bbox": [
+        145.05,
+        555.239,
+        466.95,
+        698.252
+      ],
+      "content": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 238,
+      "type": "paragraph",
+      "page": 10,
+      "bbox": [
+        108.0,
+        508.654,
+        504.249,
+        531.567
+      ],
+      "content": "increased the maximum output length to input length + 300. We used a beam size of 21 and α = 0.3 for both WSJ only and the semi-supervised setting.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 239,
+      "type": "paragraph",
+      "page": 10,
+      "bbox": [
+        108.0,
+        470.447,
+        505.654,
+        504.269
+      ],
+      "content": "Our results in Table 4 show that despite the lack of task-specific tuning our model performs surprisingly well, yielding better results than all previously reported models with the exception of the Recurrent Neural Network Grammar [8].",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 240,
+      "type": "paragraph",
+      "page": 10,
+      "bbox": [
+        108.0,
+        443.149,
+        505.657,
+        466.062
+      ],
+      "content": "In contrast to RNN sequence-to-sequence models [37], the Transformer outperforms the BerkeleyParser [29] even when training only on the WSJ training set of 40K sentences.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 241,
+      "type": "heading",
+      "page": 10,
+      "bbox": [
+        108.0,
+        413.926,
+        183.067,
+        429.48
+      ],
+      "content": "7 Conclusion",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 242,
+      "type": "paragraph",
+      "page": 10,
+      "bbox": [
+        108.0,
+        370.721,
+        503.997,
+        404.543
+      ],
+      "content": "In this work, we presented the Transformer, the first sequence transduction model based entirely on attention, replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 243,
+      "type": "paragraph",
+      "page": 10,
+      "bbox": [
+        108.0,
+        321.605,
+        503.997,
+        366.336
+      ],
+      "content": "For translation tasks, the Transformer can be trained significantly faster than architectures based on recurrent or convolutional layers. On both WMT 2014 English-to-German and WMT 2014 English-to-French translation tasks, we achieve a new state of the art. In the former task our best model outperforms even all previously reported ensembles.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 244,
+      "type": "paragraph",
+      "page": 10,
+      "bbox": [
+        107.532,
+        272.489,
+        505.608,
+        317.221
+      ],
+      "content": "We are excited about the future of attention-based models and plan to apply them to other tasks. We plan to extend the Transformer to problems involving input and output modalities other than text and to investigate local, restricted attention mechanisms to efficiently handle large inputs and outputs such as images, audio and video. Making generation less sequential is another research goals of ours.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 245,
+      "type": "paragraph",
+      "page": 10,
+      "bbox": [
+        107.691,
+        244.404,
+        505.051,
+        268.105
+      ],
+      "content": "The code we used to train and evaluate our models is available at https://github.com/ tensorflow/tensor2tensor.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 246,
+      "type": "paragraph",
+      "page": 10,
+      "bbox": [
+        108.0,
+        211.618,
+        504.003,
+        234.89
+      ],
+      "content": "Acknowledgements We are grateful to Nal Kalchbrenner and Stephan Gouws for their fruitful comments, corrections and inspiration.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 247,
+      "type": "heading",
+      "page": 10,
+      "bbox": [
+        108.0,
+        182.394,
+        163.544,
+        197.948
+      ],
+      "content": "References",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 248,
+      "type": "list",
+      "page": 10,
+      "bbox": [
+        112.981,
+        69.201,
+        504.345,
+        178.491
+      ],
+      "content": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-162",
+      "type": "list item",
+      "page": 10,
+      "bbox": [
+        112.981,
+        155.578,
+        504.003,
+        178.491
+      ],
+      "content": "[1] Jimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E Hinton. Layer normalization. arXiv preprint arXiv:1607.06450, 2016.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-163",
+      "type": "list item",
+      "page": 10,
+      "bbox": [
+        112.981,
+        126.785,
+        504.345,
+        149.698
+      ],
+      "content": "[2] Dzmitry Bahdanau, Kyunghyun Cho, and Yoshua Bengio. Neural machine translation by jointly learning to align and translate. CoRR, abs/1409.0473, 2014.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-164",
+      "type": "list item",
+      "page": 10,
+      "bbox": [
+        112.981,
+        97.993,
+        504.004,
+        120.906
+      ],
+      "content": "[3] Denny Britz, Anna Goldie, Minh-Thang Luong, and Quoc V. Le. Massive exploration of neural machine translation architectures. CoRR, abs/1703.03906, 2017.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-165",
+      "type": "list item",
+      "page": 10,
+      "bbox": [
+        112.981,
+        69.201,
+        504.002,
+        92.114
+      ],
+      "content": "[4] Jianpeng Cheng, Li Dong, and Mirella Lapata. Long short-term memory-networks for machine reading. arXiv preprint arXiv:1601.06733, 2016.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 250,
+      "type": "list",
+      "page": 11,
+      "bbox": [
+        108.0,
+        69.201,
+        505.747,
+        719.242
+      ],
+      "content": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-167",
+      "type": "list item",
+      "page": 11,
+      "bbox": [
+        112.981,
+        685.42,
+        505.242,
+        719.242
+      ],
+      "content": "[5] Kyunghyun Cho, Bart van Merrienboer, Caglar Gulcehre, Fethi Bougares, Holger Schwenk, and Yoshua Bengio. Learning phrase representations using rnn encoder-decoder for statistical machine translation. CoRR, abs/1406.1078, 2014.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-168",
+      "type": "list item",
+      "page": 11,
+      "bbox": [
+        112.981,
+        654.71,
+        504.001,
+        677.623
+      ],
+      "content": "[6] Francois Chollet. Xception: Deep learning with depthwise separable convolutions. arXiv preprint arXiv:1610.02357, 2016.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-169",
+      "type": "list item",
+      "page": 11,
+      "bbox": [
+        112.981,
+        624.0,
+        504.004,
+        646.913
+      ],
+      "content": "[7] Junyoung Chung, Çaglar Gülçehre, Kyunghyun Cho, and Yoshua Bengio. Empirical evaluation of gated recurrent neural networks on sequence modeling. CoRR, abs/1412.3555, 2014.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-170",
+      "type": "list item",
+      "page": 11,
+      "bbox": [
+        112.981,
+        593.29,
+        504.003,
+        616.203
+      ],
+      "content": "[8] Chris Dyer, Adhiguna Kuncoro, Miguel Ballesteros, and Noah A. Smith. Recurrent neural network grammars. In Proc. of NAACL, 2016.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-171",
+      "type": "list item",
+      "page": 11,
+      "bbox": [
+        112.981,
+        562.58,
+        505.653,
+        585.493
+      ],
+      "content": "[9] Jonas Gehring, Michael Auli, David Grangier, Denis Yarats, and Yann N. Dauphin. Convolutional sequence to sequence learning. arXiv preprint arXiv:1705.03122v2, 2017.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-172",
+      "type": "list item",
+      "page": 11,
+      "bbox": [
+        108.0,
+        531.87,
+        503.996,
+        554.783
+      ],
+      "content": "[10] Alex Graves. Generating sequences with recurrent neural networks. arXiv preprint arXiv:1308.0850, 2013.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-173",
+      "type": "list item",
+      "page": 11,
+      "bbox": [
+        108.0,
+        490.25,
+        505.649,
+        524.073
+      ],
+      "content": "[11] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep residual learning for image recognition. In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, pages 770–778, 2016.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-174",
+      "type": "list item",
+      "page": 11,
+      "bbox": [
+        108.0,
+        459.54,
+        504.002,
+        482.453
+      ],
+      "content": "[12] Sepp Hochreiter, Yoshua Bengio, Paolo Frasconi, and Jürgen Schmidhuber. Gradient flow in recurrent nets: the difficulty of learning long-term dependencies, 2001.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-175",
+      "type": "list item",
+      "page": 11,
+      "bbox": [
+        108.0,
+        428.83,
+        505.245,
+        451.743
+      ],
+      "content": "[13] Sepp Hochreiter and Jürgen Schmidhuber. Long short-term memory. Neural computation, 9(8):1735–1780, 1997.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-176",
+      "type": "list item",
+      "page": 11,
+      "bbox": [
+        108.0,
+        387.211,
+        504.003,
+        421.033
+      ],
+      "content": "[14] Zhongqiang Huang and Mary Harper. Self-training PCFG grammars with latent annotations across languages. In Proceedings of the 2009 Conference on Empirical Methods in Natural Language Processing, pages 832–841. ACL, August 2009.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-177",
+      "type": "list item",
+      "page": 11,
+      "bbox": [
+        108.0,
+        356.501,
+        504.0,
+        379.414
+      ],
+      "content": "[15] Rafal Jozefowicz, Oriol Vinyals, Mike Schuster, Noam Shazeer, and Yonghui Wu. Exploring the limits of language modeling. arXiv preprint arXiv:1602.02410, 2016.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-178",
+      "type": "list item",
+      "page": 11,
+      "bbox": [
+        108.0,
+        325.791,
+        503.995,
+        348.704
+      ],
+      "content": "[16] Łukasz Kaiser and Samy Bengio. Can active memory replace attention? In Advances in Neural Information Processing Systems, (NIPS), 2016.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-179",
+      "type": "list item",
+      "page": 11,
+      "bbox": [
+        108.0,
+        295.081,
+        504.004,
+        317.994
+      ],
+      "content": "[17] Łukasz Kaiser and Ilya Sutskever. Neural GPUs learn algorithms. In International Conference on Learning Representations (ICLR), 2016.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-180",
+      "type": "list item",
+      "page": 11,
+      "bbox": [
+        108.0,
+        253.462,
+        505.653,
+        287.284
+      ],
+      "content": "[18] Nal Kalchbrenner, Lasse Espeholt, Karen Simonyan, Aaron van den Oord, Alex Graves, and Koray Kavukcuoglu. Neural machine translation in linear time. arXiv preprint arXiv:1610.10099v2, 2017.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-181",
+      "type": "list item",
+      "page": 11,
+      "bbox": [
+        108.0,
+        222.752,
+        505.747,
+        245.665
+      ],
+      "content": "[19] Yoon Kim, Carl Denton, Luong Hoang, and Alexander M. Rush. Structured attention networks. In International Conference on Learning Representations, 2017.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-182",
+      "type": "list item",
+      "page": 11,
+      "bbox": [
+        108.0,
+        202.95,
+        505.745,
+        214.955
+      ],
+      "content": "[20] Diederik Kingma and Jimmy Ba. Adam: A method for stochastic optimization. In ICLR, 2015.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-183",
+      "type": "list item",
+      "page": 11,
+      "bbox": [
+        108.0,
+        172.24,
+        504.001,
+        195.153
+      ],
+      "content": "[21] Oleksii Kuchaiev and Boris Ginsburg. Factorization tricks for LSTM networks. arXiv preprint arXiv:1703.10722, 2017.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-184",
+      "type": "list item",
+      "page": 11,
+      "bbox": [
+        108.0,
+        130.621,
+        504.003,
+        164.443
+      ],
+      "content": "[22] Zhouhan Lin, Minwei Feng, Cicero Nogueira dos Santos, Mo Yu, Bing Xiang, Bowen Zhou, and Yoshua Bengio. A structured self-attentive sentence embedding. arXiv preprint arXiv:1703.03130, 2017.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-185",
+      "type": "list item",
+      "page": 11,
+      "bbox": [
+        108.0,
+        99.911,
+        504.251,
+        122.824
+      ],
+      "content": "[23] Minh-Thang Luong, Quoc V. Le, Ilya Sutskever, Oriol Vinyals, and Lukasz Kaiser. Multi-task sequence to sequence learning. arXiv preprint arXiv:1511.06114, 2015.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-186",
+      "type": "list item",
+      "page": 11,
+      "bbox": [
+        108.0,
+        69.201,
+        505.653,
+        92.114
+      ],
+      "content": "[24] Minh-Thang Luong, Hieu Pham, and Christopher D Manning. Effective approaches to attentionbased neural machine translation. arXiv preprint arXiv:1508.04025, 2015.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 252,
+      "type": "list",
+      "page": 12,
+      "bbox": [
+        108.0,
+        71.358,
+        505.74,
+        719.242
+      ],
+      "content": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-188",
+      "type": "list item",
+      "page": 12,
+      "bbox": [
+        108.0,
+        696.329,
+        504.003,
+        719.242
+      ],
+      "content": "[25] Mitchell P Marcus, Mary Ann Marcinkiewicz, and Beatrice Santorini. Building a large annotated corpus of english: The penn treebank. Computational linguistics, 19(2):313–330, 1993.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-189",
+      "type": "list item",
+      "page": 12,
+      "bbox": [
+        108.0,
+        651.028,
+        505.245,
+        684.85
+      ],
+      "content": "[26] David McClosky, Eugene Charniak, and Mark Johnson. Effective self-training for parsing. In Proceedings of the Human Language Technology Conference of the NAACL, Main Conference, pages 152–159. ACL, June 2006.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-190",
+      "type": "list item",
+      "page": 12,
+      "bbox": [
+        108.0,
+        616.636,
+        504.003,
+        639.549
+      ],
+      "content": "[27] Ankur Parikh, Oscar Täckström, Dipanjan Das, and Jakob Uszkoreit. A decomposable attention model. In Empirical Methods in Natural Language Processing, 2016.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-191",
+      "type": "list item",
+      "page": 12,
+      "bbox": [
+        108.0,
+        582.244,
+        503.997,
+        605.157
+      ],
+      "content": "[28] Romain Paulus, Caiming Xiong, and Richard Socher. A deep reinforced model for abstractive summarization. arXiv preprint arXiv:1705.04304, 2017.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-192",
+      "type": "list item",
+      "page": 12,
+      "bbox": [
+        108.0,
+        526.034,
+        505.242,
+        570.765
+      ],
+      "content": "[29] Slav Petrov, Leon Barrett, Romain Thibaux, and Dan Klein. Learning accurate, compact, and interpretable tree annotation. In Proceedings of the 21st International Conference on Computational Linguistics and 44th Annual Meeting of the ACL, pages 433–440. ACL, July 2006.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-193",
+      "type": "list item",
+      "page": 12,
+      "bbox": [
+        108.0,
+        491.642,
+        504.001,
+        514.555
+      ],
+      "content": "[30] Ofir Press and Lior Wolf. Using the output embedding to improve language models. arXiv preprint arXiv:1608.05859, 2016.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-194",
+      "type": "list item",
+      "page": 12,
+      "bbox": [
+        108.0,
+        457.25,
+        504.003,
+        480.163
+      ],
+      "content": "[31] Rico Sennrich, Barry Haddow, and Alexandra Birch. Neural machine translation of rare words with subword units. arXiv preprint arXiv:1508.07909, 2015.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-195",
+      "type": "list item",
+      "page": 12,
+      "bbox": [
+        108.0,
+        411.949,
+        505.249,
+        445.771
+      ],
+      "content": "[32] Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy Davis, Quoc Le, Geoffrey Hinton, and Jeff Dean. Outrageously large neural networks: The sparsely-gated mixture-of-experts layer. arXiv preprint arXiv:1701.06538, 2017.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-196",
+      "type": "list item",
+      "page": 12,
+      "bbox": [
+        108.0,
+        366.648,
+        505.651,
+        400.47
+      ],
+      "content": "[33] Nitish Srivastava, Geoffrey E Hinton, Alex Krizhevsky, Ilya Sutskever, and Ruslan Salakhutdinov. Dropout: a simple way to prevent neural networks from overfitting. Journal of Machine Learning Research, 15(1):1929–1958, 2014.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-197",
+      "type": "list item",
+      "page": 12,
+      "bbox": [
+        108.0,
+        310.437,
+        505.246,
+        355.169
+      ],
+      "content": "[34] Sainbayar Sukhbaatar, Arthur Szlam, Jason Weston, and Rob Fergus. End-to-end memory networks. In C. Cortes, N. D. Lawrence, D. D. Lee, M. Sugiyama, and R. Garnett, editors, Advances in Neural Information Processing Systems 28, pages 2440–2448. Curran Associates, Inc., 2015.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-198",
+      "type": "list item",
+      "page": 12,
+      "bbox": [
+        108.0,
+        276.045,
+        504.003,
+        298.958
+      ],
+      "content": "[35] Ilya Sutskever, Oriol Vinyals, and Quoc VV Le. Sequence to sequence learning with neural networks. In Advances in Neural Information Processing Systems, pages 3104–3112, 2014.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-199",
+      "type": "list item",
+      "page": 12,
+      "bbox": [
+        108.0,
+        241.653,
+        505.74,
+        264.566
+      ],
+      "content": "[36] Christian Szegedy, Vincent Vanhoucke, Sergey Ioffe, Jonathon Shlens, and Zbigniew Wojna. Rethinking the inception architecture for computer vision. CoRR, abs/1512.00567, 2015.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-200",
+      "type": "list item",
+      "page": 12,
+      "bbox": [
+        108.0,
+        207.261,
+        504.003,
+        230.174
+      ],
+      "content": "[37] Vinyals & Kaiser, Koo, Petrov, Sutskever, and Hinton. Grammar as a foreign language. In Advances in Neural Information Processing Systems, 2015.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-201",
+      "type": "list item",
+      "page": 12,
+      "bbox": [
+        108.0,
+        151.051,
+        504.003,
+        195.782
+      ],
+      "content": "[38] Yonghui Wu, Mike Schuster, Zhifeng Chen, Quoc V Le, Mohammad Norouzi, Wolfgang Macherey, Maxim Krikun, Yuan Cao, Qin Gao, Klaus Macherey, et al. Google’s neural machine translation system: Bridging the gap between human and machine translation. arXiv preprint arXiv:1609.08144, 2016.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-202",
+      "type": "list item",
+      "page": 12,
+      "bbox": [
+        108.0,
+        116.659,
+        504.003,
+        139.572
+      ],
+      "content": "[39] Jie Zhou, Ying Cao, Xuguang Wang, Peng Li, and Wei Xu. Deep recurrent models with fast-forward connections for neural machine translation. CoRR, abs/1606.04199, 2016.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-203",
+      "type": "list item",
+      "page": 12,
+      "bbox": [
+        108.0,
+        71.358,
+        504.003,
+        105.18
+      ],
+      "content": "[40] Muhua Zhu, Yue Zhang, Wenliang Chen, Min Zhang, and Jingbo Zhu. Fast and accurate shift-reduce constituent parsing. In Proceedings of the 51st Annual Meeting of the ACL (Volume 1: Long Papers), pages 434–443. ACL, August 2013.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "type": "figure",
+      "content": "> **Image description (AI-generated):** The figure shows a visualization of the attention mechanism in the encoder self-attention in layer 5 of 6. The word 'making' is highlighted, and the attention heads are represented by different colors. The attention heads attend to a distant dependency of the verb 'making', completing the phrase 'making...more difficult'.",
+      "caption": "Figure 3: An example of the attention mechanism following long-distance dependencies in the encoder self-attention in layer 5 of 6. Many of the attention heads attend to a distant dependency of the verb ‘making’, completing the phrase ‘making...more difficult’. Attentions here shown only for the word ‘making’. Different colors represent different heads. Best viewed in color.",
+      "id": "fragment-374",
+      "page": 13,
+      "bbox": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 938,
+      "type": "list",
+      "page": 13,
+      "bbox": [
+        108.0,
+        436.531,
+        504.171,
+        481.263
+      ],
+      "content": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-272",
+      "type": "list item",
+      "page": 13,
+      "bbox": [
+        108.0,
+        436.531,
+        504.171,
+        481.263
+      ],
+      "content": "Figure 3: An example of the attention mechanism following long-distance dependencies in the encoder self-attention in layer 5 of 6. Many of the attention heads attend to a distant dependency of the verb ‘making’, completing the phrase ‘making...more difficult’. Attentions here shown only for the word ‘making’. Different colors represent different heads. Best viewed in color.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "type": "figure",
+      "content": "> **Image description (AI-generated):** The figure shows two attention heads in layer 5 of 6, involved in anaphora resolution. The top panel displays full attentions for head 5, while the bottom panel shows isolated attentions from the word 'its' for attention heads 5 and 6. The attentions are notably sharp for the word 'its'.",
+      "caption": "Figure 4: Two attention heads, also in layer 5 of 6, apparently involved in anaphora resolution. Top: Full attentions for head 5. Bottom: Isolated attentions from just the word ‘its’ for attention heads 5 and 6. Note that the attentions are very sharp for this word.",
+      "id": "fragment-511",
+      "page": 14,
+      "bbox": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 2062,
+      "type": "list",
+      "page": 14,
+      "bbox": [
+        108.0,
+        145.546,
+        505.388,
+        179.368
+      ],
+      "content": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-384",
+      "type": "list item",
+      "page": 14,
+      "bbox": [
+        108.0,
+        145.546,
+        505.388,
+        179.368
+      ],
+      "content": "Figure 4: Two attention heads, also in layer 5 of 6, apparently involved in anaphora resolution. Top: Full attentions for head 5. Bottom: Isolated attentions from just the word ‘its’ for attention heads 5 and 6. Note that the attentions are very sharp for this word.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "type": "figure",
+      "content": "> **Image description (AI-generated):** The figure shows two panels of attention heads from the encoder self-attention at layer 5 of 6. The first panel displays a complex network of connections between words, with some words like 'The', 'Law', and 'perfect' having multiple connections. The second panel shows a similar network but with a different pattern of connections, indicating that the attention heads have learned to perform different tasks.",
+      "caption": "Figure 5: Many of the attention heads exhibit behaviour that seems related to the structure of the sentence. We give two such examples above, from two different heads from the encoder self-attention at layer 5 of 6. The heads clearly learned to perform different tasks.",
+      "id": "fragment-734",
+      "page": 15,
+      "bbox": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": 3097,
+      "type": "list",
+      "page": 15,
+      "bbox": [
+        108.0,
+        157.428,
+        504.001,
+        191.251
+      ],
+      "content": null,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "blk-496",
+      "type": "list item",
+      "page": 15,
+      "bbox": [
+        108.0,
+        157.428,
+        504.001,
+        191.251
+      ],
+      "content": "Figure 5: Many of the attention heads exhibit behaviour that seems related to the structure of the sentence. We give two such examples above, from two different heads from the encoder self-attention at layer 5 of 6. The heads clearly learned to perform different tasks.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    }
+  ],
+  "headings": [
+    {
+      "id": "heading-1",
+      "level": 1,
+      "text": "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+      "line": 1,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "heading-5",
+      "level": 2,
+      "text": "Attention Is All You Need",
+      "line": 5,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "heading-45",
+      "level": 2,
+      "text": "1 Introduction",
+      "line": 45,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "heading-55",
+      "level": 2,
+      "text": "2 Background",
+      "line": 55,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "heading-65",
+      "level": 2,
+      "text": "3 Model Architecture",
+      "line": 65,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "heading-77",
+      "level": 3,
+      "text": "3.1 Encoder and Decoder Stacks",
+      "line": 77,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "heading-83",
+      "level": 3,
+      "text": "3.2 Attention",
+      "line": 83,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "heading-102",
+      "level": 4,
+      "text": "3.2.1 Scaled Dot-Product Attention",
+      "line": 102,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "heading-128",
+      "level": 4,
+      "text": "3.2.2 Multi-Head Attention",
+      "line": 128,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "heading-164",
+      "level": 3,
+      "text": "3.3 Position-wise Feed-Forward Networks",
+      "line": 164,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "heading-172",
+      "level": 3,
+      "text": "3.4 Embeddings and Softmax",
+      "line": 172,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "heading-186",
+      "level": 3,
+      "text": "3.5 Positional Encoding",
+      "line": 186,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "heading-204",
+      "level": 2,
+      "text": "4 Why Self-Attention",
+      "line": 204,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "heading-220",
+      "level": 2,
+      "text": "5 Training",
+      "line": 220,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "heading-225",
+      "level": 3,
+      "text": "5.1 Training Data and Batching",
+      "line": 225,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "heading-229",
+      "level": 3,
+      "text": "5.2 Hardware and Schedule",
+      "line": 229,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "heading-233",
+      "level": 3,
+      "text": "5.3 Optimizer",
+      "line": 233,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "heading-241",
+      "level": 3,
+      "text": "5.4 Regularization",
+      "line": 241,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "heading-268",
+      "level": 2,
+      "text": "6 Results",
+      "line": 268,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "heading-270",
+      "level": 3,
+      "text": "6.1 Machine Translation",
+      "line": 270,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "heading-281",
+      "level": 3,
+      "text": "6.2 Model Variations",
+      "line": 281,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "heading-307",
+      "level": 3,
+      "text": "6.3 English Constituency Parsing",
+      "line": 307,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    },
+    {
+      "id": "heading-333",
+      "level": 2,
+      "text": "7 Conclusion",
+      "line": 333,
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
+      "published_version": "0d7cf3728d6e7cec"
+    }
+  ],
+  "figures": {
+    "fragment-374": {
+      "figure_id": "fragment-374",
+      "page": 13,
+      "caption": "Figure 3: An example of the attention mechanism following long-distance dependencies in the encoder self-attention in layer 5 of 6. Many of the attention heads attend to a distant dependency of the verb ‘making’, completing the phrase ‘making...more difficult’. Attentions here shown only for the word ‘making’. Different colors represent different heads. Best viewed in color.",
+      "description": "The figure shows a visualization of the attention mechanism in the encoder self-attention in layer 5 of 6. The word 'making' is highlighted, and the attention heads are represented by different colors. The attention heads attend to a distant dependency of the verb 'making', completing the phrase 'making...more difficult'.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d"
+    },
+    "fragment-511": {
+      "figure_id": "fragment-511",
+      "page": 14,
+      "caption": "Figure 4: Two attention heads, also in layer 5 of 6, apparently involved in anaphora resolution. Top: Full attentions for head 5. Bottom: Isolated attentions from just the word ‘its’ for attention heads 5 and 6. Note that the attentions are very sharp for this word.",
+      "description": "The figure shows two attention heads in layer 5 of 6, involved in anaphora resolution. The top panel displays full attentions for head 5, while the bottom panel shows isolated attentions from the word 'its' for attention heads 5 and 6. The attentions are notably sharp for the word 'its'.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d"
+    },
+    "fragment-734": {
+      "figure_id": "fragment-734",
+      "page": 15,
+      "caption": "Figure 5: Many of the attention heads exhibit behaviour that seems related to the structure of the sentence. We give two such examples above, from two different heads from the encoder self-attention at layer 5 of 6. The heads clearly learned to perform different tasks.",
+      "description": "The figure shows two panels of attention heads from the encoder self-attention at layer 5 of 6. The first panel displays a complex network of connections between words, with some words like 'The', 'Law', and 'perfect' having multiple connections. The second panel shows a similar network but with a different pattern of connections, indicating that the attention heads have learned to perform different tasks.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d"
+    },
+    "108": {
+      "figure_id": "108",
+      "page": 3,
+      "description": "The figure is a flowchart showing the architecture of a Transformer model. It includes Inputs and Outputs sections, with Inputs on the left and Outputs on the right. The Inputs section has a block labeled \"Input Embedding\" with an arrow pointing to \"Positional Encoding.\" The Outputs section has a block labeled \"Output Embedding\" with an arrow pointing to \"Positional Encoding.\" The central part of the flowchart shows multiple layers of \"Add &amp; Norm,\" \"Feed Forward,\" \"Multi-Head Attention,\" and \"Masked Multi-Head Attention.\" The Output Probabilities section at the top has blocks labeled \"Softmax\" and \"Linear.\"",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d"
+    },
+    "119": {
+      "figure_id": "119",
+      "page": 4,
+      "description": "The figure shows a diagram of a scaled dot-product attention mechanism. It consists of three linear layers, labeled as V, K, and Q. The output of the linear layers is concatenated and then passed through a scaled dot-product attention layer. The output of the attention layer is then passed through another linear layer.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d"
+    },
+    "118": {
+      "figure_id": "118",
+      "page": 4,
+      "description": "The figure shows a flowchart of a process involving matrices Q, K, and V. The process starts with MatMul, followed by SoftMax, then Mask (optional), and ends with Scale. Each step is connected by arrows indicating the flow of the process.",
+      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d"
+    }
+  }
+}

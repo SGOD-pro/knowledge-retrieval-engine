@@ -19,6 +19,10 @@ class BedrockError(RuntimeError):
     """Raised when a Bedrock Runtime invocation fails."""
 
 
+class BedrockToolUseError(BedrockError):
+    """Bedrock rejected the model's tool output before returning a response."""
+
+
 class BedrockModelName(StrEnum):
     """Supported Amazon Nova models."""
 
@@ -134,6 +138,13 @@ class BedrockClient:
         try:
             response = self._bedrock.converse(**kwargs)
         except (BotoCoreError, ClientError) as exc:
+            if tool_config is not None and isinstance(exc, ClientError):
+                error = exc.response.get("Error", {})
+                if (
+                    error.get("Code") == "ModelErrorException"
+                    and "invalid sequence as part of tooluse" in error.get("Message", "").casefold()
+                ):
+                    raise BedrockToolUseError("Bedrock rejected malformed tool output") from exc
             logger.exception("aws.bedrock.invoke_failed model=%s", resolved_model.value)
             raise BedrockError(f"Bedrock invoke failed for {resolved_model.value}: {exc}") from exc
 
