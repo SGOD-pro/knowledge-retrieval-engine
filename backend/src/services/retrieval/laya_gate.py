@@ -22,6 +22,11 @@ from __future__ import annotations
 import json
 import logging
 import threading
+
+try:
+    from token_count import proven_token_upper_bound
+except ImportError:
+    from src.token_count import proven_token_upper_bound
 from typing import Any
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
 
@@ -169,17 +174,6 @@ class LayaBudgetLedger(BaseModel):
 def calculate_phase_deadline(remaining_query_ms: float) -> float:
     """Derive escalation phase deadline bounded by min(query_remaining_ms, 2500.0)."""
     return min(max(0.0, remaining_query_ms), MAX_PHASE_DEADLINE_MS)
-
-
-def proven_token_upper_bound(text: str) -> int:
-    """Calculate mathematically proven upper bound on BPE tokens.
-
-    In UTF-8 byte encoding, every BPE token represents at least one byte.
-    Therefore, len(text.encode('utf-8')) is a mathematically proven upper bound on token count.
-    """
-    if not text:
-        return 0
-    return len(text.encode("utf-8"))
 
 
 # Backwards compatibility alias pointing to proven bound

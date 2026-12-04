@@ -338,7 +338,7 @@ The focus model f and classiﬁcation model g illustrated in Figures 2(a) and 2(
 
 ![](https://odl-parser-images-prod-445567096027.s3.ap-south-1.amazonaws.com/images/37d420855695197d33ae4ec8ff9506220b7076743a23e6b138b3d8c0bad9044a.png)
 
-> **Image description (AI-generated):** The figure is a scatter plot with a color gradient background. The X-axis is labeled as X1, and the Y-axis is labeled as X2. The scatter plot contains four distinct groups of data points, each represented by a different color and symbol. The color gradient on the right side of the plot represents the values of the data points, ranging from -15.3 to -10.2.
+> **Image description (AI-generated):** The figure is a scatter plot with a color gradient background. The X-axis is labeled as X1 and the Y-axis is labeled as X2. The scatter plot contains four distinct groups of data points, each represented by a different color and symbol. The color gradient on the background ranges from purple to yellow, with values ranging from -15.3 to -10.2.
 
 X2
 
@@ -668,8 +668,6 @@ deer ship cat car horse truck deer frog dog
 
 ![](https://odl-parser-images-prod-445567096027.s3.ap-south-1.amazonaws.com/images/29c5be7c72dffae1ad1d7a5a5a4bb51e44dc87c6ecdca0cffadfbfa4473a1a1b.png)
 
-> **Image description (AI-generated):** UNREADABLE.
-
 - S O F
 - T M A X
 
@@ -686,15 +684,9 @@ deer ship cat car horse truck deer frog dog
 
 ![](https://odl-parser-images-prod-445567096027.s3.ap-south-1.amazonaws.com/images/fcc77352c996b0fbc0f7ccc94e123060714e29add8934275b73228be38946a94.png)
 
-> **Image description (AI-generated):** UNREADABLE.
-
 ![](https://odl-parser-images-prod-445567096027.s3.ap-south-1.amazonaws.com/images/5ff36beeba5dd91d42b4ed194f6ab84cb6c3bf31e5b47f1ecb91d2687e8faee1.png)
 
-> **Image description (AI-generated):** UNREADABLE.
-
 ![](https://odl-parser-images-prod-445567096027.s3.ap-south-1.amazonaws.com/images/b2da903065ae03a0fe00cd78799cbf51b00562b13b792ab28c6fe79de1d4065d.png)
-
-> **Image description (AI-generated):** UNREADABLE.
 
 - Figure 2: (Left) A mosaic instance from CIFAR-SDC Dataset. (Right) FCAM Architecture for CIFAR-SDC with averaging at zeroth Layer
 
@@ -833,9 +825,9 @@ Classif cation Net
 
 ![](https://odl-parser-images-prod-445567096027.s3.ap-south-1.amazonaws.com/images/ff1cfaebd8e96223bd85ecf87eaede82c6c1d4340f3350af3875ec822fe50bdf.png)
 
-> **Image description (AI-generated):** The figure shows a single number "2" centered within a square frame.
-
 Figure 4: Architecture for Synthetic Dataset with averaging at zeroth Layer
+
+> **Image description (AI-generated):** The figure is a diagram showing a neural network architecture. It consists of a "Focus Net" and a "Classification Net". The "Focus Net" has three layers, each with a number "50" and a number "1" at the end. The "Classification Net" has three layers, with the first two layers having a number "50" and the last layer having a number "3". The "Focus Net" and "Classification Net" are connected by a "SOFTMAX" block.
 
 0.0 0.2 0.4 0.6 0.8 1.0 threshold values of
 

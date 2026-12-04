@@ -1,0 +1,373 @@
+"""Offline regressions for the repair publication and chunking boundary."""
+
+import json
+from collections import Counter
+from pathlib import Path
+import subprocess
+
+import pytest
+
+from phase1.pdf_extractor import ODLExtractionResult
+from phase1.pdf_repair import PDFRepair
+
+BASELINE = "3bb85ca0c78ea58202b5485370da0f04bd541afa"
+
+
+@pytest.fixture(scope="module")
+def committed_output(tmp_path_factory):
+    root = tmp_path_factory.mktemp("committed-output")
+    repository = Path(__file__).resolve().parents[3]
+    for name in ("1706.03762v7", "2212.14776v3", "2304.10557v6"):
+        folder = root / name
+        folder.mkdir()
+        for filename in ("repaired.md", "blocks.json", "chunked.json"):
+            (folder / filename).write_bytes(subprocess.check_output(
+                ["git", "show", f"{BASELINE}:backend/output/{name}/{filename}"], cwd=repository,
+            ))
+    return root
+
+
+def no_cloud():
+    pytest.fail("Offline repair or replay attempted a cloud call")
+
+
+def repair(markdown, elements, **kwargs):
+    return PDFRepair(kwargs.pop("factory", no_cloud), **kwargs).repair(
+        ODLExtractionResult("fixture", markdown, elements, [], {}, {})
+    )
+
+
+def test_publication_keeps_table_cells_lists_and_markdown_order():
+    table = {
+        "id": 3, "type": "table", "page number": 2, "headers": ["Left", "Right"],
+        "rows": [[{"text": "Both", "colspan": 2, "rowspan": 1}]],
+        "bounding box": [1, 2, 3, 4],
+    }
+    blocks = [
+        {"id": 1, "type": "list", "page number": 2, "list items": [
+            {"id": 2, "type": "list item", "content": "Outer", "kids": [
+                {"id": 4, "type": "list", "list items": [{"id": 5, "type": "list item", "content": "Inner"}]},
+            ]},
+        ]},
+        table,
+    ]
+    result = repair("- Outer\n  - Inner\n\n|Left|Right|\n|---|---|\n|Both| |\n", blocks)
+    by_id = {row["id"]: row for row in result.blocks}
+    assert by_id[1]["child_ids"] == [2]
+    assert by_id[5]["parent_id"] == 4
+    assert by_id[5]["page"] == 2
+    assert by_id[3]["rows"] == table["rows"]
+    assert '<td colspan="2">Both</td>' in result.markdown
+
+
+def test_repaired_heading_level_and_unanchored_page_are_honest():
+    result = repair("#### 2 Results\n\nEvidence.\n", [
+        {"id": 1, "type": "heading", "content": "2 Results"},
+        {"id": 2, "type": "paragraph", "content": "Evidence."},
+    ])
+    assert result.blocks[0]["level"] == 2
+    assert result.blocks[0]["page"] is None
+
+
+@pytest.mark.parametrize("reply", ["Unreadable.", "**unreadable**", " UNREADABLE!!! "])
+def test_vision_sentinel_is_not_a_description(reply):
+    from types import SimpleNamespace
+    from PIL import Image
+    import io
+
+    class Adapter:
+        def invoke(self, **kwargs):
+            return SimpleNamespace(text=reply)
+
+        def record_reason(self, *args):
+            pass
+
+    data = io.BytesIO()
+    Image.new("RGB", (20, 20), "red").save(data, format="PNG")
+    assert PDFRepair._describe_image_bytes(Adapter(), data.getvalue(), ("1",)) is None
+
+
+def test_repeated_headings_nested_lists_and_oversized_text():
+    from phase2.doc_chunking import ContextAwareChunker
+
+    content = "π" * 180 + " " + "repeat " * 80
+    data = {"document_id": "fixture", "source_version": "v3", "blocks": [
+        {"id": "h1", "type": "heading", "content": "Results", "page": 2},
+        {"id": "a", "type": "paragraph", "content": "First.", "page": 2},
+        {"id": "h2", "type": "heading", "content": "Results", "page": 4},
+        {"id": "l", "type": "list", "child_ids": ["i"], "page": 4},
+        {"id": "i", "type": "list item", "parent_id": "l", "content": content},
+    ]}
+    markdown = "# Results\n\nFirst.\n\n### Results\n\n- " + content
+    chunker = ContextAwareChunker(max_tokens=100, overlap_tokens=12)
+    out = chunker.chunk(markdown, data)
+    assert out == chunker.chunk(markdown, data)
+    assert [(s["id"], s["level"]) for s in out["sections"]] == [("h1", 1), ("h2", 3)]
+    assert out["sections"][1]["parent_id"] == "h1"
+    assert out["blocks"]["l"]["child_ids"] == ["i"]
+    assert out["blocks"]["i"]["page"] is None
+    assert {page["page"] for page in out["pages"]} == {2, 4}
+    assert len(out["chunks"]) > 3
+    assert all(chunk["token_upper_bound"] <= 100 for chunk in out["chunks"])
+    assert all(chunk["overlap_token_upper_bound"] <= 12 for chunk in out["chunks"])
+    assert all(chunk["source_version"] == "v3" for chunk in out["chunks"])
+
+
+@pytest.mark.parametrize(("doc", "lost"), [
+    ("1706.03762v7", {"list": 16, "table": 2, "image": 3}),
+    ("2212.14776v3", {"list": 30, "table": 18, "image": 9, "text block": 1}),
+    ("2304.10557v6", {"list": 11, "image": 7}),
+])
+def test_replay_accounts_for_records_omitted_in_committed_chunking(doc, lost, tmp_path, committed_output):
+    from main import replay_document
+
+    source = committed_output / doc
+    before = json.loads((source / "chunked.json").read_text())
+    blocks = json.loads((source / "blocks.json").read_text())
+    omitted = [row for row in blocks["blocks"] if not row["content"]]
+    assert Counter(row["type"] for row in omitted) == lost
+    assert before["total_blocks"] + len(omitted) == len(blocks["blocks"])
+    summary = replay_document(source, tmp_path / doc)
+    out = json.loads(Path(summary["chunked_path"]).read_text())
+    assert out["total_blocks"] == len(blocks["blocks"])
+    assert all(str(row["id"]) in out["blocks"] for row in omitted)
+    assert all("content" not in index for index in out["pages"] + out["sections"])
+    assert all(out["blocks"][str(row["id"])]["page"] == row["page"] for row in omitted)
+    if doc == "2212.14776v3":
+        assert out["blocks"]["72"]["status"] == "excluded"
+        assert out["blocks"]["72"]["page"] == 20
+        assert out["blocks"]["62"]["status"] == "unresolved"
+        assert out["status"] == "PARTIAL"
+
+
+def test_decorative_asset_is_skipped_and_small_diagram_stays_eligible():
+    from tests.phase_one.test_pdf_repair import _ASSET_URI, _ASSET_URL, _response
+    from aws.bedrock import BedrockClient
+    from PIL import Image, ImageDraw
+    import io
+
+    diagram_url = _ASSET_URL.replace("plot.png", "diagram.png")
+    diagram_uri = _ASSET_URI.replace("plot.png", "diagram.png")
+    extraction = ODLExtractionResult(
+        "fixture", f"![]({_ASSET_URL})\n\n![]({diagram_url})\n",
+        [
+            {"id": 1, "type": "image", "source": _ASSET_URL, "page number": 2,
+             "role": "decorative", "bounding box": [1, 1, 8, 8]},
+            {"id": 2, "type": "image", "source": diagram_url, "page number": 2,
+             "bounding box": [10, 10, 17, 17], "width": 8, "height": 8},
+        ],
+        [{"url": _ASSET_URL, "s3_uri": _ASSET_URI}, {"url": diagram_url, "s3_uri": diagram_uri}],
+        {}, {},
+    )
+    data = io.BytesIO()
+    img = Image.new("RGB", (8, 8), "white")
+    ImageDraw.Draw(img).line([(0, 0), (6, 6), (6, 3)], fill="black")
+    img.save(data, format="PNG")
+    calls = []
+
+    class Runtime:
+        def converse(self, **kwargs):
+            calls.append(kwargs)
+            return _response("An arrow connects the diagram nodes.")
+
+    result = PDFRepair(lambda: BedrockClient(Runtime()), load_image=lambda _: data.getvalue()).repair(extraction)
+    assert len(calls) == 1
+    assert result.figure_descriptions.keys() == {"2"}
+    assert result.blocks[0]["exclusion_reason"] == "source_decorative"
+    assert result.blocks[0]["source"] == _ASSET_URI
+    assert result.image_counts == {"eligible": 1, "skipped": 1, "attempted": 1, "successful": 1, "unresolved": 0}
+
+
+def test_orchestrator_fresh_output_reaches_chunking_with_missing_page(tmp_path, monkeypatch):
+    import main as orchestration
+
+    class Extractor:
+        def __init__(self, **kwargs):
+            pass
+
+        def extract_pdf(self):
+            return ODLExtractionResult("fixture", "First page.\n", [
+                {"id": 1, "type": "paragraph", "content": "First page.", "page number": 1},
+            ], [], {}, {"reported_page_count": 2}, incomplete=True,
+                incomplete_reasons=("incomplete_page_coverage",))
+
+    monkeypatch.setattr(orchestration, "DocumentExtractor", Extractor)
+    monkeypatch.setattr(orchestration, "upload_document", lambda *args: {
+        "document_id": "fixture", "s3_key": "paper", "s3_bucket": "bucket", "version_id": "v1",
+    })
+    from pypdf import PdfWriter
+
+    source = tmp_path / "paper.pdf"
+    writer = PdfWriter()
+    writer.add_blank_page(612, 792)
+    writer.write(source)
+    result = orchestration.process_document(
+        source, output_dir=tmp_path / "output", workspace_id="fixture",
+        aws_client=None, upload_service=None, bedrock_factory=no_cloud,
+    )
+    assert result["status"] == "PARTIAL"
+    out = json.loads(Path(result["chunked_path"]).read_text())
+    assert out["missing_pages"] == [2]
+    assert out["chunks"][0]["source_block_ids"] == [1]
+
+
+def test_absent_structured_content_cannot_be_ready_from_markdown():
+    from phase2.doc_chunking import ContextAwareChunker
+
+    result = ContextAwareChunker().chunk("Some valid Markdown.", {"blocks": [], "document_status": "COMPLETE"})
+    assert result["status"] == "FAILED"
+    assert result["coverage"]["evidence"] == 0
+
+
+def test_legacy_replay_binds_numbered_headings_and_unreadable_image_references(tmp_path, committed_output):
+    from main import replay_document
+
+    summary = replay_document(committed_output / "2212.14776v3", tmp_path)
+    out = json.loads(Path(summary["chunked_path"]).read_text())
+    assert out["blocks"]["1152"]["level"] == 2
+    for ident in ("1487", "1491", "1489", "1488"):
+        assert out["blocks"][ident]["status"] == "unresolved"
+        assert out["blocks"][ident]["source"].endswith(".png")
+    assert len({out["blocks"][ident]["source"] for ident in ("1487", "1491", "1489", "1488")}) == 4
+
+
+def test_legacy_split_heading_keeps_its_source_list_relationship(tmp_path, committed_output):
+    from main import replay_document
+
+    summary = replay_document(committed_output / "1706.03762v7", tmp_path)
+    out = json.loads(Path(summary["chunked_path"]).read_text())
+    assert out["blocks"]["193"]["child_ids"] == ["blk-110"]
+    assert out["blocks"]["blk-110"]["parent_id"] == 193
+    assert out["blocks"]["h-213-body"]["source_block_ids"] == ["blk-110"]
+
+
+def test_replay_repairs_compressed_table_rows_from_source_positions(tmp_path, committed_output):
+    from main import replay_document
+
+    source = Path(__file__).resolve().parents[3] / "data/academic_research/1706.03762v7.pdf"
+    summary = replay_document(committed_output / source.stem, tmp_path, source_pdf=source)
+    result = json.loads(Path(summary["chunked_path"]).read_text())
+    table = result["blocks"]["237"]
+    assert table["status"] == "evidence"
+    assert table["headers"] == ["Parser", "Training", "WSJ 23 F1"]
+    assert len(table["rows"]) == 12
+    assert [cell["text"] for cell in table["rows"][1]] == [
+        "Petrov et al. (2006) [29]", "WSJ only, discriminative", "90.4",
+    ]
+    assert "<td>90.4</td>" in (tmp_path / "repaired.md").read_text()
+
+
+def test_replay_recovers_sparse_table_groups_and_merged_cells(tmp_path, committed_output):
+    from main import replay_document
+
+    source = Path(__file__).resolve().parents[3] / "data/academic_research/1706.03762v7.pdf"
+    summary = replay_document(committed_output / source.stem, tmp_path, source_pdf=source)
+    result = json.loads(Path(summary["chunked_path"]).read_text())
+    table = result["blocks"]["228"]
+    assert table["status"] == "evidence"
+    assert len(table["headers"]) == 13
+    assert len(table["rows"]) == 20
+    assert table["rows"][1][0] == {"text": "(A)", "rowspan": 4}
+    assert table["rows"][-2][1] == {"text": "positional embedding instead of sinusoids", "colspan": 9}
+
+
+def test_same_asset_retains_distinct_source_figures_without_extra_vision():
+    from aws.bedrock import BedrockClient
+    from tests.phase_one.test_pdf_repair import _ASSET_URI, _ASSET_URL, _PNG, _response
+
+    class Runtime:
+        calls = 0
+
+        def converse(self, **kwargs):
+            self.calls += 1
+            return _response("An arrow connects the two nodes.")
+
+    runtime = Runtime()
+    extraction = ODLExtractionResult(
+        "fixture", f"First page.\n\n![]({_ASSET_URL})\n\nSecond page.\n\n![]({_ASSET_URL})\n", [
+            {"type": "paragraph", "content": "First page.", "page number": 1},
+            {"id": 1, "type": "image", "source": _ASSET_URL, "page number": 1},
+            {"type": "paragraph", "content": "Second page.", "page number": 2},
+            {"id": 2, "type": "image", "source": _ASSET_URL, "page number": 2},
+        ], [{"url": _ASSET_URL, "s3_uri": _ASSET_URI}], {}, {},
+    )
+    result = PDFRepair(lambda: BedrockClient(runtime), load_image=lambda _: _PNG).repair(extraction)
+    assert runtime.calls == 1
+    assert [(ident, figure["page"]) for ident, figure in result.figure_descriptions.items()] == [("1", 1), ("2", 2)]
+    assert not result.unresolved
+
+
+def test_replay_restores_consecutive_contributions_as_list_items(tmp_path, committed_output):
+    from main import replay_document
+
+    summary = replay_document(committed_output / "2212.14776v3", tmp_path)
+    result = json.loads(Path(summary["chunked_path"]).read_text())
+    by_id = result["blocks"]
+    assert by_id["1139"]["child_ids"] == ["blk-20", "blk-21", "blk-22", "blk-23", "blk-24"]
+    assert by_id["blk-22"]["type"] == by_id["blk-23"]["type"] == "list item"
+    assert by_id["h-40-body"]["source_block_ids"] == ["blk-23"]
+    markdown = (tmp_path / "repaired.md").read_text()
+    assert "\n- 3. We deﬁne a simpliﬁed attention mechanism" in markdown
+    assert "\n- 4. We describe and illustrate" in markdown
+    assert markdown.count("and example conditions under which") == 1
+
+
+def test_boxed_node_uses_architecture_crop_instead_of_downloading_tile():
+    from aws.bedrock import BedrockClient
+    from phase1.image_eligibility import FIGURE_4_CAPTION
+    from pypdf import PdfReader
+    from tests.phase_one.test_pdf_repair import _ASSET_URI, _ASSET_URL, _response
+
+    source = Path(__file__).resolve().parents[3] / "data/academic_research/set_aside/2212.14776v3.pdf"
+    pages = len(PdfReader(source).pages)
+    elements = [
+        {"id": f"page-{page}", "type": "paragraph", "content": "Other source content.", "page number": page}
+        for page in range(1, pages + 1)
+    ]
+    elements.extend([
+        {"id": 72, "type": "image", "page number": 20, "source": _ASSET_URL,
+         "bounding box": [351.718, 497.554, 364.234, 507.302]},
+        {"id": 73, "type": "caption", "page number": 20, "content": FIGURE_4_CAPTION},
+    ])
+    extraction = ODLExtractionResult(
+        "fixture", f"![]({_ASSET_URL})\n\n{FIGURE_4_CAPTION}\n", elements,
+        [{"url": _ASSET_URL, "s3_uri": _ASSET_URI}], {}, {},
+    )
+
+    class Runtime:
+        calls = 0
+
+        def converse(self, **kwargs):
+            self.calls += 1
+            return _response("The focus network feeds the classification network.")
+
+    def reject_tile_download(_):
+        pytest.fail("The boxed node was downloaded separately from the full diagram")
+
+    runtime = Runtime()
+    result = PDFRepair(lambda: BedrockClient(runtime), load_image=reject_tile_download).repair(extraction, source_pdf=source)
+    assert runtime.calls == 1
+    assert result.figure_descriptions["figure-20-architecture"]["fragment_ids"] == ["72"]
+    tile = next(block for block in result.blocks if block["id"] == 72)
+    assert tile["status"] == "excluded"
+    assert result.image_counts == {"eligible": 1, "skipped": 1, "attempted": 1, "successful": 1, "unresolved": 0}
+
+
+def test_replay_versions_changed_publication_and_rejects_mixed_bundle(tmp_path, committed_output):
+    from main import replay_document
+
+    old = committed_output / "2212.14776v3"
+    baseline = json.loads((old / "blocks.json").read_text())["published_version"]
+    first = tmp_path / "first"
+    summary = replay_document(old, first)
+    payload = json.loads(Path(summary["blocks_path"]).read_text())
+    assert payload["published_version"] != baseline
+    assert {block["published_version"] for block in payload["blocks"]} == {payload["published_version"]}
+    copied = replay_document(first, tmp_path / "second")
+    assert Path(copied["chunked_path"]).read_bytes() == Path(summary["chunked_path"]).read_bytes()
+
+    with (first / "repaired.md").open("a") as artifact:
+        artifact.write("\nDifferent publication.")
+    with pytest.raises(ValueError, match="artifact digest"):
+        replay_document(first, tmp_path / "mixed")
+    assert not (tmp_path / "mixed" / "chunked.json").exists()

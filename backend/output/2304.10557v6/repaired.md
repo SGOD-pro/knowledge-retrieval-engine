@@ -82,7 +82,7 @@ Y (m) = X(m−1)A(m), (2) and we illustrate it below in figure 3.6
 
 ![](https://odl-parser-images-prod-445567096027.s3.ap-south-1.amazonaws.com/images/3eacdefddd3589776601451198fe2e0bf66c406f4a8512c13434bd764bc5cbb0.png)
 
-> **Image description (AI-generated):** The figure shows three matrices labeled as Y(m), X(m-1), and A(m). The matrix Y(m) has dimensions D x N, the matrix X(m-1) has dimensions D x N, and the matrix A(m) has dimensions N x N. The matrix Y(m) is multiplied by a scalar d and then added to the matrix X(m-1) to produce the matrix A(m).
+> **Image description (AI-generated):** The figure shows three matrices labeled as Y(m), X(m-1), and A(m). The matrix Y(m) has dimensions D x N, the matrix X(m-1) has dimensions D x N, and the matrix A(m) has dimensions N x N.
 
 Figure 3: The output of an element of the attention mechanism, Yd,n(m), is produced by the dot product of the input horizontally sliced through time Xd,(m: ) with a vertical slice from the attention matrix A(:,nm). Here the shading in the attention matrix represent the elements with a high value in white and those with a low value, near to 0, in black.
 
@@ -215,7 +215,7 @@ Figure 4 shows multi-head self-attention schematically. Multi-head attention com
 
 ![](https://odl-parser-images-prod-445567096027.s3.ap-south-1.amazonaws.com/images/97ef8359abf5e4a608ada18405d93c26531d0f5ebc51735ba0d56f8588ba5920.png)
 
-> **Image description (AI-generated):** The figure shows a mathematical equation with matrices and vectors. The equation is Y(m) = sum from h=1 to H of Vh times X(m-1) times Ah(m). The dimensions of the matrices and vectors are shown below the equation.
+> **Image description (AI-generated):** The figure shows a mathematical equation with matrices and vectors. The equation is Y(m) = sum from h=1 to H of Vh times X(m-1) times Ah(m). The matrices and vectors are labeled as Y(m), Vh, X(m-1), and Ah(m). The dimensions of the matrices and vectors are also shown below the equation.
 
 Figure 4: Multi-head self-attention applies H selfattention operations in parallel and then linearly projects the HD × N dimensional output down to D ×N by applying a linear transform, implemented here by the H matrices Vh.
 
@@ -264,7 +264,7 @@ Putting this all together, we have the standard transformer block shown schemati
 
 ![](https://odl-parser-images-prod-445567096027.s3.ap-south-1.amazonaws.com/images/4adc88a348eaf72cf51a52155204728b636d4a828ee8d2e763df87f1dfd9e77d.png)
 
-> **Image description (AI-generated):** The figure shows a flowchart of a mathematical model with equations and labeled components. The equations are: X(m) = Y(m) + MLP(Y(m)), Y(m) = LayerNorm(Y(m)), Y(m) = X(m-1) + MHSA(X(m-1)), and X(m-1) = LayerNorm(X(m-1)). The components are labeled as MLP, MHSA, and Norm.
+> **Image description (AI-generated):** The figure shows a flowchart of a mathematical model with equations and labeled components. The equations are X(m) = Y(m) + MLP(Y(m)), Y(m) = LayerNorm(Y(m)), Y(m) = X(m-1) + MHSA(X(m-1)), and X(m-1) = LayerNorm(X(m-1)). The flowchart includes arrows pointing from X(m) to Y(m), Y(m) to X(m-1), and X(m-1) to Y(m). The labels MLP, MHSA, and Norm are also present.
 
 Figure 7: The transformer block. Residual connections are added to the multihead self-attention (MHSA) stage and the multi-layer perceptron (MLP) stage. Layer normalisation is also applied to the inputs of both the MHSA and the MLP. They are then stacked. This block can then be repeated M times.
 

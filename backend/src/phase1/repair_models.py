@@ -54,8 +54,11 @@ class PDFRepairResult:
     telemetry: JobTelemetry | None = field(default=None, compare=False)
     page_report: tuple[PageAuditRecord, ...] = field(default=(), compare=False)
     source_sha256: str | None = field(default=None, compare=False)
-    document_status: Literal["COMPLETE", "PARTIAL"] = field(default="COMPLETE", compare=False)
+    document_status: Literal["COMPLETE", "PARTIAL", "FAILED"] = field(default="COMPLETE", compare=False)
     target_outcomes: tuple[dict[str, Any], ...] = field(default=(), compare=False)
+
+    image_counts: dict[str, int] = field(default_factory=dict, compare=False)
+    image_requests_avoided: int = field(default=0, compare=False)
 
     def write_run(self, root: Path, raw_markdown: str, *, run_sha: str | None = None) -> Path:
         """Publish the report and all outputs together in a single run directory."""
@@ -82,6 +85,8 @@ class PDFRepairResult:
             "published_version": self.published_version,
             "status": self.document_status,
             "counts": counts,
+            "image_counts": self.image_counts,
+            "image_requests_avoided": self.image_requests_avoided,
             "targets": self.target_outcomes,
             "unresolved": [asdict(issue) for issue in self.unresolved],
             "page_report": [asdict(page) for page in self.page_report],
@@ -89,6 +94,11 @@ class PDFRepairResult:
         blocks = {
             "run_id": run_id,
             "published_version": self.published_version,
+            "document_id": telemetry.document_id,
+            "source_version": self.source_version,
+            "document_status": self.document_status,
+            "publication_schema": 2,
+            "unresolved": outcomes["unresolved"],
             "blocks": self.blocks,
             "headings": self.headings,
             "figures": self.figure_descriptions,

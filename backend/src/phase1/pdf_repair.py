@@ -2,7 +2,7 @@
 
 import argparse
 from bisect import bisect_right
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, replace
@@ -34,7 +34,14 @@ from aws.bedrock import (
 from aws.infra import AWSClient
 from aws.payroll import BudgetExceeded, Pricing, Scope, Usage, UsageLedger
 from config import settings
+from phase1.coverage import annotate_blocks
 from phase1.figure_fragments import FragmentFigure, group_figure_fragments
+from phase1.image_eligibility import (
+    FIGURE_4_BOX, FIGURE_4_CAPTION, architecture_fragment, exclusion_reason, unreadable,
+)
+from phase1.publication import (
+    FIGURE_TYPES, markdown_headings, native_blocks, publication_version, reconcile_markdown, repair_projection,
+)
 from phase1.page_audit import PageAuditRecord, detect_short_line_runs, select_page_scope
 from phase1.pdf_extractor import ODLExtractionResult, PDFExtractor, iter_blocks
 from phase1.pdf_renderer import CropRequest, PdfPageInfo, inspect_pdf_pages, normalize_odl_bbox, render_page_crops
@@ -217,7 +224,7 @@ class _LedgerAdapter:
         except BedrockToolUseError:
             if tool_config is None:
                 raise
-            logger.info("pdf_repair.retry_text_json model=%s kind=%s targets=%d", model.value, repair_kind, len(target_ids))
+            logger.warning("pdf_repair.retry_text_json model=%s kind=%s targets=%d", model.value, repair_kind, len(target_ids))
             # Each attempt needs its own reservation and usage record, including failed tool calls.
             return attempt(tool_config=None)
 
@@ -272,10 +279,23 @@ class _LedgerAdapter:
                 )
                 actual = pricing.usage(in_tok, out_tok, image_requests=1 if image is not None else 0)
             if tool_config is not None and reply.stop_reason == "malformed_tool_use":
+                logger.warning(
+                    "pdf_repair.malformed_tool_use model=%s kind=%s targets=%s",
+                    model.value,
+                    repair_kind,
+                    target_ids,
+                )
                 raise BedrockToolUseError("Bedrock returned a malformed tool use stop reason")
             return reply
-        except BedrockError:
+        except BedrockError as exc:
             status = "failed"
+            logger.error(
+                "pdf_repair.llm_call_failed model=%s kind=%s targets=%s error=%s",
+                model.value,
+                repair_kind,
+                target_ids,
+                exc,
+            )
             raise
         finally:
             latency_ms = (time.perf_counter() - started) * 1000
@@ -362,25 +382,36 @@ class PDFRepair:
                 (RepairIssue("extraction", reason="empty_markdown"),),
                 source_version=active_version,
                 telemetry=telemetry,
+                document_status="FAILED",
             )
 
         # Stage 1: Single linear planning pass over ODL elements, physical pages, and Markdown.
         t_detect0 = time.perf_counter()
         headings_by_text: dict[str, list[tuple[dict, int | None]]] = defaultdict(list)
-        figures: dict[str, tuple[object, int | None, str, object]] = {}
+        figures: dict[str, list[tuple[object, int | None, str, object]]] = defaultdict(list)
+        figure_references_seen: Counter[str] = Counter()
         pages_in_odl: set[int] = set()
         damaged_odl_blocks: list[tuple[dict, int | None]] = []
 
         source_blocks = list(iter_blocks(extraction.elements))
+        structured = native_blocks(extraction.elements)
+        figure_blocks = {}
+        image_skips = {}
+        figure_groups = {}
+        image_eligible = set()
         for idx, (block, page) in enumerate(source_blocks):
             if page is not None:
                 pages_in_odl.add(page)
             btype = block.get("type")
             if btype in ("heading", "list item") and isinstance(text := block.get("content"), str):
                 headings_by_text[" ".join(text.split())].append((block, page))
-            if btype in ("image", "figure", "picture") and isinstance(ref := block.get("source"), str):
-                fig_id = str(block.get("id") if block.get("id") is not None else f"fig-{idx}")
-                figures[ref] = (block.get("alt_source"), page, fig_id, block.get("bounding box"))
+            if btype in FIGURE_TYPES:
+                fig_id = str(structured[idx]["id"])
+                figure_blocks[fig_id] = structured[idx]
+                if isinstance(ref := block.get("source"), str):
+                    reference = ref.partition("?")[0]
+                    structured[idx]["source"] = reference
+                    figures[reference].append((block.get("alt_source"), page, fig_id, block.get("bounding box")))
             if btype in ("table", "formula", "equation", "key_value", "form") and block.get("damaged"):
                 damaged_odl_blocks.append((block, page))
 
@@ -441,25 +472,26 @@ class PDFRepair:
         last_matched_line = -1
         matched_blocks: dict[int, int] = {}
         for ordinal, (blk, pg) in enumerate(source_blocks):
-            if pg is not None and isinstance(content := blk.get("content"), str):
+            if isinstance(content := blk.get("content"), str):
                 matches = lines_by_prefix.get(" ".join(content.split())[:40])
                 if matches:
                     match_index = bisect_right(matches, last_matched_line)
                     if match_index < len(matches):
                         last_matched_line = matches[match_index]
-                        page_first_line.setdefault(pg, last_matched_line)
+                        if pg is not None:
+                            page_first_line.setdefault(pg, last_matched_line)
                         matched_blocks[last_matched_line] = ordinal
 
         # Map each line to its physical page using ODL page_first_line anchors
         line_pages: dict[int, int | None] = {}
         figure_captions: dict[int, list[tuple[int, str]]] = defaultdict(list)
         sorted_anchors = sorted((ln, pg) for pg, ln in page_first_line.items())
-        cur_pg: int | None = sorted_anchors[0][1] if sorted_anchors else None
+        cur_pg: int | None = None
         anchor_idx = 0
         for l_idx, raw in active:
-            while anchor_idx + 1 < len(sorted_anchors) and l_idx >= sorted_anchors[anchor_idx + 1][0]:
-                anchor_idx += 1
+            while anchor_idx < len(sorted_anchors) and l_idx >= sorted_anchors[anchor_idx][0]:
                 cur_pg = sorted_anchors[anchor_idx][1]
+                anchor_idx += 1
             line_pages[l_idx] = cur_pg
             if cur_pg is not None and (caption := _FIGURE_CAPTION.fullmatch(raw)):
                 figure_captions[cur_pg].append((l_idx, caption[1]))
@@ -602,7 +634,6 @@ class PDFRepair:
             ))
 
         source_headings: dict[str, _Heading] = {}
-        published_heading_lines: set[int] = set()
         previous_level = 0
         for index, raw in active:
             if index in consumed_lines:
@@ -633,7 +664,6 @@ class PDFRepair:
                     if replacement is not None:
                         edits[index] = replacement
                         source_headings[candidate.target_id] = candidate
-                        published_heading_lines.add(index)
                         previous_level = depth
                         continue
                 if not heading:
@@ -652,13 +682,52 @@ class PDFRepair:
             if image := _IMAGE.fullmatch(raw):
                 alt, ref = image[1].strip(), image[2].strip("<>")
                 asset = assets.get(ref) or assets.get(ref.partition("?")[0])
-                evidence_ref = asset.url if asset else ref
-                alt_source, page, fig_id, fig_bbox = figures.get(ref) or figures.get(evidence_ref, (None, None, f"fig-{index + 1}", None))
+                evidence_ref = ref.partition("?")[0]
+                candidates = figures.get(evidence_ref) or (figures.get(asset.url.partition("?")[0]) if asset else None)
+                if candidates:
+                    position = figure_references_seen[evidence_ref]
+                    alt_source, page, fig_id, fig_bbox = candidates[min(position, len(candidates) - 1)]
+                    figure_references_seen[evidence_ref] += 1
+                else:
+                    alt_source, page, fig_id, fig_bbox = None, None, f"fig-{index + 1}", None
                 existing = next((line for line in lines[index + 1:index + 3] if line.strip()), "")
-                if existing.startswith(_DESCRIPTION_LABEL) or (
-                    alt_source != "missing" and alt and not _GENERIC_ALT.fullmatch(alt)
-                ):
+                native_figure = figure_blocks.get(fig_id, {})
+                if native_figure:
+                    # Publish the durable key when supplied instead of an expiring signed URL.
+                    native_figure["source"] = asset.uri if asset else ref.partition("?")[0]
+                    native_figure["markdown_line"] = index + 1
+                    if alt and not _GENERIC_ALT.fullmatch(alt):
+                        native_figure["alt_text"] = alt
+                reason = exclusion_reason(native_figure, page_layout(page) if native_figure.get("role") == "text" else None)
+                if architecture_fragment(native_figure, source_sha256=source_sha256):
+                    group_id = f"figure-{page}-architecture"
+                    figure_groups[group_id] = (FIGURE_4_CAPTION, fig_id)
+                    image_skips[fig_id] = "grouped_source_fragment"
+                    native_figure.update(exclusion_reason=image_skips[fig_id], figure_id=group_id)
+                    caption_line = next(
+                        (row for row, text in active if row > index and text.strip() == FIGURE_4_CAPTION),
+                        index,
+                    )
+                    source_figures[group_id] = (page, FIGURE_4_BOX, [RepairIssue("image", caption_line + 1, page, group_id)])
+                    image_eligible.add(group_id)
                     continue
+                if reason:
+                    native_figure["exclusion_reason"] = reason
+                    image_skips[fig_id] = reason
+                    continue
+                previous_description = existing.removeprefix(_DESCRIPTION_LABEL).strip()
+                if existing.startswith(_DESCRIPTION_LABEL) and previous_description and not unreadable(previous_description):
+                    if native_figure:
+                        figure_descriptions[fig_id] = {
+                            "figure_id": fig_id, "page": page, "description": previous_description,
+                            "source_version": active_version,
+                        }
+                    image_skips[fig_id] = "existing_description"
+                    continue
+                if alt_source != "missing" and alt and not _GENERIC_ALT.fullmatch(alt) and not unreadable(alt):
+                    image_skips[fig_id] = "source_alt_text"
+                    continue
+                image_eligible.add(fig_id)
                 issue = RepairIssue("image", index + 1, page, target_id=fig_id)
                 if asset is not None:
                     images[asset].append(issue)
@@ -687,6 +756,17 @@ class PDFRepair:
                     ))
 
         # Include explicit damaged ODL blocks (tables, key_value, formulas)
+        for fig_id, native_figure in figure_blocks.items():
+            if fig_id not in image_eligible and fig_id not in image_skips:
+                reason = exclusion_reason(native_figure)
+                if reason:
+                    image_skips[fig_id] = reason
+                    native_figure["exclusion_reason"] = reason
+                elif not native_figure.get("content"):
+                    image_eligible.add(fig_id)
+                    issues.append(RepairIssue("image", page=native_figure["page"], target_id=fig_id,
+                                              reason="figure_not_aligned_to_markdown"))
+
         for blk_idx, (blk, pg) in enumerate(damaged_odl_blocks):
             btype = blk.get("type")
             kind: Literal["table", "formula", "key_value"] = (
@@ -906,6 +986,8 @@ class PDFRepair:
                         list(enumerate(patch.replacement.splitlines())), {},
                     ):
                         ok, reject_reason = False, "fragmented_replacement"
+                    if ok and is_fragment and unreadable(patch.replacement):
+                        ok, reject_reason = False, "model_reported_unreadable"
                     if ok and figure and " ".join(patch.replacement.split()) == " ".join(figure.caption.split()):
                         ok, reject_reason = False, "figure_caption_echo"
                     if not ok:
@@ -939,8 +1021,7 @@ class PDFRepair:
                             ending = original[len(original.rstrip("\r\n")):]
                             replacement = (ending or "\n").join(replacement.strip().splitlines()) + ending
                         range_edits.append((reg.start_line, reg.end_line, replacement))
-                        if reg.kind == "formula":
-                            published_regions[reg.target_id] = replacement.rstrip("\r\n")
+                        published_regions[reg.target_id] = replacement.rstrip("\r\n")
                 verify_ms = (time.perf_counter() - t_ver0) * 1000.0
 
                 for asset, future in image_jobs.items():
@@ -977,6 +1058,9 @@ class PDFRepair:
                             }
                             row = issue.line - 1
                             source_line = lines[row].rstrip("\r\n")
+                            if fig_id in figure_groups:
+                                caption, fragment_id = figure_groups[fig_id]
+                                figure_descriptions[fig_id].update(caption=caption, fragment_ids=[fragment_id])
                             edits[row] = f"{source_line}\n\n{_DESCRIPTION_LABEL} {description}"
                             if issue.line < len(lines) and lines[issue.line].strip():
                                 edits[row] += "\n"
@@ -1000,6 +1084,8 @@ class PDFRepair:
                 all_edits.append((index, index + 1, replacement.replace("\n", ending or "\n") + ending))
 
         # Validate non-overlapping ranges and apply in descending order so offsets never shift
+        origins = list(range(len(lines)))
+        region_origins = {}
         occupied: set[int] = set()
         conflicts: set[int] = set()
         for start, end, replacement in sorted(all_edits, key=lambda e: (e[0], e[1]), reverse=True):
@@ -1010,30 +1096,48 @@ class PDFRepair:
                     continue
                 occupied.update(range(start, end))
                 lines[start:end] = [replacement]
+                origins[start:end] = [start]
             elif start == end:
                 # Insertion (e.g. recovered missing page)
                 text_out = replacement if replacement.endswith("\n") else replacement + "\n"
                 lines[start:start] = ["\n" + text_out]
+                origins[start:start] = [-(start + 1)]
 
         final_markdown = "".join(lines)
-        published_version = hashlib.sha256(
-            f"{extraction.document_id}:{active_version}:{final_markdown}".encode("utf-8")
-        ).hexdigest()[:16]
+        line_number = 1
+        for origin, text in zip(origins, lines, strict=True):
+            region_origins[origin] = line_number + int(text.startswith("\n"))
+            line_number += len(text.splitlines())
 
-        # Project accepted edits onto their matched extraction blocks in document order.
+        # Project the verified replacements without dropping source structure and identity.
         retired_blocks: set[int] = set()
         block_updates: dict[int, list[dict[str, Any]]] = {}
-        for index in published_heading_lines:
+        insertions = []
+        for index, replacement in edits.items():
+            if index not in matched_blocks or index not in region_origins or index + 1 in conflicts:
+                continue
             ordinal = matched_blocks[index]
-            block, page = source_blocks[ordinal]
-            title, body = edits[index].split("\n\n", 1)
-            block_id = block.get("id", f"blk-{ordinal}")
-            block_updates[ordinal] = [
-                {"id": block_id, "type": "heading", "page": page,
-                 "bbox": block.get("bounding box"), "content": _HEADING.fullmatch(title)[2]},
-                {"id": f"h-{index + 1}-body", "type": "paragraph", "page": page,
-                 "bbox": None, "content": body},
-            ]
+            block = structured[ordinal]
+            if block["type"] not in {"heading", "list item"}:
+                continue
+            title, _, body = replacement.partition("\n\n")
+            heading = _HEADING.fullmatch(title)
+            if not heading and _IMAGE.fullmatch(title):
+                continue
+            block_updates[ordinal] = [{
+                **block, "type": "heading" if heading else "paragraph",
+                "content": heading[2] if heading else title,
+                "markdown_line": region_origins[index],
+                **({"level": len(heading[1])} if heading else {}),
+            }]
+            if body:
+                block_updates[ordinal].append({
+                    "id": f"h-{index + 1}-body", "type": "paragraph", "page": block["page"],
+                    "bbox": None, "content": body, "source_block_ids": [block["id"]],
+                    "locator": block["locator"], "parent_id": block["parent_id"],
+                    "markdown_line": region_origins[index] + 2,
+                })
+
         for reg in damaged_regions:
             if reg.start_line + 1 in conflicts:
                 continue
@@ -1043,52 +1147,60 @@ class PDFRepair:
                 block = {
                     "type": "table", "content": table.markdown(), "headers": table.headers,
                     "rows": [[asdict(cell) for cell in row] for row in table.rows],
+                    "table_provenance": "source_layout", "grid_verified": True,
                 }
-                spans = ((reg.start_line, reg.end_line),)
             elif reg.target_id in published_regions:
                 block = {"type": "figure" if figure else reg.kind, "content": published_regions[reg.target_id]}
                 if figure:
                     block["caption"] = figure.caption
-                spans = figure.covered_ranges if figure else ((reg.start_line, reg.end_line),)
             else:
                 continue
-            block.update({"id": reg.target_id, "page": reg.page, "bbox": reg.bbox})
-            ordinals = {
+            spans = figure.covered_ranges if figure else ((reg.start_line, reg.end_line),)
+            ordinals = sorted({
                 matched_blocks[line] for start, end in spans for line in range(start, end) if line in matched_blocks
-            }
+            })
+            origin = figure.caption_line if figure else reg.start_line if reg.start_line < reg.end_line else -(reg.start_line + 1)
+            block.update(id=reg.target_id, page=reg.page, bbox=reg.bbox,
+                         markdown_line=region_origins.get(origin))
             if ordinals:
-                block_updates[min(ordinals)] = [block]
+                source = structured[ordinals[0]]
+                block.update(parent_id=source["parent_id"], locator=source["locator"],
+                             source_block_ids=[structured[i]["id"] for i in ordinals])
+                block_updates[ordinals[0]] = [block]
                 retired_blocks.update(ordinals)
             else:
-                block_updates[len(source_blocks) + reg.start_line] = [block]
+                # ODL may flag a native element without its own Markdown line.
+                same_id = next((i for i, row in enumerate(structured) if str(row["id"]) == reg.target_id), None)
+                if same_id is None:
+                    insertions.append(block)
+                else:
+                    block_updates[same_id] = [{**structured[same_id], **block}]
 
-        blocks = []
-        for i, (blk, page) in enumerate(source_blocks):
-            if i in block_updates:
-                blocks.extend(block_updates.pop(i))
-            elif i not in retired_blocks:
-                blocks.append({
-                    "id": blk.get("id") if blk.get("id") is not None else f"blk-{i}",
-                    "type": blk.get("type"), "page": page, "bbox": blk.get("bounding box"),
-                    "content": blk.get("content"),
-                })
-        for extra in block_updates.values():
-            blocks.extend(extra)
+        for group_id, (caption, fragment_id) in figure_groups.items():
+            fragment = figure_blocks[fragment_id]
+            insertions.append({
+                "id": group_id, "type": "figure", "page": fragment["page"], "bbox": FIGURE_4_BOX,
+                "content": None, "caption": caption, "source_block_ids": [fragment["id"]],
+                "markdown_line": next((region_origins[i] for i, line in active if line == caption and i in region_origins), None),
+            })
+
+        for fig_id, block in figure_blocks.items():
+            original_line = block.pop("markdown_line", None)
+            if original_line is not None and original_line - 1 in region_origins:
+                block["markdown_line"] = region_origins[original_line - 1]
+
+        final_markdown, blocks = reconcile_markdown(
+            final_markdown, repair_projection(structured, block_updates, retired_blocks, insertions),
+            page_layout=page_layout if source_pdf else None,
+        )
+        annotate_blocks(blocks, figure_descriptions, active_version)
+        published_version = publication_version(
+            extraction.document_id, active_version, final_markdown, blocks, figure_descriptions,
+        )
         versioned_blocks = tuple(
             {**block, "source_version": active_version, "published_version": published_version} for block in blocks
         )
-        versioned_headings = tuple(
-            {
-                "id": f"heading-{idx + 1}",
-                "level": len(m[1]),
-                "text": m[2].strip(),
-                "line": idx + 1,
-                "source_version": active_version,
-                "published_version": published_version,
-            }
-            for idx, raw in _active_lines(final_markdown.splitlines(keepends=True))
-            if (m := _HEADING.fullmatch(raw))
-        )
+        versioned_headings = tuple(markdown_headings(final_markdown, active_version, published_version))
         publish_ms = (time.perf_counter() - t_pub0) * 1000.0
         total_wall_ms = (time.perf_counter() - t_start) * 1000.0
 
@@ -1136,7 +1248,20 @@ class PDFRepair:
                 for p_num in sorted(physical_pages)
             )
 
-        document_status: Literal["COMPLETE", "PARTIAL"] = "PARTIAL" if issues else "COMPLETE"
+        for fig_id in image_eligible - figure_descriptions.keys():
+            if fig_id not in {issue.target_id for issue in issues}:
+                figure = figure_blocks.get(fig_id) or next((row for row in insertions if row["id"] == fig_id), {})
+                issues.append(RepairIssue("image", page=figure.get("page"), target_id=fig_id,
+                                          reason="source_render_unavailable"))
+        for reason in extraction.incomplete_reasons:
+            if reason == "incomplete_page_coverage" and (reported := extraction.page_metadata.get("reported_page_count")):
+                published_pages = {block.get("page") for block in versioned_blocks}
+                if type(reported) is int and sum(
+                    type(page) is int and 1 <= page <= reported for page in published_pages
+                ) == reported:
+                    continue
+            issues.append(RepairIssue("extraction", reason=reason))
+        document_status = "PARTIAL" if issues or any(block["status"] == "unresolved" for block in blocks) else "COMPLETE"
         targets = {
             heading.target_id: {"kind": "heading", "page": heading.page, "line": heading.line,
                                 "bbox": heading.bbox, "path": "heading_batch"}
@@ -1158,6 +1283,9 @@ class PDFRepair:
                     "kind": "image", "page": image_issue.page, "line": image_issue.line,
                     "path": repair_paths.get(image_issue.target_id, "asset"),
                 }
+        for fig_id, reason in image_skips.items():
+            targets[fig_id] = {"kind": "image", "page": figure_blocks.get(fig_id, {}).get("page"),
+                               "skip_reason": reason}
         failed = {issue.target_id: issue for issue in issues if issue.target_id}
         for tid, issue in failed.items():
             targets.setdefault(tid, {"kind": issue.kind, "page": issue.page, "line": issue.line})
@@ -1167,13 +1295,14 @@ class PDFRepair:
             reason = issue.reason if issue else None
             if row.get("line") in conflicts:
                 reason = "edit_conflict"
-            if row["kind"] == "image" and tid not in figure_descriptions and not reason:
+            skip = row.get("skip_reason")
+            if row["kind"] == "image" and tid not in figure_descriptions and not reason and not skip:
                 reason = "source_render_unavailable"
             target_outcomes.append({
                 **row, "target_id": tid, "queued": tid in queued, "sent": tid in sent,
-                "accepted": reason is None, "unresolved": reason is not None,
-                "outcome": "accepted" if reason is None else "rejected" if tid in sent else "skipped",
-                "reason": reason,
+                "accepted": reason is None and not skip, "unresolved": reason is not None,
+                "outcome": "skipped" if skip else "accepted" if reason is None else "rejected" if tid in sent else "skipped",
+                "reason": reason or skip,
             })
         return PDFRepairResult(
             final_markdown,
@@ -1188,6 +1317,16 @@ class PDFRepair:
             source_sha256=source_sha256,
             document_status=document_status,
             target_outcomes=tuple(target_outcomes),
+            image_counts={
+                "eligible": len(image_eligible), "skipped": len(image_skips),
+                "attempted": len(image_eligible & sent),
+                "successful": len(image_eligible & figure_descriptions.keys()),
+                "unresolved": len(image_eligible - figure_descriptions.keys()),
+            },
+            image_requests_avoided=(
+                sum(reason != "grouped_source_fragment" for reason in image_skips.values())
+                + sum(max(0, len({row.target_id for row in targets}) - 1) for targets in images.values())
+            ),
         )
 
     @staticmethod
@@ -1389,8 +1528,10 @@ class PDFRepair:
                 target_ids=target_ids,
             )
             text = " ".join(reply.text.split())
-            if text and text != "UNREADABLE":
+            if text and not unreadable(text):
                 return _escape_description(text)
+            if unreadable(text):
+                adapter.record_reason(target_ids, "model_reported_unreadable")
         except (BedrockError, BudgetExceeded, OSError, ValueError):
             logger.warning("pdf_repair.figure_description_failed")
         return None

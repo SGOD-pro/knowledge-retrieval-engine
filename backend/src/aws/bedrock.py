@@ -144,6 +144,11 @@ class BedrockClient:
                     error.get("Code") == "ModelErrorException"
                     and "invalid sequence as part of tooluse" in error.get("Message", "").casefold()
                 ):
+                    logger.warning(
+                        "aws.bedrock.tool_use_rejected model=%s message=%s",
+                        resolved_model.value,
+                        error.get("Message", ""),
+                    )
                     raise BedrockToolUseError("Bedrock rejected malformed tool output") from exc
             logger.exception("aws.bedrock.invoke_failed model=%s", resolved_model.value)
             raise BedrockError(f"Bedrock invoke failed for {resolved_model.value}: {exc}") from exc

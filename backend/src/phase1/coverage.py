@@ -1,0 +1,62 @@
+"""Shared publication states for structured source evidence."""
+
+from phase1.image_eligibility import unreadable
+from phase1.publication import DESCRIPTION_LABEL, FIGURE_TYPES
+
+
+def classify_block(block, figures, source_version, *, attach_description=False):
+    kind = block.get("type")
+    content = block.get("content")
+    has_text = isinstance(content, str) and bool(content.strip())
+    if block.get("exclusion_reason"):
+        return "excluded", block["exclusion_reason"]
+    if kind == "list":
+        return ("container", None) if block.get("child_ids") else ("unresolved", "list_children_unavailable")
+    if kind in FIGURE_TYPES:
+        figure_id = str(block.get("figure_id", block["id"]))
+        accepted = figures.get(figure_id)
+        if accepted:
+            description = accepted.get("description")
+            if (
+                accepted.get("figure_id") == figure_id and block["page"] is not None
+                and block["page"] == accepted.get("page")
+                and source_version == accepted.get("source_version", source_version)
+                and isinstance(description, str) and description.strip() and not unreadable(description)
+            ):
+                if attach_description:
+                    block["description"] = description
+                    if has_text and content.startswith(DESCRIPTION_LABEL):
+                        block.pop("content")
+                    if "caption" not in block and accepted.get("caption"):
+                        block["caption"] = accepted["caption"]
+                    for field in ("fragment_ids", "caption_id"):
+                        if field in accepted:
+                            block[field] = accepted[field]
+                return "evidence", None
+        if isinstance(block.get("alt_text"), str) and block["alt_text"].strip() and not unreadable(block["alt_text"]):
+            return "evidence", None
+        return "unresolved", "figure_description_missing_or_unbound"
+    if kind == "table":
+        if not block.get("rows") and not (block.get("headers") and block.get("row_count") == 0):
+            return "unresolved", "table_grid_missing"
+        if block.get("table_provenance") == "markdown" and not block.get("grid_verified"):
+            return "unresolved", "native_table_structure_unverified"
+        return "evidence", None
+    if kind in {"sheet", "chart"} and (block.get("rows") or block.get("title")):
+        return "evidence", None
+    if not has_text:
+        if block.get("child_ids"):
+            return "container", None
+        return "unresolved", "content_missing"
+    if kind == "heading" and (type(block.get("level")) is not int or not 1 <= block["level"] <= 6):
+        return "unresolved", "heading_alignment_missing"
+    return "evidence", None
+
+
+
+def annotate_blocks(blocks, figures, source_version):
+    for block in blocks:
+        status, reason = classify_block(block, figures, source_version)
+        block["status"] = status
+        if reason:
+            block["reason"] = reason
