@@ -86,6 +86,7 @@ class BedrockResponse:
     model: BedrockModelName
     usage_status: Literal["reported", "partial", "missing"] = "reported"
     stop_reason: str | None = None
+    tool_use: dict[str, Any] | None = None
 
 
 class BedrockClient:
@@ -103,6 +104,7 @@ class BedrockClient:
         image: BedrockImage | None = None,
         max_output_tokens: int = 1024,
         temperature: float = 0.0,
+        tool_config: dict[str, Any] | None = None,
     ) -> BedrockResponse:
         """Invoke a Nova model and return generated text with token usage."""
         resolved_model = BedrockModelName(model)
@@ -126,6 +128,8 @@ class BedrockClient:
         }
         if system is not None and system.strip():
             kwargs["system"] = [{"text": system}]
+        if tool_config is not None:
+            kwargs["toolConfig"] = tool_config
 
         try:
             response = self._bedrock.converse(**kwargs)
@@ -139,6 +143,18 @@ class BedrockClient:
         if not isinstance(content, list):
             raise BedrockError(f"Bedrock returned malformed content for {resolved_model.value}")
         text = "\n".join(block["text"] for block in content if isinstance(block, dict) and isinstance(block.get("text"), str)).strip()
+        tool_uses = [
+            block["toolUse"]
+            for block in content
+            if isinstance(block, dict) and isinstance(block.get("toolUse"), dict)
+        ]
+        tool_use: dict[str, Any] | None = None
+        if len(tool_uses) == 1:
+            tu = tool_uses[0]
+            if isinstance(tu.get("name"), str) and isinstance(tu.get("input"), dict):
+                tool_use = {"name": tu["name"], "input": tu["input"]}
+        elif len(tool_uses) > 1:
+            raise BedrockError(f"Bedrock returned multiple toolUse blocks for {resolved_model.value}")
         stop_reason = response.get("stopReason") if isinstance(response.get("stopReason"), str) else None
 
         usage = response.get("usage")
@@ -169,4 +185,5 @@ class BedrockClient:
             model=resolved_model,
             usage_status=usage_status,
             stop_reason=stop_reason,
+            tool_use=tool_use,
         )

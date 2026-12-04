@@ -1,0 +1,131 @@
+"""Tests for Converse toolConfig, strict JSON/fence fallback, flattened tables, and 1706.03762v7 replay."""
+
+import json
+from pathlib import Path
+
+from aws.bedrock import BedrockClient
+from phase1.pdf_extractor import ODLExtractionResult, _blocks, _pages
+from phase1.pdf_repair import PDFRepair, parse_repair_json
+
+
+def _tool_response(name: str, payload: dict, *, in_tok: int = 100, out_tok: int = 30) -> dict:
+    return {
+        "output": {"message": {"content": [{"toolUse": {"toolUseId": "t1", "name": name, "input": payload}}]}},
+        "usage": {"inputTokens": in_tok, "outputTokens": out_tok},
+        "stopReason": "tool_use",
+    }
+
+
+def _text_response(text: str, *, in_tok: int = 100, out_tok: int = 30) -> dict:
+    return {
+        "output": {"message": {"content": [{"text": text}]}},
+        "usage": {"inputTokens": in_tok, "outputTokens": out_tok},
+        "stopReason": "end_turn",
+    }
+
+
+def test_parse_repair_json_modes_and_rejections():
+    # Valid toolUse
+    ok, err = parse_repair_json("", tool_use={"name": "submit_region_repair", "input": {"status": "repaired"}}, expected_tool_name="submit_region_repair")
+    assert ok == {"status": "repaired"} and err is None
+
+    # Wrong tool name
+    bad, err = parse_repair_json("", tool_use={"name": "other_tool", "input": {}}, expected_tool_name="submit_region_repair")
+    assert bad is None and err == "wrong_tool_name"
+
+    # Plain JSON
+    ok, err = parse_repair_json('  {"patches": []}  ')
+    assert ok == {"patches": []} and err is None
+
+    # Single anchored full-response fence
+    ok, err = parse_repair_json("```json\n{\"patches\": []}\n```")
+    assert ok == {"patches": []} and err is None
+
+    # Reject trailing prose, duplicate keys, and truncated JSON
+    assert parse_repair_json('{"a": 1}\nHere is your JSON.')[0] is None
+    assert parse_repair_json('{"a": 1, "a": 2}')[1] == "duplicate_key"
+    assert parse_repair_json('{"patches": [{"target_id": "h1"')[1] == "malformed_or_truncated_json"
+
+
+def test_prose_mention_of_table_does_not_trigger_repair():
+    md = "# Section\n\nAs noted in Table 1, self-attention is O(1) sequential operations.\n"
+    extraction = ODLExtractionResult("doc", md, [{"type": "heading", "content": "Section", "page number": 1}], [], {}, {"pages": [1]})
+    repair = PDFRepair(lambda: (_ for _ in ()).throw(AssertionError("Bedrock should not be called")))
+    res = repair.repair(extraction, stubbed=True)
+    assert res.markdown == md
+    assert res.telemetry is not None and res.telemetry.calls_attempted == 0
+
+
+def test_1706_03762v7_offline_replay_recovers_headings_equations_and_tables():
+    repo_root = Path(__file__).resolve().parents[2]
+    odl_path = repo_root / "backend/tests/output/ffda4370-4193-4258-89b6-1dc2021e8d3e_odl.json"
+    pdf_path = repo_root / "data/academic_research/1706.03762v7.pdf"
+    odl = json.loads(odl_path.read_text(encoding="utf-8"))
+    elems = _blocks(odl["elements"])
+    extraction = ODLExtractionResult(
+        odl["document_id"],
+        odl["markdown"],
+        elems,
+        odl["image_s3_keys"],
+        odl["raw_json"],
+        {"pages": sorted(_pages(elems))},
+        source_version="replay-v1",
+    )
+    png = b"\x89PNG\r\n\x1a\n" + b"\x00" * 16
+
+    class ReplayRuntime:
+        def converse(self, **kwargs):
+            model = kwargs["modelId"]
+            txt = kwargs["messages"][0]["content"][0]["text"]
+            if "nova-micro" in model:
+                items = json.loads(txt)
+                patches = []
+                for h in items:
+                    t = h["text"]
+                    if t.startswith("5 Training"):
+                        patches.append({"target_id": h["target_id"], "level": 2, "title": "5 Training"})
+                    elif t.startswith("5.4 Regularization"):
+                        patches.append({"target_id": h["target_id"], "level": 3, "title": "5.4 Regularization"})
+                    elif t == "Attention Is All You Need":
+                        patches.append({"target_id": h["target_id"], "level": 1, "title": t})
+                return _tool_response("submit_heading_repairs", {"patches": patches}, in_tok=400, out_tok=90)
+            if txt.startswith("{"):
+                meta = json.loads(txt)
+                kind = meta["kind"]
+                if kind == "formula":
+                    rep = "$$PE_{(pos,2i)} = \\sin(pos/10000^{2i/d_{model}}),\\quad PE_{(pos,2i+1)} = \\cos(pos/10000^{2i/d_{model}})$$"
+                    ev = "PE(pos,2i) sin 10000 2i model PE(pos,2i+1) cos"
+                elif "Table 1:" in meta["suspect_text"]:
+                    rep = "| Layer Type | Complexity per Layer | Sequential Operations | Maximum Path Length |\n| --- | --- | --- | --- |\n| Self-Attention | O(n2 · d) | O(1) | O(1) |"
+                    ev = "Layer Type Complexity per Layer Sequential Operations Maximum Path Length Self-Attention O(n2 · d) O(1) O(1)"
+                else:
+                    rep = "| Model | EN-DE BLEU | EN-FR BLEU |\n| --- | --- | --- |\n| Transformer (base model) | 27.3 | 38.1 |\n| Transformer (big) | 28.4 | 41.8 |"
+                    ev = "Model EN-DE EN-FR Transformer (base model) 27.3 38.1 Transformer (big) 28.4 41.8"
+                return _tool_response("submit_region_repair", {
+                    "status": "repaired",
+                    "target_id": meta["target_id"],
+                    "workspace_id": meta["workspace_id"],
+                    "source_version": meta["source_version"],
+                    "kind": kind,
+                    "replacement": rep,
+                    "evidence_text": ev,
+                }, in_tok=1200, out_tok=110)
+            return _text_response("Transformer architecture diagram.", in_tok=1400, out_tok=20)
+
+    res = PDFRepair(lambda: BedrockClient(ReplayRuntime()), load_image=lambda _: png).repair(
+        extraction,
+        source_pdf=pdf_path,
+        workspace_id="replay-ws",
+        source_version="replay-v1",
+        stubbed=True,
+    )
+    assert "# Attention Is All You Need" in res.markdown
+    assert "## 5 Training" in res.markdown
+    assert "### 5.4 Regularization" in res.markdown
+    assert "PE_{(pos,2i)}" in res.markdown and "PE_{(pos,2i+1)}" in res.markdown
+    assert "| Layer Type | Complexity per Layer |" in res.markdown
+    assert "| Model | EN-DE BLEU | EN-FR BLEU |" in res.markdown
+    assert res.markdown.count("> **Image description (AI-generated):**") == 3
+    assert len(extraction.page_metadata["pages"]) == 15
+    assert res.telemetry is not None
+    print("\n" + res.telemetry.format_summary())
