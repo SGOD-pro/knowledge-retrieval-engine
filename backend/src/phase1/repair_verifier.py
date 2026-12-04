@@ -3,6 +3,7 @@
 from collections.abc import Callable
 import re
 
+from phase1.positional_formula import extracted_equations, proposal_equations
 from phase1.repair_models import RepairPatch
 
 __all__ = [
@@ -43,12 +44,17 @@ def verify_source_patch(
                 return False, "ungrounded_numeric_value"
 
     if patch.kind == "formula" and original.strip():
+        equations = extracted_equations(original)
+        if equations and proposal_equations(patch.replacement) == equations:
+            return True, None
         # Verify key formula symbols/operators appear in the same relative order (reject rearranged terms).
         orig_seq = re.findall(r"PE|sin|cos|softmax|Concat|LayerNorm|FFN", original)
         rep_seq = re.findall(r"PE|sin|cos|softmax|Concat|LayerNorm|FFN", patch.replacement)
         it = iter(rep_seq)
         if orig_seq and not all(tok in it for tok in orig_seq):
             return False, "formula_order_mismatch"
+        if equations:
+            return False, "formula_structure_mismatch"
 
     if patch.kind == "table":
         lines = [ln.strip() for ln in patch.replacement.splitlines() if ln.strip()]

@@ -1,8 +1,15 @@
 """Tests for Converse toolConfig, strict JSON/fence fallback, flattened tables, and 1706.03762v7 replay."""
 
+from dataclasses import replace
 import gzip
+from io import BytesIO
 import json
 from pathlib import Path
+import re
+
+from PIL import Image
+from pypdf import PdfReader
+import pytest
 
 from aws.bedrock import BedrockClient
 from phase1.pdf_extractor import ODLExtractionResult, _pages
@@ -80,99 +87,237 @@ def test_forged_evidence_text_is_rejected_by_source_only_verification(tmp_path):
     assert not ok and reason == "ungrounded_numeric_value"
 
 
-def test_1706_03762v7_offline_replay_recovers_headings_equations_and_tables():
-    repo_root = Path(__file__).resolve().parents[2]
-    odl_path = Path(__file__).parent / "fixtures/1706.03762v7_odl.json.gz"
-    pdf_path = repo_root / "data/academic_research/1706.03762v7.pdf"
-    if not odl_path.exists():
-        import pytest
-        pytest.skip("1706.03762v7_odl.json.gz fixture not present on disk")
-    item = json.loads(gzip.decompress(odl_path.read_bytes()))
-    elems = item["elements"]
-    extraction = ODLExtractionResult(
-        "1706.03762v7",
-        item["markdown"],
-        elems,
-        item["assets"],
-        item,
-        {"pages": sorted(_pages(elems))},
-        source_version="replay-v1",
-    )
-    png = b"\x89PNG\r\n\x1a\n" + b"\x00" * 16
+PDF_PATH = Path(__file__).resolve().parents[2] / "data/academic_research/1706.03762v7.pdf"
+ODL_PATH = Path(__file__).parent / "fixtures/1706.03762v7_odl.json.gz"
 
-    class ReplayRuntime:
-        def converse(self, **kwargs):
-            model = kwargs["modelId"]
-            txt = kwargs["messages"][0]["content"][0]["text"]
-            if "nova-micro" in model:
-                items = json.loads(txt)
-                patches = []
-                for h in items:
-                    t = h["text"]
-                    if t.startswith("5 Training"):
-                        patches.append({"target_id": h["target_id"], "level": 2, "title": "5 Training"})
-                    elif t.startswith("5.4 Regularization"):
-                        patches.append({"target_id": h["target_id"], "level": 3, "title": "5.4 Regularization"})
-                    elif t == "Attention Is All You Need":
-                        patches.append({"target_id": h["target_id"], "level": 1, "title": t})
-                return _tool_response("submit_heading_repairs", {"patches": patches}, in_tok=400, out_tok=90)
-            if txt.startswith("{"):
-                meta = json.loads(txt)
-                if "fragments" in meta:
-                    patches = [
-                        {
-                            "status": "repaired",
-                            "target_id": f["target_id"],
-                            "replacement": f"> **Figure labels ({f['target_id']}):** {f['suspect_text'].splitlines()[0]}",
-                        }
-                        for f in meta["fragments"]
-                    ]
-                    return _tool_response("submit_fragment_batch_repair", {"patches": patches}, in_tok=1600, out_tok=80)
-                kind = meta["kind"]
-                if kind == "formula":
-                    rep = "$$PE_{(pos,2i)} = \\sin(pos/10000^{2i/d_{model}}),\\quad PE_{(pos,2i+1)} = \\cos(pos/10000^{2i/d_{model}})$$"
-                    ev = "PE(pos,2i) sin 10000 2i model PE(pos,2i+1) cos"
-                elif "Table 1:" in meta["suspect_text"]:
-                    rep = "| Layer Type | Complexity per Layer | Sequential Operations | Maximum Path Length |\n| --- | --- | --- | --- |\n| Self-Attention | O(n2 · d) | O(1) | O(1) |"
-                    ev = "Layer Type Complexity per Layer Sequential Operations Maximum Path Length Self-Attention O(n2 · d) O(1) O(1)"
-                else:
-                    rep = "| Model | EN-DE BLEU | EN-FR BLEU |\n| --- | --- | --- |\n| Transformer (base model) | 27.3 | 38.1 |\n| Transformer (big) | 28.4 | 41.8 |"
-                    ev = "Model EN-DE EN-FR Transformer (base model) 27.3 38.1 Transformer (big) 28.4 41.8"
-                return _tool_response("submit_region_repair", {
-                    "status": "repaired",
-                    "target_id": meta["target_id"],
-                    "workspace_id": meta["workspace_id"],
-                    "source_version": meta["source_version"],
-                    "kind": kind,
-                    "replacement": rep,
-                    "evidence_text": ev,
-                }, in_tok=1200, out_tok=110)
-            return _text_response("Transformer architecture diagram.", in_tok=1400, out_tok=20)
+# Transcribed from the typeset equations on physical page 6.
+EXPECTED_EQUATIONS = (
+    r"PE_{(pos,2i)} = \sin(pos/10000^{2i/d_{model}})",
+    r"PE_{(pos,2i+1)} = \cos(pos/10000^{2i/d_{model}})",
+)
+FRACTION_PROPOSAL = (
+    r"\[P\!E_{(pos, 2i)}=\operatorname{sin}\left(\frac{pos}{10000^{\frac{2i}{d_{\mathrm{model}}}}}\right)\]"
+    "\n"
+    r"\[PE_{(pos, 2i+1)}=\cos\left(\dfrac{pos}{10000^{2i/d_{\text{model}}}}\right)\]"
+)
+EXPECTED_HEADINGS = (
+    (2, "5 Training", "This section describes the training regime for our models."),
+    (3, "5.4 Regularization", "We employ three types of regularization during training:"),
+)
+CAPTION_STARTS = {
+    13: "Figure 3: An example of the attention mechanism following long-distance dependencies",
+    14: "Figure 4: Two attention heads, also in layer 5 of 6, apparently involved in anaphora resolution.",
+    15: "Figure 5: Many of the attention heads exhibit behaviour that seems related to the structure of the sentence.",
+}
+TABLE_ROWS = {
+    "table-170": (
+        ("Self-Attention", "O(n^{2} · d)", "O(1)", "O(1)"),
+        ("Recurrent", "O(n · d^{2})", "O(n)", "O(n)"),
+        ("Convolutional", "O(k · n · d^{2})", "O(1)", "O(log_{k}(n))"),
+        ("Self-Attention (restricted)", "O(r · n · d)", "O(1)", "O(n/r)"),
+    ),
+    "table-234": (
+        ("ByteNet [18]", "23.75", "", "", ""),
+        ("Deep-Att + PosUnk [39]", "", "39.2", "", "1.0 · 10^{20}"),
+        ("GNMT + RL [38]", "24.6", "39.92", "2.3 · 10^{19}", "1.4 · 10^{20}"),
+        ("ConvS2S [9]", "25.16", "40.46", "9.6 · 10^{18}", "1.5 · 10^{20}"),
+        ("MoE [32]", "26.03", "40.56", "2.0 · 10^{19}", "1.2 · 10^{20}"),
+        ("Deep-Att + PosUnk Ensemble [39]", "", "40.4", "", "8.0 · 10^{20}"),
+        ("GNMT + RL Ensemble [38]", "26.30", "41.16", "1.8 · 10^{20}", "1.1 · 10^{21}"),
+        ("ConvS2S Ensemble [9]", "26.36", "41.29", "7.7 · 10^{19}", "1.2 · 10^{21}"),
+        ("Transformer (base model)", "27.3", "38.1", "3.3 · 10^{18}"),
+        ("Transformer (big)", "28.4", "41.8", "2.3 · 10^{19}"),
+    ),
+}
 
-    res = PDFRepair(lambda: BedrockClient(ReplayRuntime()), load_image=lambda _: png).repair(
-        extraction,
-        source_pdf=pdf_path,
-        workspace_id="replay-ws",
-        source_version="replay-v1",
-        stubbed=True,
+
+def load_paper_extraction():
+    item = json.loads(gzip.decompress(ODL_PATH.read_bytes()))
+    elements = item["elements"]
+    return ODLExtractionResult(
+        "1706.03762v7", item["markdown"], elements, item["assets"], item,
+        {"pages": sorted(_pages(elements))}, source_version="replay-v1",
     )
-    assert "# Attention Is All You Need" in res.markdown
-    assert "## 5 Training" in res.markdown
-    assert "### 5.4 Regularization" in res.markdown
-    assert "PE_{(pos,2i)}" in res.markdown and "PE_{(pos,2i+1)}" in res.markdown
-    assert "| Layer Type | Complexity per Layer |" in res.markdown
-    assert "<th>Training Cost (FLOPs) EN-DE</th><th>Training Cost (FLOPs) EN-FR</th>" in res.markdown
-    assert '<td colspan="2">2.3 · 10^{19}</td>' in res.markdown
-    for table_id, row_count in (("table-170", 4), ("table-234", 10)):
-        table = next(block for block in res.blocks if block["id"] == table_id)
-        assert len(table["rows"]) == row_count
-        assert table["content"] in res.markdown
-        assert next(row for row in res.target_outcomes if row["target_id"] == table_id)["path"] == "source_word_positions"
-    assert "Residual Dropout We apply dropout" in res.markdown
-    assert res.markdown.count("> **Image description (AI-generated):**") == 3
-    assert len(extraction.page_metadata["pages"]) == 15
-    assert res.telemetry is not None
-    print("\n" + res.telemetry.format_summary())
+
+
+class PaperReplayRuntime:
+    def __init__(self, formula=FRACTION_PROPOSAL):
+        self.formula = formula
+
+    def converse(self, **kwargs):
+        prompt = kwargs["messages"][0]["content"][0]["text"]
+        if "nova-micro" in kwargs["modelId"]:
+            # Replay a model that assigns levels but leaves merged text intact.
+            patches = [
+                {"target_id": h["target_id"], "level": 2 if h["text"].startswith("5 Training") else h["level"],
+                 "title": h["text"]}
+                for h in json.loads(prompt)
+            ]
+            return _tool_response("submit_heading_repairs", {"patches": patches}, in_tok=400, out_tok=90)
+        if not prompt.startswith("{"):
+            return _text_response("Boxes and arrows connect the labeled stages.", in_tok=1400, out_tok=20)
+        meta = json.loads(prompt)
+        if "fragments" in meta:
+            descriptions = {
+                13: "Colored lines fan out from ‘making’ toward ‘more’ and ‘difficult’.",
+                14: "The upper plot shows many connections. The lower plot links ‘its’ strongly to ‘Law’ and ‘application’.",
+                15: "Green links fill the upper plot, while red links fill the lower plot.",
+            }
+            return _tool_response("submit_fragment_batch_repair", {"patches": [
+                {"status": "repaired", "target_id": fragment["target_id"], "replacement": descriptions[meta["page"]]}
+                for fragment in meta["fragments"]
+            ]}, in_tok=1600, out_tok=80)
+        assert meta["kind"] == "formula", meta
+        image = kwargs["messages"][0]["content"][1]["image"]["source"]["bytes"]
+        with Image.open(BytesIO(image)) as crop:
+            self.formula_crop_size = crop.size
+        return _tool_response("submit_region_repair", {
+            "status": "repaired",
+            **{key: meta[key] for key in ("target_id", "workspace_id", "source_version", "kind")},
+            "replacement": self.formula,
+            "evidence_text": "Model evidence is deliberately irrelevant.",
+        }, in_tok=1200, out_tok=110)
+
+
+def repair_paper(runtime=None, *, budget=None):
+    # The archived ODL image URLs are unnecessary when the original PDF is available.
+    extraction = replace(load_paper_extraction(), image_s3_keys=[])
+    factory = (lambda: BedrockClient(runtime)) if runtime is not None else BedrockClient
+    return PDFRepair(factory).repair(
+        extraction, source_pdf=PDF_PATH, workspace_id="phase-one-verification",
+        stubbed=runtime is not None, budget=budget,
+    )
+
+
+@pytest.fixture(scope="module")
+def paper_replay():
+    runtime = PaperReplayRuntime()
+    return repair_paper(runtime), runtime
+
+
+def assert_paper_equations(result):
+    block = next(block for block in result.blocks if block["id"] == "formula-183")
+    assert block["type"] == "formula" and block["page"] == 6
+    expected = "\n\n".join(f"$$\n{equation}\n$$" for equation in EXPECTED_EQUATIONS)
+    assert block["content"] == expected
+    assert f"\n{expected}\n\nwhere pos is the position" in result.markdown
+    assert not any("100002i" in str(block["content"]) for block in result.blocks)
+    outcome = next(row for row in result.target_outcomes if row["target_id"] == "formula-183")
+    assert outcome["accepted"], outcome
+
+
+def test_paper_publishes_both_source_equations(paper_replay):
+    result, runtime = paper_replay
+    assert_paper_equations(result)
+    # The two source rows together span about 161 by 30 PDF points.
+    width, height = runtime.formula_crop_size
+    assert width >= 335 and height >= 62
+
+
+@pytest.mark.parametrize(("old", "new"), [
+    ("pos,2i+1", "pos,2i"),
+    ("^{2i/d_", "^{i/d_"),
+    (r"10000^{2i/d_{model}}", r"10000^{2i}/d_{model}"),
+    (r"pos/10000^{2i/d_{model}}", r"10000^{2i/d_{model}}/pos"),
+    (r"2i/d_{model}", r"2i/(d_{model}+1)"),
+    (r"\cos", r"\sin"),
+    (r"10000^{2i/d_{model}}", r"10000(2i/d_{model})"),
+    (r"10000^", r"1000^"),
+    (r",\quad " + EXPECTED_EQUATIONS[1], ""),
+], ids=["index", "exponent", "exponent-grouping", "division", "denominator", "function",
+        "missing-power", "base", "missing-equation"])
+def test_paper_rejects_mathematically_wrong_equation_proposals(old, new):
+    valid = "$$" + r",\quad ".join(EXPECTED_EQUATIONS) + "$$"
+    proposal = valid.replace(old, new, 1)
+    assert proposal != valid
+    result = repair_paper(PaperReplayRuntime(proposal))
+    outcome = next(row for row in result.target_outcomes if row["target_id"] == "formula-183")
+    assert not outcome["accepted"], outcome
+    assert "###### PE(pos,2i) = sin(pos/100002i/d" in result.markdown
+
+
+def assert_paper_figures(result):
+    pdf = PdfReader(PDF_PATH)
+    figures = [row for row in result.figure_descriptions.values() if row["page"] in CAPTION_STARTS]
+    assert sorted(row["page"] for row in figures) == [13, 14, 15]
+    for row in figures:
+        caption = row["caption"]
+        assert caption.startswith(CAPTION_STARTS[row["page"]])
+        source = " ".join(pdf.pages[row["page"] - 1].extract_text().split())
+        assert caption == source[source.index(CAPTION_STARTS[row["page"]]):].removesuffix(f" {row['page']}")
+        description = row["description"]
+        assert description and description not in caption
+        rendered = f"> **Image description (AI-generated):** {description}"
+        assert f"{rendered}\n\n- {caption}" in result.markdown
+        assert result.markdown.count(rendered) == 1
+        block = next(block for block in result.blocks if block["id"] == row["figure_id"])
+        assert (block["type"], block["page"], block["content"], block["caption"]) == (
+            "figure", row["page"], rendered, caption,
+        )
+    appendix = result.markdown.split("Fast and accurate shift-reduce constituent parsing.", 1)[1]
+    assert appendix.count("> **Image description (AI-generated):**") == 3
+    assert re.search(r"^#{1,6} .*Input.Input", appendix, re.MULTILINE) is None
+    assert not any("Input-Input" in str(block["content"]) for block in result.blocks if block["type"] == "heading")
+    assert "Fast and accurate shift-reduce constituent parsing." in result.markdown
+
+
+def assert_visible_figure_details(result):
+    descriptions = {
+        row["page"]: row["description"].lower()
+        for row in result.figure_descriptions.values() if row["page"] in CAPTION_STARTS
+    }
+    # Visual checks from the figures themselves, independent of the replay responses.
+    assert "making" in descriptions[13] and ("more" in descriptions[13] or "difficult" in descriptions[13])
+    assert ("upper" in descriptions[14] or "top" in descriptions[14]) and (
+        "lower" in descriptions[14] or "bottom" in descriptions[14]
+    )
+    assert "its" in descriptions[14] and ("law" in descriptions[14] or "application" in descriptions[14])
+    assert "green" in descriptions[15] and "red" in descriptions[15]
+
+
+def test_paper_publishes_one_description_per_source_caption(paper_replay):
+    assert_paper_figures(paper_replay[0])
+    assert_visible_figure_details(paper_replay[0])
+
+
+def assert_paper_headings(result):
+    for level, title, body in EXPECTED_HEADINGS:
+        assert f"\n{'#' * level} {title}\n\n{body}\n" in result.markdown
+        assert [(h["level"], h["text"]) for h in result.headings if h["text"].startswith(title + " ") or h["text"] == title] == [(level, title)]
+        assert [b["type"] for b in result.blocks if b["content"] == title] == ["heading"]
+        assert [b["type"] for b in result.blocks if b["content"] == body] == ["paragraph"]
+        assert all(b["content"] != f"{title} {body}" for b in result.blocks)
+    assert "Residual Dropout We apply dropout" in result.markdown
+
+
+def test_paper_publishes_exact_source_headings(paper_replay):
+    assert_paper_headings(paper_replay[0])
+
+
+def assert_paper_tables_and_usage(result):
+    for table_id, rows in TABLE_ROWS.items():
+        table = next(block for block in result.blocks if block["id"] == table_id)
+        assert tuple(tuple(cell["text"] for cell in row) for row in table["rows"]) == rows
+        assert result.markdown.count(table["content"]) == 1
+        assert next(row for row in result.target_outcomes if row["target_id"] == table_id)["path"] == "source_word_positions"
+    assert table["headers"] == ("Model", "BLEU EN-DE", "BLEU EN-FR", "Training Cost (FLOPs) EN-DE", "Training Cost (FLOPs) EN-FR")
+    assert [[cell["colspan"] for cell in row] for row in table["rows"][-2:]] == [[1, 1, 1, 2]] * 2
+    assert '<td colspan="2">3.3 · 10^{18}</td>' in result.markdown
+    assert '<td colspan="2">2.3 · 10^{19}</td>' in result.markdown
+    outcomes = {row["target_id"]: row for row in result.target_outcomes}
+    calls = result.telemetry.call_records
+    fragment_calls = [call for call in calls if call.repair_kind == "key_value"]
+    assert sorted({outcomes[target]["page"] for target in call.target_ids}.pop() for call in fragment_calls) == [13, 14, 15]
+    assert all(len({outcomes[target]["page"] for target in call.target_ids}) == 1 for call in fragment_calls)
+    assert all(call.repair_kind != "table" for call in calls)
+    assert not any(
+        "Operations Self-Attention" in str(block["content"]) or "EN-DE EN-FR EN-DE EN-FR ByteNet" in str(block["content"])
+        for block in result.blocks
+    )
+
+
+def test_paper_keeps_complete_tables_and_page_batches(paper_replay):
+    assert_paper_tables_and_usage(paper_replay[0])
 
 
 def test_cli_budget_blocks_over_budget_request_before_bedrock(tmp_path, monkeypatch):

@@ -103,6 +103,29 @@ def read_page_layout(path: Path, page: int) -> PageLayout | None:
     return PageLayout(height, tuple(tuple(sorted(row, key=lambda span: span.x)) for row in rows))
 
 
+def text_rows_in_box(
+    layout: PageLayout | None, bbox: tuple[float, ...] | list[float] | None,
+) -> tuple[tuple[SourceText, ...], ...]:
+    if layout is None or bbox is None or len(bbox) != 4:
+        return ()
+    left, bottom, right, top = bbox
+    return tuple(
+        spans for row in layout.rows
+        if (spans := tuple(
+            span for span in row
+            if left - 2 <= span.x and span.right <= right + 2
+            and layout.height - top - 2 <= span.y + span.height / 2 <= layout.height - bottom + 2
+        ))
+    )
+
+
+def heading_prefix(layout: PageLayout | None, bbox: tuple[float, ...] | list[float] | None, text: str) -> str | None:
+    rows = [" ".join(span.text for span in row) for row in text_rows_in_box(layout, bbox)]
+    if len(rows) > 1 and " ".join(" ".join(rows).split()) == " ".join(text.split()):
+        return rows[0]
+    return None
+
+
 def _row_y(row: tuple[SourceText, ...]) -> float:
     return median(span.y for span in row)
 
