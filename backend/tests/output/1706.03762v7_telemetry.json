@@ -1,21 +1,21 @@
 {
-  "job_id": "11e90f0984d04702971f813a0117b9df",
+  "job_id": "8d32947b3a874982a0f01b69e96e2e7a",
   "document_id": "1706.03762v7",
   "source_version": "unversioned",
   "region": "ap-south-1",
   "stubbed": false,
   "timings": {
     "upload_ms": 0.0,
-    "odl_ms": 4861.159375999705,
-    "detection_ms": 1358.316032012226,
-    "rendering_ms": 2674.2913750058506,
-    "model_calls_ms": 5342.943309005932,
-    "verification_ms": 0.9862709994195029,
-    "publish_ms": 1.4137709949864075,
-    "total_wall_ms": 9378.158753999742,
-    "end_to_end_ms": 14239.318129999447
+    "odl_ms": 6646.2141270021675,
+    "detection_ms": 1371.3637750042835,
+    "rendering_ms": 2754.5342480007093,
+    "model_calls_ms": 5006.845618001535,
+    "verification_ms": 1.750354000250809,
+    "publish_ms": 2.704417987843044,
+    "total_wall_ms": 9137.323947012192,
+    "end_to_end_ms": 15783.53807401436
   },
-  "peak_rss_bytes": 123727872,
+  "peak_rss_bytes": 123715584,
   "peak_rss_scope": "process_ru_maxrss",
   "peak_temp_disk_bytes": 368332,
   "pages_rendered": 4,
@@ -50,9 +50,9 @@
       "calls_uncertain": 0,
       "rejected_patch_calls": 0,
       "input_tokens": 4708,
-      "output_tokens": 258,
-      "total_tokens": 4966,
-      "cost_usd": "0.00034440"
+      "output_tokens": 254,
+      "total_tokens": 4962,
+      "cost_usd": "0.00034344"
     },
     {
       "model_id": "apac.amazon.nova-lite-v1:0",
@@ -83,7 +83,7 @@
       "cost_usd": "0.00015757"
     }
   ],
-  "repair_model_cost_usd": "0.00124447",
+  "repair_model_cost_usd": "0.00124351",
   "odl_cost_usd": null,
   "storage_cost_usd": null,
   "rate_card_date": "2025-05-01",
@@ -100,19 +100,19 @@
       "target_ids": [
         "118"
       ],
-      "latency_ms": 906.774517003214
+      "latency_ms": 861.4455509959953
     },
     {
       "model_id": "apac.amazon.nova-lite-v1:0",
       "repair_kind": "image",
       "status": "success",
       "input_tokens": 1895,
-      "output_tokens": 67,
+      "output_tokens": 63,
       "rejected_patch": false,
       "target_ids": [
         "119"
       ],
-      "latency_ms": 1454.1835720010567
+      "latency_ms": 1477.325469997595
     },
     {
       "model_id": "apac.amazon.nova-micro-v1:0",
@@ -135,7 +135,7 @@
         "h-232",
         "h-324"
       ],
-      "latency_ms": 2056.057007997879
+      "latency_ms": 2101.826553000137
     },
     {
       "model_id": "apac.amazon.nova-lite-v1:0",
@@ -147,7 +147,7 @@
       "target_ids": [
         "formula-183"
       ],
-      "latency_ms": 941.7242760100635
+      "latency_ms": 911.939256999176
     },
     {
       "model_id": "apac.amazon.nova-lite-v1:0",
@@ -159,7 +159,7 @@
       "target_ids": [
         "108"
       ],
-      "latency_ms": 1888.333569993847
+      "latency_ms": 1920.6605489889625
     },
     {
       "model_id": "apac.amazon.nova-micro-v1:0",
@@ -171,7 +171,7 @@
       "target_ids": [
         "h-372"
       ],
-      "latency_ms": 601.5907219989458
+      "latency_ms": 1006.121101003373
     },
     {
       "model_id": "apac.amazon.nova-lite-v1:0",
@@ -183,7 +183,7 @@
       "target_ids": [
         "fragment-374"
       ],
-      "latency_ms": 1518.8294389954535
+      "latency_ms": 1634.491173987044
     },
     {
       "model_id": "apac.amazon.nova-lite-v1:0",
@@ -196,7 +196,7 @@
         "fragment-511",
         "fragment-621"
       ],
-      "latency_ms": 2006.0900120006409
+      "latency_ms": 2218.3026779966895
     },
     {
       "model_id": "apac.amazon.nova-lite-v1:0",
@@ -209,7 +209,7 @@
         "fragment-734",
         "fragment-844"
       ],
-      "latency_ms": 2826.748644991312
+      "latency_ms": 2509.477847997914
     }
   ]
 }

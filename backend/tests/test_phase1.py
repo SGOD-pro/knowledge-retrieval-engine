@@ -207,6 +207,32 @@ def test_multiple_fragments_on_one_page_batch_into_single_image_call(tmp_path):
     assert res.telemetry.pages_rendered == 1
 
 
+def test_formula_accepts_equivalent_notation_and_rejects_different_equation():
+    from phase1.repair_models import RepairPatch
+    from phase1.repair_verifier import verify_source_patch
+
+    orig = "###### PE(pos,2i) = sin(pos/100002i/d\nmodel\n###### ) PE(pos,2i+1) = cos(pos/100002i/d\nmodel\n###### )"
+    equiv = RepairPatch(
+        target_id="formula-183",
+        workspace_id="ws",
+        source_version="v1",
+        kind="formula",
+        replacement="$$PE_{(pos,2i)} = \\sin\\left(\\frac{pos}{10000^{2i/d_{\\text{model}}}}\\right),\\quad PE_{(pos,2i+1)} = \\cos\\left(\\frac{pos}{10000^{2i/d_{\\text{model}}}}\\right)$$",
+    )
+    ok, reason = verify_source_patch(equiv, orig, expected_target_id="formula-183", expected_workspace_id="ws", expected_source_version="v1")
+    assert ok and reason is None
+
+    wrong_base = RepairPatch(
+        target_id="formula-183",
+        workspace_id="ws",
+        source_version="v1",
+        kind="formula",
+        replacement="$$PE_{(pos,2i)} = \\sin(pos/9999^{2i/d}),\\quad PE_{(pos,2i+1)} = \\cos(pos/9999^{2i/d})$$",
+    )
+    ok2, reason2 = verify_source_patch(wrong_base, orig, expected_target_id="formula-183", expected_workspace_id="ws", expected_source_version="v1")
+    assert not ok2 and reason2 == "ungrounded_numeric_value"
+
+
 def test_repeated_diagram_headings_route_fragments_to_their_own_pdf_pages(tmp_path):
     pdf_path = _make_pdf_from_quadrant_image(tmp_path / "diagrams.pdf", pages=2)
     elements = []
