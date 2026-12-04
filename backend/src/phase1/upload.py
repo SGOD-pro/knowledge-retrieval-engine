@@ -1,32 +1,26 @@
 """Document upload service using S3Client presigned URLs, HeadObject verification, and DynamoDB metadata."""
 
 from datetime import datetime, timezone
-import hashlib
-from io import BytesIO
 import logging
 from pathlib import Path
 from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from aws.infra import AWSClient
-from aws.s3 import S3Client, S3Error, S3NotFoundError
+from aws.s3 import S3Client, S3Error, S3NotFoundError, S3ObjectTooLargeError
 from botocore.exceptions import BotoCoreError, ClientError
 from config import settings
-from pypdf import PdfReader
+from phase1.validation import (
+    ALLOWED_PDF_MIME_TYPES,
+    ALLOWED_UPLOAD_EXTENSIONS,
+    sanitize_filename,
+    validate_file_bytes,
+    validate_s3_upload_binding,
+)
 
 logger = logging.getLogger(__name__)
 
-_ALLOWED_PDF_MIME_TYPES = frozenset({"application/pdf", "application/x-pdf"})
-_ALLOWED_UPLOAD_EXTENSIONS = frozenset({
-    ".pdf",
-    ".txt",
-    ".md",
-    ".csv",
-    ".xlsx",
-    ".xlsm",
-    ".xls",
-    ".docx",
-    ".pptx",
-})
+_ALLOWED_PDF_MIME_TYPES = ALLOWED_PDF_MIME_TYPES
+_ALLOWED_UPLOAD_EXTENSIONS = ALLOWED_UPLOAD_EXTENSIONS
 
 
 def validate_pdf_bytes(
@@ -37,27 +31,9 @@ def validate_pdf_bytes(
     """Validate raw PDF bytes and return (sha256_hex, page_count)."""
     if Path(filename).suffix.lower() != ".pdf":
         raise ValueError(f"Only PDF uploads are supported: {filename}")
-    normalized_mime = content_type.split(";")[0].strip().lower()
-    if normalized_mime not in _ALLOWED_PDF_MIME_TYPES:
-        raise ValueError(f"Invalid PDF content type: {content_type}")
-    if not data:
-        raise ValueError(f"PDF file is empty: {filename}")
-    if len(data) > settings.PDF_MAX_SIZE_BYTES:
-        raise ValueError(f"PDF exceeds max size ({settings.PDF_MAX_SIZE_BYTES} bytes): {filename}")
-    if not data.lstrip().startswith(b"%PDF"):
-        raise ValueError(f"Invalid PDF header: {filename}")
-
-    try:
-        reader = PdfReader(BytesIO(data), strict=False)
-        page_count = len(reader.pages)
-    except Exception as exc:
-        raise ValueError(f"Corrupt or unreadable PDF '{filename}': {exc}") from exc
-
-    if page_count <= 0:
-        raise ValueError(f"PDF has no pages: {filename}")
-
-    sha256 = hashlib.sha256(data).hexdigest()
-    return sha256, page_count
+    validated = validate_file_bytes(data, filename, content_type=content_type)
+    assert validated.page_count is not None
+    return validated.sha256, validated.page_count
 
 
 class DocumentUploadService:
@@ -88,12 +64,14 @@ class DocumentUploadService:
         return document_id, version_id, job_id
 
     @staticmethod
-    def _validate_upload_params(filename: str, content_type: str) -> None:
-        ext = Path(filename).suffix.lower()
+    def _validate_upload_params(filename: str, content_type: str) -> str:
+        safe_name = sanitize_filename(filename)
+        ext = Path(safe_name).suffix.lower()
         if ext not in _ALLOWED_UPLOAD_EXTENSIONS:
-            raise ValueError(f"Unsupported file extension '{ext}': {filename}")
+            raise ValueError(f"Unsupported file extension '{ext}': {safe_name}")
         if ext == ".pdf" and content_type.split(";")[0].strip().lower() not in _ALLOWED_PDF_MIME_TYPES:
             raise ValueError(f"Invalid PDF content type: {content_type}")
+        return safe_name
 
     def create_presigned_upload_url(
         self,
@@ -103,10 +81,12 @@ class DocumentUploadService:
         expires_in: int = 3600,
     ) -> dict:
         """Step 1: Generate a presigned S3 PUT URL for direct frontend upload."""
-        self._validate_upload_params(filename, content_type)
+        if not workspace_id or "/" in workspace_id or "\\" in workspace_id or ".." in workspace_id:
+            raise ValueError("Invalid workspace_id")
+        safe_name = self._validate_upload_params(filename, content_type)
 
         document_id = str(uuid4())
-        s3_key = f"uploads/{workspace_id}/{document_id}/{filename}"
+        s3_key = f"uploads/{workspace_id}/{document_id}/{safe_name}"
         try:
             presigned = self.s3_client.generate_presigned_upload_url(
                 s3_key,
@@ -115,7 +95,7 @@ class DocumentUploadService:
                 bucket_name=self.bucket_name,
             )
         except S3Error as exc:
-            logger.exception("upload.presigned_url_failed workspace_id=%s filename=%s", workspace_id, filename)
+            logger.exception("upload.presigned_url_failed workspace_id=%s filename=%s", workspace_id, safe_name)
             raise RuntimeError(f"Failed to generate S3 upload URL: {exc}") from exc
 
         logger.info(
@@ -142,8 +122,16 @@ class DocumentUploadService:
         s3_bucket: str | None = None,
         content_type: str | None = None,
     ) -> dict:
-        """Steps 4-5: Verify uploaded S3 object with HeadObject and mark upload completed in DynamoDB."""
+        """Steps 4-5: Verify bound S3 object, validate actual type/size, and save DynamoDB metadata."""
         bucket = s3_bucket or self.bucket_name
+        safe_name = validate_s3_upload_binding(
+            workspace_id=workspace_id,
+            document_id=document_id,
+            filename=filename,
+            s3_key=s3_key,
+            s3_bucket=bucket,
+            expected_bucket=self.bucket_name,
+        )
         try:
             head = self.s3_client.head(s3_key, bucket_name=bucket)
         except S3NotFoundError as exc:
@@ -163,14 +151,42 @@ class DocumentUploadService:
             )
             raise RuntimeError(f"Failed to verify uploaded S3 object: {exc}") from exc
 
+        if head.content_length is not None:
+            if head.content_length <= 0:
+                raise ValueError(f"Uploaded file is empty: {safe_name}")
+            if head.content_length > settings.PDF_MAX_SIZE_BYTES:
+                raise ValueError(
+                    f"Uploaded file exceeds max size ({settings.PDF_MAX_SIZE_BYTES} bytes): {safe_name}"
+                )
+
+        try:
+            obj = self.s3_client.get_bounded(
+                s3_key,
+                max_bytes=settings.PDF_MAX_SIZE_BYTES,
+                bucket_name=bucket,
+            )
+        except S3ObjectTooLargeError as exc:
+            raise ValueError(str(exc)) from exc
+        except S3NotFoundError as exc:
+            raise FileNotFoundError(f"Uploaded object not found in S3: s3://{bucket}/{s3_key}") from exc
+        except S3Error as exc:
+            raise RuntimeError(f"Failed to read uploaded S3 object for validation: {exc}") from exc
+
+        effective_content_type = content_type or head.content_type or obj.content_type
+        validated = validate_file_bytes(obj.body, safe_name, content_type=effective_content_type)
+        version_id = str(uuid5(NAMESPACE_URL, f"ver:{workspace_id}:{validated.sha256}"))
+
         return self.save_document_metadata(
             workspace_id=workspace_id,
             document_id=document_id,
-            filename=filename,
+            filename=safe_name,
             s3_key=s3_key,
             s3_bucket=head.bucket,
-            content_type=content_type or head.content_type,
-            size_bytes=head.content_length,
+            content_type=effective_content_type,
+            size_bytes=validated.size_bytes,
+            version_id=version_id,
+            sha256=validated.sha256,
+            page_count=validated.page_count,
             status="completed",
         )
 

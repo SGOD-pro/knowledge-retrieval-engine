@@ -1,8 +1,10 @@
 """S3 storage client wrapper with typed dataclass results and error handling."""
 
+from contextlib import closing
 from dataclasses import dataclass
 from datetime import datetime
 import logging
+from pathlib import Path
 from typing import Any, NoReturn
 
 from botocore.exceptions import BotoCoreError, ClientError
@@ -13,6 +15,7 @@ from .infra import AWSClient
 logger = logging.getLogger(__name__)
 
 _NOT_FOUND_CODES = frozenset({"NoSuchKey", "404", "NotFound", "NoSuchBucket"})
+_DEFAULT_CHUNK_BYTES = 64 * 1024
 
 
 class S3Error(RuntimeError):
@@ -21,6 +24,10 @@ class S3Error(RuntimeError):
 
 class S3NotFoundError(S3Error):
     """Raised when the requested S3 object or bucket does not exist."""
+
+
+class S3ObjectTooLargeError(S3Error):
+    """Raised when an S3 object exceeds the configured byte limit."""
 
 
 @dataclass(frozen=True)
@@ -95,18 +102,45 @@ class S3Client:
         logger.exception("aws.s3.%s_failed bucket=%s key=%s code=%s", operation, bucket, key, code)
         raise S3Error(f"Failed to {operation} s3://{bucket}/{key}: {exc}") from exc
 
-    def get(self, key: str, *, bucket_name: str | None = None) -> S3Object:
-        """Fetch an object from S3 and return its bytes and metadata."""
+    @staticmethod
+    def _read_stream_bounded(stream: Any, bucket: str, key: str, max_bytes: int | None) -> bytes:
+        chunks = bytearray()
+        while True:
+            to_read = _DEFAULT_CHUNK_BYTES if max_bytes is None else min(_DEFAULT_CHUNK_BYTES, max_bytes - len(chunks) + 1)
+            chunk = stream.read(to_read)
+            if not chunk:
+                break
+            chunks.extend(chunk)
+            if max_bytes is not None and len(chunks) > max_bytes:
+                raise S3ObjectTooLargeError(
+                    f"S3 object s3://{bucket}/{key} exceeds max size ({max_bytes} bytes)"
+                )
+        return bytes(chunks)
+
+    def get(
+        self,
+        key: str,
+        *,
+        bucket_name: str | None = None,
+        max_bytes: int | None = None,
+    ) -> S3Object:
+        """Fetch an object from S3 with optional size limit and return its bytes and metadata."""
+        if max_bytes is not None and max_bytes <= 0:
+            raise ValueError("max_bytes must be positive")
         bucket, key = self._resolve_target(key, bucket_name)
 
         logger.debug("aws.s3.get bucket=%s key=%s", bucket, key)
         try:
             response = self._s3.get_object(Bucket=bucket, Key=key)
-            stream = response["Body"]
-            try:
-                body = stream.read()
-            finally:
-                stream.close()
+            content_length = response.get("ContentLength")
+            with closing(response["Body"]) as stream:
+                if max_bytes is not None and isinstance(content_length, int) and content_length > max_bytes:
+                    raise S3ObjectTooLargeError(
+                        f"S3 object s3://{bucket}/{key} exceeds max size ({content_length} > {max_bytes} bytes)"
+                    )
+                body = self._read_stream_bounded(stream, bucket, key, max_bytes)
+        except S3Error:
+            raise
         except ClientError as exc:
             self._raise_client_error(exc, "get", bucket, key)
         except (BotoCoreError, OSError) as exc:
@@ -119,7 +153,76 @@ class S3Client:
             body=body,
             content_type=response.get("ContentType"),
             etag=response.get("ETag"),
-            content_length=response.get("ContentLength"),
+            content_length=content_length,
+        )
+
+    def get_bounded(
+        self,
+        key: str,
+        *,
+        max_bytes: int,
+        bucket_name: str | None = None,
+    ) -> S3Object:
+        """Fetch an object from S3 enforcing a strict upper byte bound."""
+        return self.get(key, bucket_name=bucket_name, max_bytes=max_bytes)
+
+    def download_to_file(
+        self,
+        key: str,
+        destination: Path,
+        *,
+        max_bytes: int | None = None,
+        bucket_name: str | None = None,
+    ) -> S3ObjectMetadata:
+        """Stream an S3 object to a local file with optional byte limit and deterministic cleanup."""
+        if max_bytes is not None and max_bytes <= 0:
+            raise ValueError("max_bytes must be positive")
+        bucket, key = self._resolve_target(key, bucket_name)
+        total = 0
+        try:
+            response = self._s3.get_object(Bucket=bucket, Key=key)
+            content_length = response.get("ContentLength")
+            with closing(response["Body"]) as stream:
+                if max_bytes is not None and isinstance(content_length, int) and content_length > max_bytes:
+                    raise S3ObjectTooLargeError(
+                        f"S3 object s3://{bucket}/{key} exceeds max size ({content_length} > {max_bytes} bytes)"
+                    )
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                with destination.open("wb") as out:
+                    while True:
+                        to_read = (
+                            _DEFAULT_CHUNK_BYTES
+                            if max_bytes is None
+                            else min(_DEFAULT_CHUNK_BYTES, max_bytes - total + 1)
+                        )
+                        chunk = stream.read(to_read)
+                        if not chunk:
+                            break
+                        total += len(chunk)
+                        if max_bytes is not None and total > max_bytes:
+                            raise S3ObjectTooLargeError(
+                                f"S3 object s3://{bucket}/{key} exceeds max size ({max_bytes} bytes)"
+                            )
+                        out.write(chunk)
+        except S3Error:
+            destination.unlink(missing_ok=True)
+            raise
+        except ClientError as exc:
+            destination.unlink(missing_ok=True)
+            self._raise_client_error(exc, "get", bucket, key)
+        except (BotoCoreError, OSError) as exc:
+            destination.unlink(missing_ok=True)
+            logger.exception("aws.s3.download_failed bucket=%s key=%s", bucket, key)
+            raise S3Error(f"Failed to download s3://{bucket}/{key}: {exc}") from exc
+
+        return S3ObjectMetadata(
+            bucket=bucket,
+            key=key,
+            content_length=content_length if isinstance(content_length, int) else total,
+            content_type=response.get("ContentType"),
+            etag=response.get("ETag"),
+            last_modified=response.get("LastModified"),
+            metadata=response.get("Metadata"),
         )
 
     def put(

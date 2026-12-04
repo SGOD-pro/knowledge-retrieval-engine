@@ -8,8 +8,8 @@ import time
 
 import requests
 
-from ingestion.exctractor import DocumentExtractor, ExtractedDocument
-from ingestion.upload import DocumentUploadService
+from phase1.extractor import DocumentExtractor, ExtractedDocument
+from phase1.upload import DocumentUploadService
 
 CACHE_FILE = Path(__file__).parent / "uploaded_test_docs.json"
 OUTPUT_DIR = Path(__file__).parent / "output"

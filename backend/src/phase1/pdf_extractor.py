@@ -1,9 +1,10 @@
 """Extract ordered Markdown, structured blocks and assets from the ODL Lambda."""
 
-import json
-import logging
+from collections.abc import Iterator
 from contextlib import closing
 from dataclasses import dataclass
+import json
+import logging
 
 from aws.infra import AWSClient
 from botocore.exceptions import BotoCoreError, ClientError
@@ -20,6 +21,12 @@ class ODLExtractionResult:
     image_s3_keys: list[dict]
     raw_json: dict
     page_metadata: dict
+    source_version: str | None = None
+    ordered_blocks: tuple[dict, ...] = ()
+    unresolved_images: tuple[dict, ...] = ()
+    incomplete: bool = False
+    incomplete_reasons: tuple[str, ...] = ()
+    confidential: bool = False
 
 
 def element_page(element: dict) -> int | None:
@@ -35,14 +42,50 @@ def _blocks(elements: object) -> list[dict]:
     return elements
 
 
-def _pages(blocks: list[dict]) -> set[int]:
-    pages = set()
+def _iter_blocks(blocks: list[dict], parent_page: int | None = None) -> Iterator[tuple[dict, int | None]]:
     for block in blocks:
-        page = element_page(block)
-        if page is not None:
-            pages.add(page)
-        pages.update(_pages(_blocks(block.get("kids", []))))
-    return pages
+        page = element_page(block) or parent_page
+        yield block, page
+        for key in ("kids", "list items"):
+            children = block.get(key)
+            if isinstance(children, list):
+                yield from _iter_blocks([child for child in children if isinstance(child, dict)], page)
+
+
+def _pages(blocks: list[dict]) -> set[int]:
+    return {page for _, page in _iter_blocks(blocks) if page is not None}
+
+
+def _collect_unresolved_images(
+    blocks: list[dict],
+    assets: list[dict],
+    *,
+    confidential: bool,
+) -> tuple[dict, ...]:
+    known_refs: set[str] = set()
+    if not confidential:
+        for asset in assets:
+            for key in ("url", "s3_uri"):
+                val = asset.get(key)
+                if isinstance(val, str) and val:
+                    known_refs.add(val)
+                    known_refs.add(val.partition("?")[0])
+
+    unresolved: list[dict] = []
+    for index, (block, page) in enumerate(_iter_blocks(blocks)):
+        if block.get("type") not in ("image", "figure", "picture"):
+            continue
+        ref = block.get("source")
+        ref_str = ref if isinstance(ref, str) else ""
+        if confidential or not ref_str or (ref_str not in known_refs and ref_str.partition("?")[0] not in known_refs):
+            unresolved.append({
+                "element_id": block.get("id") if block.get("id") is not None else f"fig-{index}",
+                "page": page,
+                "bbox": block.get("bounding box"),
+                "source": ref_str or None,
+                "reason": "confidential_source_crop_required" if confidential else "missing_asset_reference",
+            })
+    return tuple(unresolved)
 
 
 class PDFExtractor:
@@ -51,14 +94,30 @@ class PDFExtractor:
         self.function_name = function_name or settings.ODL_PARSER_LAMBDA_NAME
 
     def extract_pdf(
-        self, bucket: str, key: str, document_id: str, *,
-        save_images: bool | None = None, hybrid: bool | str | None = None,
+        self,
+        bucket: str,
+        key: str,
+        document_id: str,
+        *,
+        save_images: bool | None = None,
+        hybrid: bool | str | None = None,
+        confidential: bool = False,
+        source_version: str | None = None,
     ) -> ODLExtractionResult:
+        if not bucket or not key or not document_id:
+            raise ValueError("bucket, key, and document_id are required")
+
+        # Keep confidential PDFs private: disable ODL public image export and rely on authorized source crops.
+        effective_save_images = (
+            False
+            if confidential
+            else (getattr(settings, "ODL_SAVE_IMAGES", True) if save_images is None else save_images)
+        )
+        effective_hybrid = getattr(settings, "ODL_HYBRID_ENABLED", False) if hybrid is None else hybrid
+
         url = self.aws_client.s3().generate_presigned_url(
             "get_object", Params={"Bucket": bucket, "Key": key}, ExpiresIn=3600
         )
-        save_images = getattr(settings, "ODL_SAVE_IMAGES", True) if save_images is None else save_images
-        hybrid = getattr(settings, "ODL_HYBRID_ENABLED", False) if hybrid is None else hybrid
         payload = {
             "action": "extract_pdf",
             "documents": [{
@@ -67,8 +126,8 @@ class PDFExtractor:
                 "s3_key": key,
                 "presigned_url": url,
             }],
-            "save_images": save_images,
-            "hybrid": hybrid,
+            "save_images": effective_save_images,
+            "hybrid": effective_hybrid,
         }
         try:
             response = self.aws_client.lambda_client().invoke(
@@ -89,22 +148,64 @@ class PDFExtractor:
         item = results[0]
         if not isinstance(item, dict) or item.get("document_id") not in (None, document_id):
             raise RuntimeError("ODL result does not match the requested document")
-        markdown = item.get("markdown")
-        if not isinstance(markdown, str):
-            raise TypeError("ODL result is missing Markdown")
 
-        elements = _blocks(item.get("elements") or [])
+        reasons: list[str] = []
+        raw_markdown = item.get("markdown")
+        if not isinstance(raw_markdown, str):
+            markdown = ""
+            reasons.append("missing_markdown")
+        else:
+            markdown = raw_markdown
+            if not markdown.strip():
+                reasons.append("empty_markdown")
+
+        raw_elements = item.get("elements")
+        reported_pages = raw_elements.get("number of pages") if isinstance(raw_elements, dict) else None
+        elements = _blocks(raw_elements if raw_elements is not None else [])
+        if not elements:
+            reasons.append("missing_elements")
+
         assets = item.get("image_s3_keys") or []
         if not isinstance(assets, list) or any(not isinstance(asset, dict) for asset in assets):
             raise RuntimeError("Malformed ODL image list")
-        logger.info("odl.extracted blocks=%d images=%d", len(elements), len(assets))
+        if confidential:
+            assets = []
+
+        ordered_blocks = tuple(block for block, _ in _iter_blocks(elements))
+        unresolved_images = _collect_unresolved_images(elements, assets, confidential=confidential)
+        pages = sorted(_pages(elements))
+        if isinstance(reported_pages, int) and reported_pages > 0 and len(pages) < reported_pages:
+            reasons.append("incomplete_page_coverage")
+
+        logger.info(
+            "odl.extracted doc_id=%s blocks=%d images=%d unresolved_images=%d incomplete=%s",
+            document_id,
+            len(elements),
+            len(assets),
+            len(unresolved_images),
+            bool(reasons),
+        )
         return ODLExtractionResult(
-            document_id, markdown, elements, assets, result,
+            document_id,
+            markdown,
+            elements,
+            assets,
+            result,
             {
-                "pages": sorted(_pages(elements)),
+                "pages": pages,
+                "reported_page_count": reported_pages if isinstance(reported_pages, int) else None,
                 "element_count": len(elements),
+                "ordered_block_count": len(ordered_blocks),
                 "image_count": len(assets),
-                "hybrid": hybrid,
-                "save_images": save_images,
+                "unresolved_image_count": len(unresolved_images),
+                "hybrid": effective_hybrid,
+                "save_images": effective_save_images,
+                "confidential": confidential,
             },
+            source_version=source_version,
+            ordered_blocks=ordered_blocks,
+            unresolved_images=unresolved_images,
+            incomplete=bool(reasons),
+            incomplete_reasons=tuple(reasons),
+            confidential=confidential,
         )

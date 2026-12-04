@@ -4,7 +4,7 @@ from threading import Barrier
 import pytest
 from aws.bedrock import BedrockClient, BedrockModelName
 from botocore.exceptions import ClientError
-from ingestion.pdf_extractor import ODLExtractionResult
+from phase1.pdf_extractor import ODLExtractionResult
 
 _ASSET_URL = "https://figures.s3.ap-south-1.amazonaws.com/images/plot.png"
 _ASSET_URI = "s3://figures/images/plot.png"
@@ -22,7 +22,7 @@ def _response(text):
 
 
 def test_repairs_only_selected_headings_and_describes_duplicate_images_in_parallel(tmp_path):
-    from ingestion.pdf_repair import PDFRepair
+    from phase1.pdf_repair import PDFRepair
 
     rendezvous = Barrier(2)
     calls = []
@@ -69,7 +69,7 @@ def test_repairs_only_selected_headings_and_describes_duplicate_images_in_parall
 
 
 def test_clean_content_alt_text_and_example_fences_make_no_calls():
-    from ingestion.pdf_repair import PDFRepair
+    from phase1.pdf_repair import PDFRepair
 
     original = (
         f"# Title\n\n## 1 Introduction\n\n![A blue line rises.]({_ASSET_URL})\n"
@@ -82,7 +82,7 @@ def test_clean_content_alt_text_and_example_fences_make_no_calls():
 
 
 def test_bad_heading_proposal_and_failed_vision_preserve_original_markdown():
-    from ingestion.pdf_repair import PDFRepair
+    from phase1.pdf_repair import PDFRepair
 
     class Runtime:
         def converse(self, **args):
@@ -98,7 +98,7 @@ def test_bad_heading_proposal_and_failed_vision_preserve_original_markdown():
 
 
 def test_unlisted_image_cannot_trigger_download_or_bedrock():
-    from ingestion.pdf_repair import PDFRepair
+    from phase1.pdf_repair import PDFRepair
 
     original = "![](http://169.254.169.254/latest/meta-data)"
     repair = PDFRepair(lambda: pytest.fail("Bedrock initialized for an unlisted image"),
@@ -109,7 +109,7 @@ def test_unlisted_image_cannot_trigger_download_or_bedrock():
 
 
 def test_signed_and_stable_references_share_description_and_keep_original_line_endings():
-    from ingestion.pdf_repair import PDFRepair
+    from phase1.pdf_repair import PDFRepair
 
     signed_url = _ASSET_URL + "?X-Amz-Signature=example"
     original = f"![]({_ASSET_URL})\r\n![]({_ASSET_URI})\r\n![]({signed_url})"
@@ -139,7 +139,7 @@ def test_signed_and_stable_references_share_description_and_keep_original_line_e
 
 
 def test_repairs_a_section_misclassified_as_a_list_when_a_numbered_child_corroborates_it():
-    from ingestion.pdf_repair import PDFRepair
+    from phase1.pdf_repair import PDFRepair
 
     class Runtime:
         def converse(self, **args):

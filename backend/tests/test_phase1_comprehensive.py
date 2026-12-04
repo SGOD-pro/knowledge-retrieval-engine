@@ -1,0 +1,427 @@
+"""Comprehensive offline tests for Phase One extraction, repair, AWS wrappers, and telemetry."""
+
+from decimal import Decimal
+import io
+import json
+from pathlib import Path
+from threading import Barrier
+from unittest.mock import MagicMock
+
+from PIL import Image
+from pypdf import PdfReader, PdfWriter
+import pytest
+
+from aws.bedrock import BedrockClient, BedrockError, BedrockImage, BedrockModelName
+from aws.infra import AWSClient
+from aws.payroll import Usage, UsageLedger
+from aws.s3 import S3Client, S3ObjectTooLargeError
+from phase1.extractor import DocumentExtractor
+from phase1.pdf_extractor import ODLExtractionResult, PDFExtractor
+from phase1.pdf_repair import PDFRepair
+from phase1.pdf_renderer import CropRequest, inspect_pdf_pages, normalize_odl_bbox, render_page_crops
+from phase1.pricing import RATE_CARD_DATE, calculate_token_cost_usd, lookup_rate
+from phase1.upload import DocumentUploadService
+
+
+def _make_pdf_from_quadrant_image(path: Path, *, rotation: int = 0, pages: int = 1) -> Path:
+    """Create a 100x100pt PDF with 4 distinct color quadrants:
+    Top-left (x<50, y>50): RED
+    Top-right (x>50, y>50): GREEN
+    Bottom-left (x<50, y<50): BLUE
+    Bottom-right (x>50, y<50): YELLOW
+    """
+    writer = PdfWriter()
+    for _ in range(pages):
+        img = Image.new("RGB", (200, 200))
+        for x in range(200):
+            for y in range(200):
+                if x < 100 and y < 100:
+                    img.putpixel((x, y), (255, 0, 0))      # Top-left: RED
+                elif x >= 100 and y < 100:
+                    img.putpixel((x, y), (0, 255, 0))      # Top-right: GREEN
+                elif x < 100 and y >= 100:
+                    img.putpixel((x, y), (0, 0, 255))      # Bottom-left: BLUE
+                else:
+                    img.putpixel((x, y), (255, 255, 0))    # Bottom-right: YELLOW
+        pdf_buf = io.BytesIO()
+        img.save(pdf_buf, format="PDF", resolution=144.0)  # 200px @ 144dpi = 100pt x 100pt
+        pdf_buf.seek(0)
+        page = PdfReader(pdf_buf).pages[0]
+        if rotation:
+            page.rotate(rotation)
+        writer.add_page(page)
+    with path.open("wb") as f:
+        writer.write(f)
+    return path
+
+
+def _bedrock_ok(text: str, *, in_tok: int = 100, out_tok: int = 20) -> dict:
+    return {
+        "output": {"message": {"content": [{"text": text}]}},
+        "usage": {"inputTokens": in_tok, "outputTokens": out_tok},
+        "stopReason": "end_turn",
+    }
+
+
+def test_clean_pdf_makes_zero_calls_and_zero_renders(tmp_path):
+    pdf_path = _make_pdf_from_quadrant_image(tmp_path / "clean.pdf")
+    extraction = ODLExtractionResult(
+        document_id="doc-clean",
+        markdown="# Clean Title\n\n## 1 Introduction\n\nAll text is clean.\n",
+        elements=[{"type": "heading", "content": "1 Introduction", "page number": 1}],
+        image_s3_keys=[],
+        raw_json={},
+        page_metadata={"pages": [1]},
+        source_version="ver-1",
+    )
+    repair = PDFRepair(lambda: pytest.fail("Bedrock should not be called for clean PDF"))
+    result = repair.repair(extraction, source_pdf=pdf_path, source_version="ver-1", stubbed=True)
+    assert result.markdown == extraction.markdown
+    assert result.unresolved == ()
+    assert result.published_version is not None
+    assert result.telemetry is not None
+    assert result.telemetry.pages_rendered == 0
+    assert result.telemetry.crops_sent == 0
+    assert result.telemetry.calls_attempted == 0
+    assert result.telemetry.repair_model_cost_usd == "0.00000000"
+
+
+@pytest.mark.parametrize("rotation", [0, 90, 180, 270])
+def test_rotated_crop_maps_odl_bottom_left_bbox_to_correct_visual_quadrant(tmp_path, rotation):
+    pdf_path = _make_pdf_from_quadrant_image(tmp_path / f"rot_{rotation}.pdf", rotation=rotation)
+    pages = inspect_pdf_pages(pdf_path)
+    info = pages[1]
+    assert info.rotation == rotation
+
+    # Target the unrotated top-left RED quadrant in PDF user-space (bottom-left origin):
+    # x in [5, 40], y in [60, 95] on a 100x100pt page.
+    crops, stats = render_page_crops(
+        pdf_path,
+        1,
+        info,
+        [CropRequest("red-quad", [5.0, 60.0, 40.0, 95.0])],
+        dpi=144,
+    )
+    assert stats.pages_rendered == 1
+    assert "red-quad" in crops
+    crop = crops["red-quad"]
+    assert not crop.used_full_page
+
+    with Image.open(io.BytesIO(crop.image_bytes)) as cropped_img:
+        cx, cy = cropped_img.size[0] // 2, cropped_img.size[1] // 2
+        r, g, b = cropped_img.convert("RGB").getpixel((cx, cy))
+        assert r > 200 and g < 50 and b < 50, f"Expected RED for rotation={rotation}, got {(r, g, b)}"
+
+
+def test_duplicate_headings_with_ambiguous_odl_match_leave_target_page_unresolved():
+    extraction = ODLExtractionResult(
+        document_id="doc-dup",
+        markdown="# Doc\n\n###### Section Alpha\n\n## Sub\n\n###### Section Alpha\n",
+        elements=[
+            {"type": "heading", "content": "Section Alpha", "page number": 1},
+            {"type": "heading", "content": "Section Alpha", "page number": 2},
+        ],
+        image_s3_keys=[],
+        raw_json={},
+        page_metadata={"pages": [1, 2]},
+        source_version="v1",
+    )
+    seen_candidates = []
+
+    class Runtime:
+        def converse(self, **kwargs):
+            seen_candidates.extend(json.loads(kwargs["messages"][0]["content"][0]["text"]))
+            return _bedrock_ok("{}")
+
+    result = PDFRepair(lambda: BedrockClient(Runtime())).repair(extraction, source_version="v1", stubbed=True)
+    # Duplicate headings produce page=None (ambiguous) and unaccepted proposals stay unresolved.
+    assert len(seen_candidates) == 2
+    assert all(c["page"] is None for c in seen_candidates)
+    assert len(result.unresolved) == 2
+
+
+def test_missing_page_from_odl_is_rendered_and_sent_to_adapter(tmp_path):
+    pdf_path = _make_pdf_from_quadrant_image(tmp_path / "two_pages.pdf", pages=2)
+    extraction = ODLExtractionResult(
+        document_id="doc-miss",
+        markdown="# Page 1\n\nOnly page 1 extracted.\n",
+        elements=[{"type": "heading", "content": "Page 1", "page number": 1}],
+        image_s3_keys=[],
+        raw_json={},
+        page_metadata={"pages": [1]},
+        source_version="v1",
+    )
+    sent_prompts = []
+
+    class Runtime:
+        def converse(self, **kwargs):
+            content = kwargs["messages"][0]["content"]
+            sent_prompts.append((json.loads(content[0]["text"]), content[1]["image"]["source"]["bytes"]))
+            return _bedrock_ok(json.dumps({
+                "target_id": "missing-page-2",
+                "workspace_id": "ws1",
+                "source_version": "v1",
+                "kind": "missing_page",
+                "replacement": "## Page 2\n\nRecovered text.",
+                "evidence_text": "Recovered text",
+            }))
+
+    result = PDFRepair(lambda: BedrockClient(Runtime())).repair(
+        extraction,
+        source_pdf=pdf_path,
+        workspace_id="ws1",
+        source_version="v1",
+        stubbed=True,
+    )
+    assert len(sent_prompts) == 1
+    meta, img_bytes = sent_prompts[0]
+    assert meta["target_id"] == "missing-page-2"
+    assert meta["page"] == 2
+    assert img_bytes.startswith(b"\x89PNG\r\n\x1a\n")
+    assert result.telemetry is not None
+    assert result.telemetry.pages_rendered == 1
+    assert result.telemetry.crops_sent == 1
+
+
+def test_broken_positional_encoding_equation_detected_and_repaired(tmp_path):
+    pdf_path = _make_pdf_from_quadrant_image(tmp_path / "pe.pdf", pages=1)
+    broken_md = (
+        "# Paper\n\n"
+        "###### PE(pos,2i) = sin(pos/100002i/d\n\n"
+        "model\n\n"
+        "###### ) PE(pos,2i+1) = cos(pos/100002i/d\n\n"
+        "model\n\n"
+        "###### )\n\n"
+        "where pos is the position.\n"
+    )
+    extraction = ODLExtractionResult(
+        document_id="doc-pe",
+        markdown=broken_md,
+        elements=[{
+            "type": "heading",
+            "id": 99,
+            "content": "PE(pos,2i) = sin(pos/100002i/d",
+            "page number": 1,
+            "bounding box": [10.0, 20.0, 90.0, 80.0],
+        }],
+        image_s3_keys=[],
+        raw_json={},
+        page_metadata={"pages": [1]},
+        source_version="v-pe",
+    )
+
+    class Runtime:
+        def converse(self, **kwargs):
+            meta = json.loads(kwargs["messages"][0]["content"][0]["text"])
+            assert meta["kind"] == "formula"
+            return _bedrock_ok(json.dumps({
+                "target_id": meta["target_id"],
+                "workspace_id": "ws-pe",
+                "source_version": "v-pe",
+                "kind": "formula",
+                "replacement": "$$PE_{(pos, 2i)} = \\sin(pos / 10000^{2i/d_{model}}),\\quad PE_{(pos, 2i+1)} = \\cos(pos / 10000^{2i/d_{model}})$$",
+                "evidence_text": "PE(pos,2i) = sin(pos/10000^(2i/d_model)) 2i 2i+1 10000",
+            }))
+
+    result = PDFRepair(lambda: BedrockClient(Runtime())).repair(
+        extraction,
+        source_pdf=pdf_path,
+        workspace_id="ws-pe",
+        source_version="v-pe",
+        stubbed=True,
+    )
+    assert "$$PE_{(pos, 2i)}" in result.markdown
+    assert not result.unresolved
+
+
+def test_plausible_but_wrong_patch_is_rejected_and_billable_usage_recorded(tmp_path):
+    pdf_path = _make_pdf_from_quadrant_image(tmp_path / "wrong.pdf", pages=1)
+    broken_md = "# Paper\n\n###### PE(pos,2i) = sin(pos/100002i/d\n"
+    extraction = ODLExtractionResult(
+        document_id="doc-wrong",
+        markdown=broken_md,
+        elements=[{
+            "type": "heading",
+            "content": "PE(pos,2i) = sin(pos/100002i/d",
+            "page number": 1,
+            "bounding box": [10.0, 20.0, 90.0, 80.0],
+        }],
+        image_s3_keys=[],
+        raw_json={},
+        page_metadata={"pages": [1]},
+        source_version="v1",
+    )
+
+    class Runtime:
+        def converse(self, **kwargs):
+            meta = json.loads(kwargs["messages"][0]["content"][0]["text"])
+            # Plausible formula, but invents ungrounded numbers (99999) not in source/evidence!
+            return _bedrock_ok(json.dumps({
+                "target_id": meta["target_id"],
+                "workspace_id": "ws1",
+                "source_version": "v1",
+                "kind": "formula",
+                "replacement": "$$PE(pos, 2i) = \\sin(pos / 99999)$$",
+                "evidence_text": "PE(pos,2i) = sin(pos/10000)",
+            }), in_tok=500, out_tok=50)
+
+    result = PDFRepair(lambda: BedrockClient(Runtime())).repair(
+        extraction,
+        source_pdf=pdf_path,
+        workspace_id="ws1",
+        source_version="v1",
+        stubbed=True,
+    )
+    assert result.markdown == broken_md
+    assert any(u.reason == "patch_rejected" for u in result.unresolved)
+    assert result.telemetry is not None
+    assert result.telemetry.calls_attempted == 1
+    assert result.telemetry.usage_by_model_and_kind[0].rejected_patch_calls == 1
+    assert result.telemetry.usage_by_model_and_kind[0].input_tokens == 500
+    assert result.telemetry.usage_by_model_and_kind[0].output_tokens == 50
+    assert result.telemetry.repair_model_cost_usd != "0.00000000"
+
+
+def test_confidential_pdf_disables_odl_image_export_and_tracks_unresolved_images():
+    mock_aws = MagicMock()
+    mock_aws.s3.return_value.generate_presigned_url.return_value = "https://example.com/presigned"
+    odl_payload = {
+        "results": [{
+            "document_id": "doc-conf",
+            "markdown": "# Secret\n\n![](https://public.s3.ap-south-1.amazonaws.com/fig1.png)\n",
+            "elements": {
+                "number of pages": 1,
+                "kids": [
+                    {"type": "image", "id": "fig-1", "page number": 1, "bounding box": [10, 20, 80, 90], "source": "https://public.s3.ap-south-1.amazonaws.com/fig1.png"},
+                ],
+            },
+            "image_s3_keys": [{"s3_uri": "s3://public/fig1.png", "url": "https://public.s3.ap-south-1.amazonaws.com/fig1.png"}],
+        }],
+        "failed": [],
+    }
+    stream = io.BytesIO(json.dumps(odl_payload).encode("utf-8"))
+    mock_aws.lambda_client.return_value.invoke.return_value = {"Payload": stream}
+
+    res = PDFExtractor(mock_aws).extract_pdf("priv-bucket", "uploads/ws/doc-conf/secret.pdf", "doc-conf", confidential=True, source_version="v-sec")
+    sent_payload = json.loads(mock_aws.lambda_client.return_value.invoke.call_args.kwargs["Payload"])
+    assert sent_payload["save_images"] is False
+    assert res.image_s3_keys == []
+    assert len(res.unresolved_images) == 1
+    assert res.unresolved_images[0]["reason"] == "confidential_source_crop_required"
+    assert res.source_version == "v-sec"
+
+
+def test_s3_bounded_streaming_rejects_oversized_and_closes_stream():
+    closed = []
+
+    class FakeStream:
+        def __init__(self, chunks):
+            self._chunks = list(chunks)
+
+        def read(self, n=-1):
+            return self._chunks.pop(0) if self._chunks else b""
+
+        def close(self):
+            closed.append(True)
+
+    mock_s3 = MagicMock()
+    # Case 1: ContentLength triggers early abort without reading chunks
+    mock_s3.get_object.return_value = {"ContentLength": 1000, "Body": FakeStream([b"abc"])}
+    client = S3Client(s3_client=mock_s3, bucket_name="bkt")
+    with pytest.raises(S3ObjectTooLargeError):
+        client.get_bounded("k", max_bytes=100)
+    assert len(closed) == 1
+
+    # Case 2: ContentLength omitted, streaming aborts when exceeding max_bytes and closes stream
+    mock_s3.get_object.return_value = {"Body": FakeStream([b"a" * 60, b"b" * 60])}
+    with pytest.raises(S3ObjectTooLargeError):
+        client.get_bounded("k", max_bytes=100)
+    assert len(closed) == 2
+
+
+def test_concurrent_budget_exhaustion_preserves_unresolved_work(tmp_path):
+    pdf_path = _make_pdf_from_quadrant_image(tmp_path / "budget.pdf", pages=3)
+    extraction = ODLExtractionResult(
+        document_id="doc-budget",
+        markdown="# Title\n\nOnly page 1.\n",
+        elements=[{"type": "heading", "content": "Title", "page number": 1}],
+        image_s3_keys=[],
+        raw_json={},
+        page_metadata={"pages": [1]},
+        source_version="v1",
+    )
+
+    class Runtime:
+        def converse(self, **kwargs):
+            meta = json.loads(kwargs["messages"][0]["content"][0]["text"])
+            return _bedrock_ok(json.dumps({
+                "target_id": meta["target_id"],
+                "workspace_id": "ws-b",
+                "source_version": "v1",
+                "kind": "missing_page",
+                "replacement": "## Recovered",
+                "evidence_text": "Recovered",
+            }), in_tok=100, out_tok=10)
+
+    # 2 missing pages (page 2 and 3), but budget allows only 1 call!
+    budget = Usage(calls=1, input_tokens=5000, output_tokens=1000, cost_usd=Decimal("1.00"), image_requests=1)
+    ledger = UsageLedger()
+    result = PDFRepair(lambda: BedrockClient(Runtime())).repair(
+        extraction,
+        source_pdf=pdf_path,
+        workspace_id="ws-b",
+        job_id="job-b",
+        source_version="v1",
+        budget=budget,
+        ledger=ledger,
+        max_workers=2,
+        stubbed=True,
+    )
+    assert len(result.unresolved) >= 1
+    assert result.telemetry is not None
+    assert result.telemetry.calls_attempted == 1
+
+
+def test_pricing_decimal_arithmetic_and_missing_usage_never_zero():
+    rate_lite = lookup_rate("apac.amazon.nova-lite-v1:0", "ap-south-1")
+    assert rate_lite is not None
+    assert rate_lite.effective_date == RATE_CARD_DATE
+    # Matches backend/output/1706.03762v7/usage_report.json exact calculation:
+    cost = calculate_token_cost_usd(13066, 651, rate_lite)
+    assert cost == Decimal("0.00094020")
+
+    # Missing usage or unknown model/region MUST return None, never Decimal(0)
+    assert calculate_token_cost_usd(None, 100, rate_lite) is None
+    assert calculate_token_cost_usd(100, None, rate_lite) is None
+    assert lookup_rate("unknown-model", "ap-south-1") is None
+    assert calculate_token_cost_usd(100, 100, None) is None
+
+    # BedrockClient never coerces missing usage to 0
+    class MissingUsageRuntime:
+        def converse(self, **kwargs):
+            return {"output": {"message": {"content": [{"text": "ok"}]}}}
+
+    reply = BedrockClient(MissingUsageRuntime()).invoke(BedrockModelName.NOVA_MICRO, "hello")
+    assert reply.input_tokens is None
+    assert reply.output_tokens is None
+    assert reply.usage_status == "missing"
+
+
+def test_upload_binding_and_format_validation_rejects_spoofed_and_unbound():
+    mock_aws = MagicMock()
+    mock_s3 = MagicMock()
+    svc = DocumentUploadService(bucket_name="auth-bucket", table_name="tbl", aws_client=mock_aws, s3_client=mock_s3)
+
+    # Wrong workspace/document binding
+    with pytest.raises(ValueError, match="not bound"):
+        svc.complete_upload("ws-1", "doc-1", "a.pdf", "uploads/ws-2/doc-1/a.pdf")
+
+    # Wrong bucket
+    with pytest.raises(ValueError, match="Unauthorized S3 bucket"):
+        svc.complete_upload("ws-1", "doc-1", "a.pdf", "uploads/ws-1/doc-1/a.pdf", s3_bucket="evil-bucket")
+
+    # Spoofed PDF (HTML bytes with .pdf extension)
+    mock_s3.head.return_value = MagicMock(bucket="auth-bucket", content_length=20, content_type="application/pdf")
+    mock_s3.get_bounded.return_value = MagicMock(body=b"<html>not a pdf</html>", content_type="application/pdf")
+    with pytest.raises(ValueError, match="Invalid PDF header"):
+        svc.complete_upload("ws-1", "doc-1", "a.pdf", "uploads/ws-1/doc-1/a.pdf")

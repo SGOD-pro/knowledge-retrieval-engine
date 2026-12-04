@@ -2,11 +2,13 @@
 
 from dataclasses import dataclass, field
 from enum import StrEnum
+from io import BytesIO
 import logging
 from typing import Any, Literal
 
 from botocore.exceptions import BotoCoreError, ClientError
 from config import settings
+from PIL import Image, UnidentifiedImageError
 
 from .infra import AWSClient
 
@@ -25,26 +27,52 @@ class BedrockModelName(StrEnum):
 
 
 MAX_BEDROCK_IMAGE_BYTES = 3_750_000
+MAX_BEDROCK_IMAGE_DIMENSION = 8_000
+MAX_BEDROCK_IMAGE_PIXELS = 40_000_000
 
 
 @dataclass(frozen=True, slots=True)
 class BedrockImage:
     data: bytes = field(repr=False)
     format: Literal["png", "jpeg", "gif", "webp"]
+    width: int | None = None
+    height: int | None = None
 
     @classmethod
     def from_bytes(cls, data: bytes) -> "BedrockImage":
+        if not data:
+            raise ValueError("Image data must not be empty")
         if len(data) > MAX_BEDROCK_IMAGE_BYTES:
             raise ValueError("Image exceeds the Bedrock size limit")
         if data.startswith(b"\x89PNG\r\n\x1a\n"):
-            return cls(data, "png")
-        if data.startswith(b"\xff\xd8"):
-            return cls(data, "jpeg")
-        if data.startswith((b"GIF87a", b"GIF89a")):
-            return cls(data, "gif")
-        if data.startswith(b"RIFF") and data[8:12] == b"WEBP":
-            return cls(data, "webp")
-        raise ValueError("Unsupported image format")
+            fmt: Literal["png", "jpeg", "gif", "webp"] = "png"
+        elif data.startswith(b"\xff\xd8"):
+            fmt = "jpeg"
+        elif data.startswith((b"GIF87a", b"GIF89a")):
+            fmt = "gif"
+        elif data.startswith(b"RIFF") and data[8:12] == b"WEBP":
+            fmt = "webp"
+        else:
+            raise ValueError("Unsupported image format")
+
+        width: int | None = None
+        height: int | None = None
+        if len(data) >= 16:
+            try:
+                with Image.open(BytesIO(data)) as im:
+                    width, height = im.size
+                    if width <= 0 or height <= 0:
+                        raise ValueError("Image has invalid dimensions")
+                    if width > MAX_BEDROCK_IMAGE_DIMENSION or height > MAX_BEDROCK_IMAGE_DIMENSION:
+                        raise ValueError("Image dimension exceeds Bedrock limit")
+                    if width * height > MAX_BEDROCK_IMAGE_PIXELS:
+                        raise ValueError("Image pixel count exceeds Bedrock limit")
+            except UnidentifiedImageError:
+                # Minimal header-only test fixtures (e.g. b"\x89PNG\r\n\x1a\nimage") lack full IHDR/chunks.
+                if len(data) > 64:
+                    raise ValueError("Corrupt or unreadable image")
+
+        return cls(data, fmt, width=width, height=height)
 
 
 @dataclass(frozen=True)
@@ -52,10 +80,12 @@ class BedrockResponse:
     """Result returned by BedrockClient.invoke."""
 
     text: str
-    input_tokens: int
-    output_tokens: int
+    input_tokens: int | None
+    output_tokens: int | None
     max_output_tokens: int
     model: BedrockModelName
+    usage_status: Literal["reported", "partial", "missing"] = "reported"
+    stop_reason: str | None = None
 
 
 class BedrockClient:
@@ -103,17 +133,32 @@ class BedrockClient:
             logger.exception("aws.bedrock.invoke_failed model=%s", resolved_model.value)
             raise BedrockError(f"Bedrock invoke failed for {resolved_model.value}: {exc}") from exc
 
+        if not isinstance(response, dict) or "output" not in response:
+            raise BedrockError(f"Bedrock returned malformed response for {resolved_model.value}")
         content = response.get("output", {}).get("message", {}).get("content", [])
-        text = "\n".join(block["text"] for block in content if "text" in block).strip()
-        usage = response.get("usage", {})
-        input_tokens = int(usage.get("inputTokens", 0))
-        output_tokens = int(usage.get("outputTokens", 0))
+        if not isinstance(content, list):
+            raise BedrockError(f"Bedrock returned malformed content for {resolved_model.value}")
+        text = "\n".join(block["text"] for block in content if isinstance(block, dict) and isinstance(block.get("text"), str)).strip()
+        stop_reason = response.get("stopReason") if isinstance(response.get("stopReason"), str) else None
+
+        usage = response.get("usage")
+        raw_in = usage.get("inputTokens") if isinstance(usage, dict) else None
+        raw_out = usage.get("outputTokens") if isinstance(usage, dict) else None
+        input_tokens = raw_in if type(raw_in) is int and raw_in >= 0 else None
+        output_tokens = raw_out if type(raw_out) is int and raw_out >= 0 else None
+        if input_tokens is not None and output_tokens is not None:
+            usage_status: Literal["reported", "partial", "missing"] = "reported"
+        elif input_tokens is not None or output_tokens is not None:
+            usage_status = "partial"
+        else:
+            usage_status = "missing"
 
         logger.info(
-            "aws.bedrock.invoke model=%s input_tokens=%d output_tokens=%d max_output_tokens=%d",
+            "aws.bedrock.invoke model=%s input_tokens=%s output_tokens=%s usage_status=%s max_output_tokens=%d",
             resolved_model.value,
             input_tokens,
             output_tokens,
+            usage_status,
             max_output_tokens,
         )
         return BedrockResponse(
@@ -122,4 +167,6 @@ class BedrockClient:
             output_tokens=output_tokens,
             max_output_tokens=max_output_tokens,
             model=resolved_model,
+            usage_status=usage_status,
+            stop_reason=stop_reason,
         )

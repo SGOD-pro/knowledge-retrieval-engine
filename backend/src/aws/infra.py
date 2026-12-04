@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from enum import StrEnum
 import logging
 import os
+from threading import RLock
 from typing import Any, ClassVar
 
 import boto3
@@ -43,6 +44,8 @@ class AWSClient:
     region_name: str | None = None
     config: Config | None = None
     _clients: dict[AWSService, Any] = field(default_factory=dict, init=False, repr=False)
+    _session: boto3.Session | None = field(default=None, init=False, repr=False)
+    _lock: RLock = field(default_factory=RLock, init=False, repr=False)
 
     def __post_init__(self) -> None:
         if self.config is None:
@@ -70,45 +73,55 @@ class AWSClient:
 
     @property
     def session(self) -> boto3.Session:
-        """Build a boto3 Session using the resolved profile and region."""
-        if self.profile:
-            return boto3.Session(profile_name=self.profile, region_name=self.region)
-        return boto3.Session(region_name=self.region)
+        """Return a cached boto3 Session using the resolved profile and region."""
+        with self._lock:
+            if self._session is None:
+                if self.profile:
+                    self._session = boto3.Session(profile_name=self.profile, region_name=self.region)
+                else:
+                    self._session = boto3.Session(region_name=self.region)
+            return self._session
 
     def _config_for(self, service: AWSService) -> Config:
         base = self.config or self.DEFAULT_RETRY_CONFIG
         if service is AWSService.S3 and base is self.DEFAULT_RETRY_CONFIG:
             return self.DEFAULT_S3_CONFIG
         if service is AWSService.LAMBDA:
-            return base.merge(Config(read_timeout=settings.ODL_LAMBDA_TIMEOUT_S))
+            return base.merge(
+                Config(
+                    read_timeout=settings.ODL_LAMBDA_TIMEOUT_S,
+                    retries={"total_max_attempts": 1},
+                )
+            )
         if service is AWSService.BEDROCK_RUNTIME:
             return base.merge(Config(retries={"total_max_attempts": 1}))
         return base
 
     def _get_client(self, service: AWSService) -> Any:
-        if service in self._clients:
-            return self._clients[service]
+        with self._lock:
+            if service in self._clients:
+                return self._clients[service]
 
-        try:
-            session = self.session
-            endpoint = self.endpoint_url
-            logger.info(
-                "aws.client.init service=%s env=%s region=%s",
-                service.value,
-                settings.ENVIRONMENT,
-                session.region_name,
-            )
-            cfg = self._config_for(service)
-            client = (
-                session.client(service.value, endpoint_url=endpoint, config=cfg)
-                if endpoint
-                else session.client(service.value, config=cfg)
-            )
-            self._clients[service] = client
-            return client
-        except (BotoCoreError, ClientError) as exc:
-            logger.exception("aws.client.init_failed service=%s", service.value)
-            raise RuntimeError(f"Failed to initialize AWS {service.value} client: {exc}") from exc
+            try:
+                session = self.session
+                endpoint = self.endpoint_url
+                logger.info(
+                    "aws.client.init service=%s env=%s region=%s",
+                    service.value,
+                    settings.ENVIRONMENT,
+                    session.region_name,
+                )
+                cfg = self._config_for(service)
+                client = (
+                    session.client(service.value, endpoint_url=endpoint, config=cfg)
+                    if endpoint
+                    else session.client(service.value, config=cfg)
+                )
+                self._clients[service] = client
+                return client
+            except (BotoCoreError, ClientError) as exc:
+                logger.exception("aws.client.init_failed service=%s", service.value)
+                raise RuntimeError(f"Failed to initialize AWS {service.value} client: {exc}") from exc
 
     def dynamodb(self) -> Any:
         """Return a cached DynamoDB client."""
