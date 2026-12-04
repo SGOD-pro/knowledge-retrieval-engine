@@ -83,6 +83,9 @@ def test_1706_03762v7_offline_replay_recovers_headings_equations_and_tables():
     repo_root = Path(__file__).resolve().parents[2]
     odl_path = repo_root / "backend/output/1706.03762v7/raw/document.json"
     pdf_path = repo_root / "data/academic_research/1706.03762v7.pdf"
+    if not odl_path.exists():
+        import pytest
+        pytest.skip("1706.03762v7 ODL fixture not present on disk")
     raw_odl = json.loads(odl_path.read_text(encoding="utf-8"))
     item = raw_odl["results"][0]
     elems = _blocks(item["elements"])
@@ -153,3 +156,59 @@ def test_1706_03762v7_offline_replay_recovers_headings_equations_and_tables():
     assert len(extraction.page_metadata["pages"]) == 15
     assert res.telemetry is not None
     print("\n" + res.telemetry.format_summary())
+
+
+def test_cli_budget_blocks_over_budget_request_before_bedrock(tmp_path, monkeypatch):
+    from phase1 import pdf_repair
+
+    called = []
+
+    class FakeRuntime:
+        def converse(self, **kwargs):
+            called.append(kwargs)
+            return _text_response("ok")
+
+    monkeypatch.setattr(pdf_repair, "AWSClient", lambda: object())
+    monkeypatch.setattr(
+        pdf_repair.PDFExtractor,
+        "extract_pdf",
+        lambda self, *a, **kw: ODLExtractionResult(
+            "doc-cli",
+            "# Title\n\n###### Ambiguous\n",
+            [{"type": "heading", "content": "Ambiguous", "page number": 1}],
+            [],
+            {},
+            {"pages": [1]},
+        ),
+    )
+    out_md = tmp_path / "out.md"
+    try:
+        pdf_repair.main(
+            ["--s3-key", "uploads/ws/doc/a.pdf", "--output", str(out_md), "--max-calls", "0"],
+            bedrock_factory=lambda: BedrockClient(FakeRuntime()),
+        )
+    except SystemExit:
+        pass
+    assert called == []
+
+
+def test_formula_order_mismatch_is_rejected():
+    from phase1.repair_models import RepairPatch
+    from phase1.repair_verifier import verify_source_patch
+
+    patch = RepairPatch(
+        target_id="formula-1",
+        workspace_id="ws",
+        source_version="v1",
+        kind="formula",
+        replacement="$$cos(pos/10000) = PE(pos, 2i)$$",  # rearranged: cos before PE
+    )
+    ok, reason = verify_source_patch(
+        patch,
+        "PE(pos,2i) = sin(pos/100002i/d)",
+        expected_target_id="formula-1",
+        expected_workspace_id="ws",
+        expected_source_version="v1",
+    )
+    assert not ok and reason == "formula_order_mismatch"
+

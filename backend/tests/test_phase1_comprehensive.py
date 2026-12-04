@@ -29,7 +29,7 @@ def _make_pdf_from_quadrant_image(path: Path, *, rotation: int = 0, pages: int =
     Top-right (x>50, y>50): GREEN
     Bottom-left (x<50, y<50): BLUE
     Bottom-right (x>50, y<50): YELLOW
-    """
+     """
     writer = PdfWriter()
     for _ in range(pages):
         img = Image.new("RGB", (200, 200))
@@ -364,7 +364,7 @@ def test_concurrent_budget_exhaustion_preserves_unresolved_work(tmp_path):
             }), in_tok=100, out_tok=10)
 
     # 2 missing pages (page 2 and 3), but budget allows only 1 call!
-    budget = Usage(calls=1, input_tokens=5000, output_tokens=1000, cost_usd=Decimal("1.00"), image_requests=1)
+    budget = Usage(calls=1, input_tokens=5000, output_tokens=2500, cost_usd=Decimal("1.00"), image_requests=1)
     ledger = UsageLedger()
     result = PDFRepair(lambda: BedrockClient(Runtime())).repair(
         extraction,

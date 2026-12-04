@@ -7,6 +7,7 @@ from typing import Any, Literal
 from urllib.parse import unquote, urlsplit
 import re
 
+from phase1.page_audit import PageAuditRecord
 from phase1.telemetry import JobTelemetry
 
 __all__ = [
@@ -50,6 +51,9 @@ class PDFRepairResult:
     headings: tuple[dict[str, Any], ...] = ()
     figure_descriptions: dict[str, dict[str, Any]] = field(default_factory=dict, compare=False)
     telemetry: JobTelemetry | None = field(default=None, compare=False)
+    page_report: tuple[PageAuditRecord, ...] = field(default=(), compare=False)
+    source_sha256: str | None = field(default=None, compare=False)
+    document_status: Literal["COMPLETE", "PARTIAL"] = field(default="COMPLETE", compare=False)
 
     def write_markdown(self, path: Path) -> None:
         """Publish the complete Markdown with an atomic replacement."""

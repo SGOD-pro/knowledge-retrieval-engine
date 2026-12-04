@@ -26,6 +26,7 @@ from aws.bedrock import MAX_BEDROCK_IMAGE_BYTES, BedrockClient, BedrockError, Be
 from aws.infra import AWSClient
 from aws.payroll import BudgetExceeded, Pricing, Scope, Usage, UsageLedger
 from config import settings
+from phase1.page_audit import PageAuditRecord, select_page_scope
 from phase1.pdf_extractor import ODLExtractionResult, PDFExtractor, element_page
 from phase1.pdf_renderer import CropRequest, PdfPageInfo, inspect_pdf_pages, render_page_crops
 from phase1.pricing import lookup_rate
@@ -159,49 +160,6 @@ _REGION_TOOL_CONFIG: dict[str, Any] = {
 _S3_HOST = r"s3(?:[.-][a-z0-9-]+)*\.amazonaws\.com"
 _DESCRIPTION_LABEL = "> **Image description (AI-generated):**"
 _HEADING_BATCH_SIZE = 12
-
-
-@dataclass(frozen=True, slots=True)
-class RepairIssue:
-    kind: Literal["heading", "image", "extraction", "table", "formula", "key_value", "missing_page"]
-    line: int | None = None
-    page: int | None = None
-    target_id: str | None = None
-    reason: str | None = None
-
-
-@dataclass(frozen=True, slots=True)
-class RepairPatch:
-    target_id: str
-    workspace_id: str
-    source_version: str
-    kind: str
-    replacement: str
-    evidence_text: str | None = None
-
-
-@dataclass(frozen=True, slots=True)
-class PDFRepairResult:
-    markdown: str
-    unresolved: tuple[RepairIssue, ...] = ()
-    source_version: str | None = None
-    published_version: str | None = None
-    blocks: tuple[dict[str, Any], ...] = ()
-    headings: tuple[dict[str, Any], ...] = ()
-    figure_descriptions: dict[str, dict[str, Any]] = field(default_factory=dict, compare=False)
-    telemetry: JobTelemetry | None = field(default=None, compare=False)
-
-    def write_markdown(self, path: Path) -> None:
-        """Publish the complete Markdown with an atomic replacement."""
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with NamedTemporaryFile(dir=path.parent, mode="w", encoding="utf-8", newline="", delete=False) as pending:
-            staged = Path(pending.name)
-            try:
-                pending.write(self.markdown)
-                pending.close()
-                staged.replace(path)
-            finally:
-                staged.unlink(missing_ok=True)
 
 
 @dataclass(frozen=True, slots=True)
@@ -446,11 +404,12 @@ class _LedgerAdapter:
         reserved = None
         if self._ledger is not None:
             rate = lookup_rate(model.value, self._region)
-            pricing = Pricing(
-                rate.input_per_million if rate else Decimal(0),
-                rate.output_per_million if rate else Decimal(0),
-            )
-            bound = max(1, len(prompt) // 3 + (1500 if image is not None else 0))
+            if rate is None:
+                raise BudgetExceeded(f"Unknown rate for model={model.value} region={self._region}")
+            pricing = Pricing(rate.input_per_million, rate.output_per_million)
+            schema_chars = len(json.dumps(tool_config)) if tool_config is not None else 0
+            text_chars = len(prompt) + len(system) + schema_chars
+            bound = max(1, text_chars // 3 + (1500 if image is not None else 0))
             img_req = 1 if image is not None else 0
             reserved = pricing.usage(bound, max_output_tokens, image_requests=img_req)
             ticket = self._ledger._reserve(self._scope, reserved)
@@ -594,7 +553,9 @@ class PDFRepair:
 
         physical_pages: dict[int, PdfPageInfo] = {}
         independent_page_texts: dict[int, str] = {}
+        source_sha256: str | None = None
         if source_pdf is not None:
+            source_sha256 = hashlib.sha256(source_pdf.read_bytes()).hexdigest()
             physical_pages = inspect_pdf_pages(source_pdf)
             try:
                 from pypdf import PdfReader as _PdfReader
@@ -760,15 +721,28 @@ class PDFRepair:
                 else:
                     issues.append(RepairIssue("image", index + 1, page, target_id=fig_id, reason="missing_asset_or_page"))
 
-        # Check physical pages missing from ODL coverage
+        # Check physical pages missing from ODL coverage and place in physical page order
         if physical_pages:
+            page_first_line: dict[int, int] = {}
+            for blk, pg in _elements(extraction.elements):
+                if pg is not None and pg not in page_first_line and isinstance(blk.get("content"), str):
+                    needle = " ".join(blk["content"].split())[:40]
+                    if needle:
+                        for l_idx, l_raw in active:
+                            if needle in " ".join(l_raw.split()):
+                                page_first_line[pg] = l_idx
+                                break
             for p_num in sorted(physical_pages):
                 if p_num not in pages_in_odl:
+                    insert_at = next(
+                        (page_first_line[p] for p in sorted(page_first_line) if p > p_num),
+                        len(lines),
+                    )
                     damaged_regions.append(_DamagedRegion(
                         target_id=f"missing-page-{p_num}",
                         kind="missing_page",
-                        start_line=len(lines),
-                        end_line=len(lines),
+                        start_line=insert_at,
+                        end_line=insert_at,
                         suspect_text="",
                         page=p_num,
                         bbox=None,
@@ -997,6 +971,7 @@ class PDFRepair:
         for start, end, replacement in sorted(all_edits, key=lambda e: (e[0], e[1]), reverse=True):
             if start < end:
                 if occupied.intersection(range(start, end)):
+                    issues.append(RepairIssue("extraction", line=start + 1, reason="edit_conflict"))
                     continue
                 occupied.update(range(start, end))
                 lines[start:end] = [replacement]
@@ -1060,6 +1035,28 @@ class PDFRepair:
             crops_sent=crops_sent,
             calls=adapter.calls if adapter else [],
         )
+        page_report: tuple[PageAuditRecord, ...] = ()
+        if physical_pages:
+            odl_counts_by_page: dict[int, int] = defaultdict(int)
+            for _, pg in _elements(extraction.elements):
+                if pg is not None:
+                    odl_counts_by_page[pg] += 1
+            defect_pages = {r.page for r in damaged_regions if r.page is not None}
+            missing_pages_set = {r.page for r in damaged_regions if r.kind == "missing_page" and r.page is not None}
+            unclear_pages = {r.page for r in damaged_regions if r.bbox is None and r.page is not None}
+            page_report = tuple(
+                select_page_scope(
+                    page=p_num,
+                    odl_block_count=odl_counts_by_page.get(p_num, 0),
+                    source_text_chars=len(independent_page_texts.get(p_num, "")),
+                    has_localized_defects=p_num in defect_pages,
+                    has_missing_page=p_num in missing_pages_set,
+                    has_unclear_bounds=p_num in unclear_pages,
+                )
+                for p_num in sorted(physical_pages)
+            )
+
+        document_status: Literal["COMPLETE", "PARTIAL"] = "PARTIAL" if issues else "COMPLETE"
         return PDFRepairResult(
             final_markdown,
             tuple(sorted(issues, key=lambda issue: (issue.line or 0, issue.page or 0))),
@@ -1069,6 +1066,9 @@ class PDFRepair:
             headings=versioned_headings,
             figure_descriptions=figure_descriptions,
             telemetry=telemetry,
+            page_report=page_report,
+            source_sha256=source_sha256,
+            document_status=document_status,
         )
 
     @staticmethod
@@ -1130,13 +1130,14 @@ class PDFRepair:
                 "page": region.page,
                 "suspect_text": region.suspect_text,
             })
+            max_out = 2048 if region.kind == "missing_page" else min(4096, max(512, len(region.suspect_text) // 2 + 256))
             reply = adapter.invoke(
                 model=BedrockModelName.NOVA_LITE,
                 repair_kind=region.kind,
                 prompt=prompt,
                 system=_REGION_SYSTEM,
                 image=image,
-                max_output_tokens=512,
+                max_output_tokens=max_out,
                 tool_config=_REGION_TOOL_CONFIG,
             )
             data, reason = parse_repair_json(
@@ -1188,20 +1189,39 @@ class PDFRepair:
         return None
 
 
-def main() -> None:
+def main(argv: list[str] | None = None, *, bedrock_factory: Callable[[], BedrockClient] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Extract an S3 PDF and write repaired Markdown with telemetry.")
     parser.add_argument("--s3-key", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--source-pdf", type=Path, default=None)
     parser.add_argument("--telemetry-json", type=Path, default=None)
-    args = parser.parse_args()
+    parser.add_argument("--workspace-id", default="cli")
+    parser.add_argument("--max-calls", type=int, default=None)
+    parser.add_argument("--max-input-tokens", type=int, default=None)
+    parser.add_argument("--max-output-tokens", type=int, default=None)
+    parser.add_argument("--max-cost-usd", default=None)
+    parser.add_argument("--max-image-requests", type=int, default=None)
+    args = parser.parse_args(argv)
+    budget = None
+    if any(x is not None for x in (args.max_calls, args.max_input_tokens, args.max_output_tokens, args.max_cost_usd, args.max_image_requests)):
+        budget = Usage(
+            calls=args.max_calls if args.max_calls is not None else 1000,
+            input_tokens=args.max_input_tokens if args.max_input_tokens is not None else 10_000_000,
+            output_tokens=args.max_output_tokens if args.max_output_tokens is not None else 1_000_000,
+            cost_usd=Decimal(args.max_cost_usd) if args.max_cost_usd is not None else Decimal("10.00"),
+            image_requests=args.max_image_requests if args.max_image_requests is not None else 1000,
+        )
     aws = AWSClient()
     t0 = time.perf_counter()
     extraction = PDFExtractor(aws).extract_pdf(settings.S3_BUCKET_NAME, args.s3_key, Path(args.s3_key).stem)
     odl_ms = (time.perf_counter() - t0) * 1000.0
-    result = PDFRepair(lambda: BedrockClient(aws.bedrock())).repair(
+    factory = bedrock_factory or (lambda: BedrockClient(aws.bedrock()))
+    result = PDFRepair(factory).repair(
         extraction,
         source_pdf=args.source_pdf,
+        workspace_id=args.workspace_id,
+        budget=budget,
+        ledger=UsageLedger(),
         odl_ms=odl_ms,
     )
     result.write_markdown(args.output)

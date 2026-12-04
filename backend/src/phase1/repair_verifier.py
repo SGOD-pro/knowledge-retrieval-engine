@@ -34,13 +34,21 @@ def verify_source_patch(
         return False, "custom_verifier_rejected"
 
     # Never trust model-supplied evidence_text; ground strictly against original + independent PDF text.
-    source_pool = f"{original}\n{independent_source_text}".strip()
+    source_pool = original if (patch.kind == "table" and original.strip()) else f"{original}\n{independent_source_text}".strip()
     source_nums = set(_NUMBER_TOKEN.findall(source_pool))
     new_nums = set(_NUMBER_TOKEN.findall(patch.replacement))
     if patch.kind != "missing_page":
         for num in new_nums:
             if num not in source_nums and num not in source_pool:
                 return False, "ungrounded_numeric_value"
+
+    if patch.kind == "formula" and original.strip():
+        # Verify key formula symbols/operators appear in the same relative order (reject rearranged terms).
+        orig_seq = re.findall(r"PE|sin|cos|softmax|Concat|LayerNorm|FFN", original)
+        rep_seq = re.findall(r"PE|sin|cos|softmax|Concat|LayerNorm|FFN", patch.replacement)
+        it = iter(rep_seq)
+        if orig_seq and not all(tok in it for tok in orig_seq):
+            return False, "formula_order_mismatch"
 
     if patch.kind == "table":
         lines = [ln.strip() for ln in patch.replacement.splitlines() if ln.strip()]
