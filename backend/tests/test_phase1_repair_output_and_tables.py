@@ -115,6 +115,16 @@ def test_1706_03762v7_offline_replay_recovers_headings_equations_and_tables():
                 return _tool_response("submit_heading_repairs", {"patches": patches}, in_tok=400, out_tok=90)
             if txt.startswith("{"):
                 meta = json.loads(txt)
+                if "fragments" in meta:
+                    patches = [
+                        {
+                            "status": "repaired",
+                            "target_id": f["target_id"],
+                            "replacement": f"> **Figure labels ({f['target_id']}):** {f['suspect_text'].splitlines()[0]}",
+                        }
+                        for f in meta["fragments"]
+                    ]
+                    return _tool_response("submit_fragment_batch_repair", {"patches": patches}, in_tok=1600, out_tok=80)
                 kind = meta["kind"]
                 if kind == "formula":
                     rep = "$$PE_{(pos,2i)} = \\sin(pos/10000^{2i/d_{model}}),\\quad PE_{(pos,2i+1)} = \\cos(pos/10000^{2i/d_{model}})$$"

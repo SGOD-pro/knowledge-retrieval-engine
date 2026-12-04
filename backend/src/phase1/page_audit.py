@@ -14,6 +14,8 @@ __all__ = [
 
 RepairScope = Literal["healthy", "localized_crop", "full_page", "split_regions"]
 _WORD_OR_OCR_TOKEN = re.compile(r"<[^>]+>|[^\s]+")
+_WORD_CHARACTER = re.compile(r"[^\W_]")
+_FRAGMENT_PUNCTUATION = re.compile(r"[-–—.,;:!?]")
 
 
 @dataclass(frozen=True, slots=True)
@@ -32,34 +34,44 @@ def detect_short_line_runs(
 ) -> list[ShortLineRun]:
     """Detect runs of >=11 nonblank 1-2 word lines per page, resetting on page boundaries or prose."""
     runs: list[ShortLineRun] = []
-    current_indices: list[int] = []
+    start_line: int | None = None
+    end_line = run_length = 0
     current_page: int | None = None
 
     def flush() -> None:
-        if len(current_indices) >= min_run:
+        nonlocal start_line, run_length
+        if start_line is not None and run_length >= min_run:
             runs.append(ShortLineRun(
                 page=current_page,
-                start_line=current_indices[0],
-                end_line=current_indices[-1] + 1,
-                run_length=len(current_indices),
+                start_line=start_line,
+                end_line=end_line,
+                run_length=run_length,
             ))
-        current_indices.clear()
+        start_line = None
+        run_length = 0
 
     for idx, raw in active_lines:
+        page = line_pages.get(idx)
+        if start_line is not None and page != current_page:
+            flush()
         stripped = raw.strip()
         if not stripped:
             continue
-        pg = line_pages.get(idx)
-        if current_indices and pg != current_page:
-            flush()
+        if _FRAGMENT_PUNCTUATION.fullmatch(stripped):
+            # Diagram labels can contain standalone punctuation between words.
+            if start_line is not None:
+                end_line = idx + 1
+            continue
         if stripped.startswith(("#", "!", "|", "`", "~", "-", "*")):
             flush()
             continue
         tokens = _WORD_OR_OCR_TOKEN.findall(stripped)
-        if 1 <= len(tokens) <= 2:
-            if not current_indices:
-                current_page = pg
-            current_indices.append(idx)
+        if 1 <= len(tokens) <= 2 and _WORD_CHARACTER.search(stripped):
+            if start_line is None:
+                start_line = idx
+                current_page = page
+            end_line = idx + 1
+            run_length += 1
         else:
             flush()
     flush()

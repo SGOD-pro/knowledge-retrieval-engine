@@ -5,6 +5,8 @@ import re
 from typing import Any
 
 __all__ = [
+    "FRAGMENT_BATCH_TOOL_CONFIG",
+    "FRAGMENT_BATCH_TOOL_NAME",
     "HEADING_TOOL_CONFIG",
     "HEADING_TOOL_NAME",
     "REGION_TOOL_CONFIG",
@@ -12,8 +14,39 @@ __all__ = [
     "parse_repair_json",
 ]
 
+FRAGMENT_BATCH_TOOL_NAME = "submit_fragment_batch_repair"
 HEADING_TOOL_NAME = "submit_heading_repairs"
 REGION_TOOL_NAME = "submit_region_repair"
+
+FRAGMENT_BATCH_TOOL_CONFIG: dict[str, Any] = {
+    "tools": [{
+        "toolSpec": {
+            "name": FRAGMENT_BATCH_TOOL_NAME,
+            "description": "Submit repaired figure/layout blocks for all fragment targets on one page.",
+            "inputSchema": {
+                "json": {
+                    "type": "object",
+                    "properties": {
+                        "patches": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "status": {"type": "string", "enum": ["repaired", "unreadable"]},
+                                    "target_id": {"type": "string"},
+                                    "replacement": {"type": "string"},
+                                },
+                                "required": ["status", "target_id", "replacement"],
+                            },
+                        },
+                    },
+                    "required": ["patches"],
+                },
+            },
+        },
+    }],
+    "toolChoice": {"tool": {"name": FRAGMENT_BATCH_TOOL_NAME}},
+}
 
 HEADING_TOOL_CONFIG: dict[str, Any] = {
     "tools": [{

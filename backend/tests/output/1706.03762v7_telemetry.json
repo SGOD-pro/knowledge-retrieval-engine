@@ -1,27 +1,27 @@
 {
-  "job_id": "2f2c7c689f0b4e7081601f4c04d7bee8",
+  "job_id": "11e90f0984d04702971f813a0117b9df",
   "document_id": "1706.03762v7",
   "source_version": "unversioned",
   "region": "ap-south-1",
   "stubbed": false,
   "timings": {
     "upload_ms": 0.0,
-    "odl_ms": 4994.743973002187,
-    "detection_ms": 1350.35973500635,
-    "rendering_ms": 1850.3354709973792,
-    "model_calls_ms": 2588.0546559928916,
-    "verification_ms": 3993.817566006328,
-    "publish_ms": 1.3063539954600856,
-    "total_wall_ms": 9784.036109005683,
-    "end_to_end_ms": 14778.78008200787
+    "odl_ms": 4861.159375999705,
+    "detection_ms": 1358.316032012226,
+    "rendering_ms": 2674.2913750058506,
+    "model_calls_ms": 5342.943309005932,
+    "verification_ms": 0.9862709994195029,
+    "publish_ms": 1.4137709949864075,
+    "total_wall_ms": 9378.158753999742,
+    "end_to_end_ms": 14239.318129999447
   },
-  "peak_rss_bytes": 127483904,
+  "peak_rss_bytes": 123727872,
   "peak_rss_scope": "process_ru_maxrss",
   "peak_temp_disk_bytes": 368332,
-  "pages_rendered": 3,
-  "crops_sent": 10,
-  "calls_attempted": 15,
-  "calls_successful": 15,
+  "pages_rendered": 4,
+  "crops_sent": 4,
+  "calls_attempted": 9,
+  "calls_successful": 9,
   "calls_failed": 0,
   "calls_retried": 0,
   "calls_uncertain": 0,
@@ -57,16 +57,16 @@
     {
       "model_id": "apac.amazon.nova-lite-v1:0",
       "repair_kind": "key_value",
-      "calls_attempted": 9,
-      "calls_successful": 9,
+      "calls_attempted": 3,
+      "calls_successful": 3,
       "calls_failed": 0,
       "calls_retried": 0,
       "calls_uncertain": 0,
       "rejected_patch_calls": 0,
-      "input_tokens": 22362,
-      "output_tokens": 545,
-      "total_tokens": 22907,
-      "cost_usd": "0.00147252"
+      "input_tokens": 8616,
+      "output_tokens": 565,
+      "total_tokens": 9181,
+      "cost_usd": "0.00065256"
     },
     {
       "model_id": "apac.amazon.nova-micro-v1:0",
@@ -83,7 +83,7 @@
       "cost_usd": "0.00015757"
     }
   ],
-  "repair_model_cost_usd": "0.00206443",
+  "repair_model_cost_usd": "0.00124447",
   "odl_cost_usd": null,
   "storage_cost_usd": null,
   "rate_card_date": "2025-05-01",
@@ -100,7 +100,7 @@
       "target_ids": [
         "118"
       ],
-      "latency_ms": 917.4507870047819
+      "latency_ms": 906.774517003214
     },
     {
       "model_id": "apac.amazon.nova-lite-v1:0",
@@ -112,7 +112,7 @@
       "target_ids": [
         "119"
       ],
-      "latency_ms": 1402.7843910007505
+      "latency_ms": 1454.1835720010567
     },
     {
       "model_id": "apac.amazon.nova-micro-v1:0",
@@ -135,7 +135,7 @@
         "h-232",
         "h-324"
       ],
-      "latency_ms": 1996.8819450004958
+      "latency_ms": 2056.057007997879
     },
     {
       "model_id": "apac.amazon.nova-lite-v1:0",
@@ -147,7 +147,7 @@
       "target_ids": [
         "formula-183"
       ],
-      "latency_ms": 904.1584190126741
+      "latency_ms": 941.7242760100635
     },
     {
       "model_id": "apac.amazon.nova-lite-v1:0",
@@ -159,7 +159,7 @@
       "target_ids": [
         "108"
       ],
-      "latency_ms": 1739.5121080044191
+      "latency_ms": 1888.333569993847
     },
     {
       "model_id": "apac.amazon.nova-micro-v1:0",
@@ -171,115 +171,45 @@
       "target_ids": [
         "h-372"
       ],
-      "latency_ms": 565.8089829958044
+      "latency_ms": 601.5907219989458
     },
     {
       "model_id": "apac.amazon.nova-lite-v1:0",
       "repair_kind": "key_value",
       "status": "success",
-      "input_tokens": 2694,
-      "output_tokens": 97,
+      "input_tokens": 2755,
+      "output_tokens": 125,
       "rejected_patch": false,
       "target_ids": [
         "fragment-374"
       ],
-      "latency_ms": 1464.0984709985787
+      "latency_ms": 1518.8294389954535
     },
     {
       "model_id": "apac.amazon.nova-lite-v1:0",
       "repair_kind": "key_value",
       "status": "success",
-      "input_tokens": 2453,
-      "output_tokens": 56,
+      "input_tokens": 2942,
+      "output_tokens": 171,
       "rejected_patch": false,
       "target_ids": [
-        "fragment-577"
-      ],
-      "latency_ms": 1538.588602998061
-    },
-    {
-      "model_id": "apac.amazon.nova-lite-v1:0",
-      "repair_kind": "key_value",
-      "status": "success",
-      "input_tokens": 2464,
-      "output_tokens": 56,
-      "rejected_patch": false,
-      "target_ids": [
+        "fragment-511",
         "fragment-621"
       ],
-      "latency_ms": 1636.9122619944392
+      "latency_ms": 2006.0900120006409
     },
     {
       "model_id": "apac.amazon.nova-lite-v1:0",
       "repair_kind": "key_value",
       "status": "success",
-      "input_tokens": 2464,
-      "output_tokens": 56,
+      "input_tokens": 2919,
+      "output_tokens": 269,
       "rejected_patch": false,
       "target_ids": [
-        "fragment-511"
-      ],
-      "latency_ms": 2391.3154490001034
-    },
-    {
-      "model_id": "apac.amazon.nova-lite-v1:0",
-      "repair_kind": "key_value",
-      "status": "success",
-      "input_tokens": 2453,
-      "output_tokens": 56,
-      "rejected_patch": false,
-      "target_ids": [
-        "fragment-687"
-      ],
-      "latency_ms": 1567.049991004751
-    },
-    {
-      "model_id": "apac.amazon.nova-lite-v1:0",
-      "repair_kind": "key_value",
-      "status": "success",
-      "input_tokens": 2464,
-      "output_tokens": 56,
-      "rejected_patch": false,
-      "target_ids": [
-        "fragment-734"
-      ],
-      "latency_ms": 1558.6916169995675
-    },
-    {
-      "model_id": "apac.amazon.nova-lite-v1:0",
-      "repair_kind": "key_value",
-      "status": "success",
-      "input_tokens": 2453,
-      "output_tokens": 56,
-      "rejected_patch": false,
-      "target_ids": [
-        "fragment-800"
-      ],
-      "latency_ms": 1448.8983409974026
-    },
-    {
-      "model_id": "apac.amazon.nova-lite-v1:0",
-      "repair_kind": "key_value",
-      "status": "success",
-      "input_tokens": 2464,
-      "output_tokens": 56,
-      "rejected_patch": false,
-      "target_ids": [
+        "fragment-734",
         "fragment-844"
       ],
-      "latency_ms": 1567.720883002039
-    },
-    {
-      "model_id": "apac.amazon.nova-lite-v1:0",
-      "repair_kind": "key_value",
-      "status": "success",
-      "input_tokens": 2453,
-      "output_tokens": 56,
-      "rejected_patch": false,
-      "target_ids": [
-        "fragment-910"
-      ],
-      "latency_ms": 1644.8211750102928
+      "latency_ms": 2826.748644991312
     }
   ]
 }

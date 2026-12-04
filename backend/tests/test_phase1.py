@@ -108,14 +108,15 @@ def test_fragmented_diagram_run_triggers_full_page_render_and_records_outcome(tm
     class Runtime:
         def converse(self, **kwargs):
             meta = json.loads(kwargs["messages"][0]["content"][0]["text"])
-            assert meta["target_id"].startswith("fragment-")
+            assert "fragments" in meta and len(meta["fragments"]) == 1
+            frag = meta["fragments"][0]
+            assert frag["target_id"].startswith("fragment-")
             return _bedrock_ok(json.dumps({
-                "status": "repaired",
-                "target_id": meta["target_id"],
-                "workspace_id": "ws1",
-                "source_version": "v1",
-                "kind": meta["kind"],
-                "replacement": "> **Figure diagram labels:** Attention heads <EOS> <pad> Law.",
+                "patches": [{
+                    "status": "repaired",
+                    "target_id": frag["target_id"],
+                    "replacement": "> **Figure diagram labels:** Attention heads <EOS> <pad> Law.",
+                }]
             }))
 
     res = PDFRepair(lambda: BedrockClient(Runtime())).repair(
@@ -160,6 +161,126 @@ def test_cli_without_budget_dispatches_without_ledger(tmp_path, monkeypatch):
     )
     assert len(called) == 1
     assert "## Ambiguous" in out_md.read_text(encoding="utf-8")
+
+
+def test_multiple_fragments_on_one_page_batch_into_single_image_call(tmp_path):
+    pdf_path = _make_pdf_from_quadrant_image(tmp_path / "multi_frag.pdf", pages=1)
+    frag1 = "\n".join([f"w{i}" for i in range(11)])
+    frag2 = "\n".join([f"z{i}" for i in range(11)])
+    md = f"# Title\n\n{frag1}\n\nNormal prose separating two diagrams on the same page.\n\n{frag2}\n"
+    extraction = ODLExtractionResult(
+        document_id="doc-mf",
+        markdown=md,
+        elements=[{"type": "heading", "content": "Title", "page number": 1}],
+        image_s3_keys=[],
+        raw_json={},
+        page_metadata={"pages": [1]},
+        source_version="v1",
+    )
+    calls = []
+
+    class Runtime:
+        def converse(self, **kwargs):
+            calls.append(kwargs)
+            meta = json.loads(kwargs["messages"][0]["content"][0]["text"])
+            assert len(meta["fragments"]) == 2
+            patches = [
+                {
+                    "status": "repaired",
+                    "target_id": f["target_id"],
+                    "replacement": f"> **Figure labels ({f['target_id']}):** {f['suspect_text'].splitlines()[0]}",
+                }
+                for f in meta["fragments"]
+            ]
+            return _bedrock_ok(json.dumps({"patches": patches}))
+
+    res = PDFRepair(lambda: BedrockClient(Runtime())).repair(
+        extraction,
+        source_pdf=pdf_path,
+        workspace_id="ws1",
+        source_version="v1",
+        stubbed=True,
+    )
+    assert len(calls) == 1
+    assert "> **Figure labels (" in res.markdown
+    assert res.telemetry is not None and res.telemetry.calls_attempted == 1
+    assert res.telemetry.pages_rendered == 1
+
+
+def test_repeated_diagram_headings_route_fragments_to_their_own_pdf_pages(tmp_path):
+    pdf_path = _make_pdf_from_quadrant_image(tmp_path / "diagrams.pdf", pages=2)
+    elements = []
+    markdown = []
+    expected = {}
+    captions = {}
+    for page, label in ((1, "Upper"), (2, "Lower")):
+        panels = []
+        for panel in ("left", "right"):
+            tokens = [f"{label} {panel}", *["attention"] * 5, "-", ",", *["heads"] * 5]
+            panels.append("\n\n".join(tokens))
+            elements.append({"type": "heading", "content": "Input-Input Layer5", "page": page})
+            elements.extend({"type": "paragraph", "content": token, "page": page} for token in tokens)
+            markdown.append(f"### Input-Input Layer5\n\n{panels[-1]}\n\n")
+        caption = f"Figure {page}: Attention heads in the {label.lower()} diagram."
+        captions[page] = caption
+        elements.append({"type": "list item", "content": caption, "page": page})
+        markdown.append(f"- {caption}\n")
+        expected[page] = panels
+
+    seen = {}
+
+    class Runtime:
+        def converse(self, **kwargs):
+            content = kwargs["messages"][0]["content"]
+            meta = json.loads(content[0]["text"])
+            assert content[1]["image"]["format"] == "png"
+            assert meta["captions"] == [captions[meta["page"]]]
+            seen[meta["page"]] = [fragment["suspect_text"] for fragment in meta["fragments"]]
+            return _bedrock_ok(json.dumps({"patches": [
+                {"status": "repaired", "target_id": fragment["target_id"],
+                 "replacement": "Colored lines connect the attention heads across the diagram."}
+                for fragment in meta["fragments"]
+            ]}))
+
+    result = PDFRepair(lambda: BedrockClient(Runtime())).repair(
+        ODLExtractionResult("diagrams", "".join(markdown), elements, [], {}, {"pages": [1, 2]}),
+        source_pdf=pdf_path,
+        stubbed=True,
+    )
+
+    assert seen == expected
+    assert result.markdown.count("Colored lines connect the attention heads across the diagram.") == 4
+    assert "\nattention\n" not in result.markdown
+    assert "\nheads\n" not in result.markdown
+    assert "\n-\n" not in result.markdown
+    assert "- Figure 1: Attention heads in the upper diagram." in result.markdown
+    assert "- Figure 2: Attention heads in the lower diagram." in result.markdown
+    assert result.document_status == "COMPLETE"
+    assert result.telemetry is not None and result.telemetry.calls_attempted == 2
+
+
+def test_fragment_patch_that_echoes_the_short_lines_is_unresolved(tmp_path):
+    pdf_path = _make_pdf_from_quadrant_image(tmp_path / "echo.pdf", pages=1)
+    fragments = "\n".join(["attention heads"] * 11)
+    markdown = f"# Diagram\n\n{fragments}\n"
+    extraction = ODLExtractionResult(
+        "echo", markdown, [{"type": "heading", "content": "Diagram", "page": 1}], [], {}, {"pages": [1]},
+    )
+
+    class Runtime:
+        def converse(self, **kwargs):
+            meta = json.loads(kwargs["messages"][0]["content"][0]["text"])
+            return _bedrock_ok(json.dumps({"patches": [{
+                "status": "repaired",
+                "target_id": meta["fragments"][0]["target_id"],
+                "replacement": fragments,
+            }]}))
+
+    result = PDFRepair(lambda: BedrockClient(Runtime())).repair(extraction, source_pdf=pdf_path, stubbed=True)
+
+    assert result.markdown == markdown
+    assert result.document_status == "PARTIAL"
+    assert result.unresolved[0].reason == "fragmented_replacement"
 
 
 def test_run_bundle_includes_output_and_actual_provider_use(tmp_path):
