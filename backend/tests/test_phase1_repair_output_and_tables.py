@@ -1,10 +1,11 @@
 """Tests for Converse toolConfig, strict JSON/fence fallback, flattened tables, and 1706.03762v7 replay."""
 
+import gzip
 import json
 from pathlib import Path
 
 from aws.bedrock import BedrockClient
-from phase1.pdf_extractor import ODLExtractionResult, _blocks, _pages
+from phase1.pdf_extractor import ODLExtractionResult, _pages
 from phase1.pdf_repair import PDFRepair, parse_repair_json
 
 
@@ -81,20 +82,16 @@ def test_forged_evidence_text_is_rejected_by_source_only_verification(tmp_path):
 
 def test_1706_03762v7_offline_replay_recovers_headings_equations_and_tables():
     repo_root = Path(__file__).resolve().parents[2]
-    odl_path = repo_root / "backend/output/1706.03762v7/raw/document.json"
+    odl_path = Path(__file__).parent / "fixtures/1706.03762v7_odl.json.gz"
     pdf_path = repo_root / "data/academic_research/1706.03762v7.pdf"
-    if not odl_path.exists():
-        import pytest
-        pytest.skip("1706.03762v7 ODL fixture not present on disk")
-    raw_odl = json.loads(odl_path.read_text(encoding="utf-8"))
-    item = raw_odl["results"][0]
-    elems = _blocks(item["elements"])
+    item = json.loads(gzip.decompress(odl_path.read_bytes()))
+    elems = item["elements"]
     extraction = ODLExtractionResult(
-        item["document_id"],
+        "1706.03762v7",
         item["markdown"],
         elems,
-        item["image_s3_keys"],
-        raw_odl,
+        item["assets"],
+        item,
         {"pages": sorted(_pages(elems))},
         source_version="replay-v1",
     )
@@ -151,7 +148,14 @@ def test_1706_03762v7_offline_replay_recovers_headings_equations_and_tables():
     assert "### 5.4 Regularization" in res.markdown
     assert "PE_{(pos,2i)}" in res.markdown and "PE_{(pos,2i+1)}" in res.markdown
     assert "| Layer Type | Complexity per Layer |" in res.markdown
-    assert "| Model | EN-DE BLEU | EN-FR BLEU |" in res.markdown
+    assert "<th>Training Cost (FLOPs) EN-DE</th><th>Training Cost (FLOPs) EN-FR</th>" in res.markdown
+    assert '<td colspan="2">2.3 · 10^{19}</td>' in res.markdown
+    for table_id, row_count in (("table-170", 4), ("table-234", 10)):
+        table = next(block for block in res.blocks if block["id"] == table_id)
+        assert len(table["rows"]) == row_count
+        assert table["content"] in res.markdown
+        assert next(row for row in res.target_outcomes if row["target_id"] == table_id)["path"] == "source_word_positions"
+    assert "Residual Dropout We apply dropout" in res.markdown
     assert res.markdown.count("> **Image description (AI-generated):**") == 3
     assert len(extraction.page_metadata["pages"]) == 15
     assert res.telemetry is not None

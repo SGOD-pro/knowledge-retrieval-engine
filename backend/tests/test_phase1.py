@@ -1,6 +1,8 @@
 """Consolidated offline Phase One test suite."""
 
 import json
+from dataclasses import replace
+from pathlib import Path
 
 from aws.bedrock import BedrockClient
 from phase1.pdf_extractor import ODLExtractionResult
@@ -65,3 +67,120 @@ def test_missing_first_page_and_damaged_middle_page_produce_page_report(tmp_path
     assert res.document_status == "COMPLETE"
     assert "# Page 1\n\nRecovered first page." in res.markdown
     assert "$$PE_{(pos,2i)}" in res.markdown
+
+
+def test_short_line_trigger_boundary_10_vs_11_and_page_reset():
+    from phase1.page_audit import detect_short_line_runs
+
+    # 10 nonblank short lines + blank lines -> should NOT trigger
+    ten_lines = [(i, tok) for i, tok in enumerate(["a", "", "b", "<EOS>", "<pad>", "c", "d", "e", "f", "g", "h"])]
+    assert detect_short_line_runs(ten_lines, {i: 1 for i, _ in ten_lines}) == []
+
+    # 11 nonblank short lines -> SHOULD trigger
+    eleven_lines = ten_lines + [(12, "j")]
+    runs = detect_short_line_runs(eleven_lines, {i: 1 for i, _ in eleven_lines})
+    assert len(runs) == 1 and runs[0].run_length == 11 and runs[0].page == 1
+
+    # Page boundary resets run (6 on page 1, 6 on page 2 -> neither >= 11)
+    split_pages = [(i, "tok") for i in range(12)]
+    page_map = {i: (1 if i < 6 else 2) for i in range(12)}
+    assert detect_short_line_runs(split_pages, page_map) == []
+
+    # Legitimate bulleted list -> should NOT trigger
+    bullets = [(i, f"- item{i}") for i in range(15)]
+    assert detect_short_line_runs(bullets, {i: 1 for i, _ in bullets}) == []
+
+
+def test_fragmented_diagram_run_triggers_full_page_render_and_records_outcome(tmp_path):
+    pdf_path = _make_pdf_from_quadrant_image(tmp_path / "diag.pdf", pages=1)
+    frag_lines = "\n".join(["<EOS>", "<pad>", "Law", "The", "just", "this", "are", "but", "will", "my", "we", "be"])
+    md = f"# Title\n\n{frag_lines}\n\nFigure 3: Attention heads.\n"
+    extraction = ODLExtractionResult(
+        document_id="doc-frag",
+        markdown=md,
+        elements=[{"type": "heading", "content": "Title", "page number": 1}],
+        image_s3_keys=[],
+        raw_json={},
+        page_metadata={"pages": [1]},
+        source_version="v1",
+    )
+
+    class Runtime:
+        def converse(self, **kwargs):
+            meta = json.loads(kwargs["messages"][0]["content"][0]["text"])
+            assert meta["target_id"].startswith("fragment-")
+            return _bedrock_ok(json.dumps({
+                "status": "repaired",
+                "target_id": meta["target_id"],
+                "workspace_id": "ws1",
+                "source_version": "v1",
+                "kind": meta["kind"],
+                "replacement": "> **Figure diagram labels:** Attention heads <EOS> <pad> Law.",
+            }))
+
+    res = PDFRepair(lambda: BedrockClient(Runtime())).repair(
+        extraction,
+        source_pdf=pdf_path,
+        workspace_id="ws1",
+        source_version="v1",
+        stubbed=True,
+    )
+    assert "> **Figure diagram labels:**" in res.markdown
+    assert any(o["outcome"] == "accepted" and o["target_id"].startswith("fragment-") for o in res.target_outcomes)
+    assert res.telemetry is not None and res.telemetry.pages_rendered == 1
+
+
+def test_run_bundle_includes_output_and_actual_provider_use(tmp_path):
+    extraction = ODLExtractionResult(
+        "report-doc", "###### Abstract\n", [{"type": "heading", "content": "Abstract", "page": 1}],
+        [], {}, {"pages": [1]},
+    )
+    class Runtime:
+        def converse(self, **kwargs):
+            return _bedrock_ok('{"patches":[{"target_id":"h-1","level":2,"title":"Abstract"}]}')
+
+    result = PDFRepair(lambda: BedrockClient(Runtime())).repair(
+        extraction, job_id="paper-run", odl_ms=12.5, stubbed=True,
+    )
+    output = result.write_run(tmp_path, extraction.markdown, run_sha="abc123")
+    assert output.name == "paper-run"
+    assert (output / "published.md").read_text() == "## Abstract\n"
+    assert (output / "raw.md").read_text() == extraction.markdown
+    audit = json.loads((output / "outcomes.json").read_text())
+    assert audit["run_id"] == "paper-run"
+    assert audit["run_sha"] == "abc123"
+    assert audit["counts"]["heading"] == {
+        "detected": 1, "queued": 1, "sent": 1, "accepted": 1, "unresolved": 0,
+    }
+    telemetry = json.loads((output / "telemetry.json").read_text())
+    assert telemetry["timings"]["odl_ms"] == 12.5
+    assert telemetry["timings"]["end_to_end_ms"] >= 12.5
+    assert telemetry["call_records"][0]["target_ids"] == ["h-1"]
+    assert telemetry["call_records"][0]["latency_ms"] >= 0
+    assert json.loads((output / "blocks.json").read_text())["headings"][0]["text"] == "Abstract"
+    assert "OFFLINE/STUBBED" in (output / "report.txt").read_text()
+
+
+def test_short_line_trigger_requires_words_and_records_punctuation_break():
+    from phase1.page_audit import detect_short_line_runs
+
+    lines = list(enumerate(["<EOS>"] * 10 + ["---"] + ["<pad>"] * 11))
+    runs = detect_short_line_runs(lines, dict.fromkeys(range(len(lines)), 2))
+    assert [(r.page, r.start_line, r.end_line, r.run_length) for r in runs] == [(2, 11, 22, 11)]
+
+
+def test_paper_table_source_grid_retains_training_cost_columns_and_spans():
+    from phase1.source_layout import read_page_layout, table_below_caption
+
+    pdf = Path(__file__).resolve().parents[2] / "data/academic_research/1706.03762v7.pdf"
+    first = table_below_caption(read_page_layout(pdf, 6), (107.691, 688.628, 504.004, 722.450))
+    second = table_below_caption(read_page_layout(pdf, 8), (107.691, 699.537, 504.003, 722.450))
+    assert first is not None and second is not None
+    assert len(first.rows) == 4
+    assert first.headers == ("Layer Type", "Complexity per Layer", "Sequential Operations", "Maximum Path Length")
+    assert len(second.rows) == 10
+    assert second.headers == ("Model", "BLEU EN-DE", "BLEU EN-FR", "Training Cost (FLOPs) EN-DE", "Training Cost (FLOPs) EN-FR")
+    assert second.rows[0][2].text == ""
+    assert second.rows[-1][-1].colspan == 2
+    assert "10^{19}" in second.rows[-1][-1].text
+

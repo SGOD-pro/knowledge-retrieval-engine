@@ -3,9 +3,11 @@
 from dataclasses import asdict
 import json
 import mimetypes
+import os
 from pathlib import Path
 import time
 
+import pytest
 import requests
 
 from phase1.extractor import DocumentExtractor, ExtractedDocument
@@ -86,6 +88,7 @@ def _get_or_upload_docs(batch_size: int = 5) -> list[dict]:
     return records
 
 
+@pytest.mark.skipif(os.getenv("PHASE1_LIVE_TEST") != "1", reason="requires live AWS S3 and ODL Lambda")
 def test_e2e_upload_once_and_extract_from_s3():
     docs = _get_or_upload_docs(batch_size=5)
     assert len(docs) > 0

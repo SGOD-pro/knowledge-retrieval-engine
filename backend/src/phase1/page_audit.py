@@ -1,15 +1,69 @@
 """Per-page physical PDF vs ODL extraction audit and repair scope selection."""
 
 from dataclasses import dataclass
+import re
 from typing import Literal
 
 __all__ = [
     "PageAuditRecord",
     "RepairScope",
+    "ShortLineRun",
+    "detect_short_line_runs",
     "select_page_scope",
 ]
 
 RepairScope = Literal["healthy", "localized_crop", "full_page", "split_regions"]
+_WORD_OR_OCR_TOKEN = re.compile(r"<[^>]+>|[^\s]+")
+
+
+@dataclass(frozen=True, slots=True)
+class ShortLineRun:
+    page: int | None
+    start_line: int  # 0-based inclusive
+    end_line: int    # 0-based exclusive
+    run_length: int
+
+
+def detect_short_line_runs(
+    active_lines: list[tuple[int, str]],
+    line_pages: dict[int, int | None],
+    *,
+    min_run: int = 11,
+) -> list[ShortLineRun]:
+    """Detect runs of >=11 nonblank 1-2 word lines per page, resetting on page boundaries or prose."""
+    runs: list[ShortLineRun] = []
+    current_indices: list[int] = []
+    current_page: int | None = None
+
+    def flush() -> None:
+        if len(current_indices) >= min_run:
+            runs.append(ShortLineRun(
+                page=current_page,
+                start_line=current_indices[0],
+                end_line=current_indices[-1] + 1,
+                run_length=len(current_indices),
+            ))
+        current_indices.clear()
+
+    for idx, raw in active_lines:
+        stripped = raw.strip()
+        if not stripped:
+            continue
+        pg = line_pages.get(idx)
+        if current_indices and pg != current_page:
+            flush()
+        if stripped.startswith(("#", "!", "|", "`", "~", "-", "*")):
+            flush()
+            continue
+        tokens = _WORD_OR_OCR_TOKEN.findall(stripped)
+        if 1 <= len(tokens) <= 2:
+            if not current_indices:
+                current_page = pg
+            current_indices.append(idx)
+        else:
+            flush()
+    flush()
+    return runs
 
 
 @dataclass(frozen=True, slots=True)

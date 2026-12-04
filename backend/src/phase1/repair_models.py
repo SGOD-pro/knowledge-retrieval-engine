@@ -1,8 +1,9 @@
 """Shared data models for Phase One PDF repair."""
 
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
+import json
 from pathlib import Path
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 from typing import Any, Literal
 from urllib.parse import unquote, urlsplit
 import re
@@ -54,6 +55,56 @@ class PDFRepairResult:
     page_report: tuple[PageAuditRecord, ...] = field(default=(), compare=False)
     source_sha256: str | None = field(default=None, compare=False)
     document_status: Literal["COMPLETE", "PARTIAL"] = field(default="COMPLETE", compare=False)
+    target_outcomes: tuple[dict[str, Any], ...] = field(default=(), compare=False)
+
+    def write_run(self, root: Path, raw_markdown: str, *, run_sha: str | None = None) -> Path:
+        """Publish the report and all outputs together in a single run directory."""
+        telemetry = self.telemetry
+        if telemetry is None:
+            raise ValueError("Run telemetry is required")
+        run_id = telemetry.job_id
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", run_id):
+            raise ValueError("Invalid run ID")
+        root.mkdir(parents=True, exist_ok=True)
+        destination = root / run_id
+        counts: dict[str, dict[str, int]] = {}
+        for target in self.target_outcomes:
+            kind_counts = counts.setdefault(str(target["kind"]), dict.fromkeys(
+                ("detected", "queued", "sent", "accepted", "unresolved"), 0,
+            ))
+            kind_counts["detected"] += 1
+            for flag in ("queued", "sent", "accepted", "unresolved"):
+                kind_counts[flag] += int(bool(target.get(flag)))
+        outcomes = {
+            "run_id": run_id,
+            "run_sha": run_sha,
+            "source_sha256": self.source_sha256,
+            "published_version": self.published_version,
+            "status": self.document_status,
+            "counts": counts,
+            "targets": self.target_outcomes,
+            "unresolved": [asdict(issue) for issue in self.unresolved],
+            "page_report": [asdict(page) for page in self.page_report],
+        }
+        blocks = {
+            "run_id": run_id,
+            "published_version": self.published_version,
+            "blocks": self.blocks,
+            "headings": self.headings,
+            "figures": self.figure_descriptions,
+        }
+        report = [telemetry.format_summary(), f"  Publication: {self.document_status}"]
+        report.extend(f"    {kind}: " + ", ".join(f"{key}={value}" for key, value in row.items())
+                      for kind, row in sorted(counts.items()))
+        with TemporaryDirectory(prefix=".pending-", dir=root) as staging_dir:
+            staging = Path(staging_dir)
+            self.write_markdown(staging / "published.md")
+            (staging / "raw.md").write_text(raw_markdown, encoding="utf-8")
+            (staging / "report.txt").write_text("\n".join(report) + "\n", encoding="utf-8")
+            for name, data in (("blocks", blocks), ("outcomes", outcomes), ("telemetry", telemetry.to_dict())):
+                (staging / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            staging.rename(destination)
+        return destination
 
     def write_markdown(self, path: Path) -> None:
         """Publish the complete Markdown with an atomic replacement."""

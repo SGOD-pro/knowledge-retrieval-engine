@@ -4,7 +4,7 @@ import argparse
 from collections import defaultdict
 from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from decimal import Decimal
 import hashlib
 from html import escape
@@ -26,7 +26,7 @@ from aws.bedrock import MAX_BEDROCK_IMAGE_BYTES, BedrockClient, BedrockError, Be
 from aws.infra import AWSClient
 from aws.payroll import BudgetExceeded, Pricing, Scope, Usage, UsageLedger
 from config import settings
-from phase1.page_audit import PageAuditRecord, select_page_scope
+from phase1.page_audit import PageAuditRecord, detect_short_line_runs, select_page_scope
 from phase1.pdf_extractor import ODLExtractionResult, PDFExtractor, element_page
 from phase1.pdf_renderer import CropRequest, PdfPageInfo, inspect_pdf_pages, render_page_crops
 from phase1.pricing import lookup_rate
@@ -46,6 +46,7 @@ from phase1.repair_parser import (
     parse_repair_json,
 )
 from phase1.repair_verifier import verify_source_patch
+from phase1.source_layout import PageLayout, SourceTable, read_page_layout, table_below_caption
 from phase1.telemetry import CallRecord, JobTelemetry, StageTimings
 
 __all__ = [
@@ -388,6 +389,11 @@ class _LedgerAdapter:
         self._ledger = ledger
         self._lock = Lock()
         self.calls: list[CallRecord] = []
+        self.target_reasons: dict[str, str] = {}
+
+    def record_reason(self, target_ids: tuple[str, ...], reason: str) -> None:
+        with self._lock:
+            self.target_reasons.update(dict.fromkeys(target_ids, reason))
 
     def invoke(
         self,
@@ -399,6 +405,7 @@ class _LedgerAdapter:
         max_output_tokens: int,
         image: BedrockImage | None = None,
         tool_config: dict[str, Any] | None = None,
+        target_ids: tuple[str, ...] = (),
     ):
         ticket = None
         reserved = None
@@ -409,7 +416,7 @@ class _LedgerAdapter:
             pricing = Pricing(rate.input_per_million, rate.output_per_million)
             schema_chars = len(json.dumps(tool_config)) if tool_config is not None else 0
             text_chars = len(prompt) + len(system) + schema_chars
-            bound = max(1, text_chars // 3 + (1500 if image is not None else 0))
+            bound = max(1, text_chars // 2 + (3000 if image is not None else 0))
             img_req = 1 if image is not None else 0
             reserved = pricing.usage(bound, max_output_tokens, image_requests=img_req)
             ticket = self._ledger._reserve(self._scope, reserved)
@@ -418,6 +425,7 @@ class _LedgerAdapter:
         status = "uncertain"
         in_tok: int | None = None
         out_tok: int | None = None
+        started = time.perf_counter()
         try:
             reply = self._bedrock.invoke(
                 model,
@@ -442,6 +450,7 @@ class _LedgerAdapter:
             status = "failed"
             raise
         finally:
+            latency_ms = (time.perf_counter() - started) * 1000
             if self._ledger is not None and ticket is not None:
                 self._ledger._settle(self._scope, ticket, actual)
             with self._lock:
@@ -451,21 +460,16 @@ class _LedgerAdapter:
                     status=status,
                     input_tokens=in_tok,
                     output_tokens=out_tok,
+                    target_ids=target_ids,
+                    latency_ms=latency_ms,
                 ))
 
-    def mark_last_rejected(self, model_id: str, repair_kind: str) -> None:
+    def mark_last_rejected(self, model_id: str, repair_kind: str, target_id: str) -> None:
         with self._lock:
             for idx in range(len(self.calls) - 1, -1, -1):
                 rec = self.calls[idx]
-                if rec.model_id == model_id and rec.repair_kind == repair_kind and not rec.rejected_patch:
-                    self.calls[idx] = CallRecord(
-                        model_id=rec.model_id,
-                        repair_kind=rec.repair_kind,
-                        status=rec.status,
-                        input_tokens=rec.input_tokens,
-                        output_tokens=rec.output_tokens,
-                        rejected_patch=True,
-                    )
+                if rec.model_id == model_id and rec.repair_kind == repair_kind and target_id in rec.target_ids:
+                    self.calls[idx] = replace(rec, rejected_patch=True)
                     break
 
 
@@ -574,6 +578,8 @@ class PDFRepair:
 
         edits: dict[int, str] = {}
         range_edits: list[tuple[int, int, str]] = []
+        local_tables: dict[str, SourceTable] = {}
+        source_layouts: dict[int, PageLayout | None] = {}
         headings: list[_Heading] = []
         damaged_regions: list[_DamagedRegion] = []
         images: dict[_ImageAsset, list[RepairIssue]] = defaultdict(list)
@@ -660,14 +666,26 @@ class PDFRepair:
                     matches = [(b, p) for b, p in _elements(extraction.elements) if isinstance(b.get("content"), str) and b["content"].lstrip().startswith(prefix)]
                     if len(matches) == 1:
                         blk, pg = matches[0]
+                table_id = f"table-{index + 1}"
+                bbox = blk.get("bounding box")
+                if source_pdf is not None and pg is not None and pg in physical_pages:
+                    if pg not in source_layouts:
+                        source_layouts[pg] = read_page_layout(source_pdf, pg)
+                    grid = table_below_caption(source_layouts[pg], bbox)
+                    if grid is not None:
+                        for last_line in body_indices:
+                            if grid.matches_extraction("".join(lines[body_indices[0]:last_line + 1])):
+                                local_tables[table_id] = grid
+                                end_line_idx = last_line + 1
+                                break
                 damaged_regions.append(_DamagedRegion(
-                    target_id=f"table-{index + 1}",
+                    target_id=table_id,
                     kind="table",
                     start_line=body_indices[0],
                     end_line=end_line_idx,
                     suspect_text=suspect,
                     page=pg,
-                    bbox=blk.get("bounding box"),
+                    bbox=bbox,
                 ))
 
         previous_level = 0
@@ -722,16 +740,47 @@ class PDFRepair:
                     issues.append(RepairIssue("image", index + 1, page, target_id=fig_id, reason="missing_asset_or_page"))
 
         # Check physical pages missing from ODL coverage and place in physical page order
+        page_first_line: dict[int, int] = {}
+        for blk, pg in _elements(extraction.elements):
+            if pg is not None and pg not in page_first_line and isinstance(blk.get("content"), str):
+                needle = " ".join(blk["content"].split())[:40]
+                if needle:
+                    for l_idx, l_raw in active:
+                        if needle in " ".join(l_raw.split()):
+                            page_first_line[pg] = l_idx
+                            break
+
+        # Map each line to its physical page using ODL page_first_line anchors
+        line_pages: dict[int, int | None] = {}
+        sorted_anchors = sorted((ln, pg) for pg, ln in page_first_line.items())
+        cur_pg: int | None = sorted_anchors[0][1] if sorted_anchors else None
+        anchor_idx = 0
+        for l_idx, _ in active:
+            while anchor_idx + 1 < len(sorted_anchors) and l_idx >= sorted_anchors[anchor_idx + 1][0]:
+                anchor_idx += 1
+                cur_pg = sorted_anchors[anchor_idx][1]
+            line_pages[l_idx] = cur_pg
+
+        # Page-local short-line trigger (>=11 nonblank 1-2 word lines per page -> full-page review)
+        for run in detect_short_line_runs(active, line_pages):
+            if any(ln in consumed_lines for ln in range(run.start_line, run.end_line)):
+                continue
+            if run.page is None or (physical_pages and run.page not in physical_pages):
+                issues.append(RepairIssue("extraction", line=run.start_line + 1, page=run.page, reason="ambiguous_fragmented_run"))
+                continue
+            consumed_lines.update(range(run.start_line, run.end_line))
+            suspect = "".join(lines[run.start_line:run.end_line]).strip()
+            damaged_regions.append(_DamagedRegion(
+                target_id=f"fragment-{run.start_line + 1}",
+                kind="key_value",
+                start_line=run.start_line,
+                end_line=run.end_line,
+                suspect_text=suspect,
+                page=run.page,
+                bbox=None,  # Full-page render so model sees figure, caption, and surrounding prose
+            ))
+
         if physical_pages:
-            page_first_line: dict[int, int] = {}
-            for blk, pg in _elements(extraction.elements):
-                if pg is not None and pg not in page_first_line and isinstance(blk.get("content"), str):
-                    needle = " ".join(blk["content"].split())[:40]
-                    if needle:
-                        for l_idx, l_raw in active:
-                            if needle in " ".join(l_raw.split()):
-                                page_first_line[pg] = l_idx
-                                break
             for p_num in sorted(physical_pages):
                 if p_num not in pages_in_odl:
                     insert_at = next(
@@ -774,6 +823,7 @@ class PDFRepair:
         # Stage 2: Source-backed rendering (each targeted page rendered once per job)
         t_render0 = time.perf_counter()
         rendered_crops: dict[str, bytes] = {}
+        repair_paths: dict[str, str] = {}
         pages_rendered = 0
         crops_sent = 0
         peak_temp_disk = 0
@@ -784,11 +834,17 @@ class PDFRepair:
             by_page: dict[int, list[CropRequest]] = defaultdict(list)
             unrenderable_regions: set[str] = set()
             for reg in damaged_regions:
+                if reg.target_id in local_tables:
+                    repair_paths[reg.target_id] = "source_word_positions"
+                    range_edits.append((reg.start_line, reg.end_line, local_tables[reg.target_id].markdown() + "\n"))
+                    continue
                 if reg.page is None or reg.page not in physical_pages:
                     unrenderable_regions.add(reg.target_id)
                     issues.append(RepairIssue(reg.kind, line=reg.start_line + 1 if reg.start_line < len(lines) else None, page=reg.page, target_id=reg.target_id, reason="ambiguous_or_missing_page"))
                 else:
-                    by_page[reg.page].append(CropRequest(reg.target_id, reg.bbox))
+                    # A caption box does not include the source table grid.
+                    crop_bbox = None if reg.kind == "table" and reg.target_id.startswith("table-") else reg.bbox
+                    by_page[reg.page].append(CropRequest(reg.target_id, crop_bbox))
             for fig_id, (pg, bbox, _) in source_figures.items():
                 by_page[pg].append(CropRequest(fig_id, bbox))
 
@@ -812,6 +868,7 @@ class PDFRepair:
                         unrenderable_regions.add(tid)
                         continue
                     rendered_crops[tid] = crop.image_bytes
+                    repair_paths[tid] = "full_page" if crop.used_full_page else "localized_crop"
                     total_buffered_bytes += len(crop.image_bytes)
         else:
             unrenderable_regions = {r.target_id for r in damaged_regions}
@@ -830,8 +887,11 @@ class PDFRepair:
 
         adapter: _LedgerAdapter | None = None
         verify_ms = 0.0
+        queued: set[str] = set()
 
-        renderable_regions = [r for r in damaged_regions if r.target_id not in unrenderable_regions]
+        renderable_regions = [
+            r for r in damaged_regions if r.target_id not in unrenderable_regions and r.target_id not in local_tables
+        ]
         has_work = bool(headings or images or renderable_regions or source_figures)
 
         if has_work:
@@ -848,9 +908,14 @@ class PDFRepair:
 
             with ThreadPoolExecutor(max_workers=max(1, max_workers)) as pool:
                 heading_job = pool.submit(self._repair_headings, adapter, headings) if headings else None
-                image_jobs = {asset: pool.submit(self._describe_image_url, adapter, asset) for asset in images}
+                image_jobs = {
+                    asset: pool.submit(self._describe_image_url, adapter, asset, tuple(
+                        issue.target_id for issue in image_issues if issue.target_id is not None
+                    ))
+                    for asset, image_issues in images.items()
+                }
                 source_fig_jobs = {
-                    fig_id: pool.submit(self._describe_image_bytes, adapter, rendered_crops[fig_id])
+                    fig_id: pool.submit(self._describe_image_bytes, adapter, rendered_crops[fig_id], (fig_id,))
                     for fig_id in source_figures
                     if fig_id in rendered_crops
                 }
@@ -866,7 +931,10 @@ class PDFRepair:
                     for reg in renderable_regions[:max_pending_tasks]
                     if reg.target_id in rendered_crops
                 }
-                crops_sent = len(source_fig_jobs) + len(region_jobs)
+                queued.update(region_jobs)
+                queued.update(source_fig_jobs)
+                queued.update(heading.target_id for heading in headings)
+                queued.update(issue.target_id for image_issues in images.values() for issue in image_issues if issue.target_id)
 
                 proposals = heading_job.result() if heading_job else {}
                 t_ver0 = time.perf_counter()
@@ -874,8 +942,9 @@ class PDFRepair:
                     replacement = heading.repair_with(proposals.get(str(heading.line)))
                     if replacement is None:
                         if str(heading.line) in proposals:
-                            adapter.mark_last_rejected(BedrockModelName.NOVA_MICRO.value, "heading")
-                        issues.append(RepairIssue("heading", heading.line, heading.page, target_id=heading.target_id, reason="patch_rejected"))
+                            adapter.mark_last_rejected(BedrockModelName.NOVA_MICRO.value, "heading", heading.target_id)
+                        reason = adapter.target_reasons.get(heading.target_id, "patch_rejected")
+                        issues.append(RepairIssue("heading", heading.line, heading.page, target_id=heading.target_id, reason=reason))
                     elif replacement != heading.markdown:
                         edits[heading.line - 1] = replacement
 
@@ -890,7 +959,7 @@ class PDFRepair:
                             line=reg.start_line + 1 if reg.start_line < len(lines) else None,
                             page=reg.page,
                             target_id=reg.target_id,
-                            reason="repair_unavailable",
+                            reason=adapter.target_reasons.get(reg.target_id, "repair_unavailable"),
                         ))
                         continue
                     ok, reject_reason = verify_source_patch(
@@ -902,8 +971,10 @@ class PDFRepair:
                         independent_source_text=independent_page_texts.get(reg.page or 0, ""),
                         custom_verifier=self._verify_patch,
                     )
+                    if ok and reg.kind == "table":
+                        ok, reject_reason = False, "insufficient_source_table_grid"
                     if not ok:
-                        adapter.mark_last_rejected(BedrockModelName.NOVA_LITE.value, reg.kind)
+                        adapter.mark_last_rejected(BedrockModelName.NOVA_LITE.value, reg.kind, reg.target_id)
                         issues.append(RepairIssue(
                             reg.kind,
                             line=reg.start_line + 1 if reg.start_line < len(lines) else None,
@@ -959,6 +1030,11 @@ class PDFRepair:
 
         # Stage 4: Apply all non-overlapping edits in a single descending pass
         t_pub0 = time.perf_counter()
+        calls = adapter.calls if adapter else []
+        sent = {tid for call in calls for tid in call.target_ids}
+        crops_sent = sum(
+            any(tid in repair_paths for tid in call.target_ids) for call in calls
+        )
         all_edits: list[tuple[int, int, str]] = list(range_edits)
         for index, replacement in edits.items():
             if 0 <= index < len(lines):
@@ -968,10 +1044,12 @@ class PDFRepair:
 
         # Validate non-overlapping ranges and apply in descending order so offsets never shift
         occupied: set[int] = set()
+        conflicts: set[int] = set()
         for start, end, replacement in sorted(all_edits, key=lambda e: (e[0], e[1]), reverse=True):
             if start < end:
                 if occupied.intersection(range(start, end)):
                     issues.append(RepairIssue("extraction", line=start + 1, reason="edit_conflict"))
+                    conflicts.add(start + 1)
                     continue
                 occupied.update(range(start, end))
                 lines[start:end] = [replacement]
@@ -996,6 +1074,16 @@ class PDFRepair:
                 "published_version": published_version,
             }
             for i, (blk, _) in enumerate(_elements(extraction.elements))
+        ) + tuple(
+            {
+                "id": reg.target_id, "type": "table", "page": reg.page, "bbox": reg.bbox,
+                "content": local_tables[reg.target_id].markdown(),
+                "headers": local_tables[reg.target_id].headers, "rows": [
+                    [asdict(cell) for cell in row] for row in local_tables[reg.target_id].rows
+                ],
+                "source_version": active_version, "published_version": published_version,
+            }
+            for reg in damaged_regions if reg.target_id in local_tables and reg.start_line + 1 not in conflicts
         )
         versioned_headings = tuple(
             {
@@ -1033,7 +1121,7 @@ class PDFRepair:
             peak_temp_disk_bytes=peak_temp_disk,
             pages_rendered=pages_rendered,
             crops_sent=crops_sent,
-            calls=adapter.calls if adapter else [],
+            calls=calls,
         )
         page_report: tuple[PageAuditRecord, ...] = ()
         if physical_pages:
@@ -1057,6 +1145,42 @@ class PDFRepair:
             )
 
         document_status: Literal["COMPLETE", "PARTIAL"] = "PARTIAL" if issues else "COMPLETE"
+        targets = {
+            heading.target_id: {"kind": "heading", "page": heading.page, "line": heading.line,
+                                "bbox": heading.bbox, "path": "heading_batch"}
+            for heading in headings
+        }
+        targets.update({
+            reg.target_id: {"kind": reg.kind, "page": reg.page, "line": reg.start_line + 1,
+                            "end_line": reg.end_line, "bbox": reg.bbox,
+                            "path": repair_paths.get(reg.target_id)}
+            for reg in damaged_regions
+        })
+        for image_issue in [issue for rows in images.values() for issue in rows] + [
+            issue for _, _, rows in source_figures.values() for issue in rows
+        ]:
+            if image_issue.target_id:
+                targets[image_issue.target_id] = {
+                    "kind": "image", "page": image_issue.page, "line": image_issue.line,
+                    "path": repair_paths.get(image_issue.target_id, "asset"),
+                }
+        failed = {issue.target_id: issue for issue in issues if issue.target_id}
+        for tid, issue in failed.items():
+            targets.setdefault(tid, {"kind": issue.kind, "page": issue.page, "line": issue.line})
+        target_outcomes = []
+        for tid, row in targets.items():
+            issue = failed.get(tid)
+            reason = issue.reason if issue else None
+            if row.get("line") in conflicts:
+                reason = "edit_conflict"
+            if row["kind"] == "image" and tid not in figure_descriptions and not reason:
+                reason = "source_render_unavailable"
+            target_outcomes.append({
+                **row, "target_id": tid, "queued": tid in queued, "sent": tid in sent,
+                "accepted": reason is None, "unresolved": reason is not None,
+                "outcome": "accepted" if reason is None else "rejected" if tid in sent else "skipped",
+                "reason": reason,
+            })
         return PDFRepairResult(
             final_markdown,
             tuple(sorted(issues, key=lambda issue: (issue.line or 0, issue.page or 0))),
@@ -1069,12 +1193,14 @@ class PDFRepair:
             page_report=page_report,
             source_sha256=source_sha256,
             document_status=document_status,
+            target_outcomes=tuple(target_outcomes),
         )
 
     @staticmethod
     def _repair_headings(adapter: _LedgerAdapter, headings: list[_Heading]) -> dict[str, object]:
         repairs: dict[str, object] = {}
         for batch in batched(headings, _HEADING_BATCH_SIZE):
+            target_ids = tuple(heading.target_id for heading in batch)
             try:
                 reply = adapter.invoke(
                     model=BedrockModelName.NOVA_MICRO,
@@ -1083,6 +1209,7 @@ class PDFRepair:
                     system=_HEADING_SYSTEM,
                     max_output_tokens=1536,
                     tool_config=_HEADING_TOOL_CONFIG,
+                    target_ids=target_ids,
                 )
                 proposals, reason = parse_repair_json(
                     reply.text,
@@ -1090,6 +1217,7 @@ class PDFRepair:
                     expected_tool_name=_HEADING_TOOL_NAME,
                 )
                 if proposals is None:
+                    adapter.record_reason(target_ids, reason or "heading_response_unavailable")
                     logger.warning("pdf_repair.heading_parse_failed reason=%s count=%d", reason, len(batch))
                     continue
                 if isinstance(proposals.get("patches"), list):
@@ -1107,7 +1235,10 @@ class PDFRepair:
                             repairs[line_key] = {"level": item.get("level"), "title": item.get("title")}
                 else:
                     repairs.update({str(item.line): proposals.get(str(item.line)) for item in batch})
-            except (BedrockError, BudgetExceeded, ValueError):
+                omitted = tuple(h.target_id for h in batch if repairs.get(str(h.line)) is None)
+                adapter.record_reason(omitted, "heading_patch_omitted")
+            except (BedrockError, BudgetExceeded, ValueError) as error:
+                adapter.record_reason(target_ids, "budget_exceeded" if isinstance(error, BudgetExceeded) else "heading_request_failed")
                 logger.warning("pdf_repair.heading_batch_failed count=%d", len(batch))
         return repairs
 
@@ -1139,6 +1270,7 @@ class PDFRepair:
                 image=image,
                 max_output_tokens=max_out,
                 tool_config=_REGION_TOOL_CONFIG,
+                target_ids=(region.target_id,),
             )
             data, reason = parse_repair_json(
                 reply.text,
@@ -1158,19 +1290,20 @@ class PDFRepair:
                 replacement=str(data.get("replacement", "")),
                 evidence_text=data.get("evidence_text") if isinstance(data.get("evidence_text"), str) else None,
             )
-        except (BedrockError, BudgetExceeded, OSError, ValueError):
+        except (BedrockError, BudgetExceeded, OSError, ValueError) as error:
+            adapter.record_reason((region.target_id,), "budget_exceeded" if isinstance(error, BudgetExceeded) else "region_request_failed")
             logger.warning("pdf_repair.region_repair_failed target_id=%s", region.target_id)
             return None
 
-    def _describe_image_url(self, adapter: _LedgerAdapter, asset: _ImageAsset) -> str | None:
+    def _describe_image_url(self, adapter: _LedgerAdapter, asset: _ImageAsset, target_ids: tuple[str, ...]) -> str | None:
         try:
-            return self._describe_image_bytes(adapter, self._load_image(asset.url))
+            return self._describe_image_bytes(adapter, self._load_image(asset.url), target_ids)
         except (OSError, ValueError):
             logger.warning("pdf_repair.figure_download_failed")
             return None
 
     @staticmethod
-    def _describe_image_bytes(adapter: _LedgerAdapter, raw: bytes) -> str | None:
+    def _describe_image_bytes(adapter: _LedgerAdapter, raw: bytes, target_ids: tuple[str, ...]) -> str | None:
         try:
             image = BedrockImage.from_bytes(raw)
             reply = adapter.invoke(
@@ -1180,6 +1313,7 @@ class PDFRepair:
                 system=_IMAGE_SYSTEM,
                 image=image,
                 max_output_tokens=256,
+                target_ids=target_ids,
             )
             text = " ".join(reply.text.split())
             if text and text != "UNREADABLE":
@@ -1195,6 +1329,8 @@ def main(argv: list[str] | None = None, *, bedrock_factory: Callable[[], Bedrock
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--source-pdf", type=Path, default=None)
     parser.add_argument("--telemetry-json", type=Path, default=None)
+    parser.add_argument("--run-root", type=Path, default=None, help="Write a complete report bundle under the run ID")
+    parser.add_argument("--run-sha", default=None, help="Exact source commit when supplied by the runner")
     parser.add_argument("--workspace-id", default="cli")
     parser.add_argument("--max-calls", type=int, default=None)
     parser.add_argument("--max-input-tokens", type=int, default=None)
@@ -1225,6 +1361,9 @@ def main(argv: list[str] | None = None, *, bedrock_factory: Callable[[], Bedrock
         odl_ms=odl_ms,
     )
     result.write_markdown(args.output)
+    if args.run_root is not None:
+        run_dir = result.write_run(args.run_root, extraction.markdown, run_sha=args.run_sha)
+        print(f"Run report saved to {run_dir / 'report.txt'}")
     if result.telemetry is not None:
         print(result.telemetry.format_summary())
         if args.telemetry_json is not None:

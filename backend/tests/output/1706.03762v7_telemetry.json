@@ -1,24 +1,24 @@
 {
-  "job_id": "ad9d70ca29c042689131fb7376ddefab",
+  "job_id": "e9a8444769624ed5a6b0c45b040496c1",
   "document_id": "1706.03762v7",
   "source_version": "unversioned",
   "region": "ap-south-1",
   "stubbed": false,
   "timings": {
     "upload_ms": 0.0,
-    "odl_ms": 7766.858326998772,
-    "detection_ms": 1479.2789709899807,
-    "rendering_ms": 1099.9707489972934,
-    "model_calls_ms": 2231.1718959972495,
-    "verification_ms": 172.44836399913765,
-    "publish_ms": 1.1872079921886325,
-    "total_wall_ms": 4984.20293199888
+    "odl_ms": 7856.714417008334,
+    "detection_ms": 1441.3612369971815,
+    "rendering_ms": 2551.1606560030486,
+    "model_calls_ms": 2042.0867840002757,
+    "verification_ms": 298.5853260033764,
+    "publish_ms": 1.1395829933462664,
+    "total_wall_ms": 6334.450466005364
   },
-  "peak_rss_bytes": 120893440,
+  "peak_rss_bytes": 121196544,
   "peak_rss_scope": "process_ru_maxrss",
   "peak_temp_disk_bytes": 368332,
-  "pages_rendered": 2,
-  "crops_sent": 3,
+  "pages_rendered": 4,
+  "crops_sent": 12,
   "calls_attempted": 5,
   "calls_successful": 5,
   "calls_failed": 0,
@@ -49,9 +49,9 @@
       "calls_uncertain": 0,
       "rejected_patch_calls": 0,
       "input_tokens": 4708,
-      "output_tokens": 254,
-      "total_tokens": 4962,
-      "cost_usd": "0.00034344"
+      "output_tokens": 258,
+      "total_tokens": 4966,
+      "cost_usd": "0.00034440"
     },
     {
       "model_id": "apac.amazon.nova-micro-v1:0",
@@ -68,7 +68,7 @@
       "cost_usd": "0.00012236"
     }
   ],
-  "repair_model_cost_usd": "0.00055574",
+  "repair_model_cost_usd": "0.00055670",
   "odl_cost_usd": null,
   "storage_cost_usd": null,
   "rate_card_date": "2025-05-01",

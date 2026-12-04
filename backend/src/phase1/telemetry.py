@@ -31,6 +31,10 @@ class StageTimings:
     publish_ms: float = 0.0
     total_wall_ms: float = 0.0
 
+    @property
+    def end_to_end_ms(self) -> float:
+        return self.upload_ms + self.odl_ms + self.total_wall_ms
+
 
 @dataclass(frozen=True, slots=True)
 class CallRecord:
@@ -40,6 +44,8 @@ class CallRecord:
     input_tokens: int | None
     output_tokens: int | None
     rejected_patch: bool = False
+    target_ids: tuple[str, ...] = ()
+    latency_ms: float | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -83,6 +89,7 @@ class JobTelemetry:
     rate_card_date: str = RATE_CARD_DATE
     vision_pricing_assumption: str = VISION_PRICING_ASSUMPTION
     notes: tuple[str, ...] = field(default_factory=tuple)
+    call_records: tuple[CallRecord, ...] = ()
 
     @classmethod
     def from_calls(
@@ -189,10 +196,13 @@ class JobTelemetry:
             repair_model_cost_usd=repair_cost_str,
             odl_cost_usd=f"{odl_cost_usd:.8f}" if odl_cost_usd is not None else None,
             storage_cost_usd=f"{storage_cost_usd:.8f}" if storage_cost_usd is not None else None,
+            call_records=tuple(calls),
         )
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        data = asdict(self)
+        data["timings"]["end_to_end_ms"] = self.timings.end_to_end_ms
+        return data
 
     def to_json(self) -> str:
         return json.dumps(self.to_dict(), indent=2)
@@ -207,7 +217,7 @@ class JobTelemetry:
         lines = [
             f"Phase 1 Report [{mode}] job={self.job_id} doc={self.document_id} version={self.source_version or 'n/a'}",
             (
-                f"  Wall={self.timings.total_wall_ms:.2f}ms "
+                f"  End to end={self.timings.end_to_end_ms:.2f}ms; repair wall={self.timings.total_wall_ms:.2f}ms "
                 f"(upload={self.timings.upload_ms:.2f}, odl={self.timings.odl_ms:.2f}, "
                 f"detect={self.timings.detection_ms:.2f}, render={self.timings.rendering_ms:.2f}, "
                 f"model={self.timings.model_calls_ms:.2f}, verify={self.timings.verification_ms:.2f}, "
@@ -227,4 +237,8 @@ class JobTelemetry:
             lines.append(
                 f"    - {b.model_id} [{b.repair_kind}]: calls={b.calls_attempted} (rejected={b.rejected_patch_calls}), {tok_str}, cost={c_str}"
             )
+        if all(b.total_tokens is not None for b in self.usage_by_model_and_kind):
+            inputs = sum(b.input_tokens or 0 for b in self.usage_by_model_and_kind)
+            outputs = sum(b.output_tokens or 0 for b in self.usage_by_model_and_kind)
+            lines.append(f"  Tokens: input={inputs}, output={outputs}, total={inputs + outputs}")
         return "\n".join(lines)
