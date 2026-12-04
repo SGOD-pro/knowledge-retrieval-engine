@@ -10,7 +10,7 @@ from pathlib import Path
 import subprocess
 
 from aws.payroll import Usage
-from tests.test_phase1_repair_output_and_tables import (
+from tests.phase_one.test_phase1_repair_output_and_tables import (
     ODL_PATH,
     PDF_PATH,
     PaperReplayRuntime,

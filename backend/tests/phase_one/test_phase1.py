@@ -9,10 +9,10 @@ from phase1.pdf_extractor import ODLExtractionResult
 from phase1.pdf_repair import PDFRepair
 
 # Re-export existing offline test suites so `pytest tests/test_phase1.py` runs all checks.
-from tests.test_pdf_repair import *  # noqa: F401, F403
-from tests.test_phase1_comprehensive import *  # noqa: F401, F403
-from tests.test_phase1_comprehensive import _bedrock_ok, _make_pdf_from_quadrant_image
-from tests.test_phase1_repair_output_and_tables import *  # noqa: F401, F403
+from tests.phase_one.test_pdf_repair import *  # noqa: F401, F403
+from tests.phase_one.test_phase1_comprehensive import *  # noqa: F401, F403
+from tests.phase_one.test_phase1_comprehensive import _bedrock_ok, _make_pdf_from_quadrant_image
+from tests.phase_one.test_phase1_repair_output_and_tables import *  # noqa: F401, F403
 
 
 def test_missing_first_page_and_damaged_middle_page_produce_page_report(tmp_path):
@@ -351,7 +351,7 @@ def test_short_line_trigger_requires_words_and_records_punctuation_break():
 def test_paper_table_source_grid_retains_training_cost_columns_and_spans():
     from phase1.source_layout import read_page_layout, table_below_caption
 
-    pdf = Path(__file__).resolve().parents[2] / "data/academic_research/1706.03762v7.pdf"
+    pdf = Path(__file__).resolve().parents[3] / "data/academic_research/1706.03762v7.pdf"
     first = table_below_caption(read_page_layout(pdf, 6), (107.691, 688.628, 504.004, 722.450))
     second = table_below_caption(read_page_layout(pdf, 8), (107.691, 699.537, 504.003, 722.450))
     assert first is not None and second is not None

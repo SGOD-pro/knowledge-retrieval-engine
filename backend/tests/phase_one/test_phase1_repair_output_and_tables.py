@@ -87,8 +87,8 @@ def test_forged_evidence_text_is_rejected_by_source_only_verification(tmp_path):
     assert not ok and reason == "ungrounded_numeric_value"
 
 
-PDF_PATH = Path(__file__).resolve().parents[2] / "data/academic_research/1706.03762v7.pdf"
-ODL_PATH = Path(__file__).parent / "fixtures/1706.03762v7_odl.json.gz"
+PDF_PATH = Path(__file__).resolve().parents[3] / "data/academic_research/1706.03762v7.pdf"
+ODL_PATH = Path(__file__).resolve().parents[1] / "fixtures/1706.03762v7_odl.json.gz"
 
 # Transcribed from the typeset equations on physical page 6.
 EXPECTED_EQUATIONS = (

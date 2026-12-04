@@ -15,7 +15,7 @@ from phase1.upload import DocumentUploadService
 
 CACHE_FILE = Path(__file__).parent / "uploaded_test_docs.json"
 OUTPUT_DIR = Path(__file__).parent / "output"
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 DATA_DIR = REPO_ROOT / "data"
 
 _SUPPORTED_EXTENSIONS = frozenset({
