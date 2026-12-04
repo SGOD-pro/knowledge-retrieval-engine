@@ -1,0 +1,410 @@
+# KRE Refactor: Evidence-First Retrieval
+
+**Status:** Proposed, not implemented or benchmark-qualified  
+**Repository:** `SGOD-pro/knowledge-retrieval-engine`  
+**Audit reference:** `re-factor` at `a4089075499b6611117f441b2983bda16a1fd306` (previously inspected remote revision, not a fresh HEAD check)  
+**Scope:** Simplify extraction, ingestion and retrieval before introducing intelligent routing or additional enrichment.
+
+## 1. Objective
+
+Build a reliable, low-complexity RAG engine that supports mixed-format workspaces, preserves source evidence, retrieves relevant context efficiently and executes exact structured-data operations without relying on LLM arithmetic.
+
+The previous refactor introduced multiple retrieval capabilities and overlapping routing decisions before the baseline was fully qualified. The new design reduces mandatory components. Additional capabilities must earn their place through measured improvements.
+
+### Core decisions
+
+| Component | Proposed decision |
+|---|---|
+| PDF extraction | Retain ODL Hybrid and qualify its actual deployed contract |
+| Images, charts and diagrams | Use the existing vision model where needed; preserve source references |
+| Document representation | Common Markdown view plus typed, source-backed JSON evidence |
+| Chunking | Structure-aware chunks with deterministic context metadata |
+| Dense retrieval | One benchmark-qualified embedding model |
+| Lexical retrieval | BM25, built during ingestion |
+| CSV/Excel and document tables | Native typed datasets and deterministic execution |
+| OKF | Dataset metadata/discovery representation; optional beyond the baseline |
+| Knowledge Map | Compact, versioned capability and source registry |
+| PageIndex / Knowledge Graph | Defer until a specific benchmark demonstrates need |
+| LAYA | Add after a stable deterministic routing baseline |
+| Verification | Mandatory evidence and completeness checks |
+
+Do not delete existing implementations solely because they are deferred. Freeze the existing branch and preserve benchmark artifacts for comparison.
+
+## 2. Overall architecture
+
+```mermaid
+flowchart TD
+    A[Workspace document upload] --> B[File validation and format identification]
+    B --> C{Actual format}
+    C --> D[PDF: ODL Hybrid and visual enrichment]
+    C --> E[DOCX / PPTX / TXT: native extraction]
+    C --> F[CSV / Excel: native structured parsing]
+    D --> G[Unified document representation]
+    E --> G
+    F --> G
+    G --> H[Coverage and provenance validation]
+    H --> I[Canonical evidence storage]
+    I --> J[Structure-aware chunks]
+    I --> K[Complete typed datasets]
+    I --> L[Source and capability metadata]
+    J --> M[Single embedding model and BM25]
+    K --> N[Deterministic structured executor]
+    L --> O[Workspace Knowledge Map]
+    M --> O
+    K --> O
+    O --> P[Atomic baseline publication]
+    P --> Q[Requirement-aware query routing]
+    Q --> R[Hybrid search]
+    Q --> N
+    R --> S[Evidence join and verification]
+    N --> S
+    S --> T[Grounded answer or explicit failure]
+    P -.-> U[Optional enrichment after qualification]
+    U -.-> O
+```
+
+The common representation is a contract, not a requirement to convert every file to PDF or flatten every source into text.
+
+## 3. Phase 1: Extraction
+
+### 3.1 File validation and routing
+
+Validate actual file type, supported format, size, corruption and resource limits before invoking a parser. Use extension as a hint, not the sole source of truth. Reject invalid or unsupported formats explicitly. Bound decompression, page count and processing time.
+
+| Format | Extraction path |
+|---|---|
+| PDF | ODL Hybrid Lambda; use visual enrichment for unsupported or incomplete figure descriptions |
+| CSV | Native CSV parser; preserve headers, encoding, row identity and data types |
+| XLS / XLSX | Native workbook reader; preserve every sheet, cells, units and formula metadata |
+| DOCX | Native document parser; preserve reading order, headings, paragraphs, tables and figures |
+| PPTX | Native slide parser; preserve slides, shapes, text, notes, tables and chart data |
+| TXT | Native text reader; preserve encoding and line offsets |
+| JSON / Parquet | Deferred unless explicitly included in the first implementation slice |
+
+### 3.2 PDF extraction and visual enrichment
+
+Use the already deployed ODL parser rather than inventing a new PDF engine. Verify its hybrid flag, supported modes, request/response schema and backend connectivity against the actual deployed Lambda before modifying KRE's adapter.
+
+Use normal/native extraction for readable content and hybrid processing for complex layout, tables or scanned content where supported. Use the existing vision model for descriptions of embedded images, diagrams and charts where needed. Avoid duplicate picture enrichment if ODL already supplies a sufficient description. Do not treat generated descriptions as original text or exact numeric evidence.
+
+```mermaid
+flowchart TD
+    A[Original PDF] --> B[ODL Hybrid Lambda]
+    B --> C[Ordered elements and source locations]
+    C --> D[Text, headings and tables]
+    C --> E[Figures, charts and images]
+    E --> F{Sufficient description already present?}
+    F -->|Yes| G[Reuse description]
+    F -->|No| H[Vision model description]
+    D --> I[Merge by stable element identity and reading order]
+    G --> I
+    H --> I
+    I --> J[Validate coverage and provenance]
+    J --> K[document.md]
+    J --> L[evidence.json]
+    J --> M[Typed tables and asset references]
+```
+
+Rules:
+
+- Preserve the existing Lambda payload format unless a versioned contract change is explicitly approved.
+- Insert image references and descriptions at the original figure position, using stable element IDs rather than fuzzy text matching.
+- Keep caption, description and figure reference linked. Label AI-generated descriptions separately from original captions.
+- Use private, authorized asset references or an access-controlled resolver. Do not make private workspace images public by default.
+- Preserve page number, bounding box when available, original element order, section identity and source version.
+- Preserve multi-page tables, merged cells, headers and units. If table cells or chart values cannot be validated, report limitations rather than invent numbers.
+- For scanned PDFs, text recognition remains necessary even when integrated into a hybrid or vision model. A separate OCR engine is not mandatory.
+- Retain raw parser output or a durable reference for diagnosis and replay.
+
+Illustrative Markdown output (not an actual extracted document):
+
+```markdown
+# Annual Financial Report
+
+## Financial results
+<!-- source: page=2, block=b002 -->
+
+Original extracted paragraph.
+
+| Year | Revenue (INR crore) |
+| --- | ---: |
+| 2024 | 100 |
+| 2025 | 150 |
+
+<!-- source: page=3, block=b003 -->
+![Revenue chart](asset://figure-003)
+
+**Original caption:** Annual revenue by year.
+
+**AI-generated visual description:** Bar chart showing an increase in revenue between 2024 and 2025.
+```
+
+The Markdown is a readable projection. Canonical JSON and typed data retain the machine-readable evidence and exact source locations. Asset URIs above are illustrative, not a finalized storage protocol.
+
+### 3.3 Common extraction contract
+
+Every adapter produces the same logical envelope while preserving its native structure:
+
+| Field | Purpose |
+|---|---|
+| `workspace_id`, `source_id`, `source_version` | Authorization and immutable identity |
+| `content_hash`, `source_format`, `pipeline_version` | Reproducibility |
+| `native_structure` | Pages, sections, slides, sheets or line ranges |
+| `blocks` | Ordered, typed evidence elements |
+| `tables` | Typed records or durable references |
+| `assets` | Authorized image/figure references and descriptions |
+| `coverage`, `exclusions`, `quality_status` | Explicit completeness and failures |
+
+Each block carries a stable ID, type, location, order, parent/section reference where applicable, content or artifact reference, and provenance. Large datasets and documents may use paginated manifests rather than a single giant JSON payload.
+
+A source must not be marked complete merely because a parser returned non-empty text. Compare against independent source inventory where feasible (pages, sheets, rows, slides), record exclusions and distinguish partial from failed extraction.
+
+## 4. Phase 2: Ingestion
+
+### 4.1 Context-preserving chunking
+
+The problem with traditional RAG is not chunking itself but losing relevant context through arbitrary boundaries. Use a simple deterministic approach first.
+
+```mermaid
+flowchart TD
+    A[Ordered canonical narrative blocks] --> B[Group by section and logical boundaries]
+    B --> C[Split within model token limits]
+    C --> D[Attach title, heading path and source location]
+    D --> E[Record parent and neighboring chunk references]
+    E --> F[Single embedding model]
+    E --> G[BM25 index]
+    F --> H[Versioned retrieval artifacts]
+    G --> H
+    H --> I[Small-to-large retrieval at query time]
+    I --> J[Fetch bounded parent or neighboring context if needed]
+```
+
+- Keep headings with their relevant text; preserve section boundaries where possible.
+- Use token-aware chunk sizes, bounded overlap and stable chunk identities.
+- Attach deterministic context; avoid an LLM call for every chunk.
+- Embed narrative prose and suitable visual descriptions; index schema/navigation metadata for datasets instead of embedding every row.
+- Keep tables and their linked captions intact as typed evidence. Numeric questions use the structured executor.
+- Use one embedding model/configuration initially. Do not select models merely by text length or vector dimension. Qualify model identity, version, normalization, metric and input limits.
+- Never embed documents during Q&A. Only the question or bounded rewrites may be embedded at query time.
+- If dense indexing fails, expose that capability as unavailable and retain a valid lexical baseline where possible. Never substitute pseudo-embeddings as if they were real model vectors.
+
+### 4.2 CSV / Excel: OKF metadata and complete data
+
+OKF (Open Knowledge Format) is a Markdown-based knowledge representation, not a calculation engine. Use an OKF-style dataset descriptor to make datasets discoverable, and keep the actual rows separately. The exact OKF version/schema must be validated before claiming conformance.
+
+```mermaid
+flowchart TD
+    A[CSV or Excel] --> B[Native parser and validation]
+    B --> C[Complete typed dataset]
+    B --> D[Schema and dataset profile]
+    D --> E[OKF-style Markdown descriptor]
+    E --> F[Embed and index metadata only]
+    C --> G[Versioned dataset storage]
+    F --> H[Workspace Knowledge Map]
+    G --> H
+    H --> I[Dataset and sheet selection]
+    I --> J[Restricted structured operation]
+    G --> J
+    J --> K[Exact result and durable lineage]
+```
+
+Descriptor fields: title, source ID/version, dataset/sheet names, headers, data types, units, row count, null/quality summary, source references and up to five representative sample rows where authorized. Use deterministic sampling and redact sensitive fields when required. Samples describe schema and data shape; they never prove exhaustive answers or calculations.
+
+Illustrative descriptor (not a validated OKF schema):
+
+```markdown
+---
+title: Annual Sales
+type: Dataset
+resource: sales.csv
+---
+
+# Schema
+
+| Column | Type | Unit |
+| --- | --- | --- |
+| Region | String | - |
+| Revenue | Decimal | INR |
+| Year | Integer | - |
+
+# Examples
+
+Up to five deterministic sample rows, if permitted.
+
+# Coverage
+
+50,000 rows in the registered dataset (illustrative).
+```
+
+### 4.3 Structured execution on Lambda
+
+| Library | Intended use |
+|---|---|
+| Python `csv` | Streaming CSV parsing |
+| `openpyxl` | XLSX parsing, preferably read-only mode for large files |
+| `xlrd` or equivalent | Legacy XLS, if retained |
+| pandas | Bounded filtering, aggregation and grouping |
+| NumPy | Numeric operations where justified |
+| `Decimal` | Exact decimal arithmetic for financial values |
+
+Do not assume pandas/NumPy deployment is cheap. Measure package size, cold start, memory and execution time. Start with the lightest implementation that meets correctness needs. For datasets exceeding Lambda resource limits, use bounded streaming or a separately approved execution strategy; never silently sample an aggregate.
+
+Use allowlisted typed operations, explicit null/unit policies, registered immutable datasets and complete matching selections. Do not execute arbitrary generated Python, SQL or shell code. Excel cached formula values must be validated; missing/stale values require an explicit limitation or approved recalculation path.
+
+### 4.4 Workspace Knowledge Map
+
+The Knowledge Map is authoritative routing metadata, not answer evidence. Store compact structured records in the existing metadata store (DynamoDB is a candidate), with a human-readable Markdown projection if useful. Do not require a separate graph database.
+
+```mermaid
+flowchart TD
+    A[Workspace] --> B[Source A: Annual report PDF]
+    A --> C[Source B: Sales workbook]
+    A --> D[Source C: Unrelated research paper]
+    B --> E[Text, tables, figures and ready capabilities]
+    C --> F[Sheets, schema, typed rows and OKF metadata]
+    D --> G[Text and ready capabilities]
+    E --> H[Versioned workspace capability map]
+    F --> H
+    G --> H
+    H --> I[Select relevant authorized source and capability]
+    H -.-> J[Optional verified cross-source links]
+```
+
+Registry records include workspace/source/version, content types, source locators, artifact references, model and pipeline versions, readiness, coverage and exclusions. Publish atomically after mandatory capabilities are validated. Optional enrichment may publish later without blocking baseline readiness.
+
+Do not infer a semantic relationship merely because files share a workspace or similar keywords. A PDF and a sales workbook may be related only when supported by reliable identifiers, aligned entities/periods or verified evidence. Unrelated documents remain independently searchable. Cross-source links are optional, source-versioned and invalidated when supporting sources change or are deleted.
+
+## 5. Phase 3: Retrieval
+
+Start with deterministic requirement-aware routing, hybrid retrieval and structured execution. No mandatory PageIndex, OKF fact extraction, graph traversal or LAYA call.
+
+```mermaid
+flowchart TD
+    A[User query] --> B[Authorization and snapshot resolution]
+    B --> C[Identify requirements and source scope]
+    C --> D[Knowledge Map: select ready capabilities]
+    D --> E[Discovery requirement]
+    D --> F[Structured requirement]
+    E --> G[BM25 and dense search]
+    G --> H[Compatible rank fusion]
+    H --> I[Bounded rerank if justified]
+    I --> J[Fetch original evidence and bounded surrounding context]
+    F --> K[Deterministic full-selection execution]
+    J --> L[Join evidence by requirement ID]
+    K --> L
+    L --> M[Verify support, provenance and completeness]
+    M --> N{Sufficient evidence?}
+    N -->|Yes| O[Deterministic answer or bounded synthesis]
+    N -->|No| P[Explicit partial, clarification or failure state]
+```
+
+Structured execution results are mandatory evidence, not candidates for reciprocal rank fusion (RRF). Failed search is not proof that information is absent. Reserve finishing capacity before optional model/tool work. Validate final wording against evidence before delivery.
+
+## 6. Phase 4: Evaluation
+
+Evaluate from extraction onward, not only final Q&A. Use fixed, versioned corpora, holdout questions and consistent scorer/configuration. Preserve the historical baseline; do not claim direct improvement when datasets or scoring differ.
+
+| Layer | Measurements |
+|---|---|
+| Extraction | Page/slide/sheet coverage, text fidelity, reading order, table cell accuracy, figure-description grounding |
+| Ingestion | Evidence preservation, index completeness, duplicate work, failure and retry behavior |
+| Retrieval | Recall@k, evidence precision, context sufficiency, source isolation |
+| Answer | Grounded accuracy, correctness, completeness, false refusals |
+| Efficiency | Ingestion cost, provider calls, tokens/query, p50/p95 latency, Lambda memory and cold start |
+
+Include mixed PDF pages (text, tables and charts), scanned pages, multi-page tables, multi-sheet workbooks, unrelated files in one workspace, related cross-source questions, missing evidence and source replacement/deletion.
+
+Compare a single embedding model plus BM25 against alternatives only after the extraction and evidence contracts pass. No numerical improvement is assumed in advance.
+
+## 7. Phase 5: Intelligent routing and optional enrichment
+
+Add LAYA only after the deterministic baseline has measurable performance and identified failure categories. LAYA proposes bounded routing/expansion decisions; code validates authorization, readiness, compatibility, deadlines and budgets before executing them.
+
+| Candidate | Reintroduce only if |
+|---|---|
+| PageIndex | Whole-document hierarchical navigation measurably improves long-document questions |
+| Knowledge Graph | Source-supported relationship questions measurably improve over baseline |
+| OKF fact extraction | Canonical fact discovery provides measurable benefit beyond dataset descriptors |
+| Additional embedding model | A controlled evaluation shows improvement sufficient to justify complexity/cost |
+| LAYA | It improves routing or coverage within bounded token and latency costs |
+
+## 8. Implementation order and acceptance gates
+
+```mermaid
+flowchart TD
+    A[1. Extraction] --> B{Source fidelity and coverage pass?}
+    B -->|No| A
+    B -->|Yes| C[2. Ingestion]
+    C --> D{Evidence and index publication pass?}
+    D -->|No| C
+    D -->|Yes| E[3. Retrieval]
+    E --> F{Grounded end-to-end behavior pass?}
+    F -->|No| E
+    F -->|Yes| G[4. Evaluation]
+    G --> H[5. Intelligent routing only where justified]
+```
+
+| Phase | Deliverable / gate |
+|---|---|
+| 1 | Unified extraction output; validate source fidelity, coverage, order and failure states |
+| 2 | Canonical storage, context-aware chunks, one model, BM25, dataset descriptors and Knowledge Map; verify readiness and version isolation |
+| 3 | Hybrid search, exact structured execution, evidence joins and verified answers; test mixed requirements |
+| 4 | Reproducible benchmark with quality/cost/latency evidence and blind cases |
+| 5 | Bounded routing/enrichment experiments with an ablation proving incremental value |
+
+Write and test one phase at a time. Do not introduce a new capability to compensate for an unqualified earlier phase. Coding agents may assist with autocomplete, but interfaces, invariants and acceptance tests should be understood and reviewed by the developer.
+
+## 9. Existing audit findings to carry forward
+
+These are findings from the earlier static inspection of `a408907`, not newly reproduced failures. Paths below are relative to `backend/src/`. Some are design gaps or risks rather than confirmed runtime bugs. The deployed ODL implementation may differ from the repository.
+
+| ID | Finding | Evidence |
+|---|---|---|
+| EXT-001 | Initial routing uses extension only | `ingestion/format_router.py:18-31` |
+| EXT-002 | TXT, JSON and Parquet not in supported format set | `ingestion/format_router.py:14-26` |
+| EXT-003 | No dedicated initial heavy-PDF route in KRE format router; ODL internal triage requires verification | `ingestion/format_router.py:18-31` |
+| EXT-004 | Local PDF fallback mainly extracts plain text, with attempted OCR for textless pages | `ingestion/adapters/pdf_adapter.py:185-235` |
+| EXT-005 | CSV rows become text chunks | `ingestion/adapters/csv_adapter.py:38-84` |
+| EXT-006 | Dedicated PPTX table/chart extraction absent from inspected adapter | `ingestion/adapters/pptx_adapter.py:8-46` |
+| EXT-007 | Chunk-based coverage cannot independently establish full source coverage | `modules/documents/documents_service.py:277-283` |
+| EXT-008 | Hybrid flag absent from inspected Lambda payload | `ingestion/adapters/pdf_adapter.py:65-75` |
+| EXT-009 | Dev/test skips ODL invocation; add explicit integration qualification, retain isolated unit tests | `ingestion/adapters/pdf_adapter.py:27-30` |
+| EXT-010 | Repository PDF Lambda handler returns placeholder; reconcile deployed implementation | `lambdas/pdf_parser/main.py:25-33` |
+| ING-001 | Blanket dual embedding calls | `ingestion/embed_service.py:225-239` |
+| ING-002 | BGE failure produces deterministic pseudo-vectors | `ingestion/embed_service.py:164-170` |
+| ING-003 | Embedding failure is logged and ingestion proceeds; capability readiness must remain truthful | `ingestion/parse_service.py:290-323` |
+| ING-004 | Multiple PageIndex/OKF invocation sites; duplicate work not yet reproduced | `ingestion/parse_service.py:294-321`, `modules/documents/documents_service.py:346-376` |
+| ING-005 | Snapshot save failure can be followed by Ready status | `modules/documents/documents_service.py:311-344` |
+| ING-006 | Zip-based embedding assembly lacks explicit equal-count check; truncation risk | `ingestion/embed_service.py:248-279` |
+| ING-007 | Missing selective capability assignment in inspected ingestion path; simplify using parser types rather than a costly classifier | `ingestion/parse_service.py:269-321` |
+
+Earlier proposed ING-008 through ING-014 (unified manifest, hierarchy preservation, content classification, per-block registry, ordered orchestration, workspace publication, document-level versus block-level capabilities) and KM-001 (unified capability map) are design work items, not additional confirmed defects. Retain the useful contracts while dropping per-block semantic model switching.
+
+## 10. References and unresolved decisions
+
+Original KRE design contracts:
+
+- `PROJECT.md:19-25,36-43`: minimum sufficient capabilities, verified claims, bounded work and provenance.
+- `ARCHITECTURE.md:5-38,47-78`: canonical evidence, independent baseline publication, Knowledge Map and execution/discovery distinction.
+- `REQUIREMENTS.md:5-24,26-54,65-87`: source identity, capability readiness, requirement routing, selective embedding, fallback, graph provenance and coverage.
+- `TECHNICAL_SPEC.md:16-60,147-155,176-200`: evidence and capability contracts, exact execution, verification and operational bounds.
+- `DEVELOPMENT.md:30-40`: module definition of done and reuse of compatible infrastructure.
+
+External references discussed previously (recheck exact versions during implementation):
+
+- [OpenDataLoader PDF](https://github.com/opendataloader-project/opendataloader-pdf)
+- [ODL JSON schema](https://opendataloader.org/docs/reference/json-schema)
+- [OKF specification](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
+- [Anthropic contextual retrieval](https://www.anthropic.com/news/contextual-retrieval)
+- [AWS Lambda Python packaging](https://docs.aws.amazon.com/lambda/latest/dg/python-package.html)
+
+Open decisions before coding:
+
+- Actual deployed ODL Lambda request/response contract, hybrid mode and image-description integration.
+- Exact common evidence schema and compatibility with existing repository contracts.
+- Embedding model, token limits, chunk size and overlap, chosen using measured quality and cost.
+- OKF descriptor conformance and metadata storage layout.
+- Structured dataset storage and Lambda resource limits.
+- Numerical acceptance thresholds and benchmark corpus.
+
+This document is a proposed simplification, not evidence that the new architecture is implemented or faster. It does not replace the current authoritative architecture documents until reviewed and approved. No repository changes, deployment or tests are performed by creating this file.

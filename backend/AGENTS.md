@@ -1,130 +1,114 @@
-# Backend
+# AGENTS.md
 
-## Overview
-FastAPI service providing parsing, structural indexing, retrieval orchestration, and deterministic execution for the Knowledge Retrieval Engine. It manages ingestion pipelines for multiple file formats, stores vector and metadata indexes, and verifies evidence to answer queries reliably.
+Repo-specific instructions override this file unless they conflict with safety. Scale rigor to task size.
 
-## Key files
-| File | Owns |
-|---|---|
-| `src/main.py` | FastAPI application entry point, CORS settings, and router mounting |
-| `src/config.py` | Pydantic application settings, environment controls, and search thresholds |
-| `src/api/routes.py` | Central API router mounting modules for auth, workspaces, documents, query, chat, and graph |
-| `src/security/auth.py` | Workspace authentication context and test principal provider |
-| `src/services/langgraph_pipeline.py` | LangGraph query execution graph orchestrating planning, retrieval, and evidence verification |
-| `src/services/retrieval/response_builder.py` | Citation construction with token boundary excerpt truncation and presigned image URLs |
-| `src/services/retrieval/table_metric_binding.py` | Financial table metric binding, candidate affinity scoring, and delivery gate cell verification |
-| `src/providers/reranker_provider.py` | Opt in Bedrock Agent Runtime reranker (amazon.rerank-v1:0) with concurrency and budget bounding, and deterministic BM25Plus lexical scoring fallback |
-| `src/services/evaluation/benchmark_scorer.py` | Canonical benchmark evaluation, grounded answer verification with scorer 2.3.0, date normalization, single cell column binding, and query context forwarding |
-| `src/services/retrieval/deterministic_executor.py` | Deterministic structured data executor for tabular queries |
-| `src/services/retrieval/strategy_router.py` | Strategy router directing retrieval across evidence sources |
-| `src/ingestion/parse_service.py` | Document parser routing files to specialized format adapters |
-| `src/db/database.py` | Database access repository for DynamoDB and related data stores |
-| `src/db/workspace_boundary_repo.py` | Workspace boundary repository for DynamoDB, SQLite, and memory stores |
-| `src/schemas/contracts/` | Shared frozen Pydantic contracts and identity envelopes |
-| `src/schemas/contracts/page_index.py` | Typed structural layout hierarchy, element location, and lookup contracts |
-| `src/db/page_index_repo.py` | PageIndex summary repository and S3 artifact store with S3 first write ordering |
-| `src/ingestion/page_index_extractor.py` | Deterministic PDF layout and structural hierarchy extractor |
-| `src/services/retrieval/page_index_lookup.py` | Bounded concurrent structural lookup service with capacity retention and timeout handling |
-| `src/services/retrieval/page_index_retriever.py` | Synchronous and asynchronous PageIndex structural lookup adapter |
-| `src/services/retrieval/strategies/page_index.py` | PageIndex structural evidence strategy with targeted label extraction and snapshot chunk retrieval |
-| `src/schemas/contracts/okf.py` | Typed OKF entity records, property assertions, manifests, and lookup results |
-| `src/db/okf_repo.py` | Partitioned OKF fact repository for DynamoDB, SQLite, and in memory stores with GSI1 and GSI2 |
-| `src/ingestion/okf_builder.py` | Bounded OKF extraction with chunk grounding verification and curated table schemas |
-| `src/services/retrieval/okf_lookup.py` | Bounded concurrent OKF storage lookup service with capacity retention |
-| `src/services/retrieval/okf_retriever.py` | Authoritative OKF retriever enforcing workspace boundaries and deadlines |
-| `src/schemas/contracts/knowledge_graph.py` | Typed knowledge graph entity, relationship, manifest, ledger, and lookup contracts |
-| `src/db/knowledge_graph_repo.py` | Workspace partitioned knowledge graph storage repository across DynamoDB, SQLite, and memory stores |
-| `src/ingestion/graph_builder.py` | Deterministic tabular and grounded PDF relationship extraction with directional grounding validation |
-| `src/services/retrieval/knowledge_graph_retriever.py` | Bounded multi hop knowledge graph retriever with concurrency admission and targeted chunk hydration |
-| `src/services/retrieval/strategies/knowledge_graph.py` | Knowledge graph retrieval strategy with fast path bypass, caller deadline, and reciprocal rank fusion candidate scoring |
-| `src/schemas/contracts/laya.py` | Typed LAYA escalation request, decision, evidence summary, and route parameters |
-| `src/services/retrieval/laya_gate.py` | Authoritative budget ledger, token preflight, and provider usage validation |
-| `src/services/retrieval/laya_concurrency.py` | Bounded concurrency admission controller with capacity retention and late spend reconciliation |
-| `src/services/retrieval/laya_policy.py` | Deterministic Section 35 missing requirement fallback policy |
-| `src/services/retrieval/laya_service.py` | LAYA decision model invocation service and authoritative code validation |
-| `src/services/retrieval/laya_executor.py` | Bounded lexical expansion executor with version isolation and tombstone checks |
-| `src/services/benchmark/` | Benchmark runner, S3 artifact store, and recoverable metric persistence |
-| `scripts/resume_canonical_qdrant_points.py` | Idempotent canonical Qdrant resume with fail closed preflight and model provenance validation |
+## Core
+Think first. Keep it simple. Change only what's needed. Verify before claiming success. Never present an assumption as fact.
 
-## Commands
-```bash
-# Install dependencies
-uv sync
+## Before coding
+- Read relevant code, config, and tests. Follow existing conventions and architecture.
+- State assumptions explicitly. If multiple interpretations exist, present them; don't pick silently.
+- If something is unclear, stop, name what's confusing, and ask. Skip questions that don't change correctness, security, or scope.
+- Don't invent requirements, APIs, or dependencies. If a simpler approach exists, say so and push back when warranted.
 
-# Run development server
-uv run uvicorn src.main:app --port 8001 --reload
+## Code
+- Minimum code that solves the task. No speculative features, flexibility, config, or single-use abstractions. No error handling for impossible scenarios.
+- If 200 lines could be 50, rewrite. Test: would a senior engineer call this overcomplicated?
+- Surgical diffs: don't "improve" adjacent code, comments, or formatting. Match existing style even if you'd do it differently. Remove only what your change made unused; mention unrelated dead code, don't delete it. Every changed line must trace to the task.
+- Structure: group files by feature (one folder per cohesive feature), not by technical type. One responsibility per file, class, and function. No circular dependencies; keep module interfaces small and explicit.
+- Layers: Routes/controllers parse, validate, delegate, and shape responses, with no business logic or DB queries. Services own business rules and workflows as cohesive classes with injected dependencies, independent of HTTP objects. Repositories own all DB access. Domain models are classes that own their invariants and related behavior.
+- Classes vs functions: use a class when methods share state, a domain concept owns behavior, resources have a lifecycle, or the project already uses classes. Use plain functions for stateless, self-contained logic. Don't wrap one function in a class. No god classes or god services. Prefer composition over inheritance.
+- Utilities: small, stateless, reusable only. Keep feature-specific helpers inside their feature. Never a dumping ground.
+- Naming: descriptive names that state intent. Avoid vague names like process, handle, execute, manager, or helper unless the context makes them precise.
+- Source files target <=300 lines. Split by responsibility, not arbitrarily. Don't grow oversized legacy files. Generated code and lockfiles are exempt.
+- Comments explain why, never what.
+- Add dependencies only with clear need. Use existing env conventions. No hardcoded environment values.
 
-# Run test suite
-uv run pytest
+## Errors and logging
+- Catch only where you can recover or translate. Never swallow errors or return success-shaped failures. Preserve causes.
+- Clean up resources with finally or context managers. Retry only safe, idempotent operations with an explicit policy.
+- Log meaningful events once. Never log secrets, tokens, or sensitive payloads. Never expose stack traces to users.
 
-# Run single test
-uv run pytest tests/test_contracts_and_identity.py
-```
+## Security (the client is untrusted)
+- Validate all external input at trust boundaries, using schemas where available. Use parameterized queries and contextual output encoding.
+- Enforce authn/authz server-side. Check resource ownership and tenant boundaries. Never trust client-supplied IDs, roles, prices, or state. Fail closed.
+- No secrets in source or client bundles.
+- Uploads are hostile. Verify content type, not the extension. Enforce size limits, use generated filenames, store outside executable paths, and reject unsupported formats.
+- Cover injection (SQL/NoSQL/command), XSS, path traversal, SSRF, unsafe redirects, and oversized or malformed payloads where relevant.
 
-## Conventions
-* Use Python 3.12 with uv for dependency and environment management.
-* Cross module messages carry explicit identity envelopes with workspace, query, source, and snapshot identifiers.
-* Structured query results produce mandatory evidence and never compete in reciprocal rank fusion.
-* Ingestion pipelines produce source backed representations without assuming source truth.
-* Keep query time model work bounded and track token or call budgets across steps.
-* Failed fast path extractions escalate to full retrieval with refreshed candidate state, single generation limits, and structured refusal when evidence is absent.
-* Knowledge graph storage isolates staged records under publication prefixes, visible only after atomic manifest publication commit.
-* Dynamic source and workspace tombstones halt graph traversal and chunk hydration immediately fail closed.
-* Targeted chunk hydration uses point lookups by chunk identifier with zero calls to get_all_chunks.
-* Grounded narrative PDF extraction enforces verbatim directional syntax grounding, rejecting reversed voice, sentence negation, disjoint clauses, and co occurrence without directional predicate.
-* Grounding preserves source context by locating candidate evidence within enclosing sentences, rejecting evidence that removes conditional, negated, hypothetical, or reported speech framing.
-* Sentence boundary splitting respects corporate abbreviations (Inc., Corp., Ltd.) and numeric decimals, distinguishes calendar month May from modal auxiliary may, accommodates descriptive business role nouns and temporal qualifiers between entities and predicates, and detects modal passive constructions with auxiliary be.
-* Knowledge graph retrieval strategy bypasses fast path queries, enforces caller deadlines, pools candidates into reciprocal rank fusion with calibrated initial weight (1.10, halved to 0.55 on ambiguity or conflict), and exposes full graph candidate telemetry.
-* Entity identity defaults strictly to document scoped identity; cross document entity joins require verified disambiguation tokens.
-* Chunk provenance validation checks document version and identity across attributes and metadata, rejecting stale versions and conflicting fields before Bedrock dispatch.
-* Ingestion extraction Bedrock Converse dispatch requires authoritative count_tokens pre validation and atomic budget ledger reservations with 15 second worker leases and monotonic fencing, preserving ready publications on failed attempts.
-* Bedrock token limits enforce per call caps (inputTokens <= 2000, outputTokens <= 800) and cumulative document ceilings (4000 prompt, 1600 output, 5600 total), failing closed and retaining spend durably in the budget ledger on overruns.
-* TableStore evidence hydration enforces an inner deadline check halting table row hydration immediately on deadline overrun.
-* Graph retrieval exception fallback in run_graph catches expand failures fail closed, sets graph_execution_status to storage_failed with zero graph candidates, and preserves baseline retrieval.
-* Canonical benchmark evaluation distinguishes legacy answer text accuracy from grounded correctness with distinct scorer version 2.3.0, enforcing date normalization, single cell column binding for tabular data, and query context forwarding to close concise answer bypasses. Answerable responses require non-empty citations, expected source and version matching, authoritative request retained evidence serialized via EvidenceItem to_dict and restored typed representation for offline scoring without citation snippet fabrication, all necessary calculation operands before accepting derived results, structured results obtained strictly from matching retained executions without citation result expansion, and rejection of claim-level contradictions with negation bound strictly to its target claim without overriding legacy numeric clause helpers.
-* Chunk backed query citations and retained evidence items resolve canonical document filename and version through request authorized workspace boundary snapshots. An unbound chunk stays unversioned after the snapshot advances, while verified chunk bindings carry matching filename and version through actual query paths, rejecting cross workspace borrowing and unverified version relabeling while preserving tombstone enforcement.
-* Financial table query verification enforces exact metric, entity, period, sign, and unit matching against cited table cells across independently parsed chunks, single cell column agreement, and requirement resolution for multi metric queries, rejecting segment row values for total company metrics and unverified or ungrounded claims fail closed.
+## Concurrency and integrity
+Assume operations can be interrupted at the worst moment: double submits, retries, duplicate webhooks, two workers on one job, crash after partial write, timeout after successful write.
+- Mutations must be atomic and idempotent where required. Avoid check-then-write races. Process-local locks don't protect distributed state.
+- Backend work must not depend on the browser staying open. A disabled button is UX, not protection.
+- Don't add queues, locks, or coordination without demonstrated need.
 
-## Gotchas
-* Local development defaults to SQLite or in memory TableStore and LocalStack DynamoDB, while Qdrant runs via local container or cloud.
-* Setting `MODEL_PROVIDER` determines whether Bedrock or external test providers are called.
-* Table retrieval requires fidelity checks, so lower fidelity thresholds when working with dense tabular data.
-* Query embedding reuse during escalation requires verified model provenance matching the full index; vectors without reliable provenance are replaced through the configured full embedding path.
-* Canonical Qdrant resumption enforces exact model provenance validation (BAAI/bge-small-en-v1.5 and amazon.titan-embed-text-v2:0); deterministic fallback embeddings are tagged as fallback:deterministic and rejected by pre upsert validation, timeout recovery, and post write checks, halting before vector store writes.
-* TableStore streams and persists all rows without row truncation; vector chunking caps at 5000 chunks for vector search, so vector chunk count in snapshots or vector storage must not be confused with TableStore completeness.
-* Structured TableStore query execution requires defensible source binding before execution; if multiple tables remain equally compatible or without sufficient score separation (gap under 2.0), the engine raises AmbiguousBindingError instead of returning the first candidate that runs successfully.
-* Structured aggregate queries bind requested entity and temporal constraints to typed store predicates before execution. TableStore candidate filter probe scans are bounded by max_scan_items = 500 across DynamoDB, SQLite, and MemoryTableStore, returning TableRowList with explicit is_truncated and scanned_count metadata.
-* If a requested filter cannot be resolved within the 500 row probe bound, the engine raises UnresolvedFilterError with was_truncated=True. The pipeline routes this to structured_aggregate_fallback and continues into general text retrieval (run_okf_router) rather than halting execution or claiming confident absence. Truncated scans fall back to text retrieval, which may not cover every table row; do not claim the final answer safety check is proven unless there is a test that inspects the final response. When a filter is verified absent across a complete search, UnresolvedFilterError with was_truncated=False terminates execution as a defensible refusal.
-* Valid filters matching zero rows evaluate COUNT and SUM to Decimal(0), and AVG, MIN, and MAX to None with explicit undefined notices in answer text; refusal responses on zero matching rows suppress evidence citations and retained evidence items.
-* Reranker telemetry records isolated request modes via contextvars.ContextVar and direct return tuples in rerank(return_mode=True), isolating mode reporting across concurrent threads, asynchronous tasks, and pipeline worker thread boundaries without global variable race conditions. The Bedrock Agent Runtime reranker (amazon.rerank-v1:0 in us-west-2) enforces single in flight concurrency, a 1.5 second caller timeout with capacity retention, strict scoring contract validation, and direct fallback to BM25Plus with zero remote calls in lexical mode.
-* Document content references in routing are scoped to numbered structures (table \d+, figure \d+, in the paper), preserving legitimate report table aggregate queries.
-* PageIndex structural extraction operates as an enrichment pass; enrichment errors preserve baseline chunks and snapshots without blocking ingestion.
-* PageIndex lookup bounds admission capacity and retains worker capacity until background storage calls finish, distinguishing caller timeouts from storage cancellation and disabling SDK retries explicitly. Actual pipeline lookups route through this controller and bound total stage work across documents and labels with PAGEINDEX_STAGE_TIMEOUT_MS to prevent unbounded query delays. The stage deadline covers all storage work in the pipeline, including snapshot discovery, tombstone checks, manifest reads, and candidate chunk retrieval inside bounded workers, guaranteeing fail closed tombstone behavior and preventing late candidate publication.
-* PageIndex persistence measures complete summary sizing including cross references, definitions, sections, and metadata, rechecking after overflow transformation to guarantee persisted summaries remain within configured byte bounds.
-* PageIndex candidates are soft pooled into reciprocal rank fusion with a calibrated weight of 1.1 (divided by 2 for ambiguous definitions); candidate page scopes and chunk exclusions remain unconstrained so vector and BM25 discovery search across the full active workspace without hard gating.
-* OKF extraction operates as an enrichment pass; extraction failures or missing properties preserve baseline chunks and fall back cleanly per ADR-001. Ingestion extraction enforces a single document level budget across attempts and retries with upfront reservation, a 2000 input token per call cap, defensible byte upper bounds on input text, and bounded provider call concurrency across documents with capacity retention. Budget recovery uses strongly consistent base table reads (ConsistentRead=True in DynamoDB) to avoid replication lag on restart. Attempt reservations are persisted to durable storage before provider calls, with reservation persistence or DynamoDB read failures raising storage errors and failing closed with zero provider calls. Durable budget coordination across processes is enforced via atomic reservations, lease expiry, and monotonic fence tokens on the budget ledger in SQLite and DynamoDB Local, with mandatory worker identity on fenced writes and atomic publication conditions. Authoritative Bedrock count_tokens input bounding fails closed before dispatch. Delayed DynamoDB commits and client socket timeouts drop local connections without cancelling server transactions; live AWS cloud endpoints remain unverified in local development. Relational grounding rejects assertions attributing real values to the wrong entity or ungrounded property relationships.
-* OKF lookups enforce a 50ms caller deadline via OkfConcurrencyController with SDK retries disabled and storage worker capacity retention; lookups carry authorized document and active version constraints, failing closed on snapshot metadata errors to prevent obsolete or unready manifest assertions from leaking into retrieval. Candidate chunks are soft pooled into reciprocal rank fusion with a calibrated weight of 1.15 (divided by 2 for ambiguous entities or conflicting properties).
-* Benchmark accuracy comparison claims remain strictly blocked by validate_benchmark_comparison_preconditions until controlled comparison runs execute on ws_canonical_comparison_0004. Requiring ws_canonical_comparison_0004 is an additional guard, not proof of comparability or a replacement for manifest and configuration validation; post repair canonical evaluation remains pending, with zero measured accuracy improvement or live AWS readiness claimed.
-* Ingestion helper backend/scripts/ingest_canonical_comparison_workspace.py scopes ingestion strictly to ws_canonical_comparison_0004, verifying all 9 canonical files (hash ac193bc5bea7bfcc547e39924118fdd469385ceb528d14d5528f0464f74c959d). Targeting ws_fresh_benchmark raises ValueError immediately unless --force-historical-override is provided; this override must never be used for ablation comparison runs. Streaming TableStore ingestion persists all 60,255 rows of survay.csv and all 727 rows of rs_status_bill_passed_assent-1952-2016.csv with coverage_complete=True (the historical 152 row report was an unverified confusion with query Q152; artifacts in backend/reports/c44a47857fa45d1610c21c2cda83670c43272c11/20261017_001258/query_details.json prove Q152 failed because TableStore was incomplete and Q153 failed with structured_aggregate_unresolved_filter). Full production ingestion builds indexes across all four ablation configurations, invoking extract_and_persist_page_index for PDFs to verify ready layout status alongside retrievable structural targets sorted from inline_definitions, and explicitly reporting unavailable layouts. Final DocumentSnapshot records preserve authentic TableStore row counts (60,255 for survay.csv and 727 for rs_status_bill_passed_assent-1952-2016.csv), coverage flags, and exclusions, while other formats record authentic chunk counts. Manifests and complete single pass reads are verified before comparison readiness is certified, whereas --smoke-test isolates storage under backend/tmp/ with zero provider calls.
-* Benchmark runner backend/scripts/run_canonical_60_benchmark.py dynamically outputs get_reranker_policy() matching runtime fallback behavior, accepts --page-index and --okf strategy flags, restores process settings upon exit, and enforces all 9 strict comparator equality gates. The real manifest generated by Run 1 on ws_canonical_comparison_0004 under reports/<commit_sha>/<timestamp>/manifest.json supplies the concrete baseline path for ablation Runs 2, 3, and 4.
-* LAYA escalation activates on missing coverage or empty context to propose at most one bounded expansion route (lexical in Slice 5.1). Non lexical routes are explicitly unavailable.
-* Section 35 deterministic fallback policy provides deterministic lexical routing whenever proposals are invalid, unavailable, timed out, or budget exhausted.
-* Budget ledger enforces atomic reservations, 1000 prompt token preflight via proven token bounds (UTF-8 byte length), and strict zero slack usage validation (inputTokens <= estimated prompt tokens AND <= 1000).
-* Concurrency controller bounds workers (4 active, 8 queue slots) with worker capacity retention on caller timeout and late spend reconciliation.
-* Single synthesis call invariant (MAX_SYNTHESIS_CALLS = 1) under ADR-004 is strictly enforced across baseline and escalation paths.
-* Final delivery gate blocks free-form answer delivery if semantic verifier is unconfigured or returns contradicted, and validates fallback replacement excerpts against boundary repository tombstones.
-* Snapshot context resolves baseline ready authorized documents independently of KG manifests; missing or failed snapshot authority halts escalation immediately fail closed with zero expansion.
+## Goal-driven execution
+Turn tasks into verifiable goals, then loop until verified. "Add validation" becomes "write tests for invalid inputs, make them pass". "Fix the bug" becomes "write a test that reproduces it, make it pass". "Refactor X" becomes "tests pass before and after". For multi-step work, state a short plan:
+1. [step] -> verify: [check]
+2. [step] -> verify: [check]
+Weak criteria like "make it work" are not acceptable; define the check first.
 
-## Related specs
-* [docs/specs/0001-contracts-and-identity-envelope.md](../docs/specs/0001-contracts-and-identity-envelope.md)
-* [docs/specs/0002-workspace-authorization-and-boundary-isolation.md](../docs/specs/0002-workspace-authorization-and-boundary-isolation.md)
-* [docs/specs/0004-core-engine-walking-skeleton.md](../docs/specs/0004-core-engine-walking-skeleton.md)
-* [docs/specs/0005-pageindex-structural-retrieval.md](../docs/specs/0005-pageindex-structural-retrieval.md)
-* [docs/specs/0006-okf-integration.md](../docs/specs/0006-okf-integration.md)
-* [docs/specs/0007-knowledge-graph-enrichment.md](../docs/specs/0007-knowledge-graph-enrichment.md)
-* [docs/specs/0008-laya-bounded-escalation.md](../docs/specs/0008-laya-bounded-escalation.md)
-* [docs/TECHNICAL_SPEC.md](../docs/TECHNICAL_SPEC.md)
-* [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md)
-* [docs/REQUIREMENTS.md](../docs/REQUIREMENTS.md)
+## Testing (test-first)
+- New features and bug fixes: write the failing test first and confirm it fails for the right reason. Then write the minimum code to pass, then refactor with tests green.
+- Prioritize by impact. P0: auth bypass, secret exposure, data corruption. P1: duplicate financial ops, broken concurrency, irreversible partial writes. P2: invalid input, interrupted requests. P3: cosmetic.
+- Test behavior, not implementation. Cover invalid, boundary, and adversarial inputs. Keep tests deterministic.
+- Never weaken assertions or delete failing tests without approval. No filler tests.
+- Exceptions (state why): prototypes, cosmetic changes, impractical automation. Define another acceptance check instead.
 
-_Drafted by /audit from the repo, worth a quick human pass. Edit freely: once a line stops matching this draft, later runs treat it as curated and will flag rather than overwrite it._
+## Verify against reality (required before "ready to deploy")
+Green unit tests prove nothing about production; mocks hide the failures that matter. Local and warm-process success is not evidence.
+- Use real dependencies in tests: real DB/storage (emulator or dev stack), realistic file sizes, malformed input, concurrent requests. Mock only third-party or paid APIs you don't own, and add one contract test for each.
+- Smoke test the deployed or preview URL, never localhost: a health endpoint that checks every dependency (DB, storage, external APIs), plus the core user flow end to end with a real sample. Paste the actual output.
+- Time and load: first request after idle (cold start), p95 latency against platform limits (API gateway and function timeouts), large inputs, parallel requests. Any step that can exceed a limit becomes async (job + status polling).
+- Expiry and quotas: list every token, credential, presigned URL, TTL, certificate, quota, and rate limit, and how each is renewed or monitored.
+- Config parity: every env var, CORS origin, API URL, secret, and permission used in production exists and is correct in the target environment. Fail fast at startup if config is missing.
+- Before deploy: structured logs with request IDs, alarms on errors, 5xx, throttles, and p95, a scheduled synthetic check (the smoke test every 5-15 min), and a named rollback path. Create missing ones as part of the task.
+- Report as: Verified (commands + outputs), Mocked, Not exercised. Without this, never say "ready", "all green", or "safe to merge". Never deploy unless authorized.
+
+## Production design (all languages, server and standalone apps)
+Goal: small files that accept new behavior without ripple edits. Model with types, isolate what varies, keep everything else concrete. Map each concept to the language's nearest construct:
+
+| Concept | Python | TypeScript | Rust |
+|---|---|---|---|
+| Closed set (kind, status, event) | `StrEnum` | string-literal union or `as const` | `enum` |
+| Immutable data / value object | frozen `dataclass` | `readonly` type | plain `struct` |
+| Untrusted input schema | Pydantic | Zod, parsed to inferred type | serde + validating constructors |
+| Contract / plugin seam | `ABC` / `Protocol` | `interface` | `trait` |
+| Behavior that owns state | class | class | `struct` + `impl` |
+| Named constructor | `@classmethod` | static factory | `new` / `from_*` |
+| Cheap derived value | `@property` | getter | method |
+| Expected failure | result object | discriminated union | `Result<T, E>` |
+| Resource lifecycle | `with` / `async with` | `try`/`finally`, `using` | RAII / `Drop` |
+
+Other languages: use the nearest equivalent. Do not force class syntax where the language has a better one.
+
+- Make illegal states unrepresentable: unions/enums over string-plus-flag combinations. No stringly-typed payloads and no bare string comparisons for closed sets.
+- Parse, don't validate: convert untrusted input once at the boundary into a typed object, then trust the types inside. No `any`/`Any`/unchecked casts outside validated boundaries. Rust: no `unwrap()`/`expect()` outside tests.
+- Seams only where variation exists: add an interface/trait/ABC plus a registry when there are 2+ implementations or an external dependency (LLM provider, DB, queue, FS). A new variant should be one new file plus one registration line, with no edits to core. Otherwise stay concrete (a speculative seam is the same mistake as a speculative feature).
+- Dependency injection: pass dependencies through constructors or parameters. No globals, singletons, or hidden construction inside business logic.
+- Layers: thin entrypoint (CLI, HTTP, UI) only wires dependencies and translates I/O. Core holds pure logic. Adapters wrap external systems. The same split serves a backend service and a standalone app.
+- Immutable by default; mutate state only inside its owning object.
+- Small public surface: export explicitly (`__all__`, `export`, `pub`), everything else private. Spell public names correctly; renames break contracts. Evolve external payloads, events, and DB records additively.
+- Typed events and results, not `dict`/`object` bags. Expected failures return a result. Never return a success-shaped value on failure (e.g. `{"raw": s}` when parsing fails). One logged catch-all per boundary.
+- Resources (clients, connections, files): lazy init, owned by one object, closed deterministically. Streaming uses typed async iterators.
+- Config: one typed settings object built at the entrypoint. No hardcoded URLs, model names, regions, or duplicated constants. No import-time side effects.
+- Paths: use the language's path type. Any user- or model-supplied path must be resolved and checked to stay inside the workspace root; resolving alone does not confine.
+- Retries: one bounded exponential-backoff helper, not copied per exception. Test that it actually retries.
+- No `print`/`console.log` in library code, no dead code, no duplicate definitions.
+- Gate before claiming done, strictest setting. Python: ruff, pyright/mypy, pytest. TypeScript: `tsc --strict`, eslint, vitest/jest. Rust: `cargo fmt`, `clippy -D warnings`, `cargo test`. Other: the strictest compiler/linter plus tests.
+
+## Refactoring
+Only for a concrete maintainability problem. Establish baseline behavior first. Keep behavior changes separate. Rerun tests after.
+
+## Execution discipline
+- Check repo status first. Preserve existing user changes.
+- Run lint, types, and tests relevant to the change. Review the full diff before finishing.
+- Never fabricate test results, benchmarks, file reads, commits, or deploy status. No evidence means no verified claim.
+- Do not commit, push, deploy, or delete data unless authorized.
+- Don't expand scope without approval.
+
+## Done means
+Acceptance criteria met, tests run and passing, real-environment verification reported, adversarial and failure cases considered, no unrelated changes, secrets not exposed, and unverified items and remaining risks stated.
+
+## Reporting
+Be concise and technical: what changed, what was verified (actual commands and results), what is unverified, and the next step only if needed. Report facts, not optimism.
