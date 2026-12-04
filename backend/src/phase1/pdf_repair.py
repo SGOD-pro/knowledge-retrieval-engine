@@ -416,7 +416,7 @@ class _LedgerAdapter:
             pricing = Pricing(rate.input_per_million, rate.output_per_million)
             schema_chars = len(json.dumps(tool_config)) if tool_config is not None else 0
             text_chars = len(prompt) + len(system) + schema_chars
-            bound = max(1, text_chars // 2 + (3000 if image is not None else 0))
+            bound = max(1, text_chars + 512 + (3000 if image is not None else 0))
             img_req = 1 if image is not None else 0
             reserved = pricing.usage(bound, max_output_tokens, image_requests=img_req)
             ticket = self._ledger._reserve(self._scope, reserved)
@@ -1357,7 +1357,7 @@ def main(argv: list[str] | None = None, *, bedrock_factory: Callable[[], Bedrock
         source_pdf=args.source_pdf,
         workspace_id=args.workspace_id,
         budget=budget,
-        ledger=UsageLedger(),
+        ledger=UsageLedger() if budget is not None else None,
         odl_ms=odl_ms,
     )
     result.write_markdown(args.output)

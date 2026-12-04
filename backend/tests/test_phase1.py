@@ -130,6 +130,38 @@ def test_fragmented_diagram_run_triggers_full_page_render_and_records_outcome(tm
     assert res.telemetry is not None and res.telemetry.pages_rendered == 1
 
 
+def test_cli_without_budget_dispatches_without_ledger(tmp_path, monkeypatch):
+    from phase1 import pdf_repair
+
+    called = []
+
+    class FakeRuntime:
+        def converse(self, **kwargs):
+            called.append(kwargs["modelId"])
+            return _bedrock_ok(json.dumps({"patches": [{"target_id": "h-3", "level": 2, "title": "Ambiguous"}]}))
+
+    monkeypatch.setattr(pdf_repair, "AWSClient", lambda: object())
+    monkeypatch.setattr(
+        pdf_repair.PDFExtractor,
+        "extract_pdf",
+        lambda self, *a, **kw: ODLExtractionResult(
+            "doc-cli-nobudget",
+            "# Title\n\n###### Ambiguous\n",
+            [{"type": "heading", "content": "Ambiguous", "page number": 1}],
+            [],
+            {},
+            {"pages": [1]},
+        ),
+    )
+    out_md = tmp_path / "out.md"
+    pdf_repair.main(
+        ["--s3-key", "uploads/ws/doc/a.pdf", "--output", str(out_md)],
+        bedrock_factory=lambda: BedrockClient(FakeRuntime()),
+    )
+    assert len(called) == 1
+    assert "## Ambiguous" in out_md.read_text(encoding="utf-8")
+
+
 def test_run_bundle_includes_output_and_actual_provider_use(tmp_path):
     extraction = ODLExtractionResult(
         "report-doc", "###### Abstract\n", [{"type": "heading", "content": "Abstract", "page": 1}],
