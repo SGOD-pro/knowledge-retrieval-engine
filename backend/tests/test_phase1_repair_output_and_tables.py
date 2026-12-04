@@ -56,18 +56,42 @@ def test_prose_mention_of_table_does_not_trigger_repair():
     assert res.telemetry is not None and res.telemetry.calls_attempted == 0
 
 
+def test_forged_evidence_text_is_rejected_by_source_only_verification(tmp_path):
+    from phase1.repair_verifier import verify_source_patch
+    from phase1.repair_models import RepairPatch
+
+    patch = RepairPatch(
+        target_id="table-1",
+        workspace_id="ws",
+        source_version="v1",
+        kind="table",
+        replacement="| Model | BLEU |\n| --- | --- |\n| Transformer | 99.9 |",
+        evidence_text="Transformer 99.9",  # Forged! 99.9 is not in original or PDF
+    )
+    ok, reason = verify_source_patch(
+        patch,
+        "Table 1: Model BLEU\nTransformer 28.4",
+        expected_target_id="table-1",
+        expected_workspace_id="ws",
+        expected_source_version="v1",
+        independent_source_text="Transformer 28.4",
+    )
+    assert not ok and reason == "ungrounded_numeric_value"
+
+
 def test_1706_03762v7_offline_replay_recovers_headings_equations_and_tables():
     repo_root = Path(__file__).resolve().parents[2]
-    odl_path = repo_root / "backend/tests/output/ffda4370-4193-4258-89b6-1dc2021e8d3e_odl.json"
+    odl_path = repo_root / "backend/output/1706.03762v7/raw/document.json"
     pdf_path = repo_root / "data/academic_research/1706.03762v7.pdf"
-    odl = json.loads(odl_path.read_text(encoding="utf-8"))
-    elems = _blocks(odl["elements"])
+    raw_odl = json.loads(odl_path.read_text(encoding="utf-8"))
+    item = raw_odl["results"][0]
+    elems = _blocks(item["elements"])
     extraction = ODLExtractionResult(
-        odl["document_id"],
-        odl["markdown"],
+        item["document_id"],
+        item["markdown"],
         elems,
-        odl["image_s3_keys"],
-        odl["raw_json"],
+        item["image_s3_keys"],
+        raw_odl,
         {"pages": sorted(_pages(elems))},
         source_version="replay-v1",
     )

@@ -273,7 +273,7 @@ def test_plausible_but_wrong_patch_is_rejected_and_billable_usage_recorded(tmp_p
         stubbed=True,
     )
     assert result.markdown == broken_md
-    assert any(u.reason == "patch_rejected" for u in result.unresolved)
+    assert any(u.reason == "ungrounded_numeric_value" for u in result.unresolved)
     assert result.telemetry is not None
     assert result.telemetry.calls_attempted == 1
     assert result.telemetry.usage_by_model_and_kind[0].rejected_patch_calls == 1

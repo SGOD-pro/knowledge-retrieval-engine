@@ -29,6 +29,22 @@ from config import settings
 from phase1.pdf_extractor import ODLExtractionResult, PDFExtractor, element_page
 from phase1.pdf_renderer import CropRequest, PdfPageInfo, inspect_pdf_pages, render_page_crops
 from phase1.pricing import lookup_rate
+from phase1.repair_models import (
+    PDFRepairResult,
+    RepairIssue,
+    RepairPatch,
+    _DamagedRegion,
+    _Heading,
+    _ImageAsset,
+)
+from phase1.repair_parser import (
+    HEADING_TOOL_CONFIG,
+    HEADING_TOOL_NAME,
+    REGION_TOOL_CONFIG,
+    REGION_TOOL_NAME,
+    parse_repair_json,
+)
+from phase1.repair_verifier import verify_source_patch
 from phase1.telemetry import CallRecord, JobTelemetry, StageTimings
 
 __all__ = [
@@ -577,8 +593,16 @@ class PDFRepair:
                 damaged_odl_blocks.append((block, page))
 
         physical_pages: dict[int, PdfPageInfo] = {}
+        independent_page_texts: dict[int, str] = {}
         if source_pdf is not None:
             physical_pages = inspect_pdf_pages(source_pdf)
+            try:
+                from pypdf import PdfReader as _PdfReader
+                _reader = _PdfReader(str(source_pdf), strict=False)
+                for p_idx, p_obj in enumerate(_reader.pages, start=1):
+                    independent_page_texts[p_idx] = p_obj.extract_text() or ""
+            except Exception:
+                independent_page_texts = {}
 
         assets = {
             ref: asset
@@ -886,26 +910,35 @@ class PDFRepair:
                         issues.append(RepairIssue(reg.kind, page=reg.page, target_id=reg.target_id, reason="pending_limit_exceeded"))
                         continue
                     patch = region_jobs[reg.target_id].result()
-                    if patch is None or not _verify_source_patch(
-                        patch,
-                        reg.suspect_text,
-                        expected_target_id=reg.target_id,
-                        expected_workspace_id=workspace_id,
-                        expected_source_version=active_version,
-                        custom_verifier=self._verify_patch,
-                    ):
-                        if patch is not None:
-                            adapter.mark_last_rejected(BedrockModelName.NOVA_LITE.value, reg.kind)
+                    if patch is None:
                         issues.append(RepairIssue(
                             reg.kind,
                             line=reg.start_line + 1 if reg.start_line < len(lines) else None,
                             page=reg.page,
                             target_id=reg.target_id,
-                            reason="patch_rejected" if patch is not None else "repair_unavailable",
+                            reason="repair_unavailable",
+                        ))
+                        continue
+                    ok, reject_reason = verify_source_patch(
+                        patch,
+                        reg.suspect_text,
+                        expected_target_id=reg.target_id,
+                        expected_workspace_id=workspace_id,
+                        expected_source_version=active_version,
+                        independent_source_text=independent_page_texts.get(reg.page or 0, ""),
+                        custom_verifier=self._verify_patch,
+                    )
+                    if not ok:
+                        adapter.mark_last_rejected(BedrockModelName.NOVA_LITE.value, reg.kind)
+                        issues.append(RepairIssue(
+                            reg.kind,
+                            line=reg.start_line + 1 if reg.start_line < len(lines) else None,
+                            page=reg.page,
+                            target_id=reg.target_id,
+                            reason=reject_reason or "patch_rejected",
                         ))
                     else:
-                        if reg.start_line < reg.end_line:
-                            range_edits.append((reg.start_line, reg.end_line, patch.replacement))
+                        range_edits.append((reg.start_line, reg.end_line, patch.replacement))
                 verify_ms = (time.perf_counter() - t_ver0) * 1000.0
 
                 for asset, future in image_jobs.items():
@@ -950,17 +983,27 @@ class PDFRepair:
         rendered_crops.clear()
         model_calls_ms = (time.perf_counter() - t_model0) * 1000.0 - verify_ms
 
-        # Stage 4: Apply edits and publish versioned blocks & headings
+        # Stage 4: Apply all non-overlapping edits in a single descending pass
         t_pub0 = time.perf_counter()
-        for start, end, replacement in sorted(range_edits, reverse=True):
-            ending = lines[start][len(lines[start].rstrip("\r\n")):] or "\n"
-            lines[start:end] = [replacement.rstrip("\r\n") + ending]
-
+        all_edits: list[tuple[int, int, str]] = list(range_edits)
         for index, replacement in edits.items():
-            if index < len(lines):
+            if 0 <= index < len(lines):
                 original = lines[index]
                 ending = original[len(original.rstrip("\r\n")):]
-                lines[index] = replacement.replace("\n", ending or "\n") + ending
+                all_edits.append((index, index + 1, replacement.replace("\n", ending or "\n") + ending))
+
+        # Validate non-overlapping ranges and apply in descending order so offsets never shift
+        occupied: set[int] = set()
+        for start, end, replacement in sorted(all_edits, key=lambda e: (e[0], e[1]), reverse=True):
+            if start < end:
+                if occupied.intersection(range(start, end)):
+                    continue
+                occupied.update(range(start, end))
+                lines[start:end] = [replacement]
+            elif start == end:
+                # Insertion (e.g. recovered missing page)
+                text_out = replacement if replacement.endswith("\n") else replacement + "\n"
+                lines[start:start] = ["\n" + text_out]
 
         final_markdown = "".join(lines)
         published_version = hashlib.sha256(
