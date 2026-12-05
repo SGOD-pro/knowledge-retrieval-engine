@@ -4,6 +4,25 @@ from phase1.image_eligibility import unreadable
 from phase1.publication import DESCRIPTION_LABEL, FIGURE_TYPES
 
 
+def _cell_text(cell):
+    if isinstance(cell, dict):
+        val = cell.get("text", cell.get("content", ""))
+    else:
+        val = cell
+    return str(val).strip() if val is not None else ""
+
+
+def _has_meaningful_table_content(block):
+    for row in block.get("rows") or ():
+        if isinstance(row, (list, tuple)):
+            if any(_cell_text(cell) for cell in row):
+                return True
+    for cell in block.get("headers") or ():
+        if _cell_text(cell):
+            return True
+    return False
+
+
 def classify_block(block, figures, source_version, *, attach_description=False):
     kind = block.get("type")
     content = block.get("content")
@@ -39,6 +58,8 @@ def classify_block(block, figures, source_version, *, attach_description=False):
     if kind == "table":
         if not block.get("rows") and not (block.get("headers") and block.get("row_count") == 0):
             return "unresolved", "table_grid_missing"
+        if block.get("rows") and not _has_meaningful_table_content(block):
+            return "unresolved", "table_cells_empty"
         if block.get("table_provenance") == "markdown" and not block.get("grid_verified"):
             return "unresolved", "native_table_structure_unverified"
         return "evidence", None

@@ -36,6 +36,7 @@ While there have been several subjective studies/statements on how attention is 
 
 - 1. We deﬁne crude but quantiﬁable measures of interpretability on a standard image captioning task and show that standard well known attention models are indeed more interpretable than a random network.
 - 2. We deﬁne and introduce a new type of machine learning problem/task, which we call the selective dependence classiﬁcation (SDC) problem. It captures the essence of problems where attention mechanisms are motivated as a reasonable solution.
+
 ## 3. We deﬁne a simpliﬁed attention mechanism called the Focus-Classify Attention Model (FCAM) that is apt for SDC problems. Using FCAM for SDC tasks allows for a natural and objective notion of interpretability.
 ## 4. We describe and illustrate various modes of operation of an FCAM on SDC tasks,
 

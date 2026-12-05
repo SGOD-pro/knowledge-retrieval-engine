@@ -103,6 +103,21 @@ def discover_files(
     ]
 
 
+def _load_upload_cache(cache_path: Path) -> dict[str, dict[str, Any]]:
+    if not cache_path.is_file():
+        return {}
+    try:
+        data = json.loads(cache_path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def _save_upload_cache(cache_path: Path, cache: dict[str, dict[str, Any]]) -> None:
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def upload_document(
     upload_service: DocumentUploadService,
     workspace_id: str,
@@ -200,10 +215,30 @@ def process_document(
     upload_service: DocumentUploadService,
     bedrock_factory: Callable[[], BedrockClient],
     budget: Usage | None = None,
+    deterministic_only: bool = False,
+    upload_cache: dict[str, dict[str, Any]] | None = None,
+    upload_cache_path: Path | None = None,
 ) -> dict[str, Any]:
     """Run upload -> extract -> repair -> save outputs for a single document."""
+    cache = upload_cache if upload_cache is not None else {}
+    file_digest = sha256(file_path.read_bytes()).hexdigest()
+    cache_key = f"{workspace_id}:{file_digest}"
+    cached = cache.get(cache_key)
+
     upload_started = time.perf_counter()
-    record = upload_document(upload_service, workspace_id, file_path)
+    if (
+        isinstance(cached, dict)
+        and cached.get("s3_key")
+        and cached.get("s3_bucket")
+        and cached.get("document_id")
+    ):
+        record = cached
+        logger.info("upload.cache_hit file=%s s3_key=%s", file_path.name, record["s3_key"])
+    else:
+        record = upload_document(upload_service, workspace_id, file_path)
+        cache[cache_key] = record
+        if upload_cache_path is not None:
+            _save_upload_cache(upload_cache_path, cache)
     upload_ms = (time.perf_counter() - upload_started) * 1000.0
 
     extractor = DocumentExtractor(
@@ -243,6 +278,7 @@ def process_document(
             source_version=record.get("version_id"),
             budget=budget,
             ledger=UsageLedger() if budget is not None else None,
+            deterministic_only=deterministic_only,
             upload_ms=upload_ms,
             odl_ms=odl_ms,
         )
@@ -330,6 +366,7 @@ def orchestrate_phase1(
     output_dir: Path = DEFAULT_OUTPUT_DIR,
     workspace_id: str = "default",
     budget: Usage | None = None,
+    deterministic_only: bool = False,
     aws_client: AWSClient | None = None,
     upload_service: DocumentUploadService | None = None,
     bedrock_factory: Callable[[], BedrockClient] | None = None,
@@ -345,6 +382,9 @@ def orchestrate_phase1(
     uploader = upload_service or DocumentUploadService(aws_client=aws)
     factory = bedrock_factory or (lambda: BedrockClient(aws.bedrock()))
 
+    cache_path = output_dir / "uploaded_docs.json"
+    upload_cache = _load_upload_cache(cache_path)
+
     summaries: list[dict[str, Any]] = []
     for file_path in target_files:
         logger.info("orchestrate.processing file=%s", file_path)
@@ -356,6 +396,9 @@ def orchestrate_phase1(
             upload_service=uploader,
             bedrock_factory=factory,
             budget=budget,
+            deterministic_only=deterministic_only,
+            upload_cache=upload_cache,
+            upload_cache_path=cache_path,
         )
         summaries.append(summary)
         logger.info(
@@ -391,6 +434,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--workspace-id", default="default")
     parser.add_argument("--max-calls", type=int, default=None)
     parser.add_argument("--max-cost-usd", default=None)
+    parser.add_argument("--deterministic-only", action="store_true", help="Run deterministic repair only with zero LLM calls")
     args = parser.parse_args(argv)
 
     budget = None
@@ -426,6 +470,7 @@ def main(argv: list[str] | None = None) -> None:
         output_dir=args.output_dir,
         workspace_id=args.workspace_id,
         budget=budget,
+        deterministic_only=args.deterministic_only,
     )
     session_totals = summarize_session_usage(summaries)
     print(json.dumps(summaries, indent=2))

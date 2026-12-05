@@ -75,6 +75,22 @@ def native_blocks(elements):
     return result
 
 
+def _heading_level(raw_level):
+    if type(raw_level) is int and 1 <= raw_level <= 6:
+        return raw_level
+    if isinstance(raw_level, str):
+        token = raw_level.strip().lower()
+        if token == "doctitle":
+            return 1
+        if token == "subtitle":
+            return 2
+        if token.startswith("h") and token[1:].isdigit() and 1 <= int(token[1:]) <= 6:
+            return int(token[1:])
+        if token.isdigit() and 1 <= int(token) <= 6:
+            return int(token)
+    return None
+
+
 def align_lines(blocks, lines, active):
     """Align text, known asset references and exact repaired spans to Markdown positions."""
     text_lines = defaultdict(list)
@@ -99,8 +115,21 @@ def align_lines(blocks, lines, active):
                     normalized(lines[i]).startswith(first) or first.startswith(normalized(lines[i]))
                 ))
             ]
-            if block.get("level") is not None:
-                matches = [i for i in matches if HEADING.fullmatch(lines[i]) and len(HEADING.fullmatch(lines[i])[1]) == block["level"]]
+            expected_level = _heading_level(block.get("level"))
+            if expected_level is not None:
+                level_matches = [
+                    i for i in matches
+                    if (m := HEADING.fullmatch(lines[i])) and len(m[1]) == expected_level
+                ]
+                if level_matches:
+                    matches = level_matches
+                elif isinstance(block.get("level"), str):
+                    # Semantic ODL levels (e.g. Doctitle/Subtitle) may be promoted/demoted in Markdown.
+                    any_heading = [i for i in matches if HEADING.fullmatch(lines[i])]
+                    if any_heading:
+                        matches = any_heading
+                else:
+                    matches = []
         else:
             continue
         if matches:
@@ -202,11 +231,31 @@ def reconcile_markdown(markdown, blocks, *, page_layout=None):
         if block.get("type") != "list":
             continue
         children = [by_id[ident] for ident in block.get("child_ids", ()) if ident in by_id]
-        numbers = [_NUMBERED_LIST.match(child.get("content") or "") for child in children]
-        if len(numbers) >= 3 and all(numbers):
-            sequence = [int(match[1]) for match in numbers]
-            if sequence == list(range(sequence[0], sequence[0] + len(sequence))):
-                ordered_list_items.update(child["id"] for child in children)
+        run_items = []
+        run_nums = []
+        for child in children:
+            ctype = child.get("type")
+            match = _NUMBERED_LIST.match(child.get("content") or "") if ctype in {"list item", "heading", "paragraph"} else None
+            if match:
+                num = int(match[1])
+                if not run_nums or num == run_nums[-1] + 1:
+                    run_items.append(child["id"])
+                    run_nums.append(num)
+                else:
+                    if len(run_items) >= 3:
+                        ordered_list_items.update(run_items)
+                    run_items = [child["id"]]
+                    run_nums = [num]
+            elif ctype in {"paragraph", "list"}:
+                # Allow continuation paragraphs and nested sub-lists inside a numbered list.
+                continue
+            else:
+                if len(run_items) >= 3:
+                    ordered_list_items.update(run_items)
+                run_items = []
+                run_nums = []
+        if len(run_items) >= 3:
+            ordered_list_items.update(run_items)
     tables_by_line = {t.start: t for t in tables}
     for ordinal, block in enumerate(blocks):
         if ordinal not in anchors:
@@ -229,8 +278,13 @@ def reconcile_markdown(markdown, blocks, *, page_layout=None):
             else:
                 block.update(type="heading", level=len(heading[1]), content=heading[2])
         elif block.get("type") == "heading" and not heading:
-            block["type"] = "caption" if _CAPTION.match(normalized(raw)) else "paragraph"
-            block.pop("level", None)
+            if block["id"] in ordered_list_items:
+                block["type"] = "list item"
+                block.pop("level", None)
+                replacements.append((line, line + 1, [f"- {raw.lstrip()}"]))
+            else:
+                block["type"] = "caption" if _CAPTION.match(normalized(raw)) else "paragraph"
+                block.pop("level", None)
         sources = block.get("source_block_ids", ())
         if block.get("type") == "paragraph" and len(sources) == 1 and sources[0] in ordered_list_items:
             block["continues_block_id"] = sources[0]

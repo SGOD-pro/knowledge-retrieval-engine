@@ -35,6 +35,7 @@ from aws.infra import AWSClient
 from aws.payroll import BudgetExceeded, Pricing, Scope, Usage, UsageLedger
 from config import settings
 from phase1.coverage import annotate_blocks
+from phase1.deterministic_repair import run_deterministic_repair
 from phase1.figure_fragments import FragmentFigure, group_figure_fragments
 from phase1.image_eligibility import (
     FIGURE_4_BOX, FIGURE_4_CAPTION, architecture_fragment, exclusion_reason, unreadable,
@@ -353,6 +354,7 @@ class PDFRepair:
         max_decoded_pixels: int = 120_000_000,
         max_job_seconds: float = 120.0,
         stubbed: bool = False,
+        deterministic_only: bool = False,
         upload_ms: float = 0.0,
         odl_ms: float = 0.0,
     ) -> PDFRepairResult:
@@ -858,10 +860,41 @@ class PDFRepair:
         verify_ms = 0.0
         queued: set[str] = set()
 
+        det_report = run_deterministic_repair(
+            lines,
+            native_blocks(extraction.elements),
+            local_tables=local_tables,
+            damaged_regions=damaged_regions,
+        )
+        existing_spans = [(s, e) for s, e, _ in range_edits]
+        for s, e, rep in det_report.range_edits:
+            if any(not (e <= es or s >= ee) for es, ee in existing_spans) or any(
+                s <= ln < e for ln in edits
+            ):
+                continue
+            range_edits.append((s, e, rep))
+            existing_spans.append((s, e))
+
         renderable_regions = [
-            r for r in damaged_regions if r.target_id not in unrenderable_regions and r.target_id not in local_tables
+            r for r in damaged_regions
+            if r.target_id not in unrenderable_regions
+            and r.target_id not in local_tables
+            and r.target_id not in det_report.resolved_target_ids
         ]
-        has_work = bool(headings or images or renderable_regions or source_figures)
+        if deterministic_only:
+            for r in renderable_regions:
+                issues.append(RepairIssue(
+                    r.kind,
+                    line=r.start_line + 1 if r.start_line < len(lines) else None,
+                    page=r.page,
+                    target_id=r.target_id,
+                    reason="deterministic_only_unresolved",
+                ))
+            for h in headings:
+                issues.append(RepairIssue("heading", line=h.line, page=h.page, target_id=h.target_id, reason="deterministic_only_unresolved"))
+            has_work = False
+        else:
+            has_work = bool(headings or images or renderable_regions or source_figures)
 
         published_regions: dict[str, str] = {}
         if has_work:
@@ -978,7 +1011,12 @@ class PDFRepair:
                         formula_source[reg.target_id] != extracted_equations(reg.suspect_text)
                     ):
                         ok, reject_reason = False, "formula_source_layout_mismatch"
-                    if ok and reg.kind == "table":
+                    if ok and reg.kind == "table" and (
+                        source_pdf is None
+                        or reg.page is None
+                        or reg.page not in physical_pages
+                        or not independent_page_texts.get(reg.page, "").strip()
+                    ):
                         ok, reject_reason = False, "insufficient_source_table_grid"
                     is_fragment = reg.target_id.startswith("fragment-")
                     figure = fragment_figures.get(reg.target_id)
