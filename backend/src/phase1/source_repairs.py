@@ -181,35 +181,16 @@ def source_structure_proposals(lines, blocks, anchors, page_layout, proposal, gl
             for idx_c in range(len(chain) - 1)
             for line in lines[chain[idx_c][0] + 1:chain[idx_c + 1][0]]
         )
-        if has_intervening:
-            yield_proposals = [
-                proposal(
-                    rule, ident, "paragraph", start, start + 1, content + "\n",
-                    first["page"], "source_paragraph_join", 85,
-                    {ident: {"content": content, "source_block_ids": source_ids, "source_pages": pages,
-                             "source_spans": spans,
-                             "bbox": first["bbox"] if cross_page else _union([item["bbox"] for _, item in chain]),
-                             "repair_rule": rule, "_repair_origin": start}},
-                    tuple(str(ident) for ident in source_ids[1:]),
-                ),
-            ]
-            for cont_idx, cont_item in chain[1:]:
-                yield_proposals.append(
-                    proposal(
-                        rule, f"{ident}-cont-{cont_item['id']}", "paragraph", cont_idx, cont_idx + 1, "",
-                        cont_item["page"], "source_paragraph_join_tail", 85, {}, (),
-                    )
-                )
-            return yield_proposals
-        return [proposal(
-            rule, ident, "paragraph", start, end + 1, content + "\n",
+        tails = tuple((index, index + 1, "") for index, _ in chain[1:]) if has_intervening else ()
+        return proposal(
+            rule, ident, "paragraph", start, start + 1 if tails else end + 1, content + "\n",
             first["page"], "source_paragraph_join", 85,
             {ident: {"content": content, "source_block_ids": source_ids, "source_pages": pages,
                      "source_spans": spans,
                      "bbox": first["bbox"] if cross_page else _union([item["bbox"] for _, item in chain]),
                      "repair_rule": rule, "_repair_origin": start}},
-            tuple(str(ident) for ident in source_ids[1:]),
-        )]
+            tuple(str(source_id) for source_id in source_ids[1:]), extra_edits=tails,
+        )
 
     _FLOATING_INTERVENING = {"figure", "image", "picture", "table", "caption", "algorithm"}
 
@@ -262,12 +243,12 @@ def source_structure_proposals(lines, blocks, anchors, page_layout, proposal, gl
             continue
         if chain and not can_merge(chain[-1], entry):
             if changes := merge():
-                yield from changes
+                yield changes
             chain.clear()
         if not is_floating:
             chain.append(entry)
     if changes := merge():
-        yield from changes
+        yield changes
 
     # Repetition alone is insufficient. The source text must occupy the
     # same running margin on three separate physical pages.

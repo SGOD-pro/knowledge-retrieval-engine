@@ -301,7 +301,7 @@ def reconcile_markdown(markdown, blocks, *, page_layout=None):
             delta = len(replacement) - (end - start)
             lines[start:end] = replacement
             for block in blocks:
-                if block.get("markdown_line", 0) > end:
+                if (block.get("markdown_line") or 0) > end:
                     block["markdown_line"] += delta
         markdown = "\n".join(lines) + ("\n" if markdown.endswith("\n") else "")
     return markdown, source_order(blocks)
@@ -335,8 +335,8 @@ def repair_projection(blocks, updates, retired, insertions):
             result.append(block)
     result.extend(insertions)
     # A repaired grid can consume every child of several native list fragments.
-    # Remove the empty wrappers and reparent the replacement to the nearest
-    # surviving ancestor.
+    # Preserve empty wrappers as excluded source locators and reparent the
+    # replacement to the nearest surviving ancestor.
     removed_parents = {}
     kept = []
     for block in reversed(result):
@@ -345,7 +345,7 @@ def repair_projection(blocks, updates, retired, insertions):
             if not block["child_ids"] and block["id"] in nonempty_lists:
                 removed_parents[block["id"]] = block.get("parent_id")
                 successor[block["id"]] = []
-                continue
+                block["exclusion_reason"] = "source_list_consumed_by_repair"
         kept.append(block)
     result = list(reversed(kept))
     for block in result:

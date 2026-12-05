@@ -285,31 +285,37 @@ def test_figure_grid_and_axis_labels_publish_once_without_rendering(tmp_path, mo
     url = "https://example.com/plot.png"
     layout = PageLayout(792, (
         (SourceText("Time", 120, 124, 30, 10),),
-        (SourceText("0 1 2 3", 120, 145, 80, 10),),
+        (SourceText("0", 120, 145, 8, 10), SourceText("+1", 150, 145, 12, 10)),
+        (SourceText("An observation about the experiment", 70, 94, 238, 12),),
         (SourceText(caption, 70, 178, 340, 12),),
     ))
     monkeypatch.setattr("phase1.pdf_repair.read_page_layout", lambda *_: layout)
+    monkeypatch.setattr("phase1.pdf_repair.read_positioned_words", lambda *_: layout.rows[1])
     render = MagicMock(side_effect=AssertionError("Source-confirmed figure must bypass rendering"))
     monkeypatch.setattr("phase1.pdf_repair.render_page_crops", render)
+    prose = "An observation about the experiment"
     elements = [
+        {"id": "prose", "type": "paragraph", "page number": 1, "bounding box": [70, 686, 308, 698],
+         "content": prose},
         {"id": "panel", "type": "image", "page number": 1, "source": url, "bounding box": [100, 650, 300, 684]},
         {"id": "grid", "type": "table", "page number": 1, "bounding box": [110, 648, 340, 670], "rows": [[""]]},
-        {"id": "axis", "type": "paragraph", "page number": 1, "bounding box": [120, 635, 200, 648], "content": "0 1 2 3"},
+        {"id": "axis", "type": "paragraph", "page number": 1, "bounding box": [120, 635, 200, 648], "content": "0 +1"},
         {"id": "cap", "type": "caption", "page number": 1, "bounding box": [70, 602, 410, 614], "content": caption},
     ]
     extraction = ODLExtractionResult(
-        "paper", f"![]({url})\n\n| Time |\n| --- |\n| |\n\n0 1 2 3\n\n- {caption}\n",
+        "paper", f"{prose}\n\n![]({url})\n\n| Time |\n| --- |\n| |\n\n0 +1\n\n- {caption}\n",
         elements, [], {}, {"pages": [1]}, source_version="v1",
     )
     factory = MagicMock()
     result = PDFRepair(factory).repair(extraction, source_pdf=source)
     factory.assert_not_called()
     render.assert_not_called()
-    assert result.markdown == caption + "\n\n> Figure labels: Time; 0 1 2 3\n"
+    assert result.markdown == prose + "\n\n" + caption + "\n\n> Figure labels: Time\n"
     assert result.document_status == "COMPLETE"
     by_id = {b["id"]: b for b in result.blocks}
     assert by_id["panel"]["type"] == "figure"
-    assert by_id["panel"]["axis_labels"] == ["0 1 2 3"]
+    assert by_id["prose"]["content"] == prose
+    assert [word["text"] for word in by_id["panel"]["verified_tick_glyphs"]] == ["0", "+1"]
     assert by_id["panel"]["source_block_ids"] == ["panel", "grid", "axis"]
     assert by_id["panel"]["source_fragments"][0]["source"] == url
     assert by_id["panel"]["caption_id"] == "cap"
@@ -340,31 +346,46 @@ def test_source_figures_reconstructs_plot_without_wide_image_anchor():
     from phase1.source_layout import PageLayout, SourceText
 
     lines = [
-        "| 0 |",
+        "| Method | Result |",
+        "| --- | --- |",
+        "| Test | 10 |",
+        "",
+        "| -4 |",
         "| --- |",
         "| 50 |",
         "Figure 2: Error mode plot.",
     ]
     active = dict(enumerate(lines))
     blocks = [
+        {"id": "genuine", "type": "table", "page": 7, "bbox": [100, 401, 200, 440],
+         "number of columns": 2, "rows": [["Method", "Result"], ["Test", "10"]]},
         {"id": "g1", "type": "table", "page": 7, "bbox": [100, 300, 200, 400], "rows": [[""]]},
         {"id": "cap2", "type": "caption", "page": 7, "bbox": [90, 260, 300, 280], "content": "Figure 2: Error mode plot."},
     ]
-    anchors = {0: blocks[0], 3: blocks[1]}
+    anchors = {0: blocks[0], 4: blocks[1], 7: blocks[2]}
     layout = PageLayout(
         height=792.0,
         rows=(
             (SourceText("X1", 110, 400, 15, 10),),
-            (SourceText("0", 110, 410, 8, 10), SourceText("50", 130, 410, 12, 10)),
+            (SourceText("-4", 110, 410, 8, 10), SourceText("50", 130, 410, 12, 10)),
             (SourceText("Figure", 90, 512, 30, 10), SourceText("2:", 125, 512, 10, 10),
              SourceText("Error", 140, 512, 25, 10), SourceText("mode", 170, 512, 25, 10),
              SourceText("plot.", 200, 512, 20, 10)),
         ),
     )
-    proposals = list(figure_proposals(lines, active, blocks, anchors, lambda _: layout, {7: "0 50 X1 Figure 2: Error mode plot."}))
+    other_words = (
+        SourceText("-40", 110, 410, 11, 10), SourceText("50", 130, 410, 12, 10),
+        SourceText("-4", 110, 690, 8, 10),
+    )
+    proposals = list(figure_proposals(
+        lines, active, blocks, anchors, lambda _: layout, {7: "-40 50 X1 -4"},
+        tick_words=lambda _: other_words,
+    ))
     assert len(proposals) == 1
     assert proposals[0].rule_id == "R08"
-    assert "unverified_tick_glyphs" not in proposals[0].block_updates["g1"]
+    assert proposals[0].start_line == 4
+    assert "genuine" not in proposals[0].block_updates
+    assert [tick["text"] for tick in proposals[0].block_updates["g1"]["unverified_tick_glyphs"]] == ["-4", "50"]
 
 
 def test_coverage_rejects_figure_with_unverified_tick_glyphs():
@@ -379,7 +400,6 @@ def test_coverage_rejects_figure_with_unverified_tick_glyphs():
 
 def test_source_repairs_merges_across_intervening_figure_and_separates_numbered_footnote():
     from phase1.source_layout import PageLayout, SourceText
-    from phase1.source_repairs import source_structure_proposals
 
     lines = [
         "This sentence continues",
@@ -406,12 +426,43 @@ def test_source_repairs_merges_across_intervening_figure_and_separates_numbered_
         ),
     )
 
-    def make_prop(rule_id, target_id, kind, start, end, rep, page, reason, priority, updates, retired):
-        return RuleProposal(rule_id, target_id, kind, start, end, rep, page, reason, priority, retired)
+    report = run_deterministic_repair(lines, blocks, anchors=anchors, page_layout=lambda _: layout)
+    assert sorted(report.range_edits) == [(0, 1, "This sentence continues across the figure cleanly.\n"), (2, 3, "")]
+    assert report.block_updates["p1"]["source_block_ids"] == ["p1", "p2"]
+    assert report.retired_block_ids == {"p2"}
+    for line in (0, 2):
+        conflicted = run_deterministic_repair(
+            lines, blocks, anchors=anchors, page_layout=lambda _: layout, reserved=[(None, {line})],
+        )
+        assert not conflicted.range_edits
+        assert not conflicted.block_updates
+        assert not conflicted.retired_block_ids
 
-    props = list(source_structure_proposals(
-        lines, blocks, anchors, lambda _: layout, make_prop, lambda s: s, {1: ""},
-    ))
-    assert any(p.rule_id == "R03" and p.start_line == 0 and p.end_line == 1 and "across the figure cleanly." in p.replacement for p in props)
-    assert any(p.rule_id == "R03" and p.start_line == 2 and p.end_line == 3 and p.replacement == "" for p in props)
-    assert not any(p.start_line == 3 for p in props)
+
+def test_numbered_list_note_does_not_dispatch_as_a_heading(tmp_path, monkeypatch):
+    from phase1.source_layout import PageLayout, SourceText
+
+    source = tmp_path / "source.pdf"
+    writer = PdfWriter()
+    writer.add_blank_page(612, 792)
+    writer.write(source)
+    layout = PageLayout(792, ((
+        SourceText("2", 72, 607, 5, 6),
+        SourceText("Note that the terminology is specific to this example.", 80, 610, 220, 9),
+    ),))
+    monkeypatch.setattr("phase1.pdf_repair.read_page_layout", lambda *_: layout)
+    note = "2 Note that the terminology is specific to this example."
+    extraction = ODLExtractionResult(
+        "paper", f"# Title\n\n### 2.1 Example\n\n- {note}\n",
+        [
+            {"id": "title", "type": "heading", "page number": 1, "content": "Title"},
+            {"id": "section", "type": "heading", "page number": 1, "content": "2.1 Example"},
+            {"id": "note", "type": "list item", "page number": 1, "content": note,
+             "bounding box": [72, 172, 300, 187]},
+        ],
+        [], {}, {"pages": [1]}, source_version="v1",
+    )
+    result = PDFRepair().repair(extraction, source_pdf=source, deterministic_only=True)
+    assert f"- {note}" in result.markdown
+    assert not any(target["target_id"] == "h-5" for target in result.target_outcomes)
+    assert next(block for block in result.blocks if block["id"] == "note")["content"] == note

@@ -375,3 +375,20 @@ def test_replay_versions_changed_publication_and_rejects_mixed_bundle(tmp_path, 
     with pytest.raises(ValueError, match="artifact digest"):
         replay_document(first, tmp_path / "mixed")
     assert not (tmp_path / "mixed" / "chunked.json").exists()
+
+
+def test_table_replacement_keeps_its_consumed_native_list_locator():
+    from phase1.coverage import classify_block
+    from phase1.publication import repair_projection
+
+    blocks = [
+        {"id": "header", "type": "paragraph", "parent_id": None},
+        {"id": "list", "type": "list", "child_ids": ["row"], "locator": [1]},
+        {"id": "row", "type": "list item", "parent_id": "list"},
+    ]
+    table = {"id": "table", "type": "table", "parent_id": None, "source_block_ids": ["header", "row"]}
+    result = {block["id"]: block for block in repair_projection(blocks, {0: [table]}, {0, 2}, [])}
+    assert result["list"]["locator"] == [1]
+    assert classify_block(result["list"], {}, None)[0] == "excluded"
+    assert result["table"]["parent_id"] is None
+    assert result["table"]["source_block_ids"] == ["header", "row"]

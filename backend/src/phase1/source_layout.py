@@ -256,7 +256,7 @@ def table_above_caption(layout: PageLayout | None, bbox) -> SourceTable | None:
     grid = list(reversed(preceding))
     if len(grid) < 3 or len(grid[0]) < 2:
         return None
-    extraction_text = " ".join(cell.text for row in grid for cell in row)
+    extraction_text = " ".join(re.sub(r"[_^]\{([^{}]*)\}", r"\1", cell.text) for row in grid for cell in row)
     header = list(grid[0])
     alignments = []
     body = []

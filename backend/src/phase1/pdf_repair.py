@@ -67,10 +67,10 @@ from phase1.repair_parser import (
     parse_repair_json,
 )
 from phase1.repair_verifier import verify_source_patch
-from phase1.source_figures import figure_proposals
+from phase1.source_figures import figure_proposals, read_positioned_words
 from phase1.source_layout import (
     PageLayout, SourceTable, heading_prefix, read_page_layout, table_above_caption, table_below_caption,
-    table_extraction_glyphs,
+    table_extraction_glyphs, text_rows_in_box,
 )
 from phase1.telemetry import CallRecord, JobTelemetry, StageTimings
 
@@ -687,6 +687,12 @@ class PDFRepair:
                 odl_level = block.get("heading level")
                 odl_level = odl_level if type(odl_level) is int else None
                 number = _NUMBERED.match(text)
+                if not heading and block.get("type") == "list item" and number and number[1].isdigit():
+                    rows = text_rows_in_box(page_layout(page), block.get("bounding box"))
+                    if rows and len(rows[0]) >= 2:
+                        label, body = rows[0][:2]
+                        if label.text == number[1] and label.height < body.height and label.y + 1 < body.y:
+                            continue
                 suspected_merge = len(text.split()) > 5 and _MERGED_HEADING.search(text)
                 depth = number[1].rstrip(".").count(".") + 2 if number else None
                 heading_candidate = (
@@ -830,6 +836,7 @@ class PDFRepair:
                 source_anchors[line - 1] = block
         structural = list(figure_proposals(
             lines, dict(active), structured, source_anchors, page_layout, independent_page_texts,
+            tick_words=partial(read_positioned_words, source_pdf),
         )) if source_pdf else []
         for reg in damaged_regions:
             if (equations := formula_source.get(reg.target_id)) and equations == extracted_equations(reg.suspect_text):
@@ -877,6 +884,11 @@ class PDFRepair:
         headings = [heading for heading in headings if heading.line - 1 not in resolved_lines]
         images = {asset: pending for asset, targets in images.items()
                   if (pending := [issue for issue in targets if issue.target_id not in handled_figures])}
+        for group_id, (_, fragment_id) in list(figure_groups.items()):
+            if fragment_id in handled_figures:
+                figure_groups.pop(group_id)
+                source_figures.pop(group_id)
+                image_eligible.discard(group_id)
         source_figures = {tid: item for tid, item in source_figures.items() if tid not in handled_figures}
         for tid in handled_figures & figure_blocks.keys():
             image_skips[tid] = "source_figure_component"
@@ -1114,10 +1126,17 @@ class PDFRepair:
                     if ok and figure and " ".join(patch.replacement.split()) == " ".join(figure.caption.split()):
                         ok, reject_reason = False, "figure_caption_echo"
                     if ok:
-                        spans = figure.covered_ranges if figure else ((reg.start_line, reg.end_line),)
+                        spans = (*figure.covered_ranges, (figure.caption_line, figure.caption_line + 1)) if figure else (
+                            (reg.start_line, reg.end_line),
+                        )
+                        # A single-line caption edit can receive a description in place.
+                        caption_span = (figure.caption_line, figure.caption_line + 1) if figure else None
                         if any(
-                            any(start < right and left < end for left, right, _ in range_edits)
-                            or any(start <= line < end for line in edits)
+                            any(
+                                start < right and left < end and not (start, end) == (left, right) == caption_span
+                                for left, right, _ in range_edits
+                            )
+                            or ((start, end) != caption_span and any(start <= line < end for line in edits))
                             for start, end in spans if start < end
                         ):
                             ok, reject_reason = False, "edit_conflict"
@@ -1145,7 +1164,7 @@ class PDFRepair:
                             caption_edit = next((i for i, (start, end, _) in enumerate(range_edits)
                                                  if start == row and end == row + 1), None)
                             if caption_edit is None:
-                                caption = lines[row].rstrip("\r\n")
+                                caption = edits.get(row, lines[row].rstrip("\r\n"))
                                 edits[row] = f"{replacement}\n\n{caption}"
                             else:
                                 caption = range_edits[caption_edit][2]
