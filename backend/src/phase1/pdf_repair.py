@@ -16,7 +16,7 @@ import logging
 from pathlib import Path
 import re
 import resource
-from threading import Lock
+from threading import Event, Lock
 import time
 from typing import Any, Literal
 from uuid import uuid4
@@ -39,7 +39,8 @@ from phase1.deterministic_repair import run_deterministic_repair
 from phase1.deterministic_rules import RuleProposal
 from phase1.figure_fragments import FragmentFigure, group_figure_fragments
 from phase1.image_eligibility import (
-    FIGURE_4_BOX, FIGURE_4_CAPTION, architecture_fragment, exclusion_reason, unreadable,
+    FIGURE_4_BOX, FIGURE_4_CAPTION, architecture_fragment, exclusion_reason,
+    is_blank_or_uniform_image, repeated_image_signatures, unreadable,
 )
 from phase1.publication import (
     FIGURE_TYPES, markdown_headings, native_blocks, publication_version, reconcile_markdown, repair_projection,
@@ -402,6 +403,7 @@ class PDFRepair:
 
         source_blocks = list(iter_blocks(extraction.elements))
         structured = native_blocks(extraction.elements)
+        rep_image_sigs = repeated_image_signatures(structured)
         figure_blocks = {}
         image_skips = {}
         figure_groups = {}
@@ -741,7 +743,16 @@ class PDFRepair:
                     native_figure["markdown_line"] = index + 1
                     if alt and not _GENERIC_ALT.fullmatch(alt):
                         native_figure["alt_text"] = alt
-                reason = exclusion_reason(native_figure, page_layout(page) if native_figure.get("role") == "text" else None)
+                p_info = physical_pages.get(page) if page is not None else None
+                p_area = ((p_info.cropbox[2] - p_info.cropbox[0]) * (p_info.cropbox[3] - p_info.cropbox[1])) if p_info is not None else None
+                p_chars = len(independent_page_texts.get(page, "")) if page is not None else 0
+                reason = exclusion_reason(
+                    native_figure,
+                    page_layout(page) if native_figure.get("role") == "text" else None,
+                    page_area=p_area,
+                    page_text_chars=p_chars,
+                    repeated_signatures=rep_image_sigs,
+                )
                 if architecture_fragment(native_figure, source_sha256=source_sha256):
                     group_id = f"figure-{page}-architecture"
                     figure_groups[group_id] = (FIGURE_4_CAPTION, fig_id)
@@ -801,7 +812,16 @@ class PDFRepair:
         # Include explicit damaged ODL blocks (tables, key_value, formulas)
         for fig_id, native_figure in figure_blocks.items():
             if fig_id not in image_eligible and fig_id not in image_skips:
-                reason = exclusion_reason(native_figure)
+                pg = native_figure.get("page")
+                p_info = physical_pages.get(pg) if pg is not None else None
+                p_area = ((p_info.cropbox[2] - p_info.cropbox[0]) * (p_info.cropbox[3] - p_info.cropbox[1])) if p_info is not None else None
+                p_chars = len(independent_page_texts.get(pg, "")) if pg is not None else 0
+                reason = exclusion_reason(
+                    native_figure,
+                    page_area=p_area,
+                    page_text_chars=p_chars,
+                    repeated_signatures=rep_image_sigs,
+                )
                 if reason:
                     image_skips[fig_id] = reason
                     native_figure["exclusion_reason"] = reason
@@ -1003,16 +1023,22 @@ class PDFRepair:
             if pending_count > max_pending_tasks:
                 logger.warning("pdf_repair.pending_bounded pending=%d max=%d", pending_count, max_pending_tasks)
 
+            image_cache: dict[str, str | None] = {}
+            image_inflight: dict[str, Event] = {}
+            image_cache_lock = Lock()
             with ThreadPoolExecutor(max_workers=max(1, max_workers)) as pool:
                 heading_job = pool.submit(self._repair_headings, adapter, headings) if headings else None
                 image_jobs = {
                     asset: pool.submit(self._describe_image_url, adapter, asset, tuple(
                         issue.target_id for issue in image_issues if issue.target_id is not None
-                    ))
+                    ), image_cache=image_cache, image_inflight=image_inflight, image_cache_lock=image_cache_lock)
                     for asset, image_issues in images.items()
                 }
                 source_fig_jobs = {
-                    fig_id: pool.submit(self._describe_image_bytes, adapter, rendered_crops[fig_id], (fig_id,))
+                    fig_id: pool.submit(
+                        self._describe_image_bytes, adapter, rendered_crops[fig_id], (fig_id,),
+                        image_cache=image_cache, image_inflight=image_inflight, image_cache_lock=image_cache_lock,
+                    )
                     for fig_id in source_figures
                     if fig_id in rendered_crops
                 }
@@ -1705,15 +1731,59 @@ class PDFRepair:
             logger.warning("pdf_repair.fragment_batch_failed page=%d count=%d", page, len(regions))
             return {tid: None for tid in target_ids}
 
-    def _describe_image_url(self, adapter: _LedgerAdapter, asset: _ImageAsset, target_ids: tuple[str, ...]) -> str | None:
+    def _describe_image_url(
+        self,
+        adapter: _LedgerAdapter,
+        asset: _ImageAsset,
+        target_ids: tuple[str, ...],
+        *,
+        image_cache: dict[str, str | None] | None = None,
+        image_inflight: dict[str, Event] | None = None,
+        image_cache_lock: Lock | None = None,
+    ) -> str | None:
         try:
-            return self._describe_image_bytes(adapter, self._load_image(asset.url), target_ids)
+            return self._describe_image_bytes(
+                adapter,
+                self._load_image(asset.url),
+                target_ids,
+                image_cache=image_cache,
+                image_inflight=image_inflight,
+                image_cache_lock=image_cache_lock,
+            )
         except (OSError, ValueError):
             logger.warning("pdf_repair.figure_download_failed")
             return None
 
     @staticmethod
-    def _describe_image_bytes(adapter: _LedgerAdapter, raw: bytes, target_ids: tuple[str, ...]) -> str | None:
+    def _describe_image_bytes(
+        adapter: _LedgerAdapter,
+        raw: bytes,
+        target_ids: tuple[str, ...],
+        *,
+        image_cache: dict[str, str | None] | None = None,
+        image_inflight: dict[str, Event] | None = None,
+        image_cache_lock: Lock | None = None,
+    ) -> str | None:
+        if is_blank_or_uniform_image(raw):
+            adapter.record_reason(target_ids, "blank_or_uniform_image")
+            return None
+        digest = hashlib.sha256(raw).hexdigest()
+        owner_event: Event | None = None
+        wait_event: Event | None = None
+        if image_cache is not None and image_cache_lock is not None:
+            with image_cache_lock:
+                if digest in image_cache:
+                    return image_cache[digest]
+                if image_inflight is not None:
+                    if digest in image_inflight:
+                        wait_event = image_inflight[digest]
+                    else:
+                        owner_event = Event()
+                        image_inflight[digest] = owner_event
+        if wait_event is not None:
+            wait_event.wait()
+            with image_cache_lock:  # type: ignore[union-attr]
+                return image_cache.get(digest)  # type: ignore[union-attr]
         try:
             image = BedrockImage.from_bytes(raw)
             reply = adapter.invoke(
@@ -1727,12 +1797,21 @@ class PDFRepair:
             )
             text = " ".join(reply.text.split())
             if text and not unreadable(text):
-                return _escape_description(text)
+                escaped = _escape_description(text)
+                if image_cache is not None and image_cache_lock is not None:
+                    with image_cache_lock:
+                        image_cache[digest] = escaped
+                return escaped
             adapter.record_reason(target_ids, "model_reported_unreadable" if unreadable(text) else "empty_vision_response")
             for target_id in target_ids:
                 adapter.mark_last_rejected(BedrockModelName.NOVA_LITE.value, "image", target_id)
         except (BedrockError, BudgetExceeded, OSError, ValueError):
             logger.warning("pdf_repair.figure_description_failed")
+        finally:
+            if owner_event is not None and image_inflight is not None and image_cache_lock is not None:
+                with image_cache_lock:
+                    image_inflight.pop(digest, None)
+                owner_event.set()
         return None
 
 

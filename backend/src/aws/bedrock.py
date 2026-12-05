@@ -4,6 +4,9 @@ from dataclasses import dataclass, field
 from enum import StrEnum
 from io import BytesIO
 import logging
+import random
+from threading import Lock, Semaphore
+import time
 from typing import Any, Literal
 
 from botocore.exceptions import BotoCoreError, ClientError
@@ -93,6 +96,46 @@ class BedrockResponse:
     tool_use: dict[str, Any] | None = None
 
 
+class _AdaptiveRateLimiter:
+    """Per-model adaptive concurrency and pacing limiter."""
+
+    def __init__(self, max_concurrent: int, min_interval_s: float) -> None:
+        self._sem = Semaphore(max_concurrent)
+        self._lock = Lock()
+        self._min_interval_s = min_interval_s
+        self._base_interval_s = min_interval_s
+        self._next_allowed = 0.0
+
+    def acquire(self) -> None:
+        self._sem.acquire()
+        while True:
+            with self._lock:
+                now = time.monotonic()
+                wait_s = self._next_allowed - now
+                if wait_s <= 0:
+                    self._next_allowed = now + self._min_interval_s
+                    return
+            time.sleep(wait_s)
+
+    def release(self) -> None:
+        self._sem.release()
+
+    def on_throttle(self) -> None:
+        with self._lock:
+            self._min_interval_s = min(2.0, max(self._min_interval_s * 1.5, 0.5))
+
+    def on_success(self) -> None:
+        with self._lock:
+            if self._min_interval_s > self._base_interval_s:
+                self._min_interval_s = max(self._base_interval_s, self._min_interval_s * 0.9)
+
+
+_MODEL_LIMITERS: dict[BedrockModelName, _AdaptiveRateLimiter] = {
+    BedrockModelName.NOVA_LITE: _AdaptiveRateLimiter(max_concurrent=2, min_interval_s=0.35),
+    BedrockModelName.NOVA_MICRO: _AdaptiveRateLimiter(max_concurrent=4, min_interval_s=0.10),
+}
+
+
 class BedrockClient:
     """Minimal Bedrock Runtime client for invoking supported Nova LLMs."""
 
@@ -135,23 +178,44 @@ class BedrockClient:
         if tool_config is not None:
             kwargs["toolConfig"] = tool_config
 
-        try:
-            response = self._bedrock.converse(**kwargs)
-        except (BotoCoreError, ClientError) as exc:
-            if tool_config is not None and isinstance(exc, ClientError):
-                error = exc.response.get("Error", {})
-                if (
-                    error.get("Code") == "ModelErrorException"
-                    and "invalid sequence as part of tooluse" in error.get("Message", "").casefold()
-                ):
-                    logger.warning(
-                        "aws.bedrock.tool_use_rejected model=%s message=%s",
-                        resolved_model.value,
-                        error.get("Message", ""),
-                    )
-                    raise BedrockToolUseError("Bedrock rejected malformed tool output") from exc
-            logger.exception("aws.bedrock.invoke_failed model=%s", resolved_model.value)
-            raise BedrockError(f"Bedrock invoke failed for {resolved_model.value}: {exc}") from exc
+        limiter = _MODEL_LIMITERS.get(resolved_model)
+        max_attempts = 4
+        for attempt in range(max_attempts):
+            if limiter is not None:
+                limiter.acquire()
+            try:
+                response = self._bedrock.converse(**kwargs)
+                if limiter is not None:
+                    limiter.on_success()
+                break
+            except (BotoCoreError, ClientError) as exc:
+                if tool_config is not None and isinstance(exc, ClientError):
+                    error = exc.response.get("Error", {})
+                    if (
+                        error.get("Code") == "ModelErrorException"
+                        and "invalid sequence as part of tooluse" in error.get("Message", "").casefold()
+                    ):
+                        logger.warning(
+                            "aws.bedrock.tool_use_rejected model=%s message=%s",
+                            resolved_model.value,
+                            error.get("Message", ""),
+                        )
+                        raise BedrockToolUseError("Bedrock rejected malformed tool output") from exc
+                code = exc.response.get("Error", {}).get("Code", "") if isinstance(exc, ClientError) else ""
+                is_throttle = code in {"ThrottlingException", "TooManyRequestsException"}
+                if is_throttle and limiter is not None:
+                    limiter.on_throttle()
+                retryable = is_throttle or code == "ServiceUnavailableException" or isinstance(exc, BotoCoreError)
+                if retryable and attempt + 1 < max_attempts:
+                    delay = 0.5 * (2 ** attempt) + random.uniform(0.0, 0.35)
+                    logger.warning("aws.bedrock.retry model=%s attempt=%d code=%s delay=%.2fs", resolved_model.value, attempt + 1, code or type(exc).__name__, delay)
+                    time.sleep(delay)
+                    continue
+                logger.exception("aws.bedrock.invoke_failed model=%s", resolved_model.value)
+                raise BedrockError(f"Bedrock invoke failed for {resolved_model.value}: {exc}") from exc
+            finally:
+                if limiter is not None:
+                    limiter.release()
 
         if not isinstance(response, dict) or "output" not in response:
             raise BedrockError(f"Bedrock returned malformed response for {resolved_model.value}")

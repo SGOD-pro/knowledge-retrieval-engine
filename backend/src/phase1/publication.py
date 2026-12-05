@@ -44,6 +44,7 @@ def active_lines(lines):
 def native_blocks(elements):
     """Flatten each ODL element once and retain the original traversal path."""
     result = []
+    seen_ids = set()
 
     def visit(items, page=None, parent_id=None, path=()):
         children = []
@@ -55,6 +56,9 @@ def native_blocks(elements):
             block_id = block.get("id")
             if block_id is None:
                 block_id = f"blk-{ordinal}"
+            elif str(block_id) in seen_ids:
+                block_id = f"{block_id}-dup-{ordinal}"
+            seen_ids.add(str(block_id))
             block_page = element_page(block) or page
             entry = {key: value for key, value in block.items() if key not in {
                 "kids", "list items", "page number", "page", "bounding box", "url",

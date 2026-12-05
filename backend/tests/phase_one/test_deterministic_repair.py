@@ -466,3 +466,105 @@ def test_numbered_list_note_does_not_dispatch_as_a_heading(tmp_path, monkeypatch
     assert f"- {note}" in result.markdown
     assert not any(target["target_id"] == "h-5" for target in result.target_outcomes)
     assert next(block for block in result.blocks if block["id"] == "note")["content"] == note
+
+
+def test_image_eligibility_filters_decorative_background_repeated_and_blank_without_dropping_evidence():
+    import io
+    from PIL import Image
+    from phase1.image_eligibility import (
+        exclusion_reason,
+        is_blank_or_uniform_image,
+        repeated_image_signatures,
+    )
+
+    small_diagram = {"id": "i1", "type": "image", "page": 1, "bbox": [10, 10, 20, 20]}
+    assert exclusion_reason(small_diagram) is None
+
+    decorative = {"id": "i2", "type": "image", "page": 1, "bbox": [10, 10, 20, 20], "role": "decorative"}
+    assert exclusion_reason(decorative) == "source_decorative"
+
+    bg = {"id": "i3", "type": "image", "page": 2, "bbox": [0, 0, 595, 842]}
+    assert exclusion_reason(bg, page_area=595 * 842, page_text_chars=500) == "source_background_image"
+    assert exclusion_reason(bg, page_area=595 * 842, page_text_chars=0) is None  # scanned page preserved
+
+    logos = [
+        {"id": f"l{p}", "type": "image", "page": p, "bbox": [50, 750, 98, 798]}
+        for p in (1, 2, 3)
+    ]
+    sigs = repeated_image_signatures(logos)
+    assert exclusion_reason(logos[0], repeated_signatures=sigs) == "source_repeated_decorative"
+
+    buf_white = io.BytesIO()
+    Image.new("RGB", (32, 32), color=(255, 255, 255)).save(buf_white, format="PNG")
+    assert is_blank_or_uniform_image(buf_white.getvalue()) is True
+
+    buf_chart = io.BytesIO()
+    img = Image.new("RGB", (32, 32), color=(255, 255, 255))
+    for x in range(32):
+        img.putpixel((x, x), (0, 0, 0))
+    img.save(buf_chart, format="PNG")
+    assert is_blank_or_uniform_image(buf_chart.getvalue()) is False
+
+
+def test_bedrock_retries_on_throttling_and_single_flight_dedup(monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    import io
+    from threading import Event, Lock
+    from botocore.exceptions import ClientError
+    from PIL import Image
+    from aws.bedrock import BedrockClient, BedrockModelName
+    from phase1.pdf_repair import PDFRepair
+
+    monkeypatch.setattr("aws.bedrock.time.sleep", lambda *_: None)
+    calls = {"n": 0}
+
+    class FakeRuntime:
+        def converse(self, **kwargs):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise ClientError({"Error": {"Code": "ThrottlingException", "Message": "Slow down"}}, "Converse")
+            return {
+                "output": {"message": {"content": [{"text": "A bar chart comparing accuracy."}]}},
+                "usage": {"inputTokens": 100, "outputTokens": 10},
+                "stopReason": "end_turn",
+            }
+
+    client = BedrockClient(FakeRuntime())
+    reply = client.invoke(BedrockModelName.NOVA_LITE, "Describe")
+    assert reply.text == "A bar chart comparing accuracy."
+    assert calls["n"] == 2
+
+    # Single-flight SHA-256 dedup: 4 concurrent threads with identical image bytes invoke Bedrock once.
+    buf = io.BytesIO()
+    img = Image.new("RGB", (32, 32), color=(255, 255, 255))
+    for x in range(32):
+        img.putpixel((x, x), (0, 0, 0))
+    img.save(buf, format="PNG")
+    raw = buf.getvalue()
+
+    invocations = {"count": 0}
+
+    class FakeAdapter:
+        def invoke(self, **kwargs):
+            invocations["count"] += 1
+            return type("Reply", (), {"text": "Diagonal line chart."})()
+
+        def record_reason(self, *args):
+            pass
+
+        def mark_last_rejected(self, *args):
+            pass
+
+    cache: dict[str, str | None] = {}
+    inflight: dict[str, Event] = {}
+    lock = Lock()
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(
+            lambda _: PDFRepair._describe_image_bytes(
+                FakeAdapter(), raw, ("f1",),
+                image_cache=cache, image_inflight=inflight, image_cache_lock=lock,
+            ),
+            range(4),
+        ))
+    assert all(r == "Diagonal line chart." for r in results)
+    assert invocations["count"] == 1

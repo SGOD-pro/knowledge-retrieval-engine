@@ -1,5 +1,7 @@
 # Deterministic PDF repair verification
 
+The qualification for `39a52bafd134230c38eeb4193d9d6d63d4052938` includes a fresh live benchmark, individual source scores, and a PDF inspection of the unresolved figures. [Qualification report](2026-12-05-repair-qualification-39a52ba.md)
+
 The baseline was `e42be7c83e287df4ed42f632ac42891e04accd6c` on `rebuild`. Arm A used the pinned hybrid implementation, arm B used the candidate with rendering and providers disabled, and arm C used the candidate hybrid implementation. The three arms read the same local PDFs and the same ODL response for each PDF. The runner reused the existing upload records and invoked ODL once per document. All arms had zero upload or ODL time during measurement. Each repair ran in a fresh Python process. The live arms used the same Bedrock region, model IDs, limits, and uncached provider calls. Provider responses can vary between runs.
 
 ## Rule audit
