@@ -41,7 +41,11 @@ def build_narrative_chunks(run, *, identity, heading_ids, heading_path, max_toke
             right = min(len(block["content"]), end - starts[i])
             if left < right:
                 spans.append({"block_id": block["id"], "start": left, "end": right})
-                if block["page"] is not None:
+                source_spans = block.get("source_spans")
+                if source_spans:
+                    pages.update(source["page"] for source in source_spans
+                                 if source["start"] < right and left < source["end"])
+                elif block["page"] is not None:
                     pages.add(block["page"])
         if spans:
             coordinates = json.dumps([identity, spans], ensure_ascii=False, sort_keys=True)

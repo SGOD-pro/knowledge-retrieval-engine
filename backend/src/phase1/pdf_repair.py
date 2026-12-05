@@ -36,6 +36,7 @@ from aws.payroll import BudgetExceeded, Pricing, Scope, Usage, UsageLedger
 from config import settings
 from phase1.coverage import annotate_blocks
 from phase1.deterministic_repair import run_deterministic_repair
+from phase1.deterministic_rules import RuleProposal
 from phase1.figure_fragments import FragmentFigure, group_figure_fragments
 from phase1.image_eligibility import (
     FIGURE_4_BOX, FIGURE_4_CAPTION, architecture_fragment, exclusion_reason, unreadable,
@@ -66,7 +67,11 @@ from phase1.repair_parser import (
     parse_repair_json,
 )
 from phase1.repair_verifier import verify_source_patch
-from phase1.source_layout import PageLayout, SourceTable, heading_prefix, read_page_layout, table_below_caption
+from phase1.source_figures import figure_proposals
+from phase1.source_layout import (
+    PageLayout, SourceTable, heading_prefix, read_page_layout, table_above_caption, table_below_caption,
+    table_extraction_glyphs,
+)
 from phase1.telemetry import CallRecord, JobTelemetry, StageTimings
 
 __all__ = [
@@ -441,6 +446,7 @@ class PDFRepair:
         edits: dict[int, str] = {}
         range_edits: list[tuple[int, int, str]] = []
         local_tables: dict[str, SourceTable] = {}
+        local_table_candidates: dict[str, SourceTable] = {}
         source_layouts: dict[int, PageLayout | None] = {}
         headings: list[_Heading] = []
         damaged_regions: list[_DamagedRegion] = []
@@ -511,7 +517,9 @@ class PDFRepair:
                     _, nxt_raw = active[end_pos]
                     if not nxt_raw.strip():
                         end_pos += 1
-                    elif _HEADING.fullmatch(nxt_raw) and (")" in nxt_raw or _FORMULA_HINT.search(nxt_raw) or len(nxt_raw) < 25):
+                    elif (continuation := _HEADING.fullmatch(nxt_raw)) and (
+                        _FORMULA_HINT.search(continuation[2]) or continuation[2].strip() in {")", "(", "model", "k", "d"}
+                    ):
                         end_pos += 1
                     elif nxt_raw.strip() in ("model", "k", ")", "d"):
                         end_pos += 1
@@ -547,9 +555,35 @@ class PDFRepair:
                     suspect_text=suspect, page=pg, bbox=bbox,
                 ))
 
+        # Captions can follow the source grid. Require an exact extraction
+        # match ending at the caption before replacing the preceding lines.
+        above_captions = set()
+        for index, raw in active:
+            if not _TABLE_CAPTION.match(raw) or index not in matched_blocks:
+                continue
+            ordinal = matched_blocks[index]
+            block = structured[ordinal]
+            pg, bbox = block["page"], block["bbox"]
+            grid = table_above_caption(page_layout(pg), bbox)
+            if grid is None:
+                continue
+            expected = table_extraction_glyphs(grid.extraction_text or "")
+            body = ""
+            for start in range(index - 1, max(-1, index - 250), -1):
+                body = table_extraction_glyphs(lines[start]) + body
+                if not expected.endswith(body) or start in consumed_lines:
+                    break
+                if body == expected:
+                    tid = f"table-{index + 1}"
+                    local_tables[tid] = grid
+                    damaged_regions.append(_DamagedRegion(tid, "table", start, index, "".join(lines[start:index]), pg, bbox))
+                    consumed_lines.update(range(start, index))
+                    above_captions.add(index)
+                    break
+
         # Detect flattened tables: generic "Table N:" caption followed by non-Markdown tabular rows.
         for pos, (index, raw) in enumerate(active):
-            if index in consumed_lines or not _TABLE_CAPTION.match(raw):
+            if index in consumed_lines or index in above_captions or not _TABLE_CAPTION.match(raw):
                 continue
             body_indices: list[int] = []
             for nxt_idx, nxt_raw in active[pos + 1:]:
@@ -592,6 +626,7 @@ class PDFRepair:
                 if source_pdf is not None and pg is not None and pg in physical_pages:
                     grid = table_below_caption(page_layout(pg), bbox)
                     if grid is not None:
+                        local_table_candidates[table_id] = grid
                         for last_line in body_indices:
                             if grid.matches_extraction("".join(lines[body_indices[0]:last_line + 1])):
                                 local_tables[table_id] = grid
@@ -789,26 +824,84 @@ class PDFRepair:
                 bbox=blk.get("bounding box"),
             ))
 
+        source_anchors = {index: structured[ordinal] for index, ordinal in matched_blocks.items()}
+        for block in figure_blocks.values():
+            if line := block.get("markdown_line"):
+                source_anchors[line - 1] = block
+        structural = list(figure_proposals(
+            lines, dict(active), structured, source_anchors, page_layout, independent_page_texts,
+        )) if source_pdf else []
+        for reg in damaged_regions:
+            if (equations := formula_source.get(reg.target_id)) and equations == extracted_equations(reg.suspect_text):
+                structural.append(RuleProposal(
+                    "R12", reg.target_id, "formula", reg.start_line, reg.end_line,
+                    display_equations(equations) + "\n", reg.page, "source_formula_layout", 91,
+                ))
+        reserved = [
+            (reg.target_id, {i for start, end in (
+                fragment_figures[reg.target_id].covered_ranges if reg.target_id in fragment_figures
+                else ((reg.start_line, reg.end_line),)
+            ) for i in range(start, end)})
+            for reg in damaged_regions
+        ]
+        reserved.extend((None, {index}) for index in edits)
+        det_report = run_deterministic_repair(
+            lines, structured, anchors=source_anchors, page_layout=page_layout if source_pdf else None,
+            local_tables=local_tables, damaged_regions=damaged_regions, reserved=reserved,
+            structural_proposals=structural, page_texts=independent_page_texts,
+        )
+        deterministic_formulas = {
+            reg.target_id: display_equations(formula_source[reg.target_id])
+            for reg in damaged_regions if reg.target_id in det_report.resolved_target_ids
+            and reg.target_id in formula_source
+        }
+        resolved_lines = {i for start, end, _ in det_report.range_edits for i in range(start, end)}
+        handled_figures = {tid for tid, delta in det_report.block_updates.items() if delta.get("figure_id")
+                           or delta.get("figure_provenance")}
+        range_edits.extend(det_report.range_edits)
+        local_tables = {tid: table for tid, table in local_tables.items() if tid in det_report.resolved_target_ids}
+        accepted_figures = [
+            proposal for proposal in structural
+            if proposal.kind == "figure" and proposal.target_id in det_report.resolved_target_ids
+        ]
+        all_regions = damaged_regions
+        damaged_regions = [
+            reg for reg in all_regions if reg.target_id not in det_report.resolved_target_ids
+            and not (reg.start_line < reg.end_line and any(
+                proposal.start_line <= reg.start_line and reg.end_line <= proposal.end_line
+                for proposal in accepted_figures
+            ))
+        ]
+        all_headings = headings
+        verified_unchanged_headings = set()
+        headings = [heading for heading in headings if heading.line - 1 not in resolved_lines]
+        images = {asset: pending for asset, targets in images.items()
+                  if (pending := [issue for issue in targets if issue.target_id not in handled_figures])}
+        source_figures = {tid: item for tid, item in source_figures.items() if tid not in handled_figures}
+        for tid in handled_figures & figure_blocks.keys():
+            image_skips[tid] = "source_figure_component"
+            figure_descriptions.pop(tid, None)
+        image_eligible.difference_update(handled_figures)
+        issues = [issue for issue in issues if issue.target_id not in handled_figures
+                  and issue.target_id not in det_report.resolved_target_ids]
         detection_ms = (time.perf_counter() - t_detect0) * 1000.0
 
         # Stage 2: Source-backed rendering (each targeted page rendered once per job)
         t_render0 = time.perf_counter()
         rendered_crops: dict[str, bytes] = {}
-        repair_paths: dict[str, str] = {}
+        repair_paths: dict[str, str] = {tid: "source_word_positions" for tid in local_tables.keys() | deterministic_formulas.keys()}
         pages_rendered = 0
         crops_sent = 0
         peak_temp_disk = 0
         total_decoded_pixels = 0
         total_buffered_bytes = 0
 
-        if source_pdf is not None and (damaged_regions or source_figures):
+        if deterministic_only:
+            unrenderable_regions = set()
+        elif source_pdf is not None and (damaged_regions or source_figures):
             by_page: dict[int, list[CropRequest]] = defaultdict(list)
             unrenderable_regions: set[str] = set()
             for reg in damaged_regions:
-                if reg.target_id in local_tables:
-                    repair_paths[reg.target_id] = "source_word_positions"
-                    range_edits.append((reg.start_line, reg.end_line, local_tables[reg.target_id].markdown() + "\n"))
-                    continue
                 if reg.page is None or reg.page not in physical_pages:
                     unrenderable_regions.add(reg.target_id)
                     issues.append(RepairIssue(reg.kind, line=reg.start_line + 1 if reg.start_line < len(lines) else None, page=reg.page, target_id=reg.target_id, reason="ambiguous_or_missing_page"))
@@ -860,27 +953,16 @@ class PDFRepair:
         verify_ms = 0.0
         queued: set[str] = set()
 
-        det_report = run_deterministic_repair(
-            lines,
-            native_blocks(extraction.elements),
-            local_tables=local_tables,
-            damaged_regions=damaged_regions,
-        )
-        existing_spans = [(s, e) for s, e, _ in range_edits]
-        for s, e, rep in det_report.range_edits:
-            if any(not (e <= es or s >= ee) for es, ee in existing_spans) or any(
-                s <= ln < e for ln in edits
-            ):
-                continue
-            range_edits.append((s, e, rep))
-            existing_spans.append((s, e))
-
         renderable_regions = [
-            r for r in damaged_regions
-            if r.target_id not in unrenderable_regions
-            and r.target_id not in local_tables
-            and r.target_id not in det_report.resolved_target_ids
+            reg for reg in damaged_regions
+            if reg.target_id not in unrenderable_regions
+            and (deterministic_only or reg.target_id in rendered_crops)
         ]
+        if not deterministic_only:
+            for reg in damaged_regions:
+                if reg.target_id not in unrenderable_regions and reg.target_id not in rendered_crops:
+                    issues.append(RepairIssue(reg.kind, page=reg.page, target_id=reg.target_id,
+                                              reason="source_render_unavailable"))
         if deterministic_only:
             for r in renderable_regions:
                 issues.append(RepairIssue(
@@ -894,9 +976,9 @@ class PDFRepair:
                 issues.append(RepairIssue("heading", line=h.line, page=h.page, target_id=h.target_id, reason="deterministic_only_unresolved"))
             has_work = False
         else:
-            has_work = bool(headings or images or renderable_regions or source_figures)
+            has_work = bool(headings or images or renderable_regions or rendered_crops.keys() & source_figures.keys())
 
-        published_regions: dict[str, str] = {}
+        published_regions = dict(deterministic_formulas)
         if has_work:
             adapter = _LedgerAdapter(
                 self._bedrock_factory(),
@@ -981,6 +1063,8 @@ class PDFRepair:
                         issues.append(RepairIssue("heading", heading.line, heading.page, target_id=heading.target_id, reason=reason))
                     elif replacement != heading.markdown:
                         edits[heading.line - 1] = replacement
+                    else:
+                        verified_unchanged_headings.add(heading.target_id)
 
                 for reg in renderable_regions:
                     if reg.target_id not in queued:
@@ -1003,6 +1087,7 @@ class PDFRepair:
                         expected_workspace_id=workspace_id,
                         expected_source_version=active_version,
                         independent_source_text=independent_page_texts.get(reg.page or 0, ""),
+                        source_table_markdown=grid.markdown() if (grid := local_table_candidates.get(reg.target_id)) else None,
                         custom_verifier=self._verify_patch,
                     )
                     if patch.kind != reg.kind:
@@ -1011,13 +1096,13 @@ class PDFRepair:
                         formula_source[reg.target_id] != extracted_equations(reg.suspect_text)
                     ):
                         ok, reject_reason = False, "formula_source_layout_mismatch"
-                    if ok and reg.kind == "table" and (
-                        source_pdf is None
-                        or reg.page is None
-                        or reg.page not in physical_pages
-                        or not independent_page_texts.get(reg.page, "").strip()
-                    ):
-                        ok, reject_reason = False, "insufficient_source_table_grid"
+                    if ok and reg.kind == "table":
+                        if grid is None:
+                            ok, reject_reason = False, "insufficient_source_table_grid"
+                        elif reg.start_line < reg.end_line and not grid.matches_extraction(
+                            "".join(lines[reg.start_line:reg.end_line])
+                        ):
+                            ok, reject_reason = False, "table_source_span_unverified"
                     is_fragment = reg.target_id.startswith("fragment-")
                     figure = fragment_figures.get(reg.target_id)
                     if ok and is_fragment and detect_short_line_runs(
@@ -1028,6 +1113,14 @@ class PDFRepair:
                         ok, reject_reason = False, "model_reported_unreadable"
                     if ok and figure and " ".join(patch.replacement.split()) == " ".join(figure.caption.split()):
                         ok, reject_reason = False, "figure_caption_echo"
+                    if ok:
+                        spans = figure.covered_ranges if figure else ((reg.start_line, reg.end_line),)
+                        if any(
+                            any(start < right and left < end for left, right, _ in range_edits)
+                            or any(start <= line < end for line in edits)
+                            for start, end in spans if start < end
+                        ):
+                            ok, reject_reason = False, "edit_conflict"
                     if not ok:
                         adapter.mark_last_rejected(BedrockModelName.NOVA_LITE.value, reg.kind, reg.target_id)
                         issues.append(RepairIssue(
@@ -1048,10 +1141,20 @@ class PDFRepair:
                             }
                             for start, end in figure.covered_ranges:
                                 range_edits.append((start, end, ""))
-                            caption = lines[figure.caption_line].rstrip("\r\n")
-                            edits[figure.caption_line] = f"{replacement}\n\n{caption}"
+                            row = figure.caption_line
+                            caption_edit = next((i for i, (start, end, _) in enumerate(range_edits)
+                                                 if start == row and end == row + 1), None)
+                            if caption_edit is None:
+                                caption = lines[row].rstrip("\r\n")
+                                edits[row] = f"{replacement}\n\n{caption}"
+                            else:
+                                caption = range_edits[caption_edit][2]
+                                range_edits[caption_edit] = (row, row + 1, f"{replacement}\n\n{caption}")
                             published_regions[reg.target_id] = replacement
                             continue
+                        if reg.kind == "table":
+                            local_tables[reg.target_id] = grid
+                            replacement = grid.markdown() + "\n"
                         if reg.target_id in formula_source:
                             replacement = display_equations(formula_source[reg.target_id])
                         if is_fragment or reg.kind == "formula":
@@ -1066,7 +1169,7 @@ class PDFRepair:
                     description = future.result()
                     for issue in images[asset]:
                         if description is None:
-                            issues.append(RepairIssue("image", issue.line, issue.page, target_id=issue.target_id, reason="vision_failed"))
+                            issues.append(RepairIssue("image", issue.line, issue.page, target_id=issue.target_id, reason=adapter.target_reasons.get(issue.target_id, "vision_failed")))
                         elif issue.line is not None:
                             if issue.target_id:
                                 figure_descriptions[issue.target_id] = {
@@ -1086,7 +1189,7 @@ class PDFRepair:
                     pg, _, fig_issues = source_figures[fig_id]
                     for issue in fig_issues:
                         if description is None:
-                            issues.append(RepairIssue("image", issue.line, pg, target_id=fig_id, reason="vision_failed"))
+                            issues.append(RepairIssue("image", issue.line, pg, target_id=fig_id, reason=adapter.target_reasons.get(issue.target_id, "vision_failed")))
                         elif issue.line is not None:
                             figure_descriptions[fig_id] = {
                                 "figure_id": fig_id,
@@ -1176,7 +1279,21 @@ class PDFRepair:
                     "markdown_line": region_origins[index] + 2,
                 })
 
-        for reg in damaged_regions:
+        for ordinal, source in enumerate(structured):
+            tid = str(source["id"])
+            if tid in det_report.retired_block_ids:
+                retired_blocks.add(ordinal)
+            if delta := det_report.block_updates.get(tid):
+                block = {**source, **delta}
+                block.pop("markdown_line", None)
+                origin = block.pop("_repair_origin", None)
+                if origin in region_origins:
+                    block["markdown_line"] = region_origins[origin]
+                if block["type"] != "heading":
+                    block.pop("level", None)
+                block_updates[ordinal] = [block]
+
+        for reg in all_regions:
             if reg.start_line + 1 in conflicts:
                 continue
             figure = fragment_figures.get(reg.target_id)
@@ -1239,6 +1356,12 @@ class PDFRepair:
             {**block, "source_version": active_version, "published_version": published_version} for block in blocks
         )
         versioned_headings = tuple(markdown_headings(final_markdown, active_version, published_version))
+        for block in blocks:
+            if block.get("unverified_tick_glyphs"):
+                issues.append(RepairIssue(
+                    "image", block.get("markdown_line"), block["page"], f"axis-{block['id']}",
+                    "axis_tick_glyphs_need_visual_verification",
+                ))
         publish_ms = (time.perf_counter() - t_pub0) * 1000.0
         total_wall_ms = (time.perf_counter() - t_start) * 1000.0
 
@@ -1290,7 +1413,7 @@ class PDFRepair:
             if fig_id not in {issue.target_id for issue in issues}:
                 figure = figure_blocks.get(fig_id) or next((row for row in insertions if row["id"] == fig_id), {})
                 issues.append(RepairIssue("image", page=figure.get("page"), target_id=fig_id,
-                                          reason="source_render_unavailable"))
+                                          reason="deterministic_only_unresolved" if deterministic_only else "source_render_unavailable"))
         for reason in extraction.incomplete_reasons:
             if reason == "incomplete_page_coverage" and (reported := extraction.page_metadata.get("reported_page_count")):
                 published_pages = {block.get("page") for block in versioned_blocks}
@@ -1303,7 +1426,7 @@ class PDFRepair:
         targets = {
             heading.target_id: {"kind": "heading", "page": heading.page, "line": heading.line,
                                 "bbox": heading.bbox, "path": "heading_batch"}
-            for heading in [*headings, *source_headings.values()]
+            for heading in [*all_headings, *source_headings.values()]
         }
         for target_id in source_headings:
             targets[target_id]["path"] = "source_word_positions"
@@ -1311,7 +1434,7 @@ class PDFRepair:
             reg.target_id: {"kind": reg.kind, "page": reg.page, "line": reg.start_line + 1,
                             "end_line": reg.end_line, "bbox": reg.bbox,
                             "path": repair_paths.get(reg.target_id)}
-            for reg in damaged_regions
+            for reg in all_regions
         })
         for image_issue in [issue for rows in images.values() for issue in rows] + [
             issue for _, _, rows in source_figures.values() for issue in rows
@@ -1324,13 +1447,31 @@ class PDFRepair:
         for fig_id, reason in image_skips.items():
             targets[fig_id] = {"kind": "image", "page": figure_blocks.get(fig_id, {}).get("page"),
                                "skip_reason": reason}
+        for heading in all_headings:
+            if heading.line - 1 in resolved_lines or heading.target_id in verified_unchanged_headings:
+                targets[heading.target_id]["skip_reason"] = (
+                    "superseded_by_source_repair" if heading.line - 1 in resolved_lines else "verified_unchanged"
+                )
         failed = {issue.target_id: issue for issue in issues if issue.target_id}
         for tid, issue in failed.items():
             targets.setdefault(tid, {"kind": issue.kind, "page": issue.page, "line": issue.line})
+        for outcome in det_report.outcomes:
+            if outcome.status == "accepted":
+                key = outcome.target_id
+                if key in image_skips and image_skips[key] == "source_figure_component":
+                    key = f"figure-{outcome.page}-{key}"
+                targets.setdefault(key, {"kind": "deterministic", "page": outcome.page, "path": "deterministic_rule"})
+                targets[key]["rule_id"] = outcome.rule_id
         target_outcomes = []
+        pending_region_ids = {reg.target_id for reg in damaged_regions}
         for tid, row in targets.items():
             issue = failed.get(tid)
             reason = issue.reason if issue else None
+            if row["kind"] in {"table", "formula", "missing_page", "key_value"} and tid not in local_tables and tid not in published_regions and not reason:
+                if tid not in pending_region_ids:
+                    row["skip_reason"] = "superseded_by_source_repair"
+                else:
+                    reason = "repair_unavailable"
             if row.get("line") in conflicts:
                 reason = "edit_conflict"
             skip = row.get("skip_reason")
@@ -1568,8 +1709,9 @@ class PDFRepair:
             text = " ".join(reply.text.split())
             if text and not unreadable(text):
                 return _escape_description(text)
-            if unreadable(text):
-                adapter.record_reason(target_ids, "model_reported_unreadable")
+            adapter.record_reason(target_ids, "model_reported_unreadable" if unreadable(text) else "empty_vision_response")
+            for target_id in target_ids:
+                adapter.mark_last_rejected(BedrockModelName.NOVA_LITE.value, "image", target_id)
         except (BedrockError, BudgetExceeded, OSError, ValueError):
             logger.warning("pdf_repair.figure_description_failed")
         return None

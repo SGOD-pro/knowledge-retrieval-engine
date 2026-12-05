@@ -1,6 +1,9 @@
 """Unit tests for deterministic-first repair rules (R01-R14) and Phase 1 verification gates."""
 
+import json
 from unittest.mock import MagicMock
+
+from pypdf import PdfWriter
 
 from phase1.coverage import classify_block
 from phase1.deterministic_repair import resolve_proposals, run_deterministic_repair
@@ -40,36 +43,46 @@ def test_r02_and_r05_caption_demotion_and_false_bullet_removal():
     assert 2 not in edits
 
 
-def test_r03_r04_r06_paragraph_continuity_and_footnote_guard():
+def test_r04_cross_page_merge_preserves_source_locators_and_r06_footnote():
+    from phase1.source_layout import PageLayout, SourceText
+
     blocks = [
-        {"id": "p1", "type": "paragraph", "page": 1, "bbox": [72, 100, 300, 120], "content": "The model attends to"},
-        {"id": "p2", "type": "paragraph", "page": 1, "bbox": [74, 130, 300, 150], "content": "all tokens in parallel."},
-        {"id": "p3", "type": "paragraph", "page": 1, "bbox": [72, 160, 300, 180], "content": "Next page starts here"},
-        {"id": "p4", "type": "paragraph", "page": 2, "bbox": [72, 100, 300, 120], "content": "continuing smoothly."},
-        {"id": "fn1", "type": "paragraph", "page": 2, "bbox": [72, 700, 300, 720], "content": "*Equal contribution."},
+        {"id": "p1", "type": "paragraph", "page": 1, "bbox": [72, 82, 300, 98], "content": "The model attends to"},
+        {"id": "p2", "type": "paragraph", "page": 2, "bbox": [72, 682, 300, 698], "content": "all tokens in parallel"},
+        {"id": "fn", "type": "paragraph", "page": 2, "bbox": [72, 663, 300, 679], "content": "†equal contribution"},
     ]
-    report = run_deterministic_repair([], blocks)
-    by_rule = {(o.rule_id, o.target_id): o.reason for o in report.outcomes}
-    assert by_rule[("R03", "p1")] == "same_column_continuation_verified"
-    assert by_rule[("R04", "p3")] == "cross_page_continuation_verified"
-    assert by_rule[("R06", "p4")] == "footnote_kept_separate"
+    lines = ["The model attends to\n", "\n", "all tokens in parallel\n", "\n", "†equal contribution\n"]
+    layouts = {1: PageLayout(792, ((SourceText(blocks[0]["content"], 72, 694, 228, 16),),)),
+               2: PageLayout(792, ((SourceText(blocks[1]["content"], 72, 94, 228, 16),),
+                                   (SourceText(blocks[2]["content"], 72, 113, 228, 16),)))}
+    report = run_deterministic_repair(lines, blocks, anchors=dict(zip((0, 2, 4), blocks)), page_layout=layouts.get)
+    assert report.range_edits == [(0, 3, "The model attends to all tokens in parallel\n")]
+    assert report.retired_block_ids == {"p2"}
+    assert [span["id"] for span in report.block_updates["p1"]["source_spans"]] == ["p1", "p2"]
+    assert report.block_updates["p1"]["source_pages"] == [1, 2]
+
+    from phase2.narrative import build_narrative_chunks
+
+    merged = {**blocks[0], **report.block_updates["p1"]}
+    chunks = list(build_narrative_chunks(
+        [merged], identity=["doc", "source", "published"], heading_ids=[], heading_path=[],
+        max_tokens=128, overlap_tokens=0,
+    ))
+    assert [chunk["page_refs"] for chunk in chunks] == [[1, 2]]
 
 
-def test_r07_r08_r09_visual_grid_ticks_and_repeated_headers():
-    blocks = [
-        {"id": "t-empty", "type": "table", "page": 3, "rows": [["", ""], ["", ""]], "headers": None},
-        {"id": "ticks", "type": "caption", "page": 3, "content": "0 25 50 75 100 125 150"},
-        {"id": "hf1", "type": "paragraph", "page": 1, "content": "Journal of ML 2026"},
-        {"id": "hf2", "type": "paragraph", "page": 2, "content": "Journal of ML 2026"},
-        {"id": "hf3", "type": "paragraph", "page": 3, "content": "Journal of ML 2026"},
-    ]
-    report = run_deterministic_repair([], blocks)
-    assert report.block_updates["t-empty"]["exclusion_reason"] == "visual_grid_not_table"
-    assert report.block_updates["ticks"]["figure_axis_ticks"] is True
-    assert report.block_updates["hf1"]["running_header_footer"] is True
+def test_unbound_empty_grid_and_repeated_body_text_are_preserved():
+    blocks = [{"id": "grid", "type": "table", "page": 3, "rows": [["", ""], ["", ""]]}]
+    blocks.extend({"id": f"p{i}", "type": "paragraph", "page": i, "content": "Journal of ML 2026"}
+                  for i in range(1, 4))
+    report = run_deterministic_repair(["Journal of ML 2026\n"] * 3, blocks, anchors=dict(enumerate(blocks[1:])),
+                                      page_layout=lambda _: None)
+    assert report.range_edits == []
+    assert report.block_updates == {}
+    assert classify_block(blocks[0], {}, "v1") == ("unresolved", "table_cells_empty")
 
 
-def test_r11_r12_r13_r14_normalization_and_dedup():
+def test_r11_r12_r14_normalization_and_dedup():
     lines = [
         "efﬁcient &amp; clean\n",
         "```\n",
@@ -84,7 +97,7 @@ def test_r11_r12_r13_r14_normalization_and_dedup():
     assert edits[0] == "efficient & clean\n"
     assert 2 not in edits  # inside code fence must stay untouched
     assert edits[6] == ""  # duplicate AI description removed
-    assert any(o.rule_id == "R13" for o in report.outcomes)
+    assert 4 not in edits  # A title alone provides no pseudocode evidence.
 
 
 def test_conflict_resolution_rejects_lower_priority_overlap():
@@ -130,7 +143,7 @@ def test_coverage_rejects_empty_cell_table_grid():
 def test_verifier_supports_html_tables_and_rejects_operator_or_paragraph_loss():
     html_patch = RepairPatch("t1", "ws", "v1", "table", "<table><thead><tr><th>A</th></tr></thead><tbody><tr><td colspan=\"1\">42</td></tr></tbody></table>")
     ok, reason = verify_source_patch(
-        html_patch, "A 42", expected_target_id="t1", expected_workspace_id="ws", expected_source_version="v1",
+        html_patch, "A 42", source_table_markdown="| A |\n| --- |\n| 42 |", expected_target_id="t1", expected_workspace_id="ws", expected_source_version="v1",
     )
     assert ok and reason is None
 
@@ -161,3 +174,162 @@ def test_deterministic_only_mode_makes_zero_bedrock_calls():
     assert result.telemetry.calls_attempted == 0
     assert "Figure 1: Chart" in result.markdown
     assert "### Figure 1: Chart" not in result.markdown
+
+
+def test_deterministic_publication_merges_source_paragraphs_and_updates_glyphs(tmp_path, monkeypatch):
+    from phase1.source_layout import PageLayout, SourceText
+
+    blocks = [
+        {"id": "first", "type": "paragraph", "page number": 1, "bounding box": [72, 650, 300, 666],
+         "content": "The efﬁcient model attends to"},
+        {"id": "second", "type": "paragraph", "page number": 1, "bounding box": [72, 633, 300, 649],
+         "content": "all tokens in parallel."},
+    ]
+    source = tmp_path / "source.pdf"
+    writer = PdfWriter()
+    writer.add_blank_page(612, 792)
+    writer.write(source)
+    monkeypatch.setattr("phase1.pdf_repair.read_page_layout", lambda *_: PageLayout(792, (
+        (SourceText("The efficient model attends to", 72, 126, 228, 16),),
+        (SourceText("all tokens in parallel.", 72, 143, 120, 16),),
+    )))
+    extraction = ODLExtractionResult(
+        document_id="doc", markdown="The efﬁcient model attends to\n\nall tokens in parallel.\n",
+        elements=blocks, image_s3_keys=[], raw_json={}, page_metadata={"pages": [1]}, source_version="v1",
+    )
+    factory = MagicMock()
+    result = PDFRepair(factory).repair(extraction, source_pdf=source)
+    factory.assert_not_called()
+    assert result.markdown == "The efficient model attends to all tokens in parallel.\n"
+    assert [(b["id"], b["content"], b["source_block_ids"], b["markdown_line"]) for b in result.blocks] == [
+        ("first", result.markdown.strip(), ["first", "second"], 1),
+    ]
+    assert result.blocks[0]["source_version"] == "v1"
+    assert result.blocks[0]["published_version"] == result.published_version
+    assert result.telemetry.pages_rendered == 0
+
+
+def test_formula_verifier_rejects_inserted_operators_and_changed_operands():
+    for replacement in ("x + y = z + q", "x + q = z", "x − y = z", "x + y = z \\cup w"):
+        patch = RepairPatch("f", "ws", "v1", "formula", replacement)
+        assert not verify_source_patch(
+            patch, "x + y = z", expected_target_id="f", expected_workspace_id="ws",
+            expected_source_version="v1",
+        )[0]
+
+
+def test_table_verifier_requires_cell_positions_and_preserves_blanks():
+    source = "| Name | Value |\n| --- | --- |\n| A | 42 |\n| B | |"
+    for replacement in (
+        "| Name | Value |\n| --- | --- |\n| B | |\n| A | 42 |",
+        "| Name | Value |\n| --- | --- |\n| A | |\n| B | 42 |",
+        "| Name | Value |\n| --- | --- |\n| A | 42 |\n| B | 42 |",
+    ):
+        patch = RepairPatch("t", "ws", "v1", "table", replacement)
+        assert not verify_source_patch(
+            patch, source, expected_target_id="t", expected_workspace_id="ws",
+            expected_source_version="v1",
+        )[0]
+
+
+def test_source_tables_above_caption_restore_actual_page_11_and_23_cells():
+    from pathlib import Path
+    from phase1.source_layout import read_page_layout, table_above_caption
+
+    pdf = Path(__file__).resolve().parents[3] / "data/academic_research/set_aside/2212.14776v3.pdf"
+    for page, caption, row_count, first, last in (
+        (11, "Table 2:", 10, ("SM-0", "zeroth", "Softmax (SM)", "95.04", "79.77", "4.2315", "0.2594", "1.0272"), "0.1150"),
+        (23, "Table 3:", 33, ("25", "giraffe", "giraffe, giraffes, animal, animals"), "cake, cakes, pastries, pastry, dessert, pie"),
+    ):
+        layout = read_page_layout(pdf, page)
+        row = next(row for row in layout.rows if row[0].text.startswith(caption))
+        bbox = [row[0].x, layout.height - row[0].y - row[0].height, row[-1].right, layout.height - row[0].y]
+        table = table_above_caption(layout, bbox)
+        assert table is not None
+        assert len(table.rows) == row_count
+        assert tuple(cell.text for cell in table.rows[0]) == first
+        assert table.rows[-1][-1].text == last
+
+
+
+def test_pseudocode_restores_source_line_breaks_and_indent():
+    from phase1.source_layout import PageLayout, SourceText
+
+    title = "Algorithm 1: Attention"
+    lines = [title + "\n", "\n", "Input: x For each x: Draw(x) Return x\n", "\n", "Following prose.\n"]
+    blocks = [
+        {"id": "title", "type": "paragraph", "page": 1, "bbox": [70, 678, 270, 692], "content": title},
+        {"id": "body", "type": "paragraph", "page": 1, "content": lines[2].strip()},
+    ]
+    layout = PageLayout(792, tuple(
+        (SourceText(value, x, 100 + i * 14, 100, 14),)
+        for i, (value, x) in enumerate(((title, 70), ("Input: x", 75), ("For each x:", 75),
+                                       ("Draw(x)", 87), ("Return x", 75)))
+    ))
+    report = run_deterministic_repair(lines, blocks, anchors={0: blocks[0], 2: blocks[1]}, page_layout=lambda _: layout)
+    code = "Input: x\nFor each x:\n  Draw(x)\nReturn x"
+    assert report.range_edits == [(0, 3, title + "\n\n```text\n" + code + "\n```\n")]
+    assert report.block_updates["title"]["pseudocode"] == code
+    assert report.block_updates["title"]["source_block_ids"] == ["title", "body"]
+    assert report.retired_block_ids == {"body"}
+
+
+def test_figure_grid_and_axis_labels_publish_once_without_rendering(tmp_path, monkeypatch):
+    from phase1.source_layout import PageLayout, SourceText
+
+    source = tmp_path / "source.pdf"
+    writer = PdfWriter()
+    writer.add_blank_page(612, 792)
+    writer.write(source)
+    caption = "Figure 3: Frequency by time."
+    url = "https://example.com/plot.png"
+    layout = PageLayout(792, (
+        (SourceText("Time", 120, 124, 30, 10),),
+        (SourceText("0 1 2 3", 120, 145, 80, 10),),
+        (SourceText(caption, 70, 178, 340, 12),),
+    ))
+    monkeypatch.setattr("phase1.pdf_repair.read_page_layout", lambda *_: layout)
+    render = MagicMock(side_effect=AssertionError("Source-confirmed figure must bypass rendering"))
+    monkeypatch.setattr("phase1.pdf_repair.render_page_crops", render)
+    elements = [
+        {"id": "panel", "type": "image", "page number": 1, "source": url, "bounding box": [100, 650, 300, 684]},
+        {"id": "grid", "type": "table", "page number": 1, "bounding box": [110, 648, 340, 670], "rows": [[""]]},
+        {"id": "axis", "type": "paragraph", "page number": 1, "bounding box": [120, 635, 200, 648], "content": "0 1 2 3"},
+        {"id": "cap", "type": "caption", "page number": 1, "bounding box": [70, 602, 410, 614], "content": caption},
+    ]
+    extraction = ODLExtractionResult(
+        "paper", f"![]({url})\n\n| Time |\n| --- |\n| |\n\n0 1 2 3\n\n- {caption}\n",
+        elements, [], {}, {"pages": [1]}, source_version="v1",
+    )
+    factory = MagicMock()
+    result = PDFRepair(factory).repair(extraction, source_pdf=source)
+    factory.assert_not_called()
+    render.assert_not_called()
+    assert result.markdown == caption + "\n\n> Figure labels: Time; 0 1 2 3\n"
+    assert result.document_status == "COMPLETE"
+    by_id = {b["id"]: b for b in result.blocks}
+    assert by_id["panel"]["type"] == "figure"
+    assert by_id["panel"]["axis_labels"] == ["0 1 2 3"]
+    assert by_id["panel"]["source_block_ids"] == ["panel", "grid", "axis"]
+    assert by_id["panel"]["source_fragments"][0]["source"] == url
+    assert by_id["panel"]["caption_id"] == "cap"
+    assert by_id["grid"]["status"] == by_id["axis"]["status"] == "excluded"
+    run = result.write_run(tmp_path / "runs", extraction.markdown)
+    assert (run / "published.md").read_text() == result.markdown
+    published = json.loads((run / "blocks.json").read_text())
+    assert published["published_version"] == result.published_version
+    assert published["blocks"] == list(result.blocks)
+
+
+def test_conflicted_structural_proposal_leaves_source_blocks_and_retirements_untouched():
+    report = run_deterministic_repair(
+        ["before\n", "after\n"], [], reserved=[(None, {1})],
+        structural_proposals=[
+            RuleProposal("R03", "p1", "paragraph", 0, 2, "before after\n",
+                         block_updates={"p1": {"content": "before after"}}, retired_ids=("p2",)),
+        ],
+    )
+    assert report.range_edits == []
+    assert report.block_updates == {}
+    assert not report.retired_block_ids and not report.resolved_target_ids
+    assert [(outcome.status, outcome.reason) for outcome in report.outcomes] == [("rejected", "conflict_overlap")]

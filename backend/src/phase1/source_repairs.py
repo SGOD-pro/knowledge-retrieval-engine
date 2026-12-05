@@ -1,0 +1,257 @@
+"""Source-position checks for prose, algorithms, and page furniture."""
+
+import re
+
+from phase1.publication import active_lines, normalized
+from phase1.source_layout import text_rows_in_box
+
+_FOOTNOTE = re.compile(r"^(?:[*†‡§]|Copyright\b|Provided proper attribution\b|©)", re.I)
+_ALGORITHM = re.compile(r"^Algorithm\s+\d+\b", re.I)
+_INPUT = re.compile(r"^(?:Input|Require|Given)\s*:", re.I)
+_RETURN = re.compile(r"^(?:Return\b|Output\s*:)", re.I)
+_PROSE_MARKER = re.compile(r"^(?:#|[>*+\-`~!|<]|\d+[.)]\s)")
+_TERMINAL = re.compile(r"[.!?:;\"')\]”]$")
+
+
+def _plain_rows(layout, box):
+    rows = []
+    for row in text_rows_in_box(layout, box):
+        line = row[0].text
+        for previous, span in zip(row, row[1:]):
+            joins_hyphen = span.x - previous.right <= 2 and (
+                line.endswith("-") or span.text.startswith("-")
+            )
+            line += ("" if joins_hyphen else " ") + span.text
+        rows.append(line)
+    return rows
+
+
+def _union(boxes):
+    left, bottom, right, top = zip(*boxes)
+    return [min(left), min(bottom), max(right), max(top)]
+
+
+def _continuation(previous, following, layouts):
+    first, second = (block["bbox"] for block in (previous, following))
+    p, q = previous["page"], following["page"]
+    if p not in layouts or q not in layouts or abs(first[0] - second[0]) > 3:
+        return False
+    old_rows = text_rows_in_box(layouts[p], first)
+    new_rows = text_rows_in_box(layouts[q], second)
+    if not old_rows or not new_rows:
+        return False
+    prior_line = old_rows[-1]
+    next_line = new_rows[0]
+    if abs(prior_line[0].x - next_line[0].x) > 3 or first[2] - prior_line[-1].right > 12:
+        return False
+    leading = max(span.height for span in prior_line)
+    if p == q:
+        gap = next_line[0].y - prior_line[0].y
+        return leading * .6 <= gap <= leading * 1.65
+    if q != p + 1 or first[1] > layouts[p].height * .16 or second[3] < layouts[q].height * .78:
+        return False
+    # Running text near the sheet margins does not delimit a paragraph.
+    tail = (first[0], layouts[p].height * .08, first[2], first[1] - 5)
+    head = (second[0], second[3] + 5, second[2], layouts[q].height * .91)
+    return not text_rows_in_box(layouts[p], tail) and not text_rows_in_box(layouts[q], head)
+
+
+def _algorithm_rows(layout, box, heading, independent_text):
+    if layout is None or not box:
+        return ()
+    header = text_rows_in_box(layout, box)
+    if not header or heading != " ".join(" ".join(span.text for span in row) for row in header):
+        return ()
+    after = layout.rows[layout.rows.index(next(row for row in layout.rows if header[-1][0] in row)) + 1:]
+    if not after:
+        return ()
+    start_x = after[0][0].x
+    prev_y = header[-1][0].y
+    output = []
+    for row in after[:60]:
+        x, y = row[0].x, row[0].y
+        pieces = []
+        previous = None
+        for span in row:
+            if (
+                previous and previous.text == "6" and span.text == "="
+                and abs(previous.x - span.x) < .1 and "⁄=" in independent_text
+            ):
+                pieces[-1] = "≠"
+            else:
+                if previous and span.x - previous.right > .8:
+                    pieces.append(" ")
+                pieces.append(span.text)
+            previous = span
+        text = "".join(pieces)
+        if y - prev_y > 1.8 * max(span.height for span in row) or x < start_x - 2:
+            break
+        if not output and not _INPUT.match(text):
+            return ()
+        indent = max(0, round((x - start_x) / 6))
+        output.append(" " * indent + text)
+        if _RETURN.match(text) and indent == 0:
+            return output
+        prev_y = y
+    return ()
+
+
+def source_structure_proposals(lines, blocks, anchors, page_layout, proposal, glyphs, page_texts):
+    active = dict(active_lines(lines))
+    entries = sorted(anchors.items())
+
+    def text(value):
+        return " ".join(glyphs(value).split())
+
+    def same(block, line):
+        return text(block.get("content") or "") == text(line)
+
+    def coords(block):
+        return block.get("bbox") if len(block.get("bbox") or ()) == 4 else None
+
+    def layout(page):
+        if page not in layouts:
+            layouts[page] = page_layout(page)
+        return layouts[page]
+
+    layouts = {}
+    claimed_algorithm = set()
+    for start, block in entries:
+        if start not in active or not _ALGORITHM.match(normalized(lines[start])):
+            continue
+        heading = text(normalized(lines[start]))
+        rows = _algorithm_rows(layout(block.get("page")), coords(block), heading, page_texts.get(block.get("page"), ""))
+        if not rows:
+            continue
+        expected = re.sub(r"\s+", "", glyphs("".join(rows)))
+        for end in range(start + 1, min(start + 60, len(lines))):
+            if end not in active:
+                break
+            body = "".join(lines[start + 1:end + 1])
+            observed = re.sub(r"\s+", "", glyphs(body))
+            # ODL can omit the slash from a source overprint. The positioned
+            # overlay and the independent text must both identify that operator.
+            allowed = expected.replace("≠", "=") if "⁄=" in page_texts.get(block.get("page"), "") else expected
+            if observed in (expected, allowed):
+                source = [item for index, item in entries if start <= index <= end]
+                if any(item.get("parent_id") != block.get("parent_id") for item in source):
+                    break
+                ident = str(block["id"])
+                code = "\n".join(glyphs(row) for row in rows)
+                yield proposal(
+                    "R13", ident, "algorithm", start, end + 1, f"{heading}\n\n```text\n{code}\n```\n",
+                    block.get("page"), "source_pseudocode_preserved", 88,
+                    {ident: {"type": "algorithm", "content": heading, "pseudocode": code,
+                             "source_block_ids": [item["id"] for item in source],
+                             "repair_rule": "R13", "_repair_origin": start}},
+                    tuple(str(item["id"]) for item in source[1:]),
+                )
+                claimed_algorithm.update(range(start, end + 1))
+                break
+            if not expected.startswith(observed) and not allowed.startswith(observed):
+                break
+
+    # A continuation needs exact anchors, independent glyph agreement, and a
+    # matching baseline and column. Footnotes and captions are hard boundaries.
+    positions = {str(block["id"]): i for i, block in enumerate(blocks)}
+    chain = []
+
+    def merge():
+        if len(chain) < 2:
+            return None
+        start, first = chain[0]
+        end, _ = chain[-1]
+        ident = str(first["id"])
+        source_ids = [item["id"] for _, item in chain]
+        pages = list(dict.fromkeys(item["page"] for _, item in chain))
+        cross_page = len(pages) > 1
+        rule = "R04" if cross_page else "R03"
+        parts = []
+        spans = []
+        offset = 0
+        for index, item in chain:
+            part = text(lines[index])
+            parts.append(part)
+            spans.append({"id": item["id"], "page": item["page"], "bbox": item["bbox"],
+                          "start": offset, "end": offset + len(part)})
+            offset += len(part) + 1
+        content = " ".join(parts)
+        return proposal(
+            rule, ident, "paragraph", start, end + 1, content + "\n",
+            first["page"], "source_paragraph_join", 85,
+            {ident: {"content": content, "source_block_ids": source_ids, "source_pages": pages,
+                     "source_spans": spans,
+                     "bbox": first["bbox"] if cross_page else _union([item["bbox"] for _, item in chain]),
+                     "repair_rule": rule, "_repair_origin": start}},
+            tuple(str(ident) for ident in source_ids[1:]),
+        )
+
+    def can_merge(a, b):
+        i, first = a
+        j, second = b
+        if (
+            i not in active or j not in active or i in claimed_algorithm or j in claimed_algorithm
+            or any(line.strip() for line in lines[i + 1:j])
+            or positions[str(second["id"])] != positions[str(first["id"])] + 1
+            or first.get("parent_id") != second.get("parent_id")
+        ):
+            return False
+        for index, item in (a, b):
+            value = lines[index].strip()
+            if (
+                item["type"] != "paragraph" or not coords(item) or not value
+                or _FOOTNOTE.match(value) or _PROSE_MARKER.match(value) or _ALGORITHM.match(value)
+                or not same(item, value)
+            ):
+                return False
+        if _TERMINAL.search(lines[i].strip()) or not lines[j].strip()[0].islower():
+            return False
+        for index, item in (a, b):
+            source = _plain_rows(layout(item["page"]), item["bbox"])
+            if text(" ".join(source)) != text(lines[index]):
+                return False
+        return _continuation(first, second, layouts)
+
+    for entry in entries:
+        if chain and not can_merge(chain[-1], entry):
+            if change := merge():
+                yield change
+            chain.clear()
+        chain.append(entry)
+    if change := merge():
+        yield change
+
+    # Repetition alone is insufficient. The source text must occupy the
+    # same running margin on three separate physical pages.
+    repetitions = {}
+    for index, block in entries:
+        if not coords(block) or block["type"] not in {"heading", "paragraph"}:
+            continue
+        value = lines[index].strip()
+        if not 3 <= len(value) <= 80 or not same(block, normalized(value)):
+            continue
+        repetitions.setdefault(text(normalized(value)), []).append((index, block))
+    for value, candidates in repetitions.items():
+        if len({block.get("page") for _, block in candidates}) < 3:
+            continue
+        margins = {"top": [], "bottom": []}
+        for index, block in candidates:
+            page = layout(block.get("page"))
+            if page is None or text(" ".join(_plain_rows(page, block["bbox"]))) != value:
+                continue
+            _, bottom, _, top = block["bbox"]
+            if bottom >= page.height * .9:
+                margins["top"].append((index, block))
+            elif top <= page.height * .08:
+                margins["bottom"].append((index, block))
+        for matches in margins.values():
+            if len({block["page"] for _, block in matches}) < 3:
+                continue
+            for index, block in matches:
+                ident = str(block["id"])
+                yield proposal(
+                    "R09", ident, "page_furniture", index, index + 1, "", block["page"],
+                    "source_running_header_footer", 82,
+                    {ident: {"running_header_footer": True, "exclusion_reason": "source_running_header_footer",
+                             "repair_rule": "R09", "source_block_ids": [block["id"]]}},
+                )

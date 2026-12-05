@@ -79,8 +79,12 @@ def test_vision_sentinel_is_not_a_description(reply):
         def invoke(self, **kwargs):
             return SimpleNamespace(text=reply)
 
-        def record_reason(self, *args):
-            pass
+        def record_reason(self, target_ids, reason):
+            assert target_ids == ("1",)
+            assert reason == "model_reported_unreadable"
+
+        def mark_last_rejected(self, model, kind, target_id):
+            assert (kind, target_id) == ("image", "1")
 
     data = io.BytesIO()
     Image.new("RGB", (20, 20), "red").save(data, format="PNG")

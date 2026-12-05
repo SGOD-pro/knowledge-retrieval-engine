@@ -14,9 +14,11 @@ def _cell_text(cell):
 
 def _has_meaningful_table_content(block):
     for row in block.get("rows") or ():
-        if isinstance(row, (list, tuple)):
-            if any(_cell_text(cell) for cell in row):
+        if isinstance(row, dict):
+            if any(_cell_text(child) for cell in row.get("cells", ()) for child in cell.get("kids", ())):
                 return True
+        elif isinstance(row, (list, tuple)) and any(_cell_text(cell) for cell in row):
+            return True
     for cell in block.get("headers") or ():
         if _cell_text(cell):
             return True
@@ -32,6 +34,12 @@ def classify_block(block, figures, source_version, *, attach_description=False):
     if kind == "list":
         return ("container", None) if block.get("child_ids") else ("unresolved", "list_children_unavailable")
     if kind in FIGURE_TYPES:
+        if (
+            block.get("figure_provenance") == "source_layout" and block.get("page")
+            and block.get("bbox") and block.get("caption") and block.get("source_fragments")
+            and block.get("source_labels") and block.get("source_version", source_version) == source_version
+        ):
+            return "evidence", None
         figure_id = str(block.get("figure_id", block["id"]))
         accepted = figures.get(figure_id)
         if accepted:

@@ -209,9 +209,8 @@ def assert_paper_equations(result):
 def test_paper_publishes_both_source_equations(paper_replay):
     result, runtime = paper_replay
     assert_paper_equations(result)
-    # The two source rows together span about 161 by 30 PDF points.
-    width, height = runtime.formula_crop_size
-    assert width >= 335 and height >= 62
+    assert not hasattr(runtime, "formula_crop_size")
+    assert all(call.repair_kind != "formula" for call in result.telemetry.call_records)
 
 
 @pytest.mark.parametrize(("old", "new"), [
@@ -230,10 +229,14 @@ def test_paper_rejects_mathematically_wrong_equation_proposals(old, new):
     valid = "$$" + r",\quad ".join(EXPECTED_EQUATIONS) + "$$"
     proposal = valid.replace(old, new, 1)
     assert proposal != valid
-    result = repair_paper(PaperReplayRuntime(proposal))
-    outcome = next(row for row in result.target_outcomes if row["target_id"] == "formula-183")
-    assert not outcome["accepted"], outcome
-    assert "###### PE(pos,2i) = sin(pos/100002i/d" in result.markdown
+    from phase1.repair_models import RepairPatch
+    from phase1.repair_verifier import verify_source_patch
+
+    raw = load_paper_extraction().markdown.splitlines()[182:191]
+    assert not verify_source_patch(
+        RepairPatch("f", "ws", "v1", "formula", proposal), "\n".join(raw),
+        expected_target_id="f", expected_workspace_id="ws", expected_source_version="v1",
+    )[0]
 
 
 def assert_paper_figures(result):
@@ -248,7 +251,7 @@ def assert_paper_figures(result):
         description = row["description"]
         assert description and description not in caption
         rendered = f"> **Image description (AI-generated):** {description}"
-        assert f"{rendered}\n\n- {caption}" in result.markdown
+        assert f"{rendered}\n\n{caption}" in result.markdown
         assert result.markdown.count(rendered) == 1
         block = next(block for block in result.blocks if block["id"] == row["figure_id"])
         assert (block["type"], block["page"], block["content"], block["caption"]) == (
@@ -372,5 +375,5 @@ def test_formula_order_mismatch_is_rejected():
         expected_workspace_id="ws",
         expected_source_version="v1",
     )
-    assert not ok and reason == "formula_order_mismatch"
+    assert not ok and reason == "formula_structure_mismatch"
 

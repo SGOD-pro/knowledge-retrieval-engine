@@ -279,8 +279,8 @@ def test_repeated_diagram_headings_route_fragments_to_their_own_pdf_pages(tmp_pa
     assert "\nattention\n" not in result.markdown
     assert "\nheads\n" not in result.markdown
     assert "\n-\n" not in result.markdown
-    assert "- Figure 1: Attention heads in the upper diagram." in result.markdown
-    assert "- Figure 2: Attention heads in the lower diagram." in result.markdown
+    assert "\nFigure 1: Attention heads in the upper diagram." in result.markdown
+    assert "\nFigure 2: Attention heads in the lower diagram." in result.markdown
     assert result.document_status == "COMPLETE"
     assert result.telemetry is not None and result.telemetry.calls_attempted == 2
 

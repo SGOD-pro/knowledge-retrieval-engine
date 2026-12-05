@@ -323,6 +323,7 @@ def repair_projection(blocks, updates, retired, insertions):
     """Rebind list links when a verified replacement changes its source elements."""
     result = []
     successor = {}
+    nonempty_lists = {block["id"] for block in blocks if block["type"] == "list" and block.get("child_ids")}
     for index, block in enumerate(blocks):
         if index in updates:
             rows = updates[index]
@@ -333,9 +334,26 @@ def repair_projection(blocks, updates, retired, insertions):
         else:
             result.append(block)
     result.extend(insertions)
-    for block in result:
+    # A repaired grid can consume every child of several native list fragments.
+    # Remove the empty wrappers and reparent the replacement to the nearest
+    # surviving ancestor.
+    removed_parents = {}
+    kept = []
+    for block in reversed(result):
         if "child_ids" in block:
             block["child_ids"] = [target for child in block["child_ids"] for target in successor.get(child, [child])]
+            if not block["child_ids"] and block["id"] in nonempty_lists:
+                removed_parents[block["id"]] = block.get("parent_id")
+                successor[block["id"]] = []
+                continue
+        kept.append(block)
+    result = list(reversed(kept))
+    for block in result:
+        parent = block.get("parent_id")
+        while parent in removed_parents:
+            parent = removed_parents[parent]
+        if parent != block.get("parent_id"):
+            block["parent_id"] = parent
     return result
 
 
