@@ -34,6 +34,8 @@ def classify_block(block, figures, source_version, *, attach_description=False):
     if kind == "list":
         return ("container", None) if block.get("child_ids") else ("unresolved", "list_children_unavailable")
     if kind in FIGURE_TYPES:
+        if block.get("unverified_tick_glyphs"):
+            return "unresolved", "axis_tick_glyphs_need_visual_verification"
         if (
             block.get("figure_provenance") == "source_layout" and block.get("page")
             and block.get("bbox") and block.get("caption") and block.get("source_fragments")

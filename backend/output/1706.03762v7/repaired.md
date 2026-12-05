@@ -92,9 +92,9 @@ Scaled Dot-Product Attention Multi-Head Attention
 
 ![](https://odl-parser-images-prod-445567096027.s3.ap-south-1.amazonaws.com/images/0470fe40dfb95b9d20e18e4eae8939f31f9a28ebcd1357672a40ab771486866f.png)
 
-> **Image description (AI-generated):** The figure shows a flowchart of a process involving matrices Q, K, and V. The process starts with MatMul, followed by SoftMax, then Mask (optional), and ends with Scale. Each step is connected by arrows indicating the flow of the process.
+> **Image description (AI-generated):** The figure shows a flowchart of a process involving matrices Q, K, and V. The process starts with MatMul, followed by SoftMax, then an optional Mask, and ends with Scale. The final step is another MatMul.
 
-- Figure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several attention layers running in parallel.
+Figure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several attention layers running in parallel.
 
 
 of the values, where the weight assigned to each value is computed by a compatibility function of the query with the corresponding key.
@@ -173,7 +173,7 @@ While the linear transformations are the same across different positions, they u
 
 Similarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output tokens to vectors of dimension dmodel. We also use the usual learned linear transformation and softmax function to convert the decoder output to predicted next-token probabilities. In our model, we share the same weight matrix between the two embedding layers and the pre-softmax linear transformation, similar to [30]. In the embedding layers, we multiply those weights by √dmodel.
 
-- Table 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations for different layer types. n is the sequence length, d is the representation dimension, k is the kernel size of convolutions and r the size of the neighborhood in restricted self-attention.
+Table 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations for different layer types. n is the sequence length, d is the representation dimension, k is the kernel size of convolutions and r the size of the neighborhood in restricted self-attention.
 
 
 | Layer Type | Complexity per Layer | Sequential Operations | Maximum Path Length |
@@ -242,7 +242,7 @@ This corresponds to increasing the learning rate linearly for the first warmup_s
 
 We employ three types of regularization during training:
 
-- Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the English-to-German and English-to-French newstest2014 tests at a fraction of the training cost.
+Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the English-to-German and English-to-French newstest2014 tests at a fraction of the training cost.
 
 
 <table>
@@ -284,7 +284,7 @@ To evaluate the importance of different components of the Transformer, we varied
 
 5We used values of 2.8, 3.7, 6.0 and 9.5 TFLOPS for K80, K40, M40 and P100, respectively.
 
-- Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base model. All metrics are on the English-to-German translation development set, newstest2013. Listed perplexities are per-wordpiece, according to our byte-pair encoding, and should not be compared to per-word perplexities.
+Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base model. All metrics are on the English-to-German translation development set, newstest2013. Listed perplexities are per-wordpiece, according to our byte-pair encoding, and should not be compared to per-word perplexities.
 
 
 | |N dmodel dff h dk dv Pdrop ϵls<br><br>train steps<br><br>|PPL BLEU params (dev) (dev) ×106|
@@ -312,7 +312,7 @@ We trained a 4-layer transformer with dmodel = 1024 on the Wall Street Journal (
 
 We performed only a small number of experiments to select the dropout, both attention and residual (section 5.4), learning rates and beam size on the Section 22 development set, all other parameters remained unchanged from the English-to-German base translation model. During inference, we
 
-- Table 4: The Transformer generalizes well to English constituency parsing (Results are on Section 23 of WSJ)
+Table 4: The Transformer generalizes well to English constituency parsing (Results are on Section 23 of WSJ)
 
 
 |Parser|Training<br><br>|WSJ 23 F1|
@@ -394,24 +394,24 @@ References
 
 > **Image description (AI-generated):** The figure shows a visualization of the attention mechanism in the encoder self-attention in layer 5 of 6. The word 'making' is highlighted, and the attention heads are represented by different colors. The attention heads attend to a distant dependency of the verb 'making', completing the phrase 'making...more difficult'.
 
-- Figure 3: An example of the attention mechanism following long-distance dependencies in the encoder self-attention in layer 5 of 6. Many of the attention heads attend to a distant dependency of the verb ‘making’, completing the phrase ‘making...more difficult’. Attentions here shown only for the word ‘making’. Different colors represent different heads. Best viewed in color.
+Figure 3: An example of the attention mechanism following long-distance dependencies in the encoder self-attention in layer 5 of 6. Many of the attention heads attend to a distant dependency of the verb ‘making’, completing the phrase ‘making...more difficult’. Attentions here shown only for the word ‘making’. Different colors represent different heads. Best viewed in color.
 
 
 
 
 
 
-> **Image description (AI-generated):** The figure shows two attention heads in layer 5 of 6, involved in anaphora resolution. The top panel displays full attentions for head 5, while the bottom panel shows isolated attentions from the word 'its' for attention heads 5 and 6. The attentions are notably sharp for the word 'its'.
+> **Image description (AI-generated):** The figure shows two attention heads, both in layer 5 of 6, involved in anaphora resolution. The top panel displays full attentions for head 5, while the bottom panel shows isolated attentions from the word 'its' for attention heads 5 and 6. The attentions are notably sharp for the word 'its'.
 
-- Figure 4: Two attention heads, also in layer 5 of 6, apparently involved in anaphora resolution. Top: Full attentions for head 5. Bottom: Isolated attentions from just the word ‘its’ for attention heads 5 and 6. Note that the attentions are very sharp for this word.
-
-
+Figure 4: Two attention heads, also in layer 5 of 6, apparently involved in anaphora resolution. Top: Full attentions for head 5. Bottom: Isolated attentions from just the word ‘its’ for attention heads 5 and 6. Note that the attentions are very sharp for this word.
 
 
 
 
-> **Image description (AI-generated):** The figure shows two panels of attention heads from the encoder self-attention at layer 5 of 6. The first panel displays a complex network of connections between words, with some words like 'The', 'Law', and 'perfect' having multiple connections. The second panel shows a similar network but with a different pattern of connections, indicating that the attention heads have learned to perform different tasks.
 
-- Figure 5: Many of the attention heads exhibit behaviour that seems related to the structure of the sentence. We give two such examples above, from two different heads from the encoder self-attention at layer 5 of 6. The heads clearly learned to perform different tasks.
+
+> **Image description (AI-generated):** The figure shows two different attention heads from the encoder self-attention at layer 5 of 6. The first head exhibits a pattern of connections that seem related to the structure of the sentence, with lines connecting words that are close in the sentence. The second head shows a different pattern, with lines connecting words that are further apart in the sentence.
+
+Figure 5: Many of the attention heads exhibit behaviour that seems related to the structure of the sentence. We give two such examples above, from two different heads from the encoder self-attention at layer 5 of 6. The heads clearly learned to perform different tasks.
 
 

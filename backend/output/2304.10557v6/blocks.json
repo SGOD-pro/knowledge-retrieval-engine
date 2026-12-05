@@ -3,7 +3,7 @@
   "filename": "2304.10557v6.pdf",
   "publication_schema": 2,
   "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-  "published_version": "339914cc1664da37",
+  "published_version": "24f6d067b1aec73a",
   "document_status": "PARTIAL",
   "blocks": [
     {
@@ -30,13 +30,13 @@
       "markdown_line": 1,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "heading",
       "pdfua_tag": "H1",
       "id": 63,
-      "level": "Doctitle",
+      "level": 1,
       "heading level": 1,
       "font": "LMSans10-Bold",
       "font size": 24.787,
@@ -53,10 +53,10 @@
       "locator": [
         1
       ],
-      "status": "unresolved",
-      "reason": "heading_alignment_missing",
+      "markdown_line": 3,
+      "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -80,7 +80,7 @@
       "markdown_line": 5,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -104,7 +104,7 @@
       "markdown_line": 7,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -128,7 +128,7 @@
       "markdown_line": 9,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "heading",
@@ -154,7 +154,7 @@
       "markdown_line": 11,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -178,7 +178,7 @@
       "markdown_line": 13,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list",
@@ -205,7 +205,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -237,7 +237,7 @@
       "markdown_line": 15,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -265,7 +265,7 @@
       "markdown_line": 17,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list",
@@ -296,7 +296,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -326,7 +326,7 @@
       "markdown_line": 19,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -356,7 +356,7 @@
       "markdown_line": 20,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -384,7 +384,7 @@
       "markdown_line": 23,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -412,7 +412,7 @@
       "markdown_line": 25,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -438,7 +438,7 @@
       "markdown_line": 27,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -462,7 +462,7 @@
       "markdown_line": 30,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "heading",
@@ -488,7 +488,7 @@
       "markdown_line": 32,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -512,7 +512,7 @@
       "markdown_line": 34,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -536,7 +536,7 @@
       "markdown_line": 36,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -560,7 +560,7 @@
       "markdown_line": 38,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "image",
@@ -583,7 +583,7 @@
       "markdown_line": 40,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list",
@@ -611,10 +611,10 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
-      "type": "list item",
+      "type": "caption",
       "pdfua_tag": "LI",
       "font": "LMSans8-Regular",
       "font size": 7.97,
@@ -639,10 +639,14 @@
         60,
         61
       ],
+      "repair_rule": "R05",
+      "source_block_ids": [
+        "blk-23"
+      ],
       "markdown_line": 44,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -670,7 +674,7 @@
       "markdown_line": 46,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list",
@@ -701,7 +705,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -731,7 +735,7 @@
       "markdown_line": 48,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -761,7 +765,7 @@
       "markdown_line": 49,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "image",
@@ -788,10 +792,10 @@
       "markdown_line": 52,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
-      "type": "list item",
+      "type": "caption",
       "pdfua_tag": "LI",
       "font": "LMSans8-Regular",
       "font size": 7.97,
@@ -814,10 +818,14 @@
       "child_ids": [
         62
       ],
+      "repair_rule": "R05",
+      "source_block_ids": [
+        "blk-29"
+      ],
       "markdown_line": 56,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -845,7 +853,7 @@
       "markdown_line": 58,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -871,7 +879,7 @@
       "markdown_line": 60,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "heading",
@@ -897,7 +905,7 @@
       "markdown_line": 63,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -921,7 +929,7 @@
       "markdown_line": 65,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -945,7 +953,7 @@
       "markdown_line": 67,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -969,7 +977,7 @@
       "markdown_line": 69,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -993,7 +1001,7 @@
       "markdown_line": 71,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1017,7 +1025,7 @@
       "markdown_line": 73,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1041,7 +1049,7 @@
       "markdown_line": 75,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1065,7 +1073,7 @@
       "markdown_line": 77,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1089,7 +1097,7 @@
       "markdown_line": 79,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1113,7 +1121,7 @@
       "markdown_line": 81,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "image",
@@ -1136,7 +1144,7 @@
       "markdown_line": 83,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "caption",
@@ -1161,7 +1169,7 @@
       "markdown_line": 87,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1185,7 +1193,7 @@
       "markdown_line": 89,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1209,7 +1217,7 @@
       "markdown_line": 91,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1233,7 +1241,7 @@
       "markdown_line": 93,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1257,7 +1265,7 @@
       "markdown_line": 95,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1279,9 +1287,10 @@
       "locator": [
         31
       ],
+      "markdown_line": 97,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1305,7 +1314,7 @@
       "markdown_line": 99,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1329,7 +1338,7 @@
       "markdown_line": 101,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list",
@@ -1358,7 +1367,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -1387,7 +1396,7 @@
       "markdown_line": 103,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1415,7 +1424,7 @@
       "markdown_line": 105,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -1441,7 +1450,7 @@
       "markdown_line": 107,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -1467,7 +1476,7 @@
       "markdown_line": 108,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -1493,7 +1502,7 @@
       "markdown_line": 109,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1517,7 +1526,7 @@
       "markdown_line": 112,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1541,7 +1550,7 @@
       "markdown_line": 114,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1565,7 +1574,7 @@
       "markdown_line": 116,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1589,7 +1598,7 @@
       "markdown_line": 118,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1613,7 +1622,7 @@
       "markdown_line": 120,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1637,7 +1646,7 @@
       "markdown_line": 122,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1661,7 +1670,7 @@
       "markdown_line": 124,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1685,7 +1694,7 @@
       "markdown_line": 126,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1707,9 +1716,10 @@
       "locator": [
         43
       ],
+      "markdown_line": 128,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1733,7 +1743,7 @@
       "markdown_line": 130,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1757,7 +1767,7 @@
       "markdown_line": 132,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1781,7 +1791,7 @@
       "markdown_line": 134,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1805,7 +1815,7 @@
       "markdown_line": 136,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1829,7 +1839,7 @@
       "markdown_line": 138,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1853,7 +1863,7 @@
       "markdown_line": 140,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1877,7 +1887,7 @@
       "markdown_line": 142,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1901,7 +1911,7 @@
       "markdown_line": 144,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1925,7 +1935,7 @@
       "markdown_line": 146,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1949,7 +1959,7 @@
       "markdown_line": 148,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1973,7 +1983,7 @@
       "markdown_line": 150,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -1997,7 +2007,7 @@
       "markdown_line": 152,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2021,7 +2031,7 @@
       "markdown_line": 154,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2045,7 +2055,7 @@
       "markdown_line": 156,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2069,7 +2079,7 @@
       "markdown_line": 158,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2093,7 +2103,7 @@
       "markdown_line": 160,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2115,9 +2125,10 @@
       "locator": [
         60
       ],
+      "markdown_line": 162,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2141,7 +2152,7 @@
       "markdown_line": 164,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2165,7 +2176,7 @@
       "markdown_line": 166,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2189,7 +2200,7 @@
       "markdown_line": 168,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2213,7 +2224,7 @@
       "markdown_line": 170,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2237,7 +2248,7 @@
       "markdown_line": 172,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2261,7 +2272,7 @@
       "markdown_line": 174,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2285,7 +2296,7 @@
       "markdown_line": 176,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list",
@@ -2316,7 +2327,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -2353,7 +2364,7 @@
       "markdown_line": 178,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2381,7 +2392,7 @@
       "markdown_line": 180,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2409,7 +2420,7 @@
       "markdown_line": 182,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2437,7 +2448,7 @@
       "markdown_line": 184,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2465,7 +2476,7 @@
       "markdown_line": 186,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2493,7 +2504,7 @@
       "markdown_line": 188,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2521,7 +2532,7 @@
       "markdown_line": 190,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2549,7 +2560,7 @@
       "markdown_line": 192,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2575,9 +2586,10 @@
         "kids",
         7
       ],
+      "markdown_line": 194,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2605,7 +2617,7 @@
       "markdown_line": 196,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -2631,7 +2643,7 @@
       "markdown_line": 198,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -2663,7 +2675,7 @@
       "markdown_line": 199,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2691,7 +2703,7 @@
       "markdown_line": 201,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2719,7 +2731,7 @@
       "markdown_line": 203,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2747,7 +2759,7 @@
       "markdown_line": 205,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2775,7 +2787,7 @@
       "markdown_line": 207,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -2801,7 +2813,7 @@
       "markdown_line": 209,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -2827,7 +2839,7 @@
       "markdown_line": 210,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -2853,7 +2865,7 @@
       "markdown_line": 211,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "caption",
@@ -2878,7 +2890,7 @@
       "markdown_line": 214,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "image",
@@ -2901,7 +2913,7 @@
       "markdown_line": 216,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2925,7 +2937,7 @@
       "markdown_line": 220,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "heading",
@@ -2951,7 +2963,7 @@
       "markdown_line": 222,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2975,7 +2987,7 @@
       "markdown_line": 224,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -2999,7 +3011,7 @@
       "markdown_line": 226,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -3023,7 +3035,7 @@
       "markdown_line": 228,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "heading",
@@ -3049,7 +3061,7 @@
       "markdown_line": 230,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -3073,7 +3085,7 @@
       "markdown_line": 232,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -3097,7 +3109,7 @@
       "markdown_line": 234,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -3121,7 +3133,7 @@
       "markdown_line": 236,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -3145,7 +3157,7 @@
       "markdown_line": 238,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -3169,7 +3181,7 @@
       "markdown_line": 240,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -3193,7 +3205,7 @@
       "markdown_line": 242,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -3217,7 +3229,7 @@
       "markdown_line": 244,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -3241,7 +3253,7 @@
       "markdown_line": 246,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list",
@@ -3269,7 +3281,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -3295,7 +3307,7 @@
       "markdown_line": 248,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -3321,7 +3333,7 @@
       "markdown_line": 249,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -3347,7 +3359,7 @@
       "markdown_line": 250,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "image",
@@ -3370,7 +3382,7 @@
       "markdown_line": 253,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -3394,7 +3406,7 @@
       "markdown_line": 257,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -3418,7 +3430,7 @@
       "markdown_line": 259,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -3442,7 +3454,7 @@
       "markdown_line": 261,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -3466,7 +3478,7 @@
       "markdown_line": 263,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "image",
@@ -3489,7 +3501,7 @@
       "markdown_line": 265,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "caption",
@@ -3514,7 +3526,7 @@
       "markdown_line": 269,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list",
@@ -3541,7 +3553,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -3571,7 +3583,7 @@
       "markdown_line": 271,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "image",
@@ -3598,7 +3610,7 @@
       "markdown_line": 273,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -3626,7 +3638,7 @@
       "markdown_line": 277,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -3652,7 +3664,7 @@
       "markdown_line": 279,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "heading",
@@ -3678,7 +3690,7 @@
       "markdown_line": 282,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -3702,7 +3714,7 @@
       "markdown_line": 284,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -3726,7 +3738,7 @@
       "markdown_line": 286,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -3750,7 +3762,7 @@
       "markdown_line": 288,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "heading",
@@ -3776,7 +3788,7 @@
       "markdown_line": 290,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -3800,7 +3812,7 @@
       "markdown_line": 292,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "heading",
@@ -3826,7 +3838,7 @@
       "markdown_line": 294,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -3850,7 +3862,7 @@
       "markdown_line": 296,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -3874,7 +3886,7 @@
       "markdown_line": 298,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -3898,7 +3910,7 @@
       "markdown_line": 300,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -3922,7 +3934,7 @@
       "markdown_line": 302,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -3946,7 +3958,7 @@
       "markdown_line": 304,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list",
@@ -3973,7 +3985,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -4008,7 +4020,7 @@
       "markdown_line": 306,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4036,7 +4048,7 @@
       "markdown_line": 308,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4064,7 +4076,7 @@
       "markdown_line": 310,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4092,7 +4104,7 @@
       "markdown_line": 312,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4118,9 +4130,10 @@
         "kids",
         3
       ],
+      "markdown_line": 314,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4148,7 +4161,7 @@
       "markdown_line": 316,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list",
@@ -4179,7 +4192,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -4209,7 +4222,7 @@
       "markdown_line": 318,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -4239,7 +4252,7 @@
       "markdown_line": 319,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4267,7 +4280,7 @@
       "markdown_line": 322,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -4293,7 +4306,7 @@
       "markdown_line": 324,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4317,7 +4330,7 @@
       "markdown_line": 327,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4341,7 +4354,7 @@
       "markdown_line": 329,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4365,7 +4378,7 @@
       "markdown_line": 331,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4389,7 +4402,7 @@
       "markdown_line": 333,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4413,7 +4426,7 @@
       "markdown_line": 335,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4437,7 +4450,7 @@
       "markdown_line": 337,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4459,9 +4472,10 @@
       "locator": [
         113
       ],
+      "markdown_line": 339,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4485,7 +4499,7 @@
       "markdown_line": 341,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "heading",
@@ -4511,7 +4525,7 @@
       "markdown_line": 343,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4535,7 +4549,7 @@
       "markdown_line": 345,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4559,7 +4573,7 @@
       "markdown_line": 347,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4583,7 +4597,7 @@
       "markdown_line": 349,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4607,7 +4621,7 @@
       "markdown_line": 351,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "heading",
@@ -4633,7 +4647,7 @@
       "markdown_line": 353,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4657,7 +4671,7 @@
       "markdown_line": 355,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "heading",
@@ -4683,7 +4697,7 @@
       "markdown_line": 357,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4707,7 +4721,7 @@
       "markdown_line": 359,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4731,7 +4745,7 @@
       "markdown_line": 361,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list",
@@ -4758,7 +4772,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -4784,7 +4798,7 @@
       "markdown_line": 363,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "list item",
@@ -4810,7 +4824,7 @@
       "markdown_line": 364,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4834,7 +4848,7 @@
       "markdown_line": 367,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4858,13 +4872,13 @@
       "markdown_line": 369,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "heading",
       "pdfua_tag": "H3",
       "id": 207,
-      "level": "Subtitle",
+      "level": 3,
       "heading level": 3,
       "font": "LMSans10-Bold",
       "font size": 14.944,
@@ -4881,10 +4895,10 @@
       "locator": [
         128
       ],
-      "status": "unresolved",
-      "reason": "heading_alignment_missing",
+      "markdown_line": 371,
+      "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4908,7 +4922,7 @@
       "markdown_line": 373,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4932,7 +4946,7 @@
       "markdown_line": 375,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4956,7 +4970,7 @@
       "markdown_line": 377,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -4980,7 +4994,7 @@
       "markdown_line": 379,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -5004,7 +5018,7 @@
       "markdown_line": 381,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -5028,7 +5042,7 @@
       "markdown_line": 383,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -5052,7 +5066,7 @@
       "markdown_line": 385,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -5076,7 +5090,7 @@
       "markdown_line": 387,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -5100,7 +5114,7 @@
       "markdown_line": 389,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -5124,7 +5138,7 @@
       "markdown_line": 391,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -5148,7 +5162,7 @@
       "markdown_line": 393,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "type": "paragraph",
@@ -5172,7 +5186,7 @@
       "markdown_line": 395,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     }
   ],
   "headings": [
@@ -5182,7 +5196,7 @@
       "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
       "line": 1,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "id": "heading-3",
@@ -5190,7 +5204,7 @@
       "text": "An Introduction to Transformers",
       "line": 3,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "id": "heading-11",
@@ -5198,7 +5212,7 @@
       "text": "1 Preliminaries",
       "line": 11,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "id": "heading-32",
@@ -5206,7 +5220,7 @@
       "text": "2 The transformer block",
       "line": 32,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "id": "heading-63",
@@ -5214,7 +5228,7 @@
       "text": "2.1 Stage 1: self-attention across the sequence",
       "line": 63,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "id": "heading-222",
@@ -5222,7 +5236,7 @@
       "text": "2.2 Stage 2: multi-layer perceptron across features",
       "line": 222,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "id": "heading-230",
@@ -5230,7 +5244,7 @@
       "text": "2.3 The transformer block: Putting it all together with residual connections and layer normalisation",
       "line": 230,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "id": "heading-282",
@@ -5238,7 +5252,7 @@
       "text": "3 Position encoding",
       "line": 282,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "id": "heading-290",
@@ -5246,7 +5260,7 @@
       "text": "4 Application specific transformer variants",
       "line": 290,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "id": "heading-294",
@@ -5254,7 +5268,7 @@
       "text": "4.1 Auto-regressive language modelling",
       "line": 294,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "id": "heading-343",
@@ -5262,7 +5276,7 @@
       "text": "4.2 Image classification",
       "line": 343,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "id": "heading-353",
@@ -5270,7 +5284,7 @@
       "text": "4.3 More complex uses",
       "line": 353,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "id": "heading-357",
@@ -5278,7 +5292,7 @@
       "text": "5 Conclusion",
       "line": 357,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     },
     {
       "id": "heading-371",
@@ -5286,7 +5300,7 @@
       "text": "References",
       "line": 371,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37"
+      "published_version": "24f6d067b1aec73a"
     }
   ],
   "figures": {
@@ -5305,19 +5319,19 @@
     "90": {
       "figure_id": "90",
       "page": 3,
-      "description": "The figure shows three matrices labeled as Y(m), X(m-1), and A(m). The matrix Y(m) has dimensions D x N, the matrix X(m-1) has dimensions D x N, and the matrix A(m) has dimensions N x N.",
+      "description": "The figure shows three matrices labeled as Y(m), X(m-1), and A(m). The matrix Y(m) has dimensions D x N, the matrix X(m-1) has dimensions D x N, and the matrix A(m) has dimensions N x N. The matrix Y(m) is multiplied by a scalar d and then added to the matrix X(m-1) to produce the matrix A(m).",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4"
     },
     "141": {
       "figure_id": "141",
       "page": 5,
-      "description": "The figure shows a mathematical equation with matrices and vectors. The equation is Y(m) = sum from h=1 to H of Vh times X(m-1) times Ah(m). The matrices and vectors are labeled as Y(m), Vh, X(m-1), and Ah(m). The dimensions of the matrices and vectors are also shown below the equation.",
+      "description": "The figure shows a mathematical equation with matrices and vectors. The equation is Y(m) = sum from h=1 to H of Vh times X(m-1) times Ah(m). The dimensions of the matrices and vectors are shown below the equation.",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4"
     },
     "161": {
       "figure_id": "161",
       "page": 6,
-      "description": "The figure shows two 3D cube diagrams labeled \"LayerNorm for transformers (TokenNorm)\" and \"BatchNorm for transformers\". Each cube has dimensions labeled as 'feature', 'batch', and 'sequence'. The left cube has a shaded area labeled 'd=1' and 'd=D', while the right cube has a shaded area labeled 'd=D'. The sequence dimension is labeled 'n=1' to 'n=N' in both cubes.",
+      "description": "The figure shows two 3D cubes representing different normalization methods for transformers. The left cube is labeled \"LayerNorm for transformers (TokenNorm)\" and the right cube is labeled \"BatchNorm for transformers.\" Each cube has dimensions labeled as \"d=1\" and \"d=D\" for depth, \"n=1\" and \"n=N\" for sequence length, and \"feature\" for the feature dimension. The left cube has a shaded area indicating the normalization applied to each token, while the right cube has a shaded area indicating the normalization applied across the batch.",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4"
     },
     "167": {
@@ -5333,7 +5347,15 @@
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4"
     }
   },
-  "unresolved": [],
+  "unresolved": [
+    {
+      "kind": "heading",
+      "line": 47,
+      "page": 2,
+      "target_id": "h-47",
+      "reason": "patch_rejected"
+    }
+  ],
   "source_pages": [
     1,
     2,

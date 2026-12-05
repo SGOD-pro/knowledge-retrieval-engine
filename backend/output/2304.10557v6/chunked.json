@@ -3,7 +3,7 @@
   "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
   "filename": "2304.10557v6.pdf",
   "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-  "published_version": "339914cc1664da37",
+  "published_version": "24f6d067b1aec73a",
   "document_status": "PARTIAL",
   "status": "PARTIAL",
   "total_pages": 10,
@@ -11,22 +11,17 @@
   "total_blocks": 202,
   "coverage": {
     "container": 11,
-    "evidence": 189,
+    "evidence": 191,
     "excluded": 0,
-    "unresolved": 2
+    "unresolved": 0
   },
   "unresolved": [
     {
       "kind": "heading",
-      "target_id": 63,
-      "page": 1,
-      "reason": "heading_alignment_missing"
-    },
-    {
-      "kind": "heading",
-      "target_id": 207,
-      "page": 9,
-      "reason": "heading_alignment_missing"
+      "line": 47,
+      "page": 2,
+      "target_id": "h-47",
+      "reason": "patch_rejected"
     }
   ],
   "blocks": {
@@ -54,14 +49,14 @@
       "markdown_line": 1,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 1
     },
     "63": {
       "type": "heading",
       "pdfua_tag": "H1",
       "id": 63,
-      "level": "Doctitle",
+      "level": 1,
       "heading level": 1,
       "font": "LMSans10-Bold",
       "font size": 24.787,
@@ -78,10 +73,10 @@
       "locator": [
         1
       ],
-      "status": "unresolved",
-      "reason": "heading_alignment_missing",
+      "markdown_line": 3,
+      "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 2
     },
     "64": {
@@ -106,7 +101,7 @@
       "markdown_line": 5,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 3
     },
     "65": {
@@ -131,7 +126,7 @@
       "markdown_line": 7,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 4
     },
     "66": {
@@ -156,7 +151,7 @@
       "markdown_line": 9,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 5
     },
     "70": {
@@ -183,7 +178,7 @@
       "markdown_line": 11,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 6
     },
     "71": {
@@ -208,7 +203,7 @@
       "markdown_line": 13,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 7
     },
     "72": {
@@ -236,7 +231,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 8
     },
     "blk-8": {
@@ -269,7 +264,7 @@
       "markdown_line": 15,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 9
     },
     "52": {
@@ -298,7 +293,7 @@
       "markdown_line": 17,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 10
     },
     "53": {
@@ -330,7 +325,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 11
     },
     "blk-11": {
@@ -361,7 +356,7 @@
       "markdown_line": 19,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 12
     },
     "blk-12": {
@@ -392,7 +387,7 @@
       "markdown_line": 20,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 13
     },
     "54": {
@@ -421,7 +416,7 @@
       "markdown_line": 23,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 14
     },
     "55": {
@@ -450,7 +445,7 @@
       "markdown_line": 25,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 15
     },
     "blk-15": {
@@ -477,7 +472,7 @@
       "markdown_line": 27,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 16
     },
     "73": {
@@ -502,7 +497,7 @@
       "markdown_line": 30,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 17
     },
     "74": {
@@ -529,7 +524,7 @@
       "markdown_line": 32,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 18
     },
     "75": {
@@ -554,7 +549,7 @@
       "markdown_line": 34,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 19
     },
     "76": {
@@ -579,7 +574,7 @@
       "markdown_line": 36,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 20
     },
     "77": {
@@ -604,7 +599,7 @@
       "markdown_line": 38,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 21
     },
     "68": {
@@ -628,7 +623,7 @@
       "markdown_line": 40,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 22,
       "description": "The figure shows a diagram of an input vector X^(0) with N columns, each representing a token. The vector of features for the nth token is labeled as x^(0)\\_n."
     },
@@ -658,11 +653,11 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 23
     },
     "blk-23": {
-      "type": "list item",
+      "type": "caption",
       "pdfua_tag": "LI",
       "font": "LMSans8-Regular",
       "font size": 7.97,
@@ -687,10 +682,14 @@
         60,
         61
       ],
+      "repair_rule": "R05",
+      "source_block_ids": [
+        "blk-23"
+      ],
       "markdown_line": 44,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 24
     },
     "59": {
@@ -719,7 +718,7 @@
       "markdown_line": 46,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 25
     },
     "60": {
@@ -751,7 +750,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 26
     },
     "blk-26": {
@@ -782,7 +781,7 @@
       "markdown_line": 48,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 27
     },
     "blk-27": {
@@ -813,7 +812,7 @@
       "markdown_line": 49,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 28
     },
     "61": {
@@ -841,12 +840,12 @@
       "markdown_line": 52,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 29,
       "description": "The figure shows a process of transforming an image into a vector representation. It starts with an image divided into N patches, each represented as a vector. These vectors are then combined into a matrix X(0) with D rows and N columns. The equation x\\_n(0) = W vec shows the relationship between the nth patch and its vector representation."
     },
     "blk-29": {
-      "type": "list item",
+      "type": "caption",
       "pdfua_tag": "LI",
       "font": "LMSans8-Regular",
       "font size": 7.97,
@@ -869,10 +868,14 @@
       "child_ids": [
         62
       ],
+      "repair_rule": "R05",
+      "source_block_ids": [
+        "blk-29"
+      ],
       "markdown_line": 56,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 30
     },
     "62": {
@@ -901,7 +904,7 @@
       "markdown_line": 58,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 31
     },
     "blk-31": {
@@ -928,7 +931,7 @@
       "markdown_line": 60,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 32
     },
     "80": {
@@ -955,7 +958,7 @@
       "markdown_line": 63,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 33
     },
     "81": {
@@ -980,7 +983,7 @@
       "markdown_line": 65,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 34
     },
     "82": {
@@ -1005,7 +1008,7 @@
       "markdown_line": 67,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 35
     },
     "83": {
@@ -1030,7 +1033,7 @@
       "markdown_line": 69,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 36
     },
     "84": {
@@ -1055,7 +1058,7 @@
       "markdown_line": 71,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 37
     },
     "85": {
@@ -1080,7 +1083,7 @@
       "markdown_line": 73,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 38
     },
     "87": {
@@ -1105,7 +1108,7 @@
       "markdown_line": 75,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 39
     },
     "86": {
@@ -1130,7 +1133,7 @@
       "markdown_line": 77,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 40
     },
     "88": {
@@ -1155,7 +1158,7 @@
       "markdown_line": 79,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 41
     },
     "89": {
@@ -1180,7 +1183,7 @@
       "markdown_line": 81,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 42
     },
     "90": {
@@ -1204,9 +1207,9 @@
       "markdown_line": 83,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 43,
-      "description": "The figure shows three matrices labeled as Y(m), X(m-1), and A(m). The matrix Y(m) has dimensions D x N, the matrix X(m-1) has dimensions D x N, and the matrix A(m) has dimensions N x N."
+      "description": "The figure shows three matrices labeled as Y(m), X(m-1), and A(m). The matrix Y(m) has dimensions D x N, the matrix X(m-1) has dimensions D x N, and the matrix A(m) has dimensions N x N. The matrix Y(m) is multiplied by a scalar d and then added to the matrix X(m-1) to produce the matrix A(m)."
     },
     "91": {
       "type": "caption",
@@ -1231,7 +1234,7 @@
       "markdown_line": 87,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 44
     },
     "92": {
@@ -1256,7 +1259,7 @@
       "markdown_line": 89,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 45
     },
     "93": {
@@ -1281,7 +1284,7 @@
       "markdown_line": 91,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 46
     },
     "95": {
@@ -1306,7 +1309,7 @@
       "markdown_line": 93,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 47
     },
     "94": {
@@ -1331,7 +1334,7 @@
       "markdown_line": 95,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 48
     },
     "99": {
@@ -1354,9 +1357,10 @@
       "locator": [
         31
       ],
+      "markdown_line": 97,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 49
     },
     "97": {
@@ -1381,7 +1385,7 @@
       "markdown_line": 99,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 50
     },
     "98": {
@@ -1406,7 +1410,7 @@
       "markdown_line": 101,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 51
     },
     "79": {
@@ -1436,7 +1440,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 52
     },
     "blk-52": {
@@ -1466,7 +1470,7 @@
       "markdown_line": 103,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 53
     },
     "51": {
@@ -1495,7 +1499,7 @@
       "markdown_line": 105,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 54
     },
     "blk-54": {
@@ -1522,7 +1526,7 @@
       "markdown_line": 107,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 55
     },
     "blk-55": {
@@ -1549,7 +1553,7 @@
       "markdown_line": 108,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 56
     },
     "blk-56": {
@@ -1576,7 +1580,7 @@
       "markdown_line": 109,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 57
     },
     "102": {
@@ -1601,7 +1605,7 @@
       "markdown_line": 112,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 58
     },
     "104": {
@@ -1626,7 +1630,7 @@
       "markdown_line": 114,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 59
     },
     "103": {
@@ -1651,7 +1655,7 @@
       "markdown_line": 116,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 60
     },
     "106": {
@@ -1676,7 +1680,7 @@
       "markdown_line": 118,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 61
     },
     "107": {
@@ -1701,7 +1705,7 @@
       "markdown_line": 120,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 62
     },
     "108": {
@@ -1726,7 +1730,7 @@
       "markdown_line": 122,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 63
     },
     "109": {
@@ -1751,7 +1755,7 @@
       "markdown_line": 124,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 64
     },
     "111": {
@@ -1776,7 +1780,7 @@
       "markdown_line": 126,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 65
     },
     "116": {
@@ -1799,9 +1803,10 @@
       "locator": [
         43
       ],
+      "markdown_line": 128,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 66
     },
     "110": {
@@ -1826,7 +1831,7 @@
       "markdown_line": 130,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 67
     },
     "113": {
@@ -1851,7 +1856,7 @@
       "markdown_line": 132,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 68
     },
     "114": {
@@ -1876,7 +1881,7 @@
       "markdown_line": 134,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 69
     },
     "115": {
@@ -1901,7 +1906,7 @@
       "markdown_line": 136,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 70
     },
     "117": {
@@ -1926,7 +1931,7 @@
       "markdown_line": 138,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 71
     },
     "118": {
@@ -1951,7 +1956,7 @@
       "markdown_line": 140,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 72
     },
     "119": {
@@ -1976,7 +1981,7 @@
       "markdown_line": 142,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 73
     },
     "120": {
@@ -2001,7 +2006,7 @@
       "markdown_line": 144,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 74
     },
     "122": {
@@ -2026,7 +2031,7 @@
       "markdown_line": 146,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 75
     },
     "124": {
@@ -2051,7 +2056,7 @@
       "markdown_line": 148,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 76
     },
     "121": {
@@ -2076,7 +2081,7 @@
       "markdown_line": 150,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 77
     },
     "123": {
@@ -2101,7 +2106,7 @@
       "markdown_line": 152,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 78
     },
     "127": {
@@ -2126,7 +2131,7 @@
       "markdown_line": 154,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 79
     },
     "126": {
@@ -2151,7 +2156,7 @@
       "markdown_line": 156,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 80
     },
     "128": {
@@ -2176,7 +2181,7 @@
       "markdown_line": 158,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 81
     },
     "125": {
@@ -2201,7 +2206,7 @@
       "markdown_line": 160,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 82
     },
     "133": {
@@ -2224,9 +2229,10 @@
       "locator": [
         60
       ],
+      "markdown_line": 162,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 83
     },
     "131": {
@@ -2251,7 +2257,7 @@
       "markdown_line": 164,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 84
     },
     "130": {
@@ -2276,7 +2282,7 @@
       "markdown_line": 166,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 85
     },
     "132": {
@@ -2301,7 +2307,7 @@
       "markdown_line": 168,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 86
     },
     "134": {
@@ -2326,7 +2332,7 @@
       "markdown_line": 170,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 87
     },
     "135": {
@@ -2351,7 +2357,7 @@
       "markdown_line": 172,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 88
     },
     "136": {
@@ -2376,7 +2382,7 @@
       "markdown_line": 174,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 89
     },
     "137": {
@@ -2401,7 +2407,7 @@
       "markdown_line": 176,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 90
     },
     "101": {
@@ -2433,7 +2439,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 91
     },
     "blk-91": {
@@ -2471,7 +2477,7 @@
       "markdown_line": 178,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 92
     },
     "35": {
@@ -2500,7 +2506,7 @@
       "markdown_line": 180,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 93
     },
     "36": {
@@ -2529,7 +2535,7 @@
       "markdown_line": 182,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 94
     },
     "37": {
@@ -2558,7 +2564,7 @@
       "markdown_line": 184,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 95
     },
     "39": {
@@ -2587,7 +2593,7 @@
       "markdown_line": 186,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 96
     },
     "41": {
@@ -2616,7 +2622,7 @@
       "markdown_line": 188,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 97
     },
     "42": {
@@ -2645,7 +2651,7 @@
       "markdown_line": 190,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 98
     },
     "44": {
@@ -2674,7 +2680,7 @@
       "markdown_line": 192,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 99
     },
     "45": {
@@ -2701,9 +2707,10 @@
         "kids",
         7
       ],
+      "markdown_line": 194,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 100
     },
     "46": {
@@ -2732,7 +2739,7 @@
       "markdown_line": 196,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 101
     },
     "blk-101": {
@@ -2759,7 +2766,7 @@
       "markdown_line": 198,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 102
     },
     "blk-102": {
@@ -2792,7 +2799,7 @@
       "markdown_line": 199,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 103
     },
     "47": {
@@ -2821,7 +2828,7 @@
       "markdown_line": 201,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 104
     },
     "48": {
@@ -2850,7 +2857,7 @@
       "markdown_line": 203,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 105
     },
     "49": {
@@ -2879,7 +2886,7 @@
       "markdown_line": 205,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 106
     },
     "50": {
@@ -2908,7 +2915,7 @@
       "markdown_line": 207,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 107
     },
     "blk-107": {
@@ -2935,7 +2942,7 @@
       "markdown_line": 209,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 108
     },
     "blk-108": {
@@ -2962,7 +2969,7 @@
       "markdown_line": 210,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 109
     },
     "blk-109": {
@@ -2989,7 +2996,7 @@
       "markdown_line": 211,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 110
     },
     "140": {
@@ -3015,7 +3022,7 @@
       "markdown_line": 214,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 111
     },
     "141": {
@@ -3039,9 +3046,9 @@
       "markdown_line": 216,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 112,
-      "description": "The figure shows a mathematical equation with matrices and vectors. The equation is Y(m) = sum from h=1 to H of Vh times X(m-1) times Ah(m). The matrices and vectors are labeled as Y(m), Vh, X(m-1), and Ah(m). The dimensions of the matrices and vectors are also shown below the equation."
+      "description": "The figure shows a mathematical equation with matrices and vectors. The equation is Y(m) = sum from h=1 to H of Vh times X(m-1) times Ah(m). The dimensions of the matrices and vectors are shown below the equation."
     },
     "142": {
       "type": "paragraph",
@@ -3065,7 +3072,7 @@
       "markdown_line": 220,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 113
     },
     "143": {
@@ -3092,7 +3099,7 @@
       "markdown_line": 222,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 114
     },
     "144": {
@@ -3117,7 +3124,7 @@
       "markdown_line": 224,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 115
     },
     "145": {
@@ -3142,7 +3149,7 @@
       "markdown_line": 226,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 116
     },
     "146": {
@@ -3167,7 +3174,7 @@
       "markdown_line": 228,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 117
     },
     "147": {
@@ -3194,7 +3201,7 @@
       "markdown_line": 230,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 118
     },
     "148": {
@@ -3219,7 +3226,7 @@
       "markdown_line": 232,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 119
     },
     "149": {
@@ -3244,7 +3251,7 @@
       "markdown_line": 234,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 120
     },
     "150": {
@@ -3269,7 +3276,7 @@
       "markdown_line": 236,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 121
     },
     "151": {
@@ -3294,7 +3301,7 @@
       "markdown_line": 238,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 122
     },
     "153": {
@@ -3319,7 +3326,7 @@
       "markdown_line": 240,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 123
     },
     "156": {
@@ -3344,7 +3351,7 @@
       "markdown_line": 242,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 124
     },
     "152": {
@@ -3369,7 +3376,7 @@
       "markdown_line": 244,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 125
     },
     "157": {
@@ -3394,7 +3401,7 @@
       "markdown_line": 246,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 126
     },
     "139": {
@@ -3423,7 +3430,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 127
     },
     "blk-127": {
@@ -3450,7 +3457,7 @@
       "markdown_line": 248,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 128
     },
     "blk-128": {
@@ -3477,7 +3484,7 @@
       "markdown_line": 249,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 129
     },
     "blk-129": {
@@ -3504,7 +3511,7 @@
       "markdown_line": 250,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 130
     },
     "161": {
@@ -3528,9 +3535,9 @@
       "markdown_line": 253,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 131,
-      "description": "The figure shows two 3D cube diagrams labeled \"LayerNorm for transformers (TokenNorm)\" and \"BatchNorm for transformers\". Each cube has dimensions labeled as 'feature', 'batch', and 'sequence'. The left cube has a shaded area labeled 'd=1' and 'd=D', while the right cube has a shaded area labeled 'd=D'. The sequence dimension is labeled 'n=1' to 'n=N' in both cubes."
+      "description": "The figure shows two 3D cubes representing different normalization methods for transformers. The left cube is labeled \"LayerNorm for transformers (TokenNorm)\" and the right cube is labeled \"BatchNorm for transformers.\" Each cube has dimensions labeled as \"d=1\" and \"d=D\" for depth, \"n=1\" and \"n=N\" for sequence length, and \"feature\" for the feature dimension. The left cube has a shaded area indicating the normalization applied to each token, while the right cube has a shaded area indicating the normalization applied across the batch."
     },
     "162": {
       "type": "paragraph",
@@ -3554,7 +3561,7 @@
       "markdown_line": 257,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 132
     },
     "164": {
@@ -3579,7 +3586,7 @@
       "markdown_line": 259,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 133
     },
     "165": {
@@ -3604,7 +3611,7 @@
       "markdown_line": 261,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 134
     },
     "166": {
@@ -3629,7 +3636,7 @@
       "markdown_line": 263,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 135
     },
     "167": {
@@ -3653,7 +3660,7 @@
       "markdown_line": 265,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 136,
       "description": "The figure shows a flowchart of a mathematical model with equations and labeled components. The equations are X(m) = Y(m) + MLP(Y(m)), Y(m) = LayerNorm(Y(m)), Y(m) = X(m-1) + MHSA(X(m-1)), and X(m-1) = LayerNorm(X(m-1)). The flowchart includes arrows pointing from X(m) to Y(m), Y(m) to X(m-1), and X(m-1) to Y(m). The labels MLP, MHSA, and Norm are also present."
     },
@@ -3680,7 +3687,7 @@
       "markdown_line": 269,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 137
     },
     "163": {
@@ -3708,7 +3715,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 138
     },
     "blk-138": {
@@ -3739,7 +3746,7 @@
       "markdown_line": 271,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 139
     },
     "30": {
@@ -3767,7 +3774,7 @@
       "markdown_line": 273,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 140,
       "description": "The figure is a diagram comparing two types of normalization techniques for CNNs: LayerNorm and BatchNorm. The left side shows LayerNorm for CNNs, represented by a cube with dimensions labeled as 'd=1', 'd=D', and 'batch'. The right side shows BatchNorm for CNNs, also represented by a cube with dimensions labeled as 'd=1', 'd=D', 'n=1', and 'n=N'. The cubes are divided into smaller squares, with the left side having a shaded area indicating the normalization process."
     },
@@ -3797,7 +3804,7 @@
       "markdown_line": 277,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 141
     },
     "blk-141": {
@@ -3824,7 +3831,7 @@
       "markdown_line": 279,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 142
     },
     "169": {
@@ -3851,7 +3858,7 @@
       "markdown_line": 282,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 143
     },
     "170": {
@@ -3876,7 +3883,7 @@
       "markdown_line": 284,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 144
     },
     "173": {
@@ -3901,7 +3908,7 @@
       "markdown_line": 286,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 145
     },
     "174": {
@@ -3926,7 +3933,7 @@
       "markdown_line": 288,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 146
     },
     "175": {
@@ -3953,7 +3960,7 @@
       "markdown_line": 290,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 147
     },
     "176": {
@@ -3978,7 +3985,7 @@
       "markdown_line": 292,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 148
     },
     "177": {
@@ -4005,7 +4012,7 @@
       "markdown_line": 294,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 149
     },
     "178": {
@@ -4030,7 +4037,7 @@
       "markdown_line": 296,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 150
     },
     "179": {
@@ -4055,7 +4062,7 @@
       "markdown_line": 298,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 151
     },
     "180": {
@@ -4080,7 +4087,7 @@
       "markdown_line": 300,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 152
     },
     "181": {
@@ -4105,7 +4112,7 @@
       "markdown_line": 302,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 153
     },
     "182": {
@@ -4130,7 +4137,7 @@
       "markdown_line": 304,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 154
     },
     "172": {
@@ -4158,7 +4165,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 155
     },
     "blk-155": {
@@ -4194,7 +4201,7 @@
       "markdown_line": 306,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 156
     },
     "23": {
@@ -4223,7 +4230,7 @@
       "markdown_line": 308,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 157
     },
     "24": {
@@ -4252,7 +4259,7 @@
       "markdown_line": 310,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 158
     },
     "25": {
@@ -4281,7 +4288,7 @@
       "markdown_line": 312,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 159
     },
     "26": {
@@ -4308,9 +4315,10 @@
         "kids",
         3
       ],
+      "markdown_line": 314,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 160
     },
     "27": {
@@ -4339,7 +4347,7 @@
       "markdown_line": 316,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 161
     },
     "28": {
@@ -4371,7 +4379,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 162
     },
     "blk-162": {
@@ -4402,7 +4410,7 @@
       "markdown_line": 318,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 163
     },
     "blk-163": {
@@ -4433,7 +4441,7 @@
       "markdown_line": 319,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 164
     },
     "29": {
@@ -4462,7 +4470,7 @@
       "markdown_line": 322,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 165
     },
     "blk-165": {
@@ -4489,7 +4497,7 @@
       "markdown_line": 324,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 166
     },
     "185": {
@@ -4514,7 +4522,7 @@
       "markdown_line": 327,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 167
     },
     "186": {
@@ -4539,7 +4547,7 @@
       "markdown_line": 329,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 168
     },
     "187": {
@@ -4564,7 +4572,7 @@
       "markdown_line": 331,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 169
     },
     "188": {
@@ -4589,7 +4597,7 @@
       "markdown_line": 333,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 170
     },
     "190": {
@@ -4614,7 +4622,7 @@
       "markdown_line": 335,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 171
     },
     "189": {
@@ -4639,7 +4647,7 @@
       "markdown_line": 337,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 172
     },
     "192": {
@@ -4662,9 +4670,10 @@
       "locator": [
         113
       ],
+      "markdown_line": 339,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 173
     },
     "193": {
@@ -4689,7 +4698,7 @@
       "markdown_line": 341,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 174
     },
     "194": {
@@ -4716,7 +4725,7 @@
       "markdown_line": 343,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 175
     },
     "195": {
@@ -4741,7 +4750,7 @@
       "markdown_line": 345,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 176
     },
     "196": {
@@ -4766,7 +4775,7 @@
       "markdown_line": 347,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 177
     },
     "197": {
@@ -4791,7 +4800,7 @@
       "markdown_line": 349,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 178
     },
     "198": {
@@ -4816,7 +4825,7 @@
       "markdown_line": 351,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 179
     },
     "199": {
@@ -4843,7 +4852,7 @@
       "markdown_line": 353,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 180
     },
     "200": {
@@ -4868,7 +4877,7 @@
       "markdown_line": 355,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 181
     },
     "201": {
@@ -4895,7 +4904,7 @@
       "markdown_line": 357,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 182
     },
     "202": {
@@ -4920,7 +4929,7 @@
       "markdown_line": 359,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 183
     },
     "203": {
@@ -4945,7 +4954,7 @@
       "markdown_line": 361,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 184
     },
     "184": {
@@ -4973,7 +4982,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 185
     },
     "blk-185": {
@@ -5000,7 +5009,7 @@
       "markdown_line": 363,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 186
     },
     "blk-186": {
@@ -5027,7 +5036,7 @@
       "markdown_line": 364,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 187
     },
     "205": {
@@ -5052,7 +5061,7 @@
       "markdown_line": 367,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 188
     },
     "206": {
@@ -5077,14 +5086,14 @@
       "markdown_line": 369,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 189
     },
     "207": {
       "type": "heading",
       "pdfua_tag": "H3",
       "id": 207,
-      "level": "Subtitle",
+      "level": 3,
       "heading level": 3,
       "font": "LMSans10-Bold",
       "font size": 14.944,
@@ -5101,10 +5110,10 @@
       "locator": [
         128
       ],
-      "status": "unresolved",
-      "reason": "heading_alignment_missing",
+      "markdown_line": 371,
+      "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 190
     },
     "208": {
@@ -5129,7 +5138,7 @@
       "markdown_line": 373,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 191
     },
     "209": {
@@ -5154,7 +5163,7 @@
       "markdown_line": 375,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 192
     },
     "210": {
@@ -5179,7 +5188,7 @@
       "markdown_line": 377,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 193
     },
     "211": {
@@ -5204,7 +5213,7 @@
       "markdown_line": 379,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 194
     },
     "212": {
@@ -5229,7 +5238,7 @@
       "markdown_line": 381,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 195
     },
     "213": {
@@ -5254,7 +5263,7 @@
       "markdown_line": 383,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 196
     },
     "214": {
@@ -5279,7 +5288,7 @@
       "markdown_line": 385,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 197
     },
     "215": {
@@ -5304,7 +5313,7 @@
       "markdown_line": 387,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 198
     },
     "216": {
@@ -5329,7 +5338,7 @@
       "markdown_line": 389,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 199
     },
     "218": {
@@ -5354,7 +5363,7 @@
       "markdown_line": 391,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 200
     },
     "219": {
@@ -5379,7 +5388,7 @@
       "markdown_line": 393,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 201
     },
     "220": {
@@ -5404,7 +5413,7 @@
       "markdown_line": 395,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "sequence": 202
     }
   },
@@ -5413,8 +5422,17 @@
       "id": 67,
       "level": 1,
       "parent_id": null,
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        1
+      ]
+    },
+    {
+      "id": 63,
+      "level": 1,
+      "parent_id": null,
       "block_ids": [
-        63,
         64,
         65,
         66
@@ -5442,7 +5460,7 @@
     {
       "id": 70,
       "level": 2,
-      "parent_id": 67,
+      "parent_id": 63,
       "block_ids": [
         71,
         72,
@@ -5464,7 +5482,7 @@
     {
       "id": 74,
       "level": 2,
-      "parent_id": 67,
+      "parent_id": 63,
       "block_ids": [
         75,
         76,
@@ -5640,7 +5658,7 @@
     {
       "id": 169,
       "level": 2,
-      "parent_id": 67,
+      "parent_id": 63,
       "block_ids": [
         170,
         173,
@@ -5655,7 +5673,7 @@
     {
       "id": 175,
       "level": 2,
-      "parent_id": 67,
+      "parent_id": 63,
       "block_ids": [
         176
       ],
@@ -5736,7 +5754,7 @@
     {
       "id": 201,
       "level": 2,
-      "parent_id": 67,
+      "parent_id": 63,
       "block_ids": [
         202,
         203,
@@ -5744,8 +5762,22 @@
         "blk-185",
         "blk-186",
         205,
-        206,
-        207,
+        206
+      ],
+      "child_ids": [
+        207
+      ],
+      "page_refs": [
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": 207,
+      "level": 3,
+      "parent_id": 201,
+      "block_ids": [
         208,
         209,
         210,
@@ -5761,7 +5793,6 @@
       ],
       "child_ids": [],
       "page_refs": [
-        8,
         9,
         10
       ]
@@ -6025,15 +6056,15 @@
   "unknown_page_block_ids": [],
   "chunks": [
     {
-      "id": "chunk-90ddb2e3011ff7fbdcca801d",
+      "id": "chunk-f8ef6047efe8ce8755de9d46",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67
+        63
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+        "An Introduction to Transformers"
       ],
       "page_refs": [
         1
@@ -6063,19 +6094,19 @@
       "token_upper_bound": 1205,
       "overlap_token_upper_bound": 0,
       "previous_chunk_id": null,
-      "next_chunk_id": "chunk-48d321300e7f217695bb7ab5"
+      "next_chunk_id": "chunk-f523d140cf7376dc362d6b99"
     },
     {
-      "id": "chunk-48d321300e7f217695bb7ab5",
+      "id": "chunk-f523d140cf7376dc362d6b99",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         70
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "1 Preliminaries"
       ],
       "page_refs": [
@@ -6141,20 +6172,20 @@
       ],
       "token_upper_bound": 1991,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-90ddb2e3011ff7fbdcca801d",
-      "next_chunk_id": "chunk-3becd4865051ac4d6eff1cbd"
+      "previous_chunk_id": "chunk-f8ef6047efe8ce8755de9d46",
+      "next_chunk_id": "chunk-b8d5052c69a5078772f94b87"
     },
     {
-      "id": "chunk-3becd4865051ac4d6eff1cbd",
+      "id": "chunk-b8d5052c69a5078772f94b87",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         74
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "2 The transformer block"
       ],
       "page_refs": [
@@ -6184,37 +6215,31 @@
       ],
       "token_upper_bound": 857,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-48d321300e7f217695bb7ab5",
-      "next_chunk_id": "chunk-3c7c6efeff4db167e564d32f"
+      "previous_chunk_id": "chunk-f523d140cf7376dc362d6b99",
+      "next_chunk_id": "chunk-b4deea389a577681b050b947"
     },
     {
-      "id": "chunk-3c7c6efeff4db167e564d32f",
+      "id": "chunk-b4deea389a577681b050b947",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         74
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "2 The transformer block"
       ],
       "page_refs": [
         2
       ],
       "source_block_ids": [
-        "blk-23",
         59,
         "blk-26",
         "blk-27"
       ],
       "spans": [
-        {
-          "block_id": "blk-23",
-          "start": 0,
-          "end": 49
-        },
         {
           "block_id": 59,
           "start": 0,
@@ -6231,38 +6256,32 @@
           "end": 223
         }
       ],
-      "token_upper_bound": 557,
+      "token_upper_bound": 506,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-3becd4865051ac4d6eff1cbd",
-      "next_chunk_id": "chunk-97dc7966f519cb5754bdbb4a"
+      "previous_chunk_id": "chunk-b8d5052c69a5078772f94b87",
+      "next_chunk_id": "chunk-ca821bedc79c1179b2ee18ce"
     },
     {
-      "id": "chunk-97dc7966f519cb5754bdbb4a",
+      "id": "chunk-ca821bedc79c1179b2ee18ce",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         74
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "2 The transformer block"
       ],
       "page_refs": [
         2
       ],
       "source_block_ids": [
-        "blk-29",
         62,
         "blk-31"
       ],
       "spans": [
-        {
-          "block_id": "blk-29",
-          "start": 0,
-          "end": 234
-        },
         {
           "block_id": 62,
           "start": 0,
@@ -6274,23 +6293,23 @@
           "end": 402
         }
       ],
-      "token_upper_bound": 796,
+      "token_upper_bound": 560,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-3c7c6efeff4db167e564d32f",
-      "next_chunk_id": "chunk-f11f69ae41a95a738eae93da"
+      "previous_chunk_id": "chunk-b4deea389a577681b050b947",
+      "next_chunk_id": "chunk-302fb48a070cd829ce39dc31"
     },
     {
-      "id": "chunk-f11f69ae41a95a738eae93da",
+      "id": "chunk-302fb48a070cd829ce39dc31",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         74,
         80
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "2 The transformer block",
         "2.1 Stage 1: self-attention across the sequence"
       ],
@@ -6357,21 +6376,21 @@
       ],
       "token_upper_bound": 1065,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-97dc7966f519cb5754bdbb4a",
-      "next_chunk_id": "chunk-dd0c4eb8720b4b2fe303330d"
+      "previous_chunk_id": "chunk-ca821bedc79c1179b2ee18ce",
+      "next_chunk_id": "chunk-f7fed261a5853d24ad1ec557"
     },
     {
-      "id": "chunk-dd0c4eb8720b4b2fe303330d",
+      "id": "chunk-f7fed261a5853d24ad1ec557",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         74,
         80
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "2 The transformer block",
         "2.1 Stage 1: self-attention across the sequence"
       ],
@@ -6450,21 +6469,21 @@
       ],
       "token_upper_bound": 1992,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-f11f69ae41a95a738eae93da",
-      "next_chunk_id": "chunk-9c2f5631c4b358f97e636600"
+      "previous_chunk_id": "chunk-302fb48a070cd829ce39dc31",
+      "next_chunk_id": "chunk-3d8d2af4a05e72ba1aada405"
     },
     {
-      "id": "chunk-9c2f5631c4b358f97e636600",
+      "id": "chunk-3d8d2af4a05e72ba1aada405",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         74,
         80
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "2 The transformer block",
         "2.1 Stage 1: self-attention across the sequence"
       ],
@@ -6586,21 +6605,21 @@
       ],
       "token_upper_bound": 2024,
       "overlap_token_upper_bound": 190,
-      "previous_chunk_id": "chunk-dd0c4eb8720b4b2fe303330d",
-      "next_chunk_id": "chunk-be08507e4428970bc81eb52e"
+      "previous_chunk_id": "chunk-f7fed261a5853d24ad1ec557",
+      "next_chunk_id": "chunk-ee2d1b45ec190ce1c33555d6"
     },
     {
-      "id": "chunk-be08507e4428970bc81eb52e",
+      "id": "chunk-ee2d1b45ec190ce1c33555d6",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         74,
         80
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "2 The transformer block",
         "2.1 Stage 1: self-attention across the sequence"
       ],
@@ -6793,21 +6812,21 @@
       ],
       "token_upper_bound": 2045,
       "overlap_token_upper_bound": 183,
-      "previous_chunk_id": "chunk-9c2f5631c4b358f97e636600",
-      "next_chunk_id": "chunk-d1ec42c10d0a88313beb6fb6"
+      "previous_chunk_id": "chunk-3d8d2af4a05e72ba1aada405",
+      "next_chunk_id": "chunk-245c1a82cc50ea048f4abd42"
     },
     {
-      "id": "chunk-d1ec42c10d0a88313beb6fb6",
+      "id": "chunk-245c1a82cc50ea048f4abd42",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         74,
         80
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "2 The transformer block",
         "2.1 Stage 1: self-attention across the sequence"
       ],
@@ -6874,21 +6893,21 @@
       ],
       "token_upper_bound": 1910,
       "overlap_token_upper_bound": 181,
-      "previous_chunk_id": "chunk-be08507e4428970bc81eb52e",
-      "next_chunk_id": "chunk-365fdf6b0b2fa5d888466c33"
+      "previous_chunk_id": "chunk-ee2d1b45ec190ce1c33555d6",
+      "next_chunk_id": "chunk-4fd5de567d218b8a98a5b06f"
     },
     {
-      "id": "chunk-365fdf6b0b2fa5d888466c33",
+      "id": "chunk-4fd5de567d218b8a98a5b06f",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         74,
         80
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "2 The transformer block",
         "2.1 Stage 1: self-attention across the sequence"
       ],
@@ -6907,21 +6926,21 @@
       ],
       "token_upper_bound": 333,
       "overlap_token_upper_bound": 189,
-      "previous_chunk_id": "chunk-d1ec42c10d0a88313beb6fb6",
-      "next_chunk_id": "chunk-2f04f96b99a1161a52cbd0d3"
+      "previous_chunk_id": "chunk-245c1a82cc50ea048f4abd42",
+      "next_chunk_id": "chunk-81d2cbe74fc24398557326bb"
     },
     {
-      "id": "chunk-2f04f96b99a1161a52cbd0d3",
+      "id": "chunk-81d2cbe74fc24398557326bb",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         74,
         80
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "2 The transformer block",
         "2.1 Stage 1: self-attention across the sequence"
       ],
@@ -6940,21 +6959,21 @@
       ],
       "token_upper_bound": 225,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-365fdf6b0b2fa5d888466c33",
-      "next_chunk_id": "chunk-3d2bfbe8c9bce472e912e703"
+      "previous_chunk_id": "chunk-4fd5de567d218b8a98a5b06f",
+      "next_chunk_id": "chunk-c9b97c22e85924402a6c619f"
     },
     {
-      "id": "chunk-3d2bfbe8c9bce472e912e703",
+      "id": "chunk-c9b97c22e85924402a6c619f",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         74,
         143
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "2 The transformer block",
         "2.2 Stage 2: multi-layer perceptron across features"
       ],
@@ -6985,21 +7004,21 @@
       ],
       "token_upper_bound": 366,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-2f04f96b99a1161a52cbd0d3",
-      "next_chunk_id": "chunk-65324149d995318210730794"
+      "previous_chunk_id": "chunk-81d2cbe74fc24398557326bb",
+      "next_chunk_id": "chunk-9fd753903854eed3d37c9ab2"
     },
     {
-      "id": "chunk-65324149d995318210730794",
+      "id": "chunk-9fd753903854eed3d37c9ab2",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         74,
         147
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "2 The transformer block",
         "2.3 The transformer block: Putting it all together with residual connections and layer normalisation"
       ],
@@ -7066,21 +7085,21 @@
       ],
       "token_upper_bound": 1977,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-3d2bfbe8c9bce472e912e703",
-      "next_chunk_id": "chunk-470f902e3f865e8ad3f1fb3f"
+      "previous_chunk_id": "chunk-c9b97c22e85924402a6c619f",
+      "next_chunk_id": "chunk-e7cbc16a3d4be59a23ec8f87"
     },
     {
-      "id": "chunk-470f902e3f865e8ad3f1fb3f",
+      "id": "chunk-e7cbc16a3d4be59a23ec8f87",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         74,
         147
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "2 The transformer block",
         "2.3 The transformer block: Putting it all together with residual connections and layer normalisation"
       ],
@@ -7111,21 +7130,21 @@
       ],
       "token_upper_bound": 1444,
       "overlap_token_upper_bound": 185,
-      "previous_chunk_id": "chunk-65324149d995318210730794",
-      "next_chunk_id": "chunk-3e1b87cc571c69900fa7ddc1"
+      "previous_chunk_id": "chunk-9fd753903854eed3d37c9ab2",
+      "next_chunk_id": "chunk-70fb662d3f9e1d42158d0e08"
     },
     {
-      "id": "chunk-3e1b87cc571c69900fa7ddc1",
+      "id": "chunk-70fb662d3f9e1d42158d0e08",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         74,
         147
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "2 The transformer block",
         "2.3 The transformer block: Putting it all together with residual connections and layer normalisation"
       ],
@@ -7162,21 +7181,21 @@
       ],
       "token_upper_bound": 859,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-470f902e3f865e8ad3f1fb3f",
-      "next_chunk_id": "chunk-c7a02cf78471a2edfd14c3e2"
+      "previous_chunk_id": "chunk-e7cbc16a3d4be59a23ec8f87",
+      "next_chunk_id": "chunk-c3505ee41801630f72cc27d4"
     },
     {
-      "id": "chunk-c7a02cf78471a2edfd14c3e2",
+      "id": "chunk-c3505ee41801630f72cc27d4",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         74,
         147
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "2 The transformer block",
         "2.3 The transformer block: Putting it all together with residual connections and layer normalisation"
       ],
@@ -7195,21 +7214,21 @@
       ],
       "token_upper_bound": 281,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-3e1b87cc571c69900fa7ddc1",
-      "next_chunk_id": "chunk-bc4c1d0118cf438e35b93383"
+      "previous_chunk_id": "chunk-70fb662d3f9e1d42158d0e08",
+      "next_chunk_id": "chunk-c5ca83d98c0881c489319ab0"
     },
     {
-      "id": "chunk-bc4c1d0118cf438e35b93383",
+      "id": "chunk-c5ca83d98c0881c489319ab0",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         74,
         147
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "2 The transformer block",
         "2.3 The transformer block: Putting it all together with residual connections and layer normalisation"
       ],
@@ -7234,20 +7253,20 @@
       ],
       "token_upper_bound": 749,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-c7a02cf78471a2edfd14c3e2",
-      "next_chunk_id": "chunk-774ab8caebc83b6d5a427dec"
+      "previous_chunk_id": "chunk-c3505ee41801630f72cc27d4",
+      "next_chunk_id": "chunk-b3d45776cfb1d1fa0206f0e9"
     },
     {
-      "id": "chunk-774ab8caebc83b6d5a427dec",
+      "id": "chunk-b3d45776cfb1d1fa0206f0e9",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         169
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "3 Position encoding"
       ],
       "page_refs": [
@@ -7278,20 +7297,20 @@
       ],
       "token_upper_bound": 1660,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-bc4c1d0118cf438e35b93383",
-      "next_chunk_id": "chunk-e65c118f21417e72f1c9ed22"
+      "previous_chunk_id": "chunk-c5ca83d98c0881c489319ab0",
+      "next_chunk_id": "chunk-619854d2b4ab8215a52dbe95"
     },
     {
-      "id": "chunk-e65c118f21417e72f1c9ed22",
+      "id": "chunk-619854d2b4ab8215a52dbe95",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         175
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "4 Application specific transformer variants"
       ],
       "page_refs": [
@@ -7309,21 +7328,21 @@
       ],
       "token_upper_bound": 311,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-774ab8caebc83b6d5a427dec",
-      "next_chunk_id": "chunk-74d77c9f5473976b00579abb"
+      "previous_chunk_id": "chunk-b3d45776cfb1d1fa0206f0e9",
+      "next_chunk_id": "chunk-a9037fd6d85be2c1f14725f5"
     },
     {
-      "id": "chunk-74d77c9f5473976b00579abb",
+      "id": "chunk-a9037fd6d85be2c1f14725f5",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         175,
         177
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "4 Application specific transformer variants",
         "4.1 Auto-regressive language modelling"
       ],
@@ -7378,21 +7397,21 @@
       ],
       "token_upper_bound": 2048,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-e65c118f21417e72f1c9ed22",
-      "next_chunk_id": "chunk-6975a382847b261619efe7d6"
+      "previous_chunk_id": "chunk-619854d2b4ab8215a52dbe95",
+      "next_chunk_id": "chunk-7093abcb0e54f52f539d64ff"
     },
     {
-      "id": "chunk-6975a382847b261619efe7d6",
+      "id": "chunk-7093abcb0e54f52f539d64ff",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         175,
         177
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "4 Application specific transformer variants",
         "4.1 Auto-regressive language modelling"
       ],
@@ -7502,21 +7521,21 @@
       ],
       "token_upper_bound": 2025,
       "overlap_token_upper_bound": 190,
-      "previous_chunk_id": "chunk-74d77c9f5473976b00579abb",
-      "next_chunk_id": "chunk-47838092f395fac553d0f152"
+      "previous_chunk_id": "chunk-a9037fd6d85be2c1f14725f5",
+      "next_chunk_id": "chunk-887bb324feee80553ae0f09d"
     },
     {
-      "id": "chunk-47838092f395fac553d0f152",
+      "id": "chunk-887bb324feee80553ae0f09d",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         175,
         177
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "4 Application specific transformer variants",
         "4.1 Auto-regressive language modelling"
       ],
@@ -7559,21 +7578,21 @@
       ],
       "token_upper_bound": 287,
       "overlap_token_upper_bound": 184,
-      "previous_chunk_id": "chunk-6975a382847b261619efe7d6",
-      "next_chunk_id": "chunk-3f10468c0bd0e781af361639"
+      "previous_chunk_id": "chunk-7093abcb0e54f52f539d64ff",
+      "next_chunk_id": "chunk-3db37978b3bfde404b8c6f30"
     },
     {
-      "id": "chunk-3f10468c0bd0e781af361639",
+      "id": "chunk-3db37978b3bfde404b8c6f30",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         175,
         194
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "4 Application specific transformer variants",
         "4.2 Image classification"
       ],
@@ -7610,21 +7629,21 @@
       ],
       "token_upper_bound": 987,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-47838092f395fac553d0f152",
-      "next_chunk_id": "chunk-46106594230a4f83b44e835e"
+      "previous_chunk_id": "chunk-887bb324feee80553ae0f09d",
+      "next_chunk_id": "chunk-eb84606b1ce30c2aaa02cd2d"
     },
     {
-      "id": "chunk-46106594230a4f83b44e835e",
+      "id": "chunk-eb84606b1ce30c2aaa02cd2d",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         175,
         199
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "4 Application specific transformer variants",
         "4.3 More complex uses"
       ],
@@ -7643,20 +7662,20 @@
       ],
       "token_upper_bound": 288,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-3f10468c0bd0e781af361639",
-      "next_chunk_id": "chunk-454e2b38923e049d91ba971e"
+      "previous_chunk_id": "chunk-3db37978b3bfde404b8c6f30",
+      "next_chunk_id": "chunk-7e52e81592924a802eead5da"
     },
     {
-      "id": "chunk-454e2b38923e049d91ba971e",
+      "id": "chunk-7e52e81592924a802eead5da",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
+        63,
         201
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
+        "An Introduction to Transformers",
         "5 Conclusion"
       ],
       "page_refs": [
@@ -7705,21 +7724,23 @@
       ],
       "token_upper_bound": 1317,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-46106594230a4f83b44e835e",
-      "next_chunk_id": "chunk-bf19e006ff3c5f60eebf97e0"
+      "previous_chunk_id": "chunk-eb84606b1ce30c2aaa02cd2d",
+      "next_chunk_id": "chunk-3bbd6ff4315cb3ccd76850a4"
     },
     {
-      "id": "chunk-bf19e006ff3c5f60eebf97e0",
+      "id": "chunk-3bbd6ff4315cb3ccd76850a4",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
-        201
+        63,
+        201,
+        207
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
-        "5 Conclusion"
+        "An Introduction to Transformers",
+        "5 Conclusion",
+        "References"
       ],
       "page_refs": [
         9
@@ -7778,21 +7799,23 @@
       ],
       "token_upper_bound": 1969,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-454e2b38923e049d91ba971e",
-      "next_chunk_id": "chunk-b670344b6beb8d07629c8de5"
+      "previous_chunk_id": "chunk-7e52e81592924a802eead5da",
+      "next_chunk_id": "chunk-0f71bb64725f15fd6470f74c"
     },
     {
-      "id": "chunk-b670344b6beb8d07629c8de5",
+      "id": "chunk-0f71bb64725f15fd6470f74c",
       "type": "narrative",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "339914cc1664da37",
+      "published_version": "24f6d067b1aec73a",
       "heading_ids": [
-        67,
-        201
+        63,
+        201,
+        207
       ],
       "heading_path": [
-        "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
-        "5 Conclusion"
+        "An Introduction to Transformers",
+        "5 Conclusion",
+        "References"
       ],
       "page_refs": [
         9,
@@ -7840,13 +7863,15 @@
       ],
       "token_upper_bound": 1646,
       "overlap_token_upper_bound": 190,
-      "previous_chunk_id": "chunk-bf19e006ff3c5f60eebf97e0",
+      "previous_chunk_id": "chunk-3bbd6ff4315cb3ccd76850a4",
       "next_chunk_id": null
     }
   ],
   "typed_evidence_ids": [
     68,
+    "blk-23",
     61,
+    "blk-29",
     90,
     91,
     140,
@@ -7860,5 +7885,9 @@
     "count": "utf8_bpe_upper_bound",
     "max_tokens": 2048,
     "overlap_tokens": 192
+  },
+  "inputs": {
+    "markdown_sha256": "b02d0586968402ee79a6b8c294e72a44cfdf9db0c0a5b0bf245013a974413ddd",
+    "blocks_sha256": "d3e1a24620819d3f7f6eca34edc142e16ffe6a2eeb3eeff6074411abcb5d4760"
   }
 }

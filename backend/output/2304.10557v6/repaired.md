@@ -41,7 +41,7 @@ The block itself comprises two stages: one operating across the sequence and one
 
 > **Image description (AI-generated):** The figure shows a diagram of an input vector X^(0) with N columns, each representing a token. The vector of features for the nth token is labeled as x^(0)\_n.
 
-- Figure 1: The input to a transformer is N vectors
+Figure 1: The input to a transformer is N vectors
 
 x(0)n which are each D dimensional. These can be collected together into an array X(0).
 
@@ -53,7 +53,7 @@ x(0)n which are each D dimensional. These can be collected together into an arra
 
 > **Image description (AI-generated):** The figure shows a process of transforming an image into a vector representation. It starts with an image divided into N patches, each represented as a vector. These vectors are then combined into a matrix X(0) with D rows and N columns. The equation x\_n(0) = W vec shows the relationship between the nth patch and its vector representation.
 
-- Figure 2: Encoding an image: an example [Dosovitskiy et al., 2021]. An image is split into N patches. Each patch is reshaped into a vector by the vec operator. This vector is acted upon by a matrix W which maps the patch to a D dimen-
+Figure 2: Encoding an image: an example [Dosovitskiy et al., 2021]. An image is split into N patches. Each patch is reshaped into a vector by the vec operator. This vector is acted upon by a matrix W which maps the patch to a D dimen-
 
 sional vector x(0)n . These vectors are collected together into the input X(0). The matrix W can be learned with the rest of the transformer’s parameters.
 
@@ -82,7 +82,7 @@ Y (m) = X(m−1)A(m), (2) and we illustrate it below in figure 3.6
 
 ![](https://odl-parser-images-prod-445567096027.s3.ap-south-1.amazonaws.com/images/3eacdefddd3589776601451198fe2e0bf66c406f4a8512c13434bd764bc5cbb0.png)
 
-> **Image description (AI-generated):** The figure shows three matrices labeled as Y(m), X(m-1), and A(m). The matrix Y(m) has dimensions D x N, the matrix X(m-1) has dimensions D x N, and the matrix A(m) has dimensions N x N.
+> **Image description (AI-generated):** The figure shows three matrices labeled as Y(m), X(m-1), and A(m). The matrix Y(m) has dimensions D x N, the matrix X(m-1) has dimensions D x N, and the matrix A(m) has dimensions N x N. The matrix Y(m) is multiplied by a scalar d and then added to the matrix X(m-1) to produce the matrix A(m).
 
 Figure 3: The output of an element of the attention mechanism, Yd,n(m), is produced by the dot product of the input horizontally sliced through time Xd,(m: ) with a vertical slice from the attention matrix A(:,nm). Here the shading in the attention matrix represent the elements with a high value in white and those with a low value, near to 0, in black.
 
@@ -215,7 +215,7 @@ Figure 4 shows multi-head self-attention schematically. Multi-head attention com
 
 ![](https://odl-parser-images-prod-445567096027.s3.ap-south-1.amazonaws.com/images/97ef8359abf5e4a608ada18405d93c26531d0f5ebc51735ba0d56f8588ba5920.png)
 
-> **Image description (AI-generated):** The figure shows a mathematical equation with matrices and vectors. The equation is Y(m) = sum from h=1 to H of Vh times X(m-1) times Ah(m). The matrices and vectors are labeled as Y(m), Vh, X(m-1), and Ah(m). The dimensions of the matrices and vectors are also shown below the equation.
+> **Image description (AI-generated):** The figure shows a mathematical equation with matrices and vectors. The equation is Y(m) = sum from h=1 to H of Vh times X(m-1) times Ah(m). The dimensions of the matrices and vectors are shown below the equation.
 
 Figure 4: Multi-head self-attention applies H selfattention operations in parallel and then linearly projects the HD × N dimensional output down to D ×N by applying a linear transform, implemented here by the H matrices Vh.
 
@@ -252,7 +252,7 @@ where mean(xn) = D1 Dd=1 xd,n and var(xn) = D1 Dd=1(xd,n − mean(xn))2. The two
 
 ![](https://odl-parser-images-prod-445567096027.s3.ap-south-1.amazonaws.com/images/05ae857833a6d039121b17f493fb53561acf14c2a575856123604acfdaa4e91c.png)
 
-> **Image description (AI-generated):** The figure shows two 3D cube diagrams labeled "LayerNorm for transformers (TokenNorm)" and "BatchNorm for transformers". Each cube has dimensions labeled as 'feature', 'batch', and 'sequence'. The left cube has a shaded area labeled 'd=1' and 'd=D', while the right cube has a shaded area labeled 'd=D'. The sequence dimension is labeled 'n=1' to 'n=N' in both cubes.
+> **Image description (AI-generated):** The figure shows two 3D cubes representing different normalization methods for transformers. The left cube is labeled "LayerNorm for transformers (TokenNorm)" and the right cube is labeled "BatchNorm for transformers." Each cube has dimensions labeled as "d=1" and "d=D" for depth, "n=1" and "n=N" for sequence length, and "feature" for the feature dimension. The left cube has a shaded area indicating the normalization applied to each token, while the right cube has a shaded area indicating the normalization applied across the batch.
 
 Figure 5: Transformers perform layer normalisation (left hand schematic) which normalises the mean and standard deviation of each individual token in each sequence in the batch. Batch normalisation (right hand schematic), which normalises over the sequence and batch dimension together, is found to be far less stable [Shen et al., 2020].
 

@@ -3,14 +3,14 @@
   "filename": "1706.03762v7.pdf",
   "publication_schema": 2,
   "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-  "published_version": "b9a27d29113c266d",
-  "document_status": "PARTIAL",
+  "published_version": "d60ab8857b02c45c",
+  "document_status": "COMPLETE",
   "blocks": [
     {
       "type": "heading",
       "pdfua_tag": "H1",
       "id": 94,
-      "level": "Doctitle",
+      "level": 1,
       "heading level": 1,
       "font": "Times-Roman",
       "font size": 20.0,
@@ -27,10 +27,10 @@
       "locator": [
         0
       ],
-      "status": "unresolved",
-      "reason": "heading_alignment_missing",
+      "markdown_line": 1,
+      "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -54,7 +54,7 @@
       "markdown_line": 3,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "heading",
@@ -80,7 +80,7 @@
       "markdown_line": 5,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -106,7 +106,7 @@
       "markdown_line": 7,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -130,7 +130,7 @@
       "markdown_line": 9,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -156,7 +156,7 @@
       "markdown_line": 11,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -180,7 +180,7 @@
       "markdown_line": 13,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -206,7 +206,7 @@
       "markdown_line": 15,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -230,7 +230,7 @@
       "markdown_line": 17,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -254,7 +254,7 @@
       "markdown_line": 19,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -280,7 +280,7 @@
       "markdown_line": 21,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -304,7 +304,7 @@
       "markdown_line": 23,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -330,7 +330,7 @@
       "markdown_line": 25,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -354,7 +354,7 @@
       "markdown_line": 27,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -380,7 +380,7 @@
       "markdown_line": 29,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -404,7 +404,7 @@
       "markdown_line": 31,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -428,7 +428,7 @@
       "markdown_line": 33,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -454,7 +454,7 @@
       "markdown_line": 35,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -478,7 +478,7 @@
       "markdown_line": 37,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -502,7 +502,7 @@
       "markdown_line": 39,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -526,7 +526,7 @@
       "markdown_line": 41,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -550,7 +550,7 @@
       "markdown_line": 43,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "heading",
@@ -576,7 +576,7 @@
       "markdown_line": 45,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -600,7 +600,7 @@
       "markdown_line": 47,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -624,7 +624,7 @@
       "markdown_line": 49,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -648,7 +648,7 @@
       "markdown_line": 51,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -672,7 +672,7 @@
       "markdown_line": 53,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "heading",
@@ -698,7 +698,7 @@
       "markdown_line": 55,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -722,7 +722,7 @@
       "markdown_line": 57,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -746,7 +746,7 @@
       "markdown_line": 59,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -770,7 +770,7 @@
       "markdown_line": 61,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -794,7 +794,7 @@
       "markdown_line": 63,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "heading",
@@ -820,7 +820,7 @@
       "markdown_line": 65,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -844,7 +844,7 @@
       "markdown_line": 67,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "image",
@@ -867,7 +867,7 @@
       "markdown_line": 69,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "caption",
@@ -892,7 +892,7 @@
       "markdown_line": 73,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -916,7 +916,7 @@
       "markdown_line": 75,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "heading",
@@ -942,7 +942,7 @@
       "markdown_line": 77,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -966,7 +966,7 @@
       "markdown_line": 79,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -990,7 +990,7 @@
       "markdown_line": 81,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "heading",
@@ -1016,7 +1016,7 @@
       "markdown_line": 83,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1040,7 +1040,7 @@
       "markdown_line": 85,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "caption",
@@ -1065,7 +1065,7 @@
       "markdown_line": 87,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "image",
@@ -1088,7 +1088,7 @@
       "markdown_line": 89,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "image",
@@ -1111,7 +1111,7 @@
       "markdown_line": 93,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list",
@@ -1138,10 +1138,10 @@
       ],
       "status": "container",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
-      "type": "list item",
+      "type": "caption",
       "pdfua_tag": "LI",
       "font": "NimbusRomNo9L-Regu",
       "font size": 9.963,
@@ -1161,10 +1161,14 @@
         "list items",
         0
       ],
+      "repair_rule": "R05",
+      "source_block_ids": [
+        "blk-46"
+      ],
       "markdown_line": 97,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1188,7 +1192,7 @@
       "markdown_line": 100,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "heading",
@@ -1214,7 +1218,7 @@
       "markdown_line": 102,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1238,7 +1242,7 @@
       "markdown_line": 104,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1262,7 +1266,7 @@
       "markdown_line": 106,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1286,7 +1290,7 @@
       "markdown_line": 108,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1310,7 +1314,7 @@
       "markdown_line": 110,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1332,9 +1336,10 @@
       "locator": [
         52
       ],
+      "markdown_line": 112,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1358,7 +1363,7 @@
       "markdown_line": 114,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1382,7 +1387,7 @@
       "markdown_line": 116,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1404,9 +1409,10 @@
       "locator": [
         55
       ],
+      "markdown_line": 118,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1430,7 +1436,7 @@
       "markdown_line": 120,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1454,7 +1460,7 @@
       "markdown_line": 122,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1476,9 +1482,10 @@
       "locator": [
         58
       ],
+      "markdown_line": 124,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1502,7 +1509,7 @@
       "markdown_line": 126,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "heading",
@@ -1528,7 +1535,7 @@
       "markdown_line": 128,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1552,7 +1559,7 @@
       "markdown_line": 130,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1576,7 +1583,7 @@
       "markdown_line": 132,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1600,7 +1607,7 @@
       "markdown_line": 134,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1624,7 +1631,7 @@
       "markdown_line": 136,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1648,7 +1655,7 @@
       "markdown_line": 138,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1672,7 +1679,7 @@
       "markdown_line": 140,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1696,7 +1703,7 @@
       "markdown_line": 142,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1720,7 +1727,7 @@
       "markdown_line": 144,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1744,7 +1751,7 @@
       "markdown_line": 146,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1768,7 +1775,7 @@
       "markdown_line": 148,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1792,7 +1799,7 @@
       "markdown_line": 150,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1816,7 +1823,7 @@
       "markdown_line": 152,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -1840,7 +1847,7 @@
       "markdown_line": 154,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list",
@@ -1866,7 +1873,7 @@
       ],
       "status": "container",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -1892,7 +1899,7 @@
       "markdown_line": 156,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list",
@@ -1920,7 +1927,7 @@
       ],
       "status": "container",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -1945,7 +1952,7 @@
       ],
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -1970,7 +1977,7 @@
       ],
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -1995,7 +2002,7 @@
       ],
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "heading",
@@ -2021,7 +2028,7 @@
       "markdown_line": 164,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -2045,7 +2052,7 @@
       "markdown_line": 166,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -2069,7 +2076,7 @@
       "markdown_line": 168,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -2093,7 +2100,7 @@
       "markdown_line": 170,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "heading",
@@ -2119,7 +2126,7 @@
       "markdown_line": 172,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -2143,7 +2150,7 @@
       "markdown_line": 174,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list",
@@ -2170,10 +2177,10 @@
       ],
       "status": "container",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
-      "type": "list item",
+      "type": "caption",
       "pdfua_tag": "LI",
       "font": "NimbusRomNo9L-Regu",
       "font size": 9.963,
@@ -2193,10 +2200,14 @@
         "list items",
         0
       ],
+      "repair_rule": "R05",
+      "source_block_ids": [
+        "blk-88"
+      ],
       "markdown_line": 176,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "table",
@@ -2302,7 +2313,7 @@
       ],
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "heading",
@@ -2328,7 +2339,7 @@
       "markdown_line": 186,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -2352,7 +2363,7 @@
       "markdown_line": 188,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -2376,7 +2387,7 @@
       "markdown_line": 190,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "formula",
@@ -2403,7 +2414,7 @@
       ],
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -2427,7 +2438,7 @@
       "markdown_line": 200,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -2451,7 +2462,7 @@
       "markdown_line": 202,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "heading",
@@ -2477,7 +2488,7 @@
       "markdown_line": 204,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -2501,7 +2512,7 @@
       "markdown_line": 206,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -2525,7 +2536,7 @@
       "markdown_line": 208,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -2549,7 +2560,7 @@
       "markdown_line": 210,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -2573,7 +2584,7 @@
       "markdown_line": 212,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -2597,7 +2608,7 @@
       "markdown_line": 214,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -2621,7 +2632,7 @@
       "markdown_line": 216,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -2645,7 +2656,7 @@
       "markdown_line": 218,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list",
@@ -2672,7 +2683,7 @@
       ],
       "status": "container",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "heading",
@@ -2699,7 +2710,7 @@
       "level": 2,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "h-213-body",
@@ -2719,7 +2730,7 @@
       "markdown_line": 222,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "heading",
@@ -2745,7 +2756,7 @@
       "markdown_line": 225,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -2769,7 +2780,7 @@
       "markdown_line": 227,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "heading",
@@ -2795,7 +2806,7 @@
       "markdown_line": 229,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -2819,7 +2830,7 @@
       "markdown_line": 231,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "heading",
@@ -2845,7 +2856,7 @@
       "markdown_line": 233,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -2869,7 +2880,7 @@
       "markdown_line": 235,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -2893,7 +2904,7 @@
       "markdown_line": 237,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -2917,7 +2928,7 @@
       "markdown_line": 239,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "heading",
@@ -2943,7 +2954,7 @@
       "markdown_line": 241,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "h-232-body",
@@ -2961,7 +2972,7 @@
       "markdown_line": 243,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list",
@@ -2988,10 +2999,10 @@
       ],
       "status": "container",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
-      "type": "list item",
+      "type": "caption",
       "pdfua_tag": "LI",
       "font": "NimbusRomNo9L-Regu",
       "font size": 9.963,
@@ -3011,10 +3022,14 @@
         "list items",
         0
       ],
+      "repair_rule": "R05",
+      "source_block_ids": [
+        "blk-121"
+      ],
       "markdown_line": 245,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "table",
@@ -3262,7 +3277,7 @@
       ],
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -3286,7 +3301,7 @@
       "markdown_line": 264,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -3310,7 +3325,7 @@
       "markdown_line": 266,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "heading",
@@ -3336,7 +3351,7 @@
       "markdown_line": 268,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "heading",
@@ -3362,7 +3377,7 @@
       "markdown_line": 270,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -3386,7 +3401,7 @@
       "markdown_line": 272,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -3410,7 +3425,7 @@
       "markdown_line": 274,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -3434,7 +3449,7 @@
       "markdown_line": 276,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list",
@@ -3461,7 +3476,7 @@
       ],
       "status": "container",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -3487,7 +3502,7 @@
       "markdown_line": 278,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "heading",
@@ -3513,7 +3528,7 @@
       "markdown_line": 281,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -3537,7 +3552,7 @@
       "markdown_line": 283,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -3561,7 +3576,7 @@
       "markdown_line": 285,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list",
@@ -3589,10 +3604,10 @@
       ],
       "status": "container",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
-      "type": "list item",
+      "type": "caption",
       "pdfua_tag": "LI",
       "font": "NimbusRomNo9L-Regu",
       "font size": 9.963,
@@ -3612,10 +3627,14 @@
         "list items",
         0
       ],
+      "repair_rule": "R05",
+      "source_block_ids": [
+        "blk-138"
+      ],
       "markdown_line": 287,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "table",
@@ -4765,7 +4784,7 @@
       "markdown_line": 290,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -4789,7 +4808,7 @@
       "markdown_line": 301,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list",
@@ -4816,7 +4835,7 @@
       ],
       "status": "container",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -4842,7 +4861,7 @@
       "markdown_line": 303,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -4868,7 +4887,7 @@
       "markdown_line": 304,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "heading",
@@ -4894,7 +4913,7 @@
       "markdown_line": 307,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -4918,7 +4937,7 @@
       "markdown_line": 309,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -4942,7 +4961,7 @@
       "markdown_line": 311,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -4966,7 +4985,7 @@
       "markdown_line": 313,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list",
@@ -4993,10 +5012,10 @@
       ],
       "status": "container",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
-      "type": "list item",
+      "type": "caption",
       "pdfua_tag": "LI",
       "font": "NimbusRomNo9L-Regu",
       "font size": 9.963,
@@ -5016,10 +5035,14 @@
         "list items",
         0
       ],
+      "repair_rule": "R05",
+      "source_block_ids": [
+        "blk-149"
+      ],
       "markdown_line": 315,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "table",
@@ -5679,7 +5702,7 @@
       "markdown_line": 318,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -5703,7 +5726,7 @@
       "markdown_line": 327,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -5727,7 +5750,7 @@
       "markdown_line": 329,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -5751,7 +5774,7 @@
       "markdown_line": 331,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "heading",
@@ -5777,7 +5800,7 @@
       "markdown_line": 333,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -5801,7 +5824,7 @@
       "markdown_line": 335,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -5825,7 +5848,7 @@
       "markdown_line": 337,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -5849,7 +5872,7 @@
       "markdown_line": 339,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -5873,7 +5896,7 @@
       "markdown_line": 341,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -5897,7 +5920,7 @@
       "markdown_line": 343,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "paragraph",
@@ -5923,7 +5946,7 @@
       "markdown_line": 345,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list",
@@ -5953,7 +5976,7 @@
       ],
       "status": "container",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -5979,7 +6002,7 @@
       "markdown_line": 347,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6005,7 +6028,7 @@
       "markdown_line": 348,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6031,7 +6054,7 @@
       "markdown_line": 349,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6057,7 +6080,7 @@
       "markdown_line": 350,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list",
@@ -6104,7 +6127,7 @@
       ],
       "status": "container",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6130,7 +6153,7 @@
       "markdown_line": 353,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6156,7 +6179,7 @@
       "markdown_line": 354,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6182,7 +6205,7 @@
       "markdown_line": 355,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6208,7 +6231,7 @@
       "markdown_line": 356,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6234,7 +6257,7 @@
       "markdown_line": 357,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6260,7 +6283,7 @@
       "markdown_line": 358,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6286,7 +6309,7 @@
       "markdown_line": 359,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6312,7 +6335,7 @@
       "markdown_line": 360,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6338,7 +6361,7 @@
       "markdown_line": 361,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6364,7 +6387,7 @@
       "markdown_line": 362,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6390,7 +6413,7 @@
       "markdown_line": 363,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6416,7 +6439,7 @@
       "markdown_line": 364,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6442,7 +6465,7 @@
       "markdown_line": 365,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6468,7 +6491,7 @@
       "markdown_line": 366,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6494,7 +6517,7 @@
       "markdown_line": 367,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6520,7 +6543,7 @@
       "markdown_line": 368,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6546,7 +6569,7 @@
       "markdown_line": 369,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6572,7 +6595,7 @@
       "markdown_line": 370,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6598,7 +6621,7 @@
       "markdown_line": 371,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6624,7 +6647,7 @@
       "markdown_line": 372,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list",
@@ -6666,7 +6689,7 @@
       ],
       "status": "container",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6692,7 +6715,7 @@
       "markdown_line": 375,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6718,7 +6741,7 @@
       "markdown_line": 376,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6744,7 +6767,7 @@
       "markdown_line": 377,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6770,7 +6793,7 @@
       "markdown_line": 378,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6796,7 +6819,7 @@
       "markdown_line": 379,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6822,7 +6845,7 @@
       "markdown_line": 380,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6848,7 +6871,7 @@
       "markdown_line": 381,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6874,7 +6897,7 @@
       "markdown_line": 382,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6900,7 +6923,7 @@
       "markdown_line": 383,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6926,7 +6949,7 @@
       "markdown_line": 384,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6952,7 +6975,7 @@
       "markdown_line": 385,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -6978,7 +7001,7 @@
       "markdown_line": 386,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -7004,7 +7027,7 @@
       "markdown_line": 387,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -7030,7 +7053,7 @@
       "markdown_line": 388,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -7056,7 +7079,7 @@
       "markdown_line": 389,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list item",
@@ -7082,7 +7105,7 @@
       "markdown_line": 390,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "figure",
@@ -7167,7 +7190,7 @@
       ],
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list",
@@ -7191,20 +7214,19 @@
       ],
       "content": null,
       "child_ids": [
-        "blk-272",
-        "h-506-body"
+        "blk-272"
       ],
       "status": "container",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
-      "type": "paragraph",
+      "type": "caption",
       "pdfua_tag": "LI",
       "font": "NimbusRomNo9L-Regu",
       "font size": 9.963,
       "text color": "[0.0]",
-      "content": "> **Image description (AI-generated):** The figure shows a visualization of the attention mechanism in the encoder self-attention in layer 5 of 6. The word 'making' is highlighted, and the attention heads are represented by different colors. The attention heads attend to a distant dependency of the verb 'making', completing the phrase 'making...more difficult'.",
+      "content": "Figure 3: An example of the attention mechanism following long-distance dependencies in the encoder self-attention in layer 5 of 6. Many of the attention heads attend to a distant dependency of the verb ‘making’, completing the phrase ‘making...more difficult’. Attentions here shown only for the word ‘making’. Different colors represent different heads. Best viewed in color.",
       "id": "blk-272",
       "page": 13,
       "bbox": [
@@ -7219,34 +7241,18 @@
         "list items",
         0
       ],
-      "markdown_line": 395,
-      "status": "evidence",
-      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
-    },
-    {
-      "id": "h-506-body",
-      "type": "paragraph",
-      "page": 13,
-      "bbox": null,
-      "content": "- Figure 3: An example of the attention mechanism following long-distance dependencies in the encoder self-attention in layer 5 of 6. Many of the attention heads attend to a distant dependency of the verb ‘making’, completing the phrase ‘making...more difficult’. Attentions here shown only for the word ‘making’. Different colors represent different heads. Best viewed in color.",
+      "repair_rule": "R05",
       "source_block_ids": [
         "blk-272"
       ],
-      "locator": [
-        218,
-        "list items",
-        0
-      ],
-      "parent_id": 938,
       "markdown_line": 397,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "figure",
-      "content": "> **Image description (AI-generated):** The figure shows two attention heads in layer 5 of 6, involved in anaphora resolution. The top panel displays full attentions for head 5, while the bottom panel shows isolated attentions from the word 'its' for attention heads 5 and 6. The attentions are notably sharp for the word 'its'.",
+      "content": "> **Image description (AI-generated):** The figure shows two attention heads, both in layer 5 of 6, involved in anaphora resolution. The top panel displays full attentions for head 5, while the bottom panel shows isolated attentions from the word 'its' for attention heads 5 and 6. The attentions are notably sharp for the word 'its'.",
       "caption": "Figure 4: Two attention heads, also in layer 5 of 6, apparently involved in anaphora resolution. Top: Full attentions for head 5. Bottom: Isolated attentions from just the word ‘its’ for attention heads 5 and 6. Note that the attentions are very sharp for this word.",
       "id": "fragment-511",
       "page": 14,
@@ -7370,7 +7376,7 @@
       ],
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list",
@@ -7394,20 +7400,19 @@
       ],
       "content": null,
       "child_ids": [
-        "blk-384",
-        "h-729-body"
+        "blk-384"
       ],
       "status": "container",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
-      "type": "paragraph",
+      "type": "caption",
       "pdfua_tag": "LI",
       "font": "NimbusRomNo9L-Regu",
       "font size": 9.963,
       "text color": "[0.0]",
-      "content": "> **Image description (AI-generated):** The figure shows two attention heads in layer 5 of 6, involved in anaphora resolution. The top panel displays full attentions for head 5, while the bottom panel shows isolated attentions from the word 'its' for attention heads 5 and 6. The attentions are notably sharp for the word 'its'.",
+      "content": "Figure 4: Two attention heads, also in layer 5 of 6, apparently involved in anaphora resolution. Top: Full attentions for head 5. Bottom: Isolated attentions from just the word ‘its’ for attention heads 5 and 6. Note that the attentions are very sharp for this word.",
       "id": "blk-384",
       "page": 14,
       "bbox": [
@@ -7422,34 +7427,18 @@
         "list items",
         0
       ],
-      "markdown_line": 404,
-      "status": "evidence",
-      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
-    },
-    {
-      "id": "h-729-body",
-      "type": "paragraph",
-      "page": 14,
-      "bbox": null,
-      "content": "- Figure 4: Two attention heads, also in layer 5 of 6, apparently involved in anaphora resolution. Top: Full attentions for head 5. Bottom: Isolated attentions from just the word ‘its’ for attention heads 5 and 6. Note that the attentions are very sharp for this word.",
+      "repair_rule": "R05",
       "source_block_ids": [
         "blk-384"
       ],
-      "locator": [
-        329,
-        "list items",
-        0
-      ],
-      "parent_id": 2062,
       "markdown_line": 406,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "figure",
-      "content": "> **Image description (AI-generated):** The figure shows two panels of attention heads from the encoder self-attention at layer 5 of 6. The first panel displays a complex network of connections between words, with some words like 'The', 'Law', and 'perfect' having multiple connections. The second panel shows a similar network but with a different pattern of connections, indicating that the attention heads have learned to perform different tasks.",
+      "content": "> **Image description (AI-generated):** The figure shows two different attention heads from the encoder self-attention at layer 5 of 6. The first head exhibits a pattern of connections that seem related to the structure of the sentence, with lines connecting words that are close in the sentence. The second head shows a different pattern, with lines connecting words that are further apart in the sentence.",
       "caption": "Figure 5: Many of the attention heads exhibit behaviour that seems related to the structure of the sentence. We give two such examples above, from two different heads from the encoder self-attention at layer 5 of 6. The heads clearly learned to perform different tasks.",
       "id": "fragment-734",
       "page": 15,
@@ -7573,7 +7562,7 @@
       ],
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "type": "list",
@@ -7596,20 +7585,19 @@
       ],
       "content": null,
       "child_ids": [
-        "blk-496",
-        "h-952-body"
+        "blk-496"
       ],
       "status": "container",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
-      "type": "paragraph",
+      "type": "caption",
       "pdfua_tag": "LI",
       "font": "NimbusRomNo9L-Regu",
       "font size": 9.963,
       "text color": "[0.0]",
-      "content": "> **Image description (AI-generated):** The figure shows two panels of attention heads from the encoder self-attention at layer 5 of 6. The first panel displays a complex network of connections between words, with some words like 'The', 'Law', and 'perfect' having multiple connections. The second panel shows a similar network but with a different pattern of connections, indicating that the attention heads have learned to perform different tasks.",
+      "content": "Figure 5: Many of the attention heads exhibit behaviour that seems related to the structure of the sentence. We give two such examples above, from two different heads from the encoder self-attention at layer 5 of 6. The heads clearly learned to perform different tasks.",
       "id": "blk-496",
       "page": 15,
       "bbox": [
@@ -7624,30 +7612,14 @@
         "list items",
         0
       ],
-      "markdown_line": 413,
-      "status": "evidence",
-      "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
-    },
-    {
-      "id": "h-952-body",
-      "type": "paragraph",
-      "page": 15,
-      "bbox": null,
-      "content": "- Figure 5: Many of the attention heads exhibit behaviour that seems related to the structure of the sentence. We give two such examples above, from two different heads from the encoder self-attention at layer 5 of 6. The heads clearly learned to perform different tasks.",
+      "repair_rule": "R05",
       "source_block_ids": [
         "blk-496"
       ],
-      "locator": [
-        440,
-        "list items",
-        0
-      ],
-      "parent_id": 3097,
       "markdown_line": 415,
       "status": "evidence",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     }
   ],
   "headings": [
@@ -7657,7 +7629,7 @@
       "text": "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
       "line": 1,
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "heading-5",
@@ -7665,7 +7637,7 @@
       "text": "Attention Is All You Need",
       "line": 5,
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "heading-45",
@@ -7673,7 +7645,7 @@
       "text": "1 Introduction",
       "line": 45,
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "heading-55",
@@ -7681,7 +7653,7 @@
       "text": "2 Background",
       "line": 55,
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "heading-65",
@@ -7689,7 +7661,7 @@
       "text": "3 Model Architecture",
       "line": 65,
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "heading-77",
@@ -7697,7 +7669,7 @@
       "text": "3.1 Encoder and Decoder Stacks",
       "line": 77,
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "heading-83",
@@ -7705,7 +7677,7 @@
       "text": "3.2 Attention",
       "line": 83,
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "heading-102",
@@ -7713,7 +7685,7 @@
       "text": "3.2.1 Scaled Dot-Product Attention",
       "line": 102,
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "heading-128",
@@ -7721,7 +7693,7 @@
       "text": "3.2.2 Multi-Head Attention",
       "line": 128,
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "heading-164",
@@ -7729,7 +7701,7 @@
       "text": "3.3 Position-wise Feed-Forward Networks",
       "line": 164,
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "heading-172",
@@ -7737,7 +7709,7 @@
       "text": "3.4 Embeddings and Softmax",
       "line": 172,
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "heading-186",
@@ -7745,7 +7717,7 @@
       "text": "3.5 Positional Encoding",
       "line": 186,
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "heading-204",
@@ -7753,7 +7725,7 @@
       "text": "4 Why Self-Attention",
       "line": 204,
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "heading-220",
@@ -7761,7 +7733,7 @@
       "text": "5 Training",
       "line": 220,
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "heading-225",
@@ -7769,7 +7741,7 @@
       "text": "5.1 Training Data and Batching",
       "line": 225,
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "heading-229",
@@ -7777,7 +7749,7 @@
       "text": "5.2 Hardware and Schedule",
       "line": 229,
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "heading-233",
@@ -7785,7 +7757,7 @@
       "text": "5.3 Optimizer",
       "line": 233,
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "heading-241",
@@ -7793,7 +7765,7 @@
       "text": "5.4 Regularization",
       "line": 241,
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "heading-268",
@@ -7801,7 +7773,7 @@
       "text": "6 Results",
       "line": 268,
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "heading-270",
@@ -7809,7 +7781,7 @@
       "text": "6.1 Machine Translation",
       "line": 270,
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "heading-281",
@@ -7817,7 +7789,7 @@
       "text": "6.2 Model Variations",
       "line": 281,
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "heading-307",
@@ -7825,7 +7797,7 @@
       "text": "6.3 English Constituency Parsing",
       "line": 307,
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     },
     {
       "id": "heading-333",
@@ -7833,7 +7805,7 @@
       "text": "7 Conclusion",
       "line": 333,
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
-      "published_version": "b9a27d29113c266d"
+      "published_version": "d60ab8857b02c45c"
     }
   ],
   "figures": {
@@ -7848,14 +7820,14 @@
       "figure_id": "fragment-511",
       "page": 14,
       "caption": "Figure 4: Two attention heads, also in layer 5 of 6, apparently involved in anaphora resolution. Top: Full attentions for head 5. Bottom: Isolated attentions from just the word ‘its’ for attention heads 5 and 6. Note that the attentions are very sharp for this word.",
-      "description": "The figure shows two attention heads in layer 5 of 6, involved in anaphora resolution. The top panel displays full attentions for head 5, while the bottom panel shows isolated attentions from the word 'its' for attention heads 5 and 6. The attentions are notably sharp for the word 'its'.",
+      "description": "The figure shows two attention heads, both in layer 5 of 6, involved in anaphora resolution. The top panel displays full attentions for head 5, while the bottom panel shows isolated attentions from the word 'its' for attention heads 5 and 6. The attentions are notably sharp for the word 'its'.",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d"
     },
     "fragment-734": {
       "figure_id": "fragment-734",
       "page": 15,
       "caption": "Figure 5: Many of the attention heads exhibit behaviour that seems related to the structure of the sentence. We give two such examples above, from two different heads from the encoder self-attention at layer 5 of 6. The heads clearly learned to perform different tasks.",
-      "description": "The figure shows two panels of attention heads from the encoder self-attention at layer 5 of 6. The first panel displays a complex network of connections between words, with some words like 'The', 'Law', and 'perfect' having multiple connections. The second panel shows a similar network but with a different pattern of connections, indicating that the attention heads have learned to perform different tasks.",
+      "description": "The figure shows two different attention heads from the encoder self-attention at layer 5 of 6. The first head exhibits a pattern of connections that seem related to the structure of the sentence, with lines connecting words that are close in the sentence. The second head shows a different pattern, with lines connecting words that are further apart in the sentence.",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d"
     },
     "108": {
@@ -7873,7 +7845,7 @@
     "118": {
       "figure_id": "118",
       "page": 4,
-      "description": "The figure shows a flowchart of a process involving matrices Q, K, and V. The process starts with MatMul, followed by SoftMax, then Mask (optional), and ends with Scale. Each step is connected by arrows indicating the flow of the process.",
+      "description": "The figure shows a flowchart of a process involving matrices Q, K, and V. The process starts with MatMul, followed by SoftMax, then an optional Mask, and ends with Scale. The final step is another MatMul.",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d"
     }
   },

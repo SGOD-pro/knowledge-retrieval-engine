@@ -235,6 +235,7 @@ def process_document(
         record = cached
         logger.info("upload.cache_hit file=%s s3_key=%s", file_path.name, record["s3_key"])
     else:
+        logger.info("upload.starting file=%s bytes=%d", file_path.name, file_path.stat().st_size)
         record = upload_document(upload_service, workspace_id, file_path)
         cache[cache_key] = record
         if upload_cache_path is not None:

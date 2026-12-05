@@ -5,7 +5,7 @@ import re
 from phase1.publication import active_lines, normalized
 from phase1.source_layout import text_rows_in_box
 
-_FOOTNOTE = re.compile(r"^(?:[*†‡§]|Copyright\b|Provided proper attribution\b|©)", re.I)
+_FOOTNOTE = re.compile(r"^(?:[*†‡§]|\[\d+\]\s+\S|\d+\s+[A-Z]|Copyright\b|Provided proper attribution\b|©)", re.I)
 _ALGORITHM = re.compile(r"^Algorithm\s+\d+\b", re.I)
 _INPUT = re.compile(r"^(?:Input|Require|Given)\s*:", re.I)
 _RETURN = re.compile(r"^(?:Return\b|Output\s*:)", re.I)
@@ -176,7 +176,32 @@ def source_structure_proposals(lines, blocks, anchors, page_layout, proposal, gl
                           "start": offset, "end": offset + len(part)})
             offset += len(part) + 1
         content = " ".join(parts)
-        return proposal(
+        has_intervening = any(
+            line.strip()
+            for idx_c in range(len(chain) - 1)
+            for line in lines[chain[idx_c][0] + 1:chain[idx_c + 1][0]]
+        )
+        if has_intervening:
+            yield_proposals = [
+                proposal(
+                    rule, ident, "paragraph", start, start + 1, content + "\n",
+                    first["page"], "source_paragraph_join", 85,
+                    {ident: {"content": content, "source_block_ids": source_ids, "source_pages": pages,
+                             "source_spans": spans,
+                             "bbox": first["bbox"] if cross_page else _union([item["bbox"] for _, item in chain]),
+                             "repair_rule": rule, "_repair_origin": start}},
+                    tuple(str(ident) for ident in source_ids[1:]),
+                ),
+            ]
+            for cont_idx, cont_item in chain[1:]:
+                yield_proposals.append(
+                    proposal(
+                        rule, f"{ident}-cont-{cont_item['id']}", "paragraph", cont_idx, cont_idx + 1, "",
+                        cont_item["page"], "source_paragraph_join_tail", 85, {}, (),
+                    )
+                )
+            return yield_proposals
+        return [proposal(
             rule, ident, "paragraph", start, end + 1, content + "\n",
             first["page"], "source_paragraph_join", 85,
             {ident: {"content": content, "source_block_ids": source_ids, "source_pages": pages,
@@ -184,18 +209,30 @@ def source_structure_proposals(lines, blocks, anchors, page_layout, proposal, gl
                      "bbox": first["bbox"] if cross_page else _union([item["bbox"] for _, item in chain]),
                      "repair_rule": rule, "_repair_origin": start}},
             tuple(str(ident) for ident in source_ids[1:]),
-        )
+        )]
+
+    _FLOATING_INTERVENING = {"figure", "image", "picture", "table", "caption", "algorithm"}
 
     def can_merge(a, b):
         i, first = a
         j, second = b
         if (
             i not in active or j not in active or i in claimed_algorithm or j in claimed_algorithm
-            or any(line.strip() for line in lines[i + 1:j])
-            or positions[str(second["id"])] != positions[str(first["id"])] + 1
             or first.get("parent_id") != second.get("parent_id")
         ):
             return False
+        pos_a = positions[str(first["id"])]
+        pos_b = positions[str(second["id"])]
+        if pos_b <= pos_a:
+            return False
+        if pos_b > pos_a + 1:
+            intervening = blocks[pos_a + 1:pos_b]
+            for mid in intervening:
+                mtype = mid.get("type")
+                mcontent = (mid.get("content") or "").strip()
+                is_footnote = mtype == "paragraph" and bool(_FOOTNOTE.match(mcontent))
+                if mtype not in _FLOATING_INTERVENING and not mid.get("exclusion_reason") and not is_footnote:
+                    return False
         for index, item in (a, b):
             value = lines[index].strip()
             if (
@@ -213,13 +250,24 @@ def source_structure_proposals(lines, blocks, anchors, page_layout, proposal, gl
         return _continuation(first, second, layouts)
 
     for entry in entries:
+        e_idx, e_blk = entry
+        e_type = e_blk.get("type")
+        e_val = lines[e_idx].strip() if e_idx < len(lines) else ""
+        is_floating = (
+            e_type in _FLOATING_INTERVENING
+            or bool(e_blk.get("exclusion_reason"))
+            or (e_type == "paragraph" and bool(_FOOTNOTE.match(e_val)))
+        )
+        if chain and is_floating:
+            continue
         if chain and not can_merge(chain[-1], entry):
-            if change := merge():
-                yield change
+            if changes := merge():
+                yield from changes
             chain.clear()
-        chain.append(entry)
-    if change := merge():
-        yield change
+        if not is_floating:
+            chain.append(entry)
+    if changes := merge():
+        yield from changes
 
     # Repetition alone is insufficient. The source text must occupy the
     # same running margin on three separate physical pages.

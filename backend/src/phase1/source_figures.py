@@ -36,15 +36,20 @@ def figure_proposals(lines, active, blocks, anchors, page_layout, page_texts):
         candidates = [
             (index, block) for index, block in anchors.items()
             if index < stop and stop - index <= 80 and block.get("page") == page
-            and block["type"] in FIGURE_TYPES and _above(block.get("bbox"), box)
-            and block["bbox"][2] - block["bbox"][0] >= 100
+            and block["type"] in (FIGURE_TYPES | {"table"}) and _above(block.get("bbox"), box)
         ]
         if not candidates:
             continue
-        start, first = max(candidates, key=lambda item: item[0])
+        # Walk backwards from the nearest plot component to find the contiguous plot start.
+        ordered = sorted(candidates, key=lambda item: item[0])
+        start, first = ordered[0]
+        for idx, blk in reversed(ordered):
+            if idx < start:
+                break
+            start, first = idx, blk
         grids = [b for b in blocks if b["type"] == "table" and b.get("page") == page and _above(b.get("bbox"), box)]
-        visible_tables = [table for table in tables if start < table.start < table.end <= stop]
-        if not grids or len(grids) != len(visible_tables):
+        visible_tables = [table for table in tables if start <= table.start < table.end <= stop]
+        if not grids or len(visible_tables) > len(grids):
             continue
         layout = page_layout(page)
         caption_rows = text_rows_in_box(layout, box)
@@ -93,8 +98,9 @@ def figure_proposals(lines, active, blocks, anchors, page_layout, page_texts):
                 for table in visible_tables for row in [table.headers, *table.rows]
             ):
                 continue
+            all_row_texts = labels + [" ".join(span.text for span in row) for row in tick_rows]
             if any(
-                _glyphs(label) not in _glyphs(" ".join(labels))
+                _glyphs(label) not in _glyphs(" ".join(all_row_texts))
                 for table in visible_tables
                 for row in [table.headers, *table.rows]
                 for cell in row
@@ -115,6 +121,13 @@ def figure_proposals(lines, active, blocks, anchors, page_layout, page_texts):
                     ids.append(parent["id"])
             updates[str(caption["id"])] = {"type": "caption", "content": text, "_repair_origin": start}
             ticks = [label for label in labels if _TICKS.fullmatch(label) or _AXIS.fullmatch(label)]
+            independent_text = _glyphs(page_texts.get(page, ""))
+            unverified_ticks = [
+                {"text": span.text, "bbox": [span.x, layout.height - span.y - span.height,
+                                            span.right, layout.height - span.y]}
+                for row in tick_rows for span in row
+                if _NUMBER.fullmatch(span.text) and _glyphs(span.text) not in independent_text
+            ]
             updates[ident] = { "type": "figure", "source_fragments": [
                     {"id": member["id"], "bbox": member["bbox"], "source": member.get("source"),
                      "content": member.get("content"),
@@ -123,11 +136,7 @@ def figure_proposals(lines, active, blocks, anchors, page_layout, page_texts):
                 ],
                 "bbox": bbox, "caption": text, "caption_id": caption["id"], "content": text,
                 "source_block_ids": ids, "source_labels": labels, "axis_labels": ticks,
-                **({"unverified_tick_glyphs": [
-                    {"text": span.text, "bbox": [span.x, layout.height - span.y - span.height,
-                                                span.right, layout.height - span.y]}
-                    for row in tick_rows for span in row if _NUMBER.fullmatch(span.text)
-                ]} if tick_rows else {}),
+                **({"unverified_tick_glyphs": unverified_ticks} if unverified_ticks else {}),
                 "figure_provenance": "source_layout", "repair_rule": "R08" if ticks else "R07",
                 "_repair_origin": start,
             }

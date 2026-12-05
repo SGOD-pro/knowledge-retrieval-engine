@@ -333,3 +333,85 @@ def test_conflicted_structural_proposal_leaves_source_blocks_and_retirements_unt
     assert report.block_updates == {}
     assert not report.retired_block_ids and not report.resolved_target_ids
     assert [(outcome.status, outcome.reason) for outcome in report.outcomes] == [("rejected", "conflict_overlap")]
+
+
+def test_source_figures_reconstructs_plot_without_wide_image_anchor():
+    from phase1.source_figures import figure_proposals
+    from phase1.source_layout import PageLayout, SourceText
+
+    lines = [
+        "| 0 |",
+        "| --- |",
+        "| 50 |",
+        "Figure 2: Error mode plot.",
+    ]
+    active = dict(enumerate(lines))
+    blocks = [
+        {"id": "g1", "type": "table", "page": 7, "bbox": [100, 300, 200, 400], "rows": [[""]]},
+        {"id": "cap2", "type": "caption", "page": 7, "bbox": [90, 260, 300, 280], "content": "Figure 2: Error mode plot."},
+    ]
+    anchors = {0: blocks[0], 3: blocks[1]}
+    layout = PageLayout(
+        height=792.0,
+        rows=(
+            (SourceText("X1", 110, 400, 15, 10),),
+            (SourceText("0", 110, 410, 8, 10), SourceText("50", 130, 410, 12, 10)),
+            (SourceText("Figure", 90, 512, 30, 10), SourceText("2:", 125, 512, 10, 10),
+             SourceText("Error", 140, 512, 25, 10), SourceText("mode", 170, 512, 25, 10),
+             SourceText("plot.", 200, 512, 20, 10)),
+        ),
+    )
+    proposals = list(figure_proposals(lines, active, blocks, anchors, lambda _: layout, {7: "0 50 X1 Figure 2: Error mode plot."}))
+    assert len(proposals) == 1
+    assert proposals[0].rule_id == "R08"
+    assert "unverified_tick_glyphs" not in proposals[0].block_updates["g1"]
+
+
+def test_coverage_rejects_figure_with_unverified_tick_glyphs():
+    fig = {
+        "id": "f1", "type": "figure", "page": 8, "bbox": [1, 2, 3, 4],
+        "caption": "Figure 3", "source_fragments": [{"id": "f1"}],
+        "source_labels": ["X1"], "figure_provenance": "source_layout",
+        "unverified_tick_glyphs": [{"text": "8", "bbox": [0, 0, 1, 1]}],
+    }
+    assert classify_block(fig, {}, "v1") == ("unresolved", "axis_tick_glyphs_need_visual_verification")
+
+
+def test_source_repairs_merges_across_intervening_figure_and_separates_numbered_footnote():
+    from phase1.source_layout import PageLayout, SourceText
+    from phase1.source_repairs import source_structure_proposals
+
+    lines = [
+        "This sentence continues",
+        "![fig](https://example.com/a.png)",
+        "across the figure cleanly.",
+        "[1] Footnote text here",
+        "next body paragraph.",
+    ]
+    blocks = [
+        {"id": "p1", "type": "paragraph", "page": 1, "bbox": [72, 205, 500, 225], "content": "This sentence continues"},
+        {"id": "fig1", "type": "image", "page": 1, "bbox": [72, 250, 400, 350], "source": "https://example.com/a.png"},
+        {"id": "p2", "type": "paragraph", "page": 1, "bbox": [72, 185, 500, 205], "content": "across the figure cleanly."},
+        {"id": "fn1", "type": "paragraph", "page": 1, "bbox": [72, 60, 500, 75], "content": "[1] Footnote text here"},
+        {"id": "p3", "type": "paragraph", "page": 1, "bbox": [72, 130, 500, 150], "content": "next body paragraph."},
+    ]
+    anchors = {0: blocks[0], 1: blocks[1], 2: blocks[2], 3: blocks[3], 4: blocks[4]}
+    layout = PageLayout(
+        height=792.0,
+        rows=(
+            (SourceText("This", 72, 572, 25, 10), SourceText("sentence", 100, 572, 45, 10), SourceText("continues", 455, 572, 45, 10)),
+            (SourceText("across", 72, 586, 30, 10), SourceText("the", 105, 586, 15, 10), SourceText("figure", 125, 586, 25, 10), SourceText("cleanly.", 155, 586, 35, 10)),
+            (SourceText("[1]", 72, 717, 12, 10), SourceText("Footnote", 88, 717, 40, 10), SourceText("text", 132, 717, 20, 10), SourceText("here", 155, 717, 20, 10)),
+            (SourceText("next", 72, 642, 20, 10), SourceText("body", 96, 642, 22, 10), SourceText("paragraph.", 122, 642, 45, 10)),
+        ),
+    )
+
+    def make_prop(rule_id, target_id, kind, start, end, rep, page, reason, priority, updates, retired):
+        return RuleProposal(rule_id, target_id, kind, start, end, rep, page, reason, priority, retired)
+
+    props = list(source_structure_proposals(
+        lines, blocks, anchors, lambda _: layout, make_prop, lambda s: s, {1: ""},
+    ))
+    assert any(p.rule_id == "R03" and p.start_line == 0 and p.end_line == 1 and "across the figure cleanly." in p.replacement for p in props)
+    assert any(p.rule_id == "R03" and p.start_line == 2 and p.end_line == 3 and p.replacement == "" for p in props)
+    assert not any(p.start_line == 3 for p in props)
