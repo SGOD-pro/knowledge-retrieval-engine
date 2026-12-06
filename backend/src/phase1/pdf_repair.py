@@ -31,6 +31,7 @@ from aws.bedrock import (
     BedrockModelName,
     BedrockResponse,
     BedrockToolUseError,
+    reported_tokens,
 )
 from aws.infra import AWSClient
 from aws.payroll import BudgetExceeded, Pricing, Scope, Usage, UsageLedger
@@ -44,11 +45,12 @@ from phase1.image_eligibility import (
     is_blank_or_uniform_image, unreadable,
 )
 from phase1.publication import (
-    FIGURE_TYPES, markdown_headings, native_blocks, publication_version, reconcile_markdown, repair_projection,
+    FIGURE_TYPES, align_lines, markdown_headings, native_blocks, publication_version, reconcile_markdown, repair_projection,
 )
 from phase1.page_audit import PageAuditRecord, detect_short_line_runs, select_page_scope
 from phase1.pdf_extractor import ODLExtractionResult, PDFExtractor, iter_blocks
 from phase1.pdf_renderer import CropRequest, PdfPageInfo, inspect_pdf_pages, normalize_odl_bbox, render_page_crops
+from phase1.positioned_tables import extraction_table_end, rule_collector, table_from_caption
 from phase1.positional_formula import display_equations, extracted_equations, source_equations
 from phase1.pricing import lookup_rate
 from phase1.repair_models import (
@@ -69,7 +71,7 @@ from phase1.repair_parser import (
     parse_repair_json,
 )
 from phase1.repair_verifier import verify_source_patch
-from phase1.source_figures import figure_proposals, read_positioned_words
+from phase1.source_figures import figure_proposals, geometric_figure_proposals, read_positioned_words
 from phase1.source_layout import (
     PageLayout, SourceTable, heading_prefix, read_page_layout, table_above_caption, table_below_caption,
     table_extraction_glyphs, text_rows_in_box,
@@ -225,14 +227,6 @@ class _LedgerAdapter:
         with self._lock:
             self.target_reasons.update(dict.fromkeys(target_ids, reason))
 
-    def _admit_attempt(self) -> None:
-        with self._lock:
-            if time.perf_counter() >= self._deadline:
-                raise _DispatchDeferred("job_deadline_exceeded")
-            if self._remaining_attempts == 0:
-                raise _DispatchDeferred("pending_limit_exceeded")
-            self._remaining_attempts -= 1
-
     def invoke(
         self,
         *,
@@ -256,7 +250,7 @@ class _LedgerAdapter:
                 raise
             logger.warning("pdf_repair.retry_text_json model=%s kind=%s targets=%d", model.value, repair_kind, len(target_ids))
             # Each attempt needs its own reservation and usage record, including failed tool calls.
-            return attempt(tool_config=None)
+            return attempt(tool_config=None, fallback=True)
 
     def _invoke_once(
         self,
@@ -269,80 +263,56 @@ class _LedgerAdapter:
         image: BedrockImage | None,
         tool_config: dict[str, Any] | None,
         target_ids: tuple[str, ...],
+        fallback: bool = False,
     ) -> BedrockResponse:
-        self._admit_attempt()
-        ticket = None
-        reserved = None
-        if self._ledger is not None:
-            rate = lookup_rate(model.value, self._region)
-            if rate is None:
-                raise BudgetExceeded(f"Unknown rate for model={model.value} region={self._region}")
-            pricing = Pricing(rate.input_per_million, rate.output_per_million)
-            schema_chars = len(json.dumps(tool_config)) if tool_config is not None else 0
-            text_chars = len(prompt) + len(system) + schema_chars
-            bound = max(1, text_chars + 512 + (3000 if image is not None else 0))
-            img_req = 1 if image is not None else 0
-            reserved = pricing.usage(bound, max_output_tokens, image_requests=img_req)
-            ticket = self._ledger._reserve(self._scope, reserved)
-
-        actual = None
-        status = "uncertain"
-        in_tok: int | None = None
-        out_tok: int | None = None
-        started = time.perf_counter()
-        try:
-            reply = self._bedrock.invoke(
-                model,
-                prompt,
-                system=system,
-                image=image,
-                max_output_tokens=max_output_tokens,
-                tool_config=tool_config,
-                before_retry=self._admit_attempt,
-            )
-            in_tok = reply.input_tokens
-            out_tok = reply.output_tokens
-            status = "success" if reply.usage_status == "reported" else "uncertain"
-            if self._ledger is not None and reserved is not None and in_tok is not None and out_tok is not None:
-                rate = lookup_rate(model.value, self._region)
-                pricing = Pricing(
-                    rate.input_per_million if rate else Decimal(0),
-                    rate.output_per_million if rate else Decimal(0),
-                )
-                actual = pricing.usage(in_tok, out_tok, image_requests=1 if image is not None else 0)
-            if tool_config is not None and reply.stop_reason == "malformed_tool_use":
-                logger.warning(
-                    "pdf_repair.malformed_tool_use model=%s kind=%s targets=%s",
-                    model.value,
-                    repair_kind,
-                    target_ids,
-                )
-                raise BedrockToolUseError("Bedrock returned a malformed tool use stop reason")
-            return reply
-        except BedrockError as exc:
-            status = "failed"
-            logger.error(
-                "pdf_repair.llm_call_failed model=%s kind=%s targets=%s error=%s",
-                model.value,
-                repair_kind,
-                target_ids,
-                exc,
-            )
-            raise
-        finally:
-            latency_ms = (time.perf_counter() - started) * 1000
-            if self._ledger is not None and ticket is not None:
-                self._ledger._settle(self._scope, ticket, actual)
+        def before_attempt(index: int) -> Callable[[object, bool], None]:
+            ticket = None
+            pricing = None
+            image_requests = int(image is not None)
             with self._lock:
-                self.calls.append(CallRecord(
-                    model_id=model.value,
-                    repair_kind=repair_kind,
-                    status=status,
-                    input_tokens=in_tok,
-                    output_tokens=out_tok,
-                    target_ids=target_ids,
-                    latency_ms=latency_ms,
-                ))
+                if time.perf_counter() >= self._deadline:
+                    raise _DispatchDeferred("job_deadline_exceeded")
+                if self._remaining_attempts == 0:
+                    raise _DispatchDeferred("pending_limit_exceeded")
+                if self._ledger is not None:
+                    rate = lookup_rate(model.value, self._region)
+                    if rate is None:
+                        raise BudgetExceeded(f"Unknown rate for model={model.value} region={self._region}")
+                    pricing = Pricing(rate.input_per_million, rate.output_per_million)
+                    schema_chars = len(json.dumps(tool_config)) if tool_config is not None else 0
+                    bound = len(prompt) + len(system) + schema_chars + 512 + 3000 * image_requests
+                    ticket = self._ledger._reserve(self._scope, pricing.usage(
+                        bound, max_output_tokens, image_requests=image_requests,
+                    ))
+                self._remaining_attempts -= 1
+            started = time.perf_counter()
+
+            def finish(response: object, failed: bool) -> None:
+                latency_ms = (time.perf_counter() - started) * 1000
+                in_tok, out_tok = reported_tokens(response)
+                metered = in_tok is not None and out_tok is not None
+                if self._ledger is not None and ticket is not None and pricing is not None:
+                    actual = pricing.usage(in_tok, out_tok, image_requests=image_requests) if (
+                        in_tok is not None and out_tok is not None
+                    ) else None
+                    self._ledger._settle(self._scope, ticket, actual)
+                with self._lock:
+                    self.calls.append(CallRecord(
+                        model_id=model.value, repair_kind=repair_kind,
+                        status="failed" if failed else "success" if metered else "uncertain",
+                        input_tokens=in_tok, output_tokens=out_tok, target_ids=target_ids,
+                        latency_ms=latency_ms, retry=fallback or index > 0,
+                    ))
+
+            return finish
+
+        reply = self._bedrock.invoke(
+            model, prompt, system=system, image=image, max_output_tokens=max_output_tokens,
+            tool_config=tool_config, before_attempt=before_attempt,
+        )
+        if tool_config is not None and reply.stop_reason == "malformed_tool_use":
+            raise BedrockToolUseError("Bedrock returned a malformed tool use stop reason")
+        return reply
 
     def mark_last_rejected(self, model_id: str, repair_kind: str, target_id: str) -> None:
         with self._lock:
@@ -450,6 +420,7 @@ class PDFRepair:
 
         physical_pages: dict[int, PdfPageInfo] = {}
         independent_page_texts: dict[int, str] = {}
+        page_rules: dict[int, tuple[tuple[float, float, float], ...]] = {}
         source_sha256: str | None = None
         if source_pdf is not None:
             source_sha256 = hashlib.sha256(source_pdf.read_bytes()).hexdigest()
@@ -458,7 +429,9 @@ class PDFRepair:
                 from pypdf import PdfReader as _PdfReader
                 _reader = _PdfReader(str(source_pdf), strict=False)
                 for p_idx, p_obj in enumerate(_reader.pages, start=1):
-                    independent_page_texts[p_idx] = p_obj.extract_text() or ""
+                    rules, visit = rule_collector(float(p_obj.mediabox.top))
+                    independent_page_texts[p_idx] = p_obj.extract_text(visitor_operand_before=visit) or ""
+                    page_rules[p_idx] = tuple(rules)
             except Exception:
                 independent_page_texts = {}
 
@@ -485,7 +458,10 @@ class PDFRepair:
             if source_pdf is None or page is None or page not in physical_pages:
                 return None
             if page not in source_layouts:
-                source_layouts[page] = read_page_layout(source_pdf, page)
+                layout = read_page_layout(source_pdf, page)
+                source_layouts[page] = replace(layout, horizontal_rules=page_rules[page]) if (
+                    layout is not None and page_rules.get(page)
+                ) else layout
             return source_layouts[page]
 
         active = list(_active_lines(lines))
@@ -581,11 +557,53 @@ class PDFRepair:
                     suspect_text=suspect, page=pg, bbox=bbox,
                 ))
 
+        positioned_tables = {}
+        unresolved_table_fragments = {}
+        if source_pdf:
+            table_anchors = {line: ordinal for ordinal, line in align_lines(structured, lines, dict(active)).items()}
+            table_anchors.update(matched_blocks)
+            for index, raw in active:
+                if index in consumed_lines or not _TABLE_CAPTION.match(raw) or index not in table_anchors:
+                    continue
+                ordinal = table_anchors[index]
+                caption = structured[ordinal]
+                pg = caption["page"]
+                layout = page_layout(pg)
+                if layout is None or len(caption.get("bbox") or ()) != 4:
+                    continue
+                grid = table_from_caption(layout, caption["bbox"])
+                if grid is None:
+                    continue
+                tid = f"table-{index + 1}"
+                end = extraction_table_end(lines, index, grid)
+                left, bottom, right, top = grid.bbox
+                body_ordinals = {
+                    i for i, block in enumerate(structured) if block["page"] == pg and i != ordinal
+                    and (box := block.get("bbox")) and len(box) == 4 and block.get("content")
+                    and left - 2 <= box[0] <= box[2] <= right + 2
+                    and bottom - 2 <= box[1] <= box[3] <= top + 2
+                }
+                if end is None:
+                    if caption["content"] != grid.caption:
+                        body_ordinals.add(ordinal)
+                    unresolved_table_fragments.update(dict.fromkeys(body_ordinals, tid))
+                    consumed_lines.add(index)
+                    consumed_lines.update(line for line, i in table_anchors.items() if i in body_ordinals)
+                    issues.append(RepairIssue("table", index + 1, pg, tid, "table_source_span_unverified"))
+                    continue
+                ordinals = body_ordinals | {i for line, i in table_anchors.items() if index < line < end}
+                positioned_tables[tid] = ordinal, sorted(ordinals)
+                local_tables[tid] = grid
+                consumed_lines.update(range(index, end))
+                damaged_regions.append(_DamagedRegion(
+                    tid, "table", index, end, "".join(lines[index:end]), pg, grid.bbox,
+                ))
+
         # Captions can follow the source grid. Require an exact extraction
         # match ending at the caption before replacing the preceding lines.
         above_captions = set()
         for index, raw in active:
-            if not _TABLE_CAPTION.match(raw) or index not in matched_blocks:
+            if index in consumed_lines or not _TABLE_CAPTION.match(raw) or index not in matched_blocks:
                 continue
             ordinal = matched_blocks[index]
             block = structured[ordinal]
@@ -623,7 +641,7 @@ class PDFRepair:
                 if stripped.startswith("|") and stripped.endswith("|"):
                     body_indices.clear()
                     break
-                if _HEADING.fullmatch(nxt_raw) or _TABLE_CAPTION.match(nxt_raw):
+                if _HEADING.fullmatch(nxt_raw) or _TABLE_CAPTION.match(nxt_raw) or _IMAGE.fullmatch(nxt_raw) or _FIGURE_CAPTION.fullmatch(nxt_raw):
                     break
                 # Stop at normal narrative prose after we already collected tabular body lines.
                 if body_indices and len(stripped.split()) > 12 and stripped.endswith(".") and not re.search(r"\d", stripped):
@@ -869,7 +887,25 @@ class PDFRepair:
             lines, dict(active), structured, source_anchors, page_layout, independent_page_texts,
             tick_words=partial(read_positioned_words, source_pdf),
         )) if source_pdf else []
+        if source_pdf:
+            geometric_anchors = {
+                line: structured[ordinal] for ordinal, line in align_lines(structured, lines, dict(active)).items()
+            }
+            geometric_anchors.update(source_anchors)
+            structural.extend(geometric_figure_proposals(
+                lines, structured, geometric_anchors, page_layout, independent_page_texts,
+            ))
         for reg in damaged_regions:
+            if reg.target_id in positioned_tables:
+                caption_ordinal, _ = positioned_tables[reg.target_id]
+                caption = structured[caption_ordinal]
+                grid = local_tables[reg.target_id]
+                structural.append(RuleProposal(
+                    "R10", reg.target_id, "table", reg.start_line, reg.end_line,
+                    f"{grid.caption}\n\n{grid.markdown()}\n", reg.page, "source_word_positions_table", 91,
+                    {str(caption["id"]): {"type": "caption", "content": grid.caption,
+                                         "_repair_origin": reg.start_line}},
+                ))
             if (equations := formula_source.get(reg.target_id)) and equations == extracted_equations(reg.suspect_text):
                 structural.append(RuleProposal(
                     "R12", reg.target_id, "formula", reg.start_line, reg.end_line,
@@ -885,7 +921,8 @@ class PDFRepair:
         reserved.extend((None, {index}) for index in edits)
         det_report = run_deterministic_repair(
             lines, structured, anchors=source_anchors, page_layout=page_layout if source_pdf else None,
-            local_tables=local_tables, damaged_regions=damaged_regions, reserved=reserved,
+            local_tables={tid: grid for tid, grid in local_tables.items() if tid not in positioned_tables},
+            damaged_regions=damaged_regions, reserved=reserved,
             structural_proposals=structural, page_texts=independent_page_texts,
         )
         deterministic_formulas = {
@@ -902,6 +939,10 @@ class PDFRepair:
             proposal for proposal in structural
             if proposal.kind == "figure" and proposal.target_id in det_report.resolved_target_ids
         ]
+        geometric_figures = {
+            proposal.target_id: proposal.block_updates[proposal.target_id]
+            for proposal in accepted_figures if proposal.reason == "source_geometric_figure_components_attached"
+        }
         all_regions = damaged_regions
         damaged_regions = [
             reg for reg in all_regions if reg.target_id not in det_report.resolved_target_ids
@@ -925,6 +966,11 @@ class PDFRepair:
             image_skips[tid] = "source_figure_component"
             figure_descriptions.pop(tid, None)
         image_eligible.difference_update(handled_figures)
+        for tid, block in geometric_figures.items():
+            if block.get("figure_description_required"):
+                pg = block["page"]
+                source_figures[tid] = (pg, block["bbox"], [RepairIssue("image", page=pg, target_id=tid)])
+                image_eligible.add(tid)
         issues = [issue for issue in issues if issue.target_id not in handled_figures
                   and issue.target_id not in det_report.resolved_target_ids]
         detection_ms = (time.perf_counter() - t_detect0) * 1000.0
@@ -1277,13 +1323,23 @@ class PDFRepair:
                     for issue in fig_issues:
                         if description is None:
                             issues.append(RepairIssue("image", issue.line, pg, target_id=fig_id, reason=adapter.target_reasons.get(issue.target_id, "vision_failed")))
-                        elif issue.line is not None:
+                        else:
                             figure_descriptions[fig_id] = {
                                 "figure_id": fig_id,
                                 "page": pg,
                                 "description": description,
                                 "source_version": active_version,
                             }
+                            if issue.line is None:
+                                group = geometric_figures[fig_id]
+                                figure_descriptions[fig_id].update(caption=group["caption"], caption_id=group["caption_id"])
+                                for index, (start, end, replacement) in enumerate(range_edits):
+                                    if start == group["_repair_origin"]:
+                                        range_edits[index] = (
+                                            start, end, f"{replacement}\n{_DESCRIPTION_LABEL} {description}\n",
+                                        )
+                                        break
+                                continue
                             row = issue.line - 1
                             source_line = lines[row].rstrip("\r\n")
                             if fig_id in figure_groups:
@@ -1380,6 +1436,13 @@ class PDFRepair:
                     block.pop("level", None)
                 block_updates[ordinal] = [block]
 
+        for ordinal, tid in unresolved_table_fragments.items():
+            if ordinal not in block_updates:
+                block_updates[ordinal] = [{
+                    **structured[ordinal], "type": "table_fragment", "table_id": tid,
+                    "structural_unresolved_reason": "table_source_span_unverified",
+                }]
+
         for reg in all_regions:
             if reg.start_line + 1 in conflicts:
                 continue
@@ -1390,6 +1453,8 @@ class PDFRepair:
                     "type": "table", "content": table.markdown(), "headers": table.headers,
                     "rows": [[asdict(cell) for cell in row] for row in table.rows],
                     "table_provenance": "source_layout", "grid_verified": True,
+                    **({"header_rows": [[asdict(cell) for cell in row] for row in table.header_rows]}
+                       if table.header_rows else {}),
                 }
             elif reg.target_id in published_regions:
                 block = {"type": "figure" if figure else reg.kind, "content": published_regions[reg.target_id]}
@@ -1404,7 +1469,17 @@ class PDFRepair:
             origin = figure.caption_line if figure else reg.start_line if reg.start_line < reg.end_line else -(reg.start_line + 1)
             block.update(id=reg.target_id, page=reg.page, bbox=reg.bbox,
                          markdown_line=region_origins.get(origin))
-            if ordinals:
+            if reg.target_id in positioned_tables:
+                caption_ordinal, body_ordinals = positioned_tables[reg.target_id]
+                caption = structured[caption_ordinal]
+                block.update(caption=table.caption, caption_id=caption["id"],
+                             source_block_ids=[structured[i]["id"] for i in [caption_ordinal, *body_ordinals]],
+                             source_fragments=[{key: structured[i].get(key) for key in ("id", "bbox", "locator", "content")}
+                                               for i in [caption_ordinal, *body_ordinals]],
+                             markdown_line=region_origins[origin] + 2)
+                retired_blocks.update(body_ordinals)
+                insertions.append(block)
+            elif ordinals:
                 source = structured[ordinals[0]]
                 block.update(parent_id=source["parent_id"], locator=source["locator"],
                              source_block_ids=[structured[i]["id"] for i in ordinals])
@@ -1417,6 +1492,11 @@ class PDFRepair:
                     insertions.append(block)
                 else:
                     block_updates[same_id] = [{**structured[same_id], **block}]
+
+        for block in geometric_figures.values():
+            block = dict(block)
+            block["markdown_line"] = region_origins.get(block.pop("_repair_origin"))
+            insertions.append(block)
 
         for group_id, (caption, fragment_id) in figure_groups.items():
             fragment = figure_blocks[fragment_id]

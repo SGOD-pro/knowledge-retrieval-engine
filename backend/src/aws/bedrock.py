@@ -138,6 +138,17 @@ _MODEL_LIMITERS: dict[BedrockModelName, _AdaptiveRateLimiter] = {
 }
 
 
+def reported_tokens(response: object) -> tuple[int | None, int | None]:
+    usage = response.get("usage") if isinstance(response, dict) else None
+    if not isinstance(usage, dict):
+        return None, None
+    raw_in, raw_out = usage.get("inputTokens"), usage.get("outputTokens")
+    return (
+        raw_in if type(raw_in) is int and raw_in >= 0 else None,
+        raw_out if type(raw_out) is int and raw_out >= 0 else None,
+    )
+
+
 class BedrockClient:
     """Minimal Bedrock Runtime client for invoking supported Nova LLMs."""
 
@@ -154,7 +165,7 @@ class BedrockClient:
         max_output_tokens: int = 1024,
         temperature: float = 0.0,
         tool_config: dict[str, Any] | None = None,
-        before_retry: Callable[[], None] | None = None,
+        before_attempt: Callable[[int], Callable[[object, bool], None]] | None = None,
     ) -> BedrockResponse:
         """Invoke a Nova model and return generated text with token usage."""
         resolved_model = BedrockModelName(model)
@@ -187,12 +198,19 @@ class BedrockClient:
             if limiter is not None:
                 limiter.acquire()
             try:
-                if attempt and before_retry is not None:
-                    before_retry()
-                response = self._bedrock.converse(**kwargs)
+                finish_attempt = before_attempt(attempt) if before_attempt is not None else None
+                response = None
+                failed = True
+                try:
+                    response = self._bedrock.converse(**kwargs)
+                    parsed = self._parse_response(response, resolved_model, max_output_tokens, attempt + 1)
+                    failed = tool_config is not None and parsed.stop_reason == "malformed_tool_use"
+                finally:
+                    if finish_attempt is not None:
+                        finish_attempt(response, failed)
                 if limiter is not None:
                     limiter.on_success()
-                break
+                return parsed
             except (BotoCoreError, ClientError) as exc:
                 if tool_config is not None and isinstance(exc, ClientError):
                     error = exc.response.get("Error", {})
@@ -214,17 +232,22 @@ class BedrockClient:
                 if retryable and attempt + 1 < max_attempts:
                     delay = 0.5 * (2 ** attempt) + random.uniform(0.0, 0.35)
                     logger.warning("aws.bedrock.retry model=%s attempt=%d code=%s delay=%.2fs", resolved_model.value, attempt + 1, code or type(exc).__name__, delay)
-                    time.sleep(delay)
-                    continue
-                logger.exception("aws.bedrock.invoke_failed model=%s", resolved_model.value)
-                raise BedrockError(f"Bedrock invoke failed for {resolved_model.value}: {exc}") from exc
+                else:
+                    logger.exception("aws.bedrock.invoke_failed model=%s", resolved_model.value)
+                    raise BedrockError(f"Bedrock invoke failed for {resolved_model.value}: {exc}") from exc
             finally:
                 if limiter is not None:
                     limiter.release()
+            time.sleep(delay)
+        raise BedrockError(f"Bedrock retries exhausted for {resolved_model.value}")
 
-        if not isinstance(response, dict) or "output" not in response:
+    @staticmethod
+    def _parse_response(response, resolved_model, max_output_tokens, attempts) -> BedrockResponse:
+        output = response.get("output") if isinstance(response, dict) else None
+        if not isinstance(output, dict):
             raise BedrockError(f"Bedrock returned malformed response for {resolved_model.value}")
-        content = response.get("output", {}).get("message", {}).get("content", [])
+        message = output.get("message")
+        content = message.get("content") if isinstance(message, dict) else None
         if not isinstance(content, list):
             raise BedrockError(f"Bedrock returned malformed content for {resolved_model.value}")
         text = "\n".join(block["text"] for block in content if isinstance(block, dict) and isinstance(block.get("text"), str)).strip()
@@ -242,11 +265,7 @@ class BedrockClient:
             raise BedrockError(f"Bedrock returned multiple toolUse blocks for {resolved_model.value}")
         stop_reason = response.get("stopReason") if isinstance(response.get("stopReason"), str) else None
 
-        usage = response.get("usage")
-        raw_in = usage.get("inputTokens") if isinstance(usage, dict) else None
-        raw_out = usage.get("outputTokens") if isinstance(usage, dict) else None
-        input_tokens = raw_in if type(raw_in) is int and raw_in >= 0 else None
-        output_tokens = raw_out if type(raw_out) is int and raw_out >= 0 else None
+        input_tokens, output_tokens = reported_tokens(response)
         if input_tokens is not None and output_tokens is not None:
             usage_status: Literal["reported", "partial", "missing"] = "reported"
         elif input_tokens is not None or output_tokens is not None:
@@ -271,5 +290,5 @@ class BedrockClient:
             usage_status=usage_status,
             stop_reason=stop_reason,
             tool_use=tool_use,
-            attempts=attempt + 1,
+            attempts=attempts,
         )

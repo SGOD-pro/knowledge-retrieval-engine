@@ -1,6 +1,7 @@
 """Source-position checks for prose, algorithms, and page furniture."""
 
 import re
+from itertools import pairwise
 
 from phase1.publication import active_lines, normalized
 from phase1.source_layout import text_rows_in_box
@@ -115,6 +116,40 @@ def source_structure_proposals(lines, blocks, anchors, page_layout, proposal, gl
         return layouts[page]
 
     layouts = {}
+    first_page_headings = [
+        (index, block) for index, block in entries if block.get("page") == 1
+        and block["type"] == "heading" and coords(block) and index in active
+    ]
+    for left, right in pairwise(first_page_headings):
+        side_line, side = left
+        title_line, title = right
+        page = layout(1)
+        if (page is None or side.get("level") != "Doctitle" or title.get("level") != "Subtitle"
+            or side["bbox"][2] > title["bbox"][0] or title["bbox"][1] < page.height * .72):
+            continue
+        side_text, title_text = normalized(lines[side_line]), normalized(lines[title_line])
+        side_spans = [span for row in text_rows_in_box(page, side["bbox"]) for span in row]
+        title_spans = [span for row in text_rows_in_box(page, title["bbox"]) for span in row]
+
+        def letters(value):
+            return re.sub(r"[\s-]", "", text(value))
+
+        if (len(side_spans) != 1 or side_spans[0].width > 1 or text(side_spans[0].text) != text(side_text)
+            or letters("".join(span.text for span in title_spans)) != letters(title_text)):
+            continue
+        for index, block, kind, value in (
+            (side_line, side, "sidenote", side_text), (title_line, title, "heading", title_text),
+        ):
+            ident = str(block["id"])
+            replacement = f"# {value}" if kind == "heading" else value
+            yield proposal(
+                "R09", ident, kind, index, index + 1, replacement + "\n", 1,
+                "source_title_and_margin_label", 89,
+                {ident: {"type": kind, "content": value, "source_block_ids": [block["id"]],
+                         "repair_rule": "R09", "_repair_origin": index, **({"level": 1} if kind == "heading" else {})}},
+            )
+        break
+
     claimed_algorithm = set()
     for start, block in entries:
         if start not in active or not _ALGORITHM.match(normalized(lines[start])):

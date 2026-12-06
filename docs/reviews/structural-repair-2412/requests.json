@@ -1,0 +1,78 @@
+[
+  {
+    "kind": "image",
+    "crop_sha256": "75ab32d3081a648252f59b94ad422fd9a27cf3f900282d2bec8d2437a54df13c"
+  },
+  {
+    "kind": "image",
+    "crop_sha256": "43c5b6f82aead61c2132a6d63b085377dcdb9821e7c4dc46c2abaee4bcfa5b15"
+  },
+  {
+    "kind": "image",
+    "crop_sha256": "e18e22381d513dceeecc357a1648438206760f07a5c6715268aafc2295c748ac"
+  },
+  {
+    "kind": "image",
+    "crop_sha256": "1cc6df77562020017995662bbb2265dda16fef6402ac3eda81309a749f261067"
+  },
+  {
+    "kind": "image",
+    "crop_sha256": "1b557cbc9815fbf113943fc075b7092e83095face090f631ce98aadc433e76f1"
+  },
+  {
+    "kind": "image",
+    "crop_sha256": "59e232f82b32ec4d412d6a00cd85fe5cbd4c751eba6871de5564bc41ffaa6340"
+  },
+  {
+    "kind": "image",
+    "crop_sha256": "ff6c32b65256f6a32ceaa57a3a2274db235aa835bc32e8101dc3ed83e7a9a968"
+  },
+  {
+    "kind": "image",
+    "crop_sha256": "356888d6175a96cf60b386d1a7b90dab9cf188aef3badecb65e337fc83fd40de"
+  },
+  {
+    "kind": "image",
+    "crop_sha256": "706342ab241383a1e9763f1da36f0f57d8380f8e49584093581045e6d8f244f8"
+  },
+  {
+    "kind": "image",
+    "crop_sha256": "c482847211cb510918e85155ba4d0580d86ac64e2105a4021f392283a0b377ff"
+  },
+  {
+    "kind": "image",
+    "crop_sha256": "5772f3cfee85445f0573752b6316957ffd6a3b41e8e7f1039d1f786238e957fb"
+  },
+  {
+    "kind": "image",
+    "crop_sha256": "b0ba3d7696c296c3a5b557a983cea4ae7756e39dcf4a18f0d1112ad7b883c045"
+  },
+  {
+    "kind": "image",
+    "crop_sha256": "31e2f105eb58aaaf55b887ee2908c25445a7de73a2501dd91ba0934fa52b0154"
+  },
+  {
+    "kind": "image",
+    "crop_sha256": "8f05015a0faa770727a78a74f6e734ad73854af16ba68be6464b11c1cd1f3eca"
+  },
+  {
+    "kind": "image",
+    "crop_sha256": "e10fdcaf428cc983d205cd529521d2b5c8832b62297a773b05ee6486cdc6c49a"
+  },
+  {
+    "kind": "image",
+    "crop_sha256": "91d0c3f1fc18b864df4565daba4d3c1ec357e2841a0b57cd2d65677b0a614266"
+  },
+  {
+    "kind": "image",
+    "crop_sha256": "79e410bd5360a4201d5f5ed590ebbe88ad58315c134b9c049d0cae428518e4e7"
+  },
+  {
+    "kind": "image",
+    "crop_sha256": "bf3f2e35deac0bc58a327eae25d2c0ecd7df29904d094720aeb2c00789495904"
+  },
+  {
+    "kind": "image",
+    "crop_sha256": "5e5d3db2f08e7861cd64aa3d62d1f75ddc99d8f6f8a0cbe9d9f09e883ba72bde"
+  }
+]

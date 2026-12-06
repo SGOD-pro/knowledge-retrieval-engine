@@ -30,12 +30,14 @@ class SourceText:
 class PageLayout:
     height: float
     rows: tuple[tuple[SourceText, ...], ...]
+    horizontal_rules: tuple[tuple[float, float, float], ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
 class TableCell:
     text: str
     colspan: int = 1
+    rowspan: int = 1
 
 
 @dataclass(frozen=True, slots=True)
@@ -44,6 +46,9 @@ class SourceTable:
     rows: tuple[tuple[TableCell, ...], ...]
 
     extraction_text: str | None = None
+    header_rows: tuple[tuple[TableCell, ...], ...] = ()
+    bbox: tuple[float, float, float, float] | None = None
+    caption: str | None = None
 
     def matches_extraction(self, text: str) -> bool:
         """Require the entire extracted span to agree with the positioned source grid."""
@@ -52,19 +57,20 @@ class SourceTable:
         return table_extraction_glyphs(text) == table_extraction_glyphs(self.extraction_text)
 
     def markdown(self) -> str:
-        if all(cell.colspan == 1 for row in self.rows for cell in row):
+        if not self.header_rows and all(cell.colspan == cell.rowspan == 1 for row in self.rows for cell in row):
             rows = [self.headers, ("---",) * len(self.headers)]
             rows.extend(tuple(cell.text for cell in row) for row in self.rows)
             return "\n".join("| " + " | ".join(cell.replace("|", "\\|") for cell in row) + " |" for row in rows)
-        header = "".join(f"<th>{escape(cell)}</th>" for cell in self.headers)
-        body = []
-        for row in self.rows:
-            cells = "".join(
-                f'<td colspan="{cell.colspan}">{escape(cell.text)}</td>' if cell.colspan > 1 else f"<td>{escape(cell.text)}</td>"
-                for cell in row
-            )
-            body.append(f"<tr>{cells}</tr>")
-        return f"<table>\n<thead><tr>{header}</tr></thead>\n<tbody>\n" + "\n".join(body) + "\n</tbody>\n</table>"
+        def html_rows(rows, tag):
+            def render_cell(cell):
+                spans = "".join(f' {attr}="{size}"' for attr, size in (
+                    ("colspan", cell.colspan), ("rowspan", cell.rowspan),
+                ) if size > 1)
+                return f"<{tag}{spans}>{escape(cell.text)}</{tag}>"
+            return "\n".join("<tr>" + "".join(map(render_cell, row)) + "</tr>" for row in rows)
+
+        header = html_rows(self.header_rows or (tuple(map(TableCell, self.headers)),), "th")
+        return f"<table>\n<thead>{header}</thead>\n<tbody>\n" + html_rows(self.rows, "td") + "\n</tbody>\n</table>"
 
 
 _TABLE_LIGATURES = str.maketrans({"ﬀ": "ff", "ﬁ": "fi", "ﬂ": "fl", "ﬃ": "ffi", "ﬄ": "ffl"})
@@ -188,12 +194,18 @@ def table_below_caption(layout: PageLayout | None, bbox: tuple[float, ...] | lis
         if words:
             rows.append(_cells(words))
             previous_y = y
+    measurement = re.compile(r"[+−-]?\d+(?:[.,]\d+)*%?\*?")
     data_start = next((i for i, row in enumerate(rows) if len(row) > 1 and any(
         re.search(r"\d", cell.text) for cell in row[1:]
     )), 0)
-    if data_start == 0 and len(rows) >= 3 and len(rows[0]) >= 2 and any(len(r) >= 2 for r in rows[1:]):
-        # Support numeric column headers (e.g. years/thresholds) by treating row 0 as header.
-        data_start = 1
+    if data_start == 0 and len(rows) >= 3:
+        # A numeric-only row can label the measures when its stub is absent
+        # and the following rows introduce a separate, aligned stub column.
+        body_rows = [row for row in rows[1:] if len(row) > 1]
+        if (len(body_rows) >= 2 and len(rows[0]) >= 2
+            and all(measurement.fullmatch(cell.text) for cell in rows[0])
+            and all(len(row) == len(rows[0]) + 1 and row[0].right < rows[0][0].x for row in body_rows)):
+            data_start = 1
     if not data_start or len(rows) - data_start < 2:
         return None
     body = rows[data_start:]

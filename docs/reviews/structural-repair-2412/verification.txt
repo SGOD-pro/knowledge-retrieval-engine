@@ -1,0 +1,50 @@
+Backend full regression
+$ cd backend && env -u PHASE1_LIVE_TEST .venv/bin/pytest -ra
+============================= test session starts ==============================
+platform linux -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0
+rootdir: /home/swyra/projects/knowledge-retrieval-engine/backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: langsmith-0.10.10, anyio-4.14.2
+collected 160 items
+
+tests/phase_one/test_deterministic_repair.py ........................... [ 16%]
+                                                                         [ 16%]
+tests/phase_one/test_pdf_repair.py .........                             [ 22%]
+tests/phase_one/test_phase1.py ......................................... [ 48%]
+...................                                                      [ 60%]
+tests/phase_one/test_phase1_comprehensive.py ......................      [ 73%]
+tests/phase_one/test_phase1_repair_output_and_tables.py ................ [ 83%]
+..                                                                       [ 85%]
+tests/phase_one/test_phase_publication.py .....................          [ 98%]
+tests/phase_one/test_structural_holdout.py ..                            [ 99%]
+tests/phase_one/test_upload_and_extractor.py s                           [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] tests/phase_one/test_upload_and_extractor.py:91: requires live AWS S3 and ODL Lambda
+================== 159 passed, 1 skipped in 89.34s (0:01:29) ===================
+
+Frontend tests
+$ cd frontend && npm run test
+npm notice run frontend@0.0.0 test
+npm notice run vitest run
+
+ RUN  v4.1.11 /home/swyra/projects/knowledge-retrieval-engine/frontend
+
+No test files found, exiting with code 1
+
+include: **/*.{test,spec}.?(c|m)[jt]s?(x)
+exclude:  tests/e2e/**, node_modules/**
+
+
+Frontend build (identical diagnostics on pinned 544310a and candidate)
+$ cd frontend && npm run build
+npm notice run frontend@0.0.0 build
+npm notice run tsc -b && vite build
+src/store/useChatStore.ts(286,9): error TS2322: Type 'number | null' is not assignable to type 'number | undefined'.
+  Type 'null' is not assignable to type 'number | undefined'.
+src/store/useWorkspaceStore.ts(62,17): error TS2551: Property 'deleteWorkspace' does not exist on type '{ checkHealth: () => Promise<{ status: string; version?: string | undefined; }>; login: (credentials: LoginRequest) => Promise<AuthResponse>; ... 16 more ...; deleteChatSession: (workspaceId: string, sessionId: string) => Promise<...>; }'. Did you mean 'getWorkspaces'?
+
+Ruff 0.16.9
+New Python files: All checks passed.
+Changed existing Python files: 35 pinned findings, 34 candidate findings, 0 added.

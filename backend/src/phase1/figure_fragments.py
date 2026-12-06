@@ -61,32 +61,36 @@ def group_figure_fragments(
 def group_geometric_image_fragments(blocks, max_vertical_gap: float = 240.0):
     """Group multiple image fragments above a shared Figure caption on the same page."""
     captions = [
-        b for b in blocks
-        if b.get("type") == "caption" and b.get("page") is not None
-        and b.get("bbox") and len(b["bbox"]) == 4
-        and re.match(r"^Figure\s+\d+\s*[:.]", (b.get("content") or "").strip(), re.I)
+        block for block in blocks
+        if block.get("page") is not None and len(block.get("bbox") or ()) == 4
+        and re.match(r"^Figure\s+\d+\s*[:.]", (block.get("content") or "").strip(), re.IGNORECASE)
     ]
     groups = {}
-    for cap in captions:
-        pg = cap["page"]
-        cbox = cap["bbox"]
+    claimed = set()
+    for caption in sorted(captions, key=lambda block: -block["bbox"][3]):
+        page = caption["page"]
+        left, _, right, top = caption["bbox"]
+        ceiling = min(
+            (other["bbox"][1] for other in captions if other["page"] == page and other["bbox"][1] > top
+             and left < other["bbox"][2] and other["bbox"][0] < right),
+            default=top + max_vertical_gap,
+        )
         members = [
-            b for b in blocks
-            if b.get("type") in {"image", "figure", "picture"} and b.get("page") == pg
-            and not b.get("exclusion_reason")
-            and b.get("bbox") and len(b["bbox"]) == 4
-            and 0 <= b["bbox"][1] - cbox[3] <= max_vertical_gap
-            and b["bbox"][2] >= cbox[0] - 24 and b["bbox"][0] <= cbox[2] + 24
+            block for block in blocks
+            if block.get("type") in {"image", "figure", "picture"} and block.get("page") == page
+            and block["id"] not in claimed and not block.get("exclusion_reason")
+            and len(box := block.get("bbox") or ()) == 4
+            and top <= box[1] <= box[3] <= min(ceiling, top + max_vertical_gap)
+            and left - 24 <= box[0] <= box[2] <= right + 24
         ]
-        if len(members) >= 2:
-            xs = [m["bbox"][0] for m in members]
-            ys = [m["bbox"][1] for m in members]
-            x2s = [m["bbox"][2] for m in members]
-            y2s = [m["bbox"][3] for m in members]
-            groups[str(cap["id"])] = {
-                "page": pg,
-                "caption": (cap.get("content") or "").strip(),
-                "union_bbox": [min(xs), min(ys), max(x2s), max(y2s)],
-                "member_ids": [str(m["id"]) for m in members],
-            }
+        if len(members) < 2:
+            continue
+        claimed.update(block["id"] for block in members)
+        xs, ys, x2s, y2s = zip(*(block["bbox"] for block in members))
+        groups[str(caption["id"])] = {
+            "page": page, "caption": caption["content"].strip(),
+            "union_bbox": [min(xs), min(ys), max(x2s), max(y2s)],
+            "member_ids": [str(block["id"]) for block in members],
+            "ceiling": ceiling,
+        }
     return groups

@@ -46,6 +46,7 @@ class CallRecord:
     rejected_patch: bool = False
     target_ids: tuple[str, ...] = ()
     latency_ms: float | None = None
+    retry: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -122,7 +123,7 @@ class JobTelemetry:
             attempted = len(recs)
             successful = sum(1 for r in recs if r.status == "success")
             failed = sum(1 for r in recs if r.status == "failed")
-            retried = sum(1 for r in recs if r.status == "retried")
+            retried = sum(1 for r in recs if r.retry or r.status == "retried")
             uncertain = sum(1 for r in recs if r.status == "uncertain")
             rejected = sum(1 for r in recs if r.rejected_patch)
 
@@ -131,7 +132,6 @@ class JobTelemetry:
             has_missing_usage = any(
                 r.input_tokens is None or r.output_tokens is None
                 for r in recs
-                if r.status in ("success", "uncertain") or r.rejected_patch
             )
             if has_missing_usage or uncertain > 0:
                 in_tok: int | None = None
@@ -190,7 +190,7 @@ class JobTelemetry:
             calls_attempted=len(calls),
             calls_successful=sum(1 for r in calls if r.status == "success"),
             calls_failed=sum(1 for r in calls if r.status == "failed"),
-            calls_retried=sum(1 for r in calls if r.status == "retried"),
+            calls_retried=sum(1 for r in calls if r.retry or r.status == "retried"),
             calls_uncertain=sum(1 for r in calls if r.status == "uncertain"),
             usage_by_model_and_kind=tuple(breakdowns),
             repair_model_cost_usd=repair_cost_str,

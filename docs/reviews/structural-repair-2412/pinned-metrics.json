@@ -1,0 +1,389 @@
+{
+  "pdf_sha256": "927420d4297edb4f6ff566961a14c98af54a458f44a9cdb9f587bb9079fa877e",
+  "fixture_sha256": "2a8f5d2baabc471533ca3950226cacf5fbb3949c0d6802f3aff3935ce273e51c",
+  "source_checks_passed": 5,
+  "source_checks_total": 15,
+  "source_checks": {
+    "p1 arXiv sidenote demoted": true,
+    "p1 document title at level 1": false,
+    "p2 Figure 1 accuracy and GFLOPs axes": true,
+    "p2 Figure 2 attention maps, reduction, scores and router": false,
+    "p20 Figure 18 accuracy and throughput axes": true,
+    "p21 Figure 19 four timing panels": false,
+    "p6 Table 1 source grid, data rows and spans": false,
+    "p14 Table 2 source grid, data rows and spans": false,
+    "p15 Table 3 source grid, data rows and spans": false,
+    "p15 Table 4 source grid, data rows and spans": false,
+    "p16 Table 5 source grid, data rows and spans": false,
+    "p19 Table 6 source grid, data rows and spans": false,
+    "p20 Table 7 source grid, data rows and spans": true,
+    "p22 Table 8 source grid, data rows and spans": false,
+    "p22 Table 9 source grid, data rows and spans": true
+  },
+  "tables": [
+    {
+      "number": 1,
+      "page": 6,
+      "passed": false,
+      "expected_rows": 12,
+      "headers": null,
+      "header_rows": null,
+      "rows": [],
+      "rowspans": [],
+      "header_colspans": [],
+      "source_ids": null
+    },
+    {
+      "number": 2,
+      "page": 14,
+      "passed": false,
+      "expected_rows": 4,
+      "headers": null,
+      "header_rows": null,
+      "rows": [],
+      "rowspans": [],
+      "header_colspans": [],
+      "source_ids": null
+    },
+    {
+      "number": 3,
+      "page": 15,
+      "passed": false,
+      "expected_rows": 8,
+      "headers": null,
+      "header_rows": null,
+      "rows": [],
+      "rowspans": [],
+      "header_colspans": [],
+      "source_ids": null
+    },
+    {
+      "number": 4,
+      "page": 15,
+      "passed": false,
+      "expected_rows": 12,
+      "headers": null,
+      "header_rows": null,
+      "rows": [],
+      "rowspans": [],
+      "header_colspans": [],
+      "source_ids": null
+    },
+    {
+      "number": 5,
+      "page": 16,
+      "passed": false,
+      "expected_rows": 12,
+      "headers": null,
+      "header_rows": null,
+      "rows": [],
+      "rowspans": [],
+      "header_colspans": [],
+      "source_ids": null
+    },
+    {
+      "number": 6,
+      "page": 19,
+      "passed": false,
+      "expected_rows": 8,
+      "headers": null,
+      "header_rows": null,
+      "rows": [],
+      "rowspans": [],
+      "header_colspans": [],
+      "source_ids": null
+    },
+    {
+      "number": 7,
+      "page": 20,
+      "passed": true,
+      "expected_rows": 2,
+      "headers": [
+        "Model",
+        "FLOPs (G)",
+        "Top-1 Accuracy (%)"
+      ],
+      "header_rows": null,
+      "rows": [
+        [
+          {
+            "text": "DeiT-S Baseline",
+            "colspan": 1
+          },
+          {
+            "text": "4.6",
+            "colspan": 1
+          },
+          {
+            "text": "79.6",
+            "colspan": 1
+          }
+        ],
+        [
+          {
+            "text": "A-MoD (C = 70%)",
+            "colspan": 1
+          },
+          {
+            "text": "3.8",
+            "colspan": 1
+          },
+          {
+            "text": "79.63",
+            "colspan": 1
+          }
+        ]
+      ],
+      "rowspans": [],
+      "header_colspans": [],
+      "source_ids": [
+        460
+      ]
+    },
+    {
+      "number": 8,
+      "page": 22,
+      "passed": false,
+      "expected_rows": 4,
+      "headers": null,
+      "header_rows": null,
+      "rows": [],
+      "rowspans": [],
+      "header_colspans": [],
+      "source_ids": null
+    },
+    {
+      "number": 9,
+      "page": 22,
+      "passed": true,
+      "expected_rows": 3,
+      "headers": [
+        "Model",
+        "MoD, C=50%",
+        "A-MoD, C=50%",
+        "Baseline"
+      ],
+      "header_rows": null,
+      "rows": [
+        [
+          {
+            "text": "mAP",
+            "colspan": 1
+          },
+          {
+            "text": "39.6%",
+            "colspan": 1
+          },
+          {
+            "text": "38.6%",
+            "colspan": 1
+          },
+          {
+            "text": "39.9%",
+            "colspan": 1
+          }
+        ],
+        [
+          {
+            "text": "FLOPs(G) (Total)",
+            "colspan": 1
+          },
+          {
+            "text": "83.2",
+            "colspan": 1
+          },
+          {
+            "text": "83.2",
+            "colspan": 1
+          },
+          {
+            "text": "86.56",
+            "colspan": 1
+          }
+        ],
+        [
+          {
+            "text": "FLOPs(G) (Transformer Encoder/Decoder)",
+            "colspan": 1
+          },
+          {
+            "text": "7.747",
+            "colspan": 1
+          },
+          {
+            "text": "7.745",
+            "colspan": 1
+          },
+          {
+            "text": "10.745",
+            "colspan": 1
+          }
+        ]
+      ],
+      "rowspans": [],
+      "header_colspans": [],
+      "source_ids": [
+        482,
+        484
+      ]
+    }
+  ],
+  "contamination": [
+    {
+      "chunk": "chunk-8285c5253659d59762972b58",
+      "source_ids": [
+        "141",
+        "143"
+      ]
+    },
+    {
+      "chunk": "chunk-6d2a071440a9d81ffb4fb976",
+      "source_ids": [
+        "110"
+      ]
+    },
+    {
+      "chunk": "chunk-fd31702996ec2d29c5c33ab3",
+      "source_ids": [
+        "129",
+        "159"
+      ]
+    },
+    {
+      "chunk": "chunk-25ad63a4a60549ba071f16ea",
+      "source_ids": [
+        "108",
+        "112",
+        "114",
+        "116",
+        "127",
+        "147",
+        "150",
+        "152",
+        "160"
+      ]
+    },
+    {
+      "chunk": "chunk-a379a75df8e39c61e1b278c9",
+      "source_ids": [
+        "155",
+        "156",
+        "157",
+        "91",
+        "blk-46",
+        "blk-48"
+      ]
+    },
+    {
+      "chunk": "chunk-3e29b7bcdfaa635e1a0581d5",
+      "source_ids": [
+        "220",
+        "221",
+        "223",
+        "224",
+        "226",
+        "227",
+        "229",
+        "230",
+        "232",
+        "233"
+      ]
+    },
+    {
+      "chunk": "chunk-9d36bfff1389eeedbde65652",
+      "source_ids": [
+        "60"
+      ]
+    },
+    {
+      "chunk": "chunk-3e7a0b27d9618eea5cd4d4f2",
+      "source_ids": [
+        "51",
+        "53",
+        "56",
+        "58"
+      ]
+    },
+    {
+      "chunk": "chunk-bce36e21ee57c6f1d0b67fa7",
+      "source_ids": [
+        "361",
+        "362",
+        "364",
+        "365",
+        "367",
+        "370",
+        "blk-289",
+        "blk-290",
+        "blk-293",
+        "blk-294"
+      ]
+    },
+    {
+      "chunk": "chunk-9bc77ad67d32668fbdc5ab2c",
+      "source_ids": [
+        "380",
+        "381",
+        "383",
+        "384",
+        "386",
+        "387",
+        "389",
+        "390"
+      ]
+    },
+    {
+      "chunk": "chunk-544d279bd77306fc0702cd7b",
+      "source_ids": [
+        "445",
+        "447",
+        "448"
+      ]
+    },
+    {
+      "chunk": "chunk-630dd7478ad599bf3cd9c7b9",
+      "source_ids": [
+        "472",
+        "475",
+        "477",
+        "478"
+      ]
+    }
+  ],
+  "narrative_chunks": 49,
+  "coverage": {
+    "physical_pages": 22,
+    "phase2_pages": 22,
+    "missing_pages": [],
+    "blocks": {
+      "container": 43,
+      "evidence": 299,
+      "excluded": 0,
+      "unresolved": 68
+    },
+    "phase1_unresolved": 73,
+    "phase2_unresolved": 141,
+    "phase2_unresolved_by_reason": {
+      "figure_not_aligned_to_markdown": 5,
+      "model_reported_unreadable": 63,
+      "insufficient_source_table_grid": 3,
+      "table_source_span_unverified": 2,
+      "figure_description_missing_or_unbound": 68
+    },
+    "unknown_page_block_ids": [],
+    "phase1_status": "PARTIAL",
+    "phase2_status": "PARTIAL"
+  },
+  "provider": {
+    "live_requests": 0,
+    "stub_requests": 55,
+    "calls_by_kind": {
+      "heading": 1,
+      "image": 54
+    },
+    "retry_attempts": 0,
+    "billed_tokens": null,
+    "metered_cost_usd": null
+  },
+  "publication_sha256": "fced262b27f072daa238a0e2205d18ff4df808456e776c048697d2204af3be38"
+}

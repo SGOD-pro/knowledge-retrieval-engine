@@ -595,3 +595,70 @@ def test_geometric_figure_fragment_grouping_and_narrative_isolation():
     hf_blk = {"id": "h1", "type": "paragraph", "page": 4, "content": "Header", "running_header_footer": True}
     assert classify_block(tick_blk, {}, "v1") == ("excluded", "figure_axis_ticks")
     assert classify_block(hf_blk, {}, "v1") == ("excluded", "running_header_footer")
+
+
+def test_geometric_panels_publish_as_one_figure_through_chunking(tmp_path, monkeypatch):
+    from phase1.source_layout import PageLayout, SourceText
+    from phase2.doc_chunking import ContextAwareChunker
+
+    source = tmp_path / "panels.pdf"
+    writer = PdfWriter()
+    writer.add_blank_page(612, 792)
+    writer.write(source)
+    caption = "Figure 2: Two panels."
+    prose = "The next section explains the results."
+    layout = PageLayout(792, (
+        (SourceText("Input", 128, 305, 20, 10), SourceText("Output", 329, 305, 30, 10)),
+        (SourceText(caption, 100, 411, 100, 10),),
+    ))
+    monkeypatch.setattr("phase1.pdf_repair.read_page_layout", lambda *_: layout)
+    elements = [
+        {"id": ident, "type": kind, "page number": 1, "bounding box": bbox, **fields}
+        for ident, kind, bbox, fields in [
+            ("left", "image", [100, 400, 250, 480], {"source": "left.png"}),
+            ("right", "image", [260, 400, 400, 480], {"source": "right.png"}),
+            ("input", "paragraph", [128, 477, 148, 488], {"content": "Input"}),
+            ("output", "paragraph", [329, 477, 359, 488], {"content": "Output"}),
+            ("cap", "paragraph", [100, 370, 400, 382], {"content": caption}),
+            ("prose", "paragraph", [100, 315, 400, 330], {"content": prose}),
+        ]
+    ]
+    extraction = ODLExtractionResult("panels", f"![](left.png)\n\n![](right.png)\n\nInput\n\nOutput\n\n{caption}\n\n{prose}\n",
+                                     elements, [], {}, {"pages": [1]})
+    factory = MagicMock()
+    result = PDFRepair(factory).repair(extraction, source_pdf=source)
+    factory.assert_not_called()
+    run = result.write_run(tmp_path, extraction.markdown)
+    data = json.loads((run / "blocks.json").read_text())
+    chunked = ContextAwareChunker().chunk(result.markdown, data)
+    figures = [block for block in data["blocks"] if block["type"] == "figure" and block["status"] == "evidence"]
+    assert len(figures) == 1
+    figure = figures[0]
+    assert figure["caption_id"] == "cap"
+    assert set(figure["source_block_ids"]) == {"left", "right", "input", "output"}
+    assert {fragment["source"] for fragment in figure["source_fragments"] if fragment["source"]} == {"left.png", "right.png"}
+    assert set(figure["source_labels"]) == {"Input", "Output"}
+    narrative = [c for c in chunked["chunks"] if c["type"] == "narrative"]
+    assert [c["source_block_ids"] for c in narrative] == [["prose"]]
+
+
+def test_positioned_numeric_body_is_preserved_when_caption_box_overlaps_header():
+    from phase1.positioned_tables import table_from_caption
+    from phase1.source_layout import PageLayout, SourceText, table_below_caption
+
+    def row(y, *values):
+        return tuple(SourceText(value, [80, 205, 305][i], y, 20, 9) for i, value in enumerate(values))
+
+    layout = PageLayout(792, (
+        (SourceText("Table 1: Scores.", 80, 90, 90, 9),),
+        row(108, "Model", "2023", "2024"),
+        row(124, "First", "91.2", "94.5"),
+        row(135, "Second", "88.0", "89.1"),
+        row(146, "Third", "87.0", "89.2"),
+    ), ((74, 102, 336), (74, 120, 336), (74, 156, 336)))
+    assert table_below_caption(layout, [74, 672, 336, 706]) is None
+    table = table_from_caption(layout, [74, 672, 336, 706])
+    assert table.headers == ("Model", "2023", "2024")
+    assert [[cell.text for cell in row] for row in table.rows] == [
+        ["First", "91.2", "94.5"], ["Second", "88.0", "89.1"], ["Third", "87.0", "89.2"],
+    ]

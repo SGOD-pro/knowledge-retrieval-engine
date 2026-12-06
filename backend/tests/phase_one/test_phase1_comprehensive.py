@@ -14,7 +14,7 @@ import pytest
 
 from aws.bedrock import BedrockClient, BedrockError, BedrockImage, BedrockModelName
 from aws.infra import AWSClient
-from aws.payroll import Usage, UsageLedger
+from aws.payroll import Scope, Usage, UsageLedger
 from aws.s3 import S3Client, S3ObjectTooLargeError
 from phase1.extractor import DocumentExtractor
 from phase1.pdf_extractor import ODLExtractionResult, PDFExtractor
@@ -295,6 +295,39 @@ def test_region_retries_malformed_tool_use_with_budgeted_text_json(
     else:
         assert replacement in result.markdown
         assert result.document_status == "COMPLETE"
+
+
+@pytest.mark.parametrize("call_limit", [1, 2])
+def test_transport_retry_accounts_for_each_provider_attempt(tmp_path, monkeypatch, call_limit):
+    pdf = _make_pdf_from_quadrant_image(tmp_path / "retry.pdf")
+    extraction = ODLExtractionResult("retry", "![](panel.png)\n", [
+        {"id": "panel", "type": "image", "source": "panel.png", "page number": 1,
+         "bounding box": [10, 15, 90, 87]},
+    ], [], {}, {"pages": [1]})
+    requests = []
+
+    class Runtime:
+        def converse(self, **kwargs):
+            requests.append(kwargs)
+            if len(requests) == 1:
+                raise ClientError({"Error": {"Code": "ThrottlingException"}}, "Converse")
+            return _bedrock_ok("A diagram with four colored regions.")
+
+    monkeypatch.setattr("aws.bedrock._MODEL_LIMITERS", {})
+    monkeypatch.setattr("aws.bedrock.time.sleep", lambda *_: None)
+    ledger = UsageLedger()
+    result = PDFRepair(lambda: BedrockClient(Runtime())).repair(
+        extraction, source_pdf=pdf, job_id="retry", region="ap-south-1", ledger=ledger,
+        budget=Usage(call_limit, 20_000, 10_000, Decimal(1), call_limit),
+    )
+    assert len(requests) == result.telemetry.calls_attempted == call_limit
+    snapshot = ledger.snapshot(Scope("default", "retry"))
+    assert snapshot.reserved == Usage()
+    assert snapshot.uncertain.calls == snapshot.uncertain.image_requests == 1
+    assert snapshot.confirmed.calls == snapshot.confirmed.image_requests == call_limit - 1
+    assert result.telemetry.calls_retried == call_limit - 1
+    if call_limit == 1:
+        assert any(issue.reason == "budget_exceeded" for issue in result.unresolved)
 
 
 def test_plausible_but_wrong_patch_is_rejected_and_billable_usage_recorded(tmp_path):

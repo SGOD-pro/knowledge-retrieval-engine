@@ -1,0 +1,299 @@
+{
+  "job_id": "2412.20875v1",
+  "document_id": "4175d6e3-cbfa-5b0a-8476-29200920b163",
+  "source_version": "08741261-f667-5d3f-b010-ef96fd49f5a7",
+  "region": "ap-south-1",
+  "stubbed": true,
+  "timings": {
+    "upload_ms": 0.0,
+    "odl_ms": 0.0,
+    "detection_ms": 779.8712520161644,
+    "rendering_ms": 5733.676770993043,
+    "model_calls_ms": 6309.504444012418,
+    "verification_ms": 0.0006819900590926409,
+    "publish_ms": 19.19043599627912,
+    "total_wall_ms": 12842.402056005085,
+    "end_to_end_ms": 12842.402056005085
+  },
+  "peak_rss_bytes": 102838272,
+  "peak_rss_scope": "process_ru_maxrss",
+  "peak_temp_disk_bytes": 551133,
+  "pages_rendered": 9,
+  "crops_sent": 13,
+  "calls_attempted": 19,
+  "calls_successful": 0,
+  "calls_failed": 0,
+  "calls_retried": 0,
+  "calls_uncertain": 19,
+  "usage_by_model_and_kind": [
+    {
+      "model_id": "apac.amazon.nova-lite-v1:0",
+      "repair_kind": "image",
+      "calls_attempted": 19,
+      "calls_successful": 0,
+      "calls_failed": 0,
+      "calls_retried": 0,
+      "calls_uncertain": 19,
+      "rejected_patch_calls": 16,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "cost_usd": null
+    }
+  ],
+  "repair_model_cost_usd": null,
+  "odl_cost_usd": null,
+  "storage_cost_usd": null,
+  "rate_card_date": "2025-05-01",
+  "vision_pricing_assumption": "Bedrock Converse reports image input tokens inside usage.inputTokens; no separate per-image surcharge is added to avoid double counting.",
+  "notes": [],
+  "call_records": [
+    {
+      "model_id": "apac.amazon.nova-lite-v1:0",
+      "repair_kind": "image",
+      "status": "uncertain",
+      "input_tokens": null,
+      "output_tokens": null,
+      "rejected_patch": false,
+      "target_ids": [
+        "105"
+      ],
+      "latency_ms": 0.05603599129244685,
+      "retry": false
+    },
+    {
+      "model_id": "apac.amazon.nova-lite-v1:0",
+      "repair_kind": "image",
+      "status": "uncertain",
+      "input_tokens": null,
+      "output_tokens": null,
+      "rejected_patch": true,
+      "target_ids": [
+        "416"
+      ],
+      "latency_ms": 0.1991869939956814,
+      "retry": false
+    },
+    {
+      "model_id": "apac.amazon.nova-lite-v1:0",
+      "repair_kind": "image",
+      "status": "uncertain",
+      "input_tokens": null,
+      "output_tokens": null,
+      "rejected_patch": true,
+      "target_ids": [
+        "431"
+      ],
+      "latency_ms": 0.2365889959037304,
+      "retry": false
+    },
+    {
+      "model_id": "apac.amazon.nova-lite-v1:0",
+      "repair_kind": "image",
+      "status": "uncertain",
+      "input_tokens": null,
+      "output_tokens": null,
+      "rejected_patch": true,
+      "target_ids": [
+        "452"
+      ],
+      "latency_ms": 0.18085300689563155,
+      "retry": false
+    },
+    {
+      "model_id": "apac.amazon.nova-lite-v1:0",
+      "repair_kind": "image",
+      "status": "uncertain",
+      "input_tokens": null,
+      "output_tokens": null,
+      "rejected_patch": false,
+      "target_ids": [
+        "454"
+      ],
+      "latency_ms": 0.12141000479459763,
+      "retry": false
+    },
+    {
+      "model_id": "apac.amazon.nova-lite-v1:0",
+      "repair_kind": "image",
+      "status": "uncertain",
+      "input_tokens": null,
+      "output_tokens": null,
+      "rejected_patch": false,
+      "target_ids": [
+        "466"
+      ],
+      "latency_ms": 0.14602599549107254,
+      "retry": false
+    },
+    {
+      "model_id": "apac.amazon.nova-lite-v1:0",
+      "repair_kind": "image",
+      "status": "uncertain",
+      "input_tokens": null,
+      "output_tokens": null,
+      "rejected_patch": true,
+      "target_ids": [
+        "figure-blk-147"
+      ],
+      "latency_ms": 0.12720099766738713,
+      "retry": false
+    },
+    {
+      "model_id": "apac.amazon.nova-lite-v1:0",
+      "repair_kind": "image",
+      "status": "uncertain",
+      "input_tokens": null,
+      "output_tokens": null,
+      "rejected_patch": true,
+      "target_ids": [
+        "figure-blk-163"
+      ],
+      "latency_ms": 0.25616600760258734,
+      "retry": false
+    },
+    {
+      "model_id": "apac.amazon.nova-lite-v1:0",
+      "repair_kind": "image",
+      "status": "uncertain",
+      "input_tokens": null,
+      "output_tokens": null,
+      "rejected_patch": true,
+      "target_ids": [
+        "figure-blk-168"
+      ],
+      "latency_ms": 0.2401449892204255,
+      "retry": false
+    },
+    {
+      "model_id": "apac.amazon.nova-lite-v1:0",
+      "repair_kind": "image",
+      "status": "uncertain",
+      "input_tokens": null,
+      "output_tokens": null,
+      "rejected_patch": true,
+      "target_ids": [
+        "figure-blk-180"
+      ],
+      "latency_ms": 0.1829270040616393,
+      "retry": false
+    },
+    {
+      "model_id": "apac.amazon.nova-lite-v1:0",
+      "repair_kind": "image",
+      "status": "uncertain",
+      "input_tokens": null,
+      "output_tokens": null,
+      "rejected_patch": true,
+      "target_ids": [
+        "figure-blk-186"
+      ],
+      "latency_ms": 0.16420098836533725,
+      "retry": false
+    },
+    {
+      "model_id": "apac.amazon.nova-lite-v1:0",
+      "repair_kind": "image",
+      "status": "uncertain",
+      "input_tokens": null,
+      "output_tokens": null,
+      "rejected_patch": true,
+      "target_ids": [
+        "figure-blk-199"
+      ],
+      "latency_ms": 0.1399249886162579,
+      "retry": false
+    },
+    {
+      "model_id": "apac.amazon.nova-lite-v1:0",
+      "repair_kind": "image",
+      "status": "uncertain",
+      "input_tokens": null,
+      "output_tokens": null,
+      "rejected_patch": true,
+      "target_ids": [
+        "figure-blk-260"
+      ],
+      "latency_ms": 0.12665000394918025,
+      "retry": false
+    },
+    {
+      "model_id": "apac.amazon.nova-lite-v1:0",
+      "repair_kind": "image",
+      "status": "uncertain",
+      "input_tokens": null,
+      "output_tokens": null,
+      "rejected_patch": true,
+      "target_ids": [
+        "figure-blk-327"
+      ],
+      "latency_ms": 0.3166499955113977,
+      "retry": false
+    },
+    {
+      "model_id": "apac.amazon.nova-lite-v1:0",
+      "repair_kind": "image",
+      "status": "uncertain",
+      "input_tokens": null,
+      "output_tokens": null,
+      "rejected_patch": true,
+      "target_ids": [
+        "figure-blk-335"
+      ],
+      "latency_ms": 0.2999480057042092,
+      "retry": false
+    },
+    {
+      "model_id": "apac.amazon.nova-lite-v1:0",
+      "repair_kind": "image",
+      "status": "uncertain",
+      "input_tokens": null,
+      "output_tokens": null,
+      "rejected_patch": true,
+      "target_ids": [
+        "figure-415"
+      ],
+      "latency_ms": 0.19977899501100183,
+      "retry": false
+    },
+    {
+      "model_id": "apac.amazon.nova-lite-v1:0",
+      "repair_kind": "image",
+      "status": "uncertain",
+      "input_tokens": null,
+      "output_tokens": null,
+      "rejected_patch": true,
+      "target_ids": [
+        "figure-blk-351"
+      ],
+      "latency_ms": 0.32068698783405125,
+      "retry": false
+    },
+    {
+      "model_id": "apac.amazon.nova-lite-v1:0",
+      "repair_kind": "image",
+      "status": "uncertain",
+      "input_tokens": null,
+      "output_tokens": null,
+      "rejected_patch": true,
+      "target_ids": [
+        "figure-blk-356"
+      ],
+      "latency_ms": 0.23287200019694865,
+      "retry": false
+    },
+    {
+      "model_id": "apac.amazon.nova-lite-v1:0",
+      "repair_kind": "image",
+      "status": "uncertain",
+      "input_tokens": null,
+      "output_tokens": null,
+      "rejected_patch": true,
+      "target_ids": [
+        "figure-blk-365"
+      ],
+      "latency_ms": 0.6308559968601912,
+      "retry": false
+    }
+  ]
+}

@@ -31,6 +31,8 @@ def classify_block(block, figures, source_version, *, attach_description=False):
     has_text = isinstance(content, str) and bool(content.strip())
     if block.get("exclusion_reason"):
         return "excluded", block["exclusion_reason"]
+    if reason := block.get("structural_unresolved_reason"):
+        return "unresolved", reason
     if block.get("figure_axis_ticks"):
         return "excluded", "figure_axis_ticks"
     if block.get("running_header_footer"):
@@ -43,7 +45,8 @@ def classify_block(block, figures, source_version, *, attach_description=False):
         if (
             block.get("figure_provenance") == "source_layout" and block.get("page")
             and block.get("bbox") and block.get("caption") and block.get("source_fragments")
-            and block.get("source_labels") and block.get("source_version", source_version) == source_version
+            and block.get("source_labels") and not block.get("figure_description_required")
+            and block.get("source_version", source_version) == source_version
         ):
             return "evidence", None
         figure_id = str(block.get("figure_id", block["id"]))

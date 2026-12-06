@@ -1,0 +1,299 @@
+{
+  "pdf_sha256": "927420d4297edb4f6ff566961a14c98af54a458f44a9cdb9f587bb9079fa877e",
+  "fixture_sha256": "2a8f5d2baabc471533ca3950226cacf5fbb3949c0d6802f3aff3935ce273e51c",
+  "source_checks_passed": 3,
+  "source_checks_total": 15,
+  "source_checks": {
+    "p1 arXiv sidenote demoted": true,
+    "p1 document title at level 1": false,
+    "p2 Figure 1 accuracy and GFLOPs axes": true,
+    "p2 Figure 2 attention maps, reduction, scores and router": false,
+    "p20 Figure 18 accuracy and throughput axes": true,
+    "p21 Figure 19 four timing panels": false,
+    "p6 Table 1 source grid, data rows and spans": false,
+    "p14 Table 2 source grid, data rows and spans": false,
+    "p15 Table 3 source grid, data rows and spans": false,
+    "p15 Table 4 source grid, data rows and spans": false,
+    "p16 Table 5 source grid, data rows and spans": false,
+    "p19 Table 6 source grid, data rows and spans": false,
+    "p20 Table 7 source grid, data rows and spans": false,
+    "p22 Table 8 source grid, data rows and spans": false,
+    "p22 Table 9 source grid, data rows and spans": false
+  },
+  "tables": [
+    {
+      "number": 1,
+      "page": 6,
+      "passed": false,
+      "expected_rows": 12,
+      "headers": null,
+      "header_rows": null,
+      "rows": [],
+      "rowspans": [],
+      "header_colspans": [],
+      "source_ids": null
+    },
+    {
+      "number": 2,
+      "page": 14,
+      "passed": false,
+      "expected_rows": 4,
+      "headers": null,
+      "header_rows": null,
+      "rows": [],
+      "rowspans": [],
+      "header_colspans": [],
+      "source_ids": null
+    },
+    {
+      "number": 3,
+      "page": 15,
+      "passed": false,
+      "expected_rows": 8,
+      "headers": null,
+      "header_rows": null,
+      "rows": [],
+      "rowspans": [],
+      "header_colspans": [],
+      "source_ids": null
+    },
+    {
+      "number": 4,
+      "page": 15,
+      "passed": false,
+      "expected_rows": 12,
+      "headers": null,
+      "header_rows": null,
+      "rows": [],
+      "rowspans": [],
+      "header_colspans": [],
+      "source_ids": null
+    },
+    {
+      "number": 5,
+      "page": 16,
+      "passed": false,
+      "expected_rows": 12,
+      "headers": null,
+      "header_rows": null,
+      "rows": [],
+      "rowspans": [],
+      "header_colspans": [],
+      "source_ids": null
+    },
+    {
+      "number": 6,
+      "page": 19,
+      "passed": false,
+      "expected_rows": 8,
+      "headers": null,
+      "header_rows": null,
+      "rows": [],
+      "rowspans": [],
+      "header_colspans": [],
+      "source_ids": null
+    },
+    {
+      "number": 7,
+      "page": 20,
+      "passed": false,
+      "expected_rows": 2,
+      "headers": null,
+      "header_rows": null,
+      "rows": [],
+      "rowspans": [],
+      "header_colspans": [],
+      "source_ids": null
+    },
+    {
+      "number": 8,
+      "page": 22,
+      "passed": false,
+      "expected_rows": 4,
+      "headers": null,
+      "header_rows": null,
+      "rows": [],
+      "rowspans": [],
+      "header_colspans": [],
+      "source_ids": null
+    },
+    {
+      "number": 9,
+      "page": 22,
+      "passed": false,
+      "expected_rows": 3,
+      "headers": null,
+      "header_rows": null,
+      "rows": [],
+      "rowspans": [],
+      "header_colspans": [],
+      "source_ids": null
+    }
+  ],
+  "contamination": [
+    {
+      "chunk": "chunk-693045dba5d6169f67579187",
+      "source_ids": [
+        "141",
+        "143"
+      ]
+    },
+    {
+      "chunk": "chunk-6135947dcd3090fe9610234a",
+      "source_ids": [
+        "110"
+      ]
+    },
+    {
+      "chunk": "chunk-8083b6c3f48f51ee652d6695",
+      "source_ids": [
+        "129",
+        "159"
+      ]
+    },
+    {
+      "chunk": "chunk-adeba112695ab937afd1ea09",
+      "source_ids": [
+        "108",
+        "112",
+        "114",
+        "116",
+        "127",
+        "147",
+        "150",
+        "152",
+        "160"
+      ]
+    },
+    {
+      "chunk": "chunk-6be0e0d3f72bb813e1e9fb00",
+      "source_ids": [
+        "155",
+        "156",
+        "157",
+        "91",
+        "blk-46",
+        "blk-48"
+      ]
+    },
+    {
+      "chunk": "chunk-94dba513c393e6a38fd295d6",
+      "source_ids": [
+        "220",
+        "221",
+        "223",
+        "224",
+        "226",
+        "227",
+        "229",
+        "230",
+        "232",
+        "233"
+      ]
+    },
+    {
+      "chunk": "chunk-92431f064d9ac0ec1320087f",
+      "source_ids": [
+        "60",
+        "61"
+      ]
+    },
+    {
+      "chunk": "chunk-b28db6495006c5fa37486511",
+      "source_ids": [
+        "51",
+        "53",
+        "56",
+        "58"
+      ]
+    },
+    {
+      "chunk": "chunk-fadfab109a4231bb31132970",
+      "source_ids": [
+        "361",
+        "362",
+        "364",
+        "365",
+        "367",
+        "370",
+        "blk-289",
+        "blk-290",
+        "blk-293",
+        "blk-294"
+      ]
+    },
+    {
+      "chunk": "chunk-2e55ef466099ee6fac1f5c3c",
+      "source_ids": [
+        "380",
+        "381",
+        "383",
+        "384",
+        "386",
+        "387",
+        "389",
+        "390"
+      ]
+    },
+    {
+      "chunk": "chunk-75123ec7861732896f754b03",
+      "source_ids": [
+        "445",
+        "447",
+        "448"
+      ]
+    },
+    {
+      "chunk": "chunk-db03c0df34ad21792a545dd1",
+      "source_ids": [
+        "460"
+      ]
+    },
+    {
+      "chunk": "chunk-aa15bd9e40a2a1f7800fc094",
+      "source_ids": [
+        "472",
+        "475",
+        "477",
+        "478",
+        "482",
+        "484"
+      ]
+    }
+  ],
+  "narrative_chunks": 49,
+  "coverage": {
+    "physical_pages": 22,
+    "phase2_pages": 22,
+    "missing_pages": [],
+    "blocks": {
+      "container": 43,
+      "evidence": 300,
+      "excluded": 0,
+      "unresolved": 68
+    },
+    "phase1_unresolved": 76,
+    "phase2_unresolved": 144,
+    "phase2_unresolved_by_reason": {
+      "figure_not_aligned_to_markdown": 5,
+      "model_reported_unreadable": 71,
+      "figure_description_missing_or_unbound": 68
+    },
+    "unknown_page_block_ids": [],
+    "phase1_status": "PARTIAL",
+    "phase2_status": "PARTIAL"
+  },
+  "provider": {
+    "live_requests": 0,
+    "stub_requests": 63,
+    "calls_by_kind": {
+      "heading": 1,
+      "image": 54,
+      "table": 8
+    },
+    "retry_attempts": 0,
+    "billed_tokens": null,
+    "metered_cost_usd": null
+  },
+  "publication_sha256": "eb8d79d3d1568bb36d2c4a41ce51ff794771348a825d1204228cddb57050dd0b"
+}
