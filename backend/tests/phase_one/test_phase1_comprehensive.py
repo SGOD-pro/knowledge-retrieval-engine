@@ -242,16 +242,15 @@ def test_broken_positional_encoding_equation_detected_and_repaired(tmp_path):
         ("malformed_tool_use", 2, None, 2),
         ("other_model_error", 2, "region_request_failed", 1),
         ("tool_exception", 1, "budget_exceeded", 1),
-        ("invalid_table", 2, "ungrounded_numeric_value", 2),
+        ("dispatch_limit", 2, "pending_limit_exceeded", 1),
     ],
 )
 def test_region_retries_malformed_tool_use_with_budgeted_text_json(
     tmp_path, failure, call_limit, expected_reason, attempts,
 ):
     pdf_path = _make_pdf_from_quadrant_image(tmp_path / "regions.pdf")
-    is_table = failure == "invalid_table"
-    kind, suspect = ("table", "Model Score 12") if is_table else ("formula", "PE(pos,2i)")
-    replacement = "| Model | Score |\n| --- | --- |\n| Demo | 99 |" if is_table else "$$PE(pos,2i)$$"
+    kind, suspect = "formula", "PE(pos,2i)"
+    replacement = "$$PE(pos,2i)$$"
     markdown = "# Paper\n\nSource text.\n"
     extraction = ODLExtractionResult(
         "regions", markdown,
@@ -281,6 +280,7 @@ def test_region_retries_malformed_tool_use_with_budgeted_text_json(
                    cost_usd=Decimal("1.00"), image_requests=call_limit)
     result = PDFRepair(lambda: BedrockClient(Runtime())).repair(
         extraction, source_pdf=pdf_path, region="ap-south-1", budget=budget, stubbed=True,
+        max_pending_tasks=1 if failure == "dispatch_limit" else 64,
     )
 
     assert len(requests) == attempts
@@ -488,3 +488,20 @@ def test_upload_binding_and_format_validation_rejects_spoofed_and_unbound():
     mock_s3.get_bounded.return_value = MagicMock(body=b"<html>not a pdf</html>", content_type="application/pdf")
     with pytest.raises(ValueError, match="Invalid PDF header"):
         svc.complete_upload("ws-1", "doc-1", "a.pdf", "uploads/ws-1/doc-1/a.pdf")
+
+
+def test_table_without_independent_grid_is_preserved_without_dispatch(tmp_path):
+    pdf = _make_pdf_from_quadrant_image(tmp_path / "no-grid.pdf")
+    markdown = "# Paper\n\nSource text.\n"
+    element = {"type": "table", "id": "table-474", "damaged": True, "content": "Model Score 12",
+               "page number": 1, "bounding box": [10, 20, 90, 80]}
+    extraction = ODLExtractionResult("doc", markdown, [element], [], {}, {"pages": [1]})
+    result = PDFRepair(lambda: pytest.fail("No publishable patch for this table")).repair(
+        extraction, source_pdf=pdf,
+    )
+    assert result.markdown == markdown
+    assert any(block.get("content") == "Model Score 12" for block in result.blocks)
+    assert [(issue.target_id, issue.reason) for issue in result.unresolved] == [
+        ("table-474", "insufficient_source_table_grid"),
+    ]
+    assert result.telemetry.calls_attempted == 0

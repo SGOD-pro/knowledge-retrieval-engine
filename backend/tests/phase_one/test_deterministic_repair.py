@@ -474,7 +474,6 @@ def test_image_eligibility_filters_decorative_background_repeated_and_blank_with
     from phase1.image_eligibility import (
         exclusion_reason,
         is_blank_or_uniform_image,
-        repeated_image_signatures,
     )
 
     small_diagram = {"id": "i1", "type": "image", "page": 1, "bbox": [10, 10, 20, 20]}
@@ -482,17 +481,6 @@ def test_image_eligibility_filters_decorative_background_repeated_and_blank_with
 
     decorative = {"id": "i2", "type": "image", "page": 1, "bbox": [10, 10, 20, 20], "role": "decorative"}
     assert exclusion_reason(decorative) == "source_decorative"
-
-    bg = {"id": "i3", "type": "image", "page": 2, "bbox": [0, 0, 595, 842]}
-    assert exclusion_reason(bg, page_area=595 * 842, page_text_chars=500) == "source_background_image"
-    assert exclusion_reason(bg, page_area=595 * 842, page_text_chars=0) is None  # scanned page preserved
-
-    logos = [
-        {"id": f"l{p}", "type": "image", "page": p, "bbox": [50, 750, 98, 798]}
-        for p in (1, 2, 3)
-    ]
-    sigs = repeated_image_signatures(logos)
-    assert exclusion_reason(logos[0], repeated_signatures=sigs) == "source_repeated_decorative"
 
     buf_white = io.BytesIO()
     Image.new("RGB", (32, 32), color=(255, 255, 255)).save(buf_white, format="PNG")

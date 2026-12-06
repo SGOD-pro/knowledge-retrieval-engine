@@ -16,6 +16,7 @@ import logging
 from pathlib import Path
 import re
 import resource
+from subprocess import SubprocessError
 from threading import Event, Lock
 import time
 from typing import Any, Literal
@@ -40,7 +41,7 @@ from phase1.deterministic_rules import RuleProposal
 from phase1.figure_fragments import FragmentFigure, group_figure_fragments
 from phase1.image_eligibility import (
     FIGURE_4_BOX, FIGURE_4_CAPTION, architecture_fragment, exclusion_reason,
-    is_blank_or_uniform_image, repeated_image_signatures, unreadable,
+    is_blank_or_uniform_image, unreadable,
 )
 from phase1.publication import (
     FIGURE_TYPES, markdown_headings, native_blocks, publication_version, reconcile_markdown, repair_projection,
@@ -186,6 +187,16 @@ def _peak_rss_bytes() -> int | None:
         return None
 
 
+class _DispatchDeferred(BedrockError):
+    pass
+
+
+def _request_failure(error: Exception, fallback: str) -> str:
+    if isinstance(error, _DispatchDeferred):
+        return str(error)
+    return "budget_exceeded" if isinstance(error, BudgetExceeded) else fallback
+
+
 class _LedgerAdapter:
     """Thread-safe wrapper around BedrockClient + optional UsageLedger + CallRecord collection."""
 
@@ -197,18 +208,30 @@ class _LedgerAdapter:
         workspace_id: str,
         job_id: str,
         ledger: UsageLedger | None,
+        dispatch_limit: int,
+        deadline: float,
     ) -> None:
         self._bedrock = bedrock
         self._region = region
         self._scope = Scope(workspace_id, job_id)
         self._ledger = ledger
         self._lock = Lock()
+        self._remaining_attempts = dispatch_limit
+        self._deadline = deadline
         self.calls: list[CallRecord] = []
         self.target_reasons: dict[str, str] = {}
 
     def record_reason(self, target_ids: tuple[str, ...], reason: str) -> None:
         with self._lock:
             self.target_reasons.update(dict.fromkeys(target_ids, reason))
+
+    def _admit_attempt(self) -> None:
+        with self._lock:
+            if time.perf_counter() >= self._deadline:
+                raise _DispatchDeferred("job_deadline_exceeded")
+            if self._remaining_attempts == 0:
+                raise _DispatchDeferred("pending_limit_exceeded")
+            self._remaining_attempts -= 1
 
     def invoke(
         self,
@@ -247,6 +270,7 @@ class _LedgerAdapter:
         tool_config: dict[str, Any] | None,
         target_ids: tuple[str, ...],
     ) -> BedrockResponse:
+        self._admit_attempt()
         ticket = None
         reserved = None
         if self._ledger is not None:
@@ -274,6 +298,7 @@ class _LedgerAdapter:
                 image=image,
                 max_output_tokens=max_output_tokens,
                 tool_config=tool_config,
+                before_retry=self._admit_attempt,
             )
             in_tok = reply.input_tokens
             out_tok = reply.output_tokens
@@ -403,7 +428,6 @@ class PDFRepair:
 
         source_blocks = list(iter_blocks(extraction.elements))
         structured = native_blocks(extraction.elements)
-        rep_image_sigs = repeated_image_signatures(structured)
         figure_blocks = {}
         image_skips = {}
         figure_groups = {}
@@ -743,15 +767,8 @@ class PDFRepair:
                     native_figure["markdown_line"] = index + 1
                     if alt and not _GENERIC_ALT.fullmatch(alt):
                         native_figure["alt_text"] = alt
-                p_info = physical_pages.get(page) if page is not None else None
-                p_area = ((p_info.cropbox[2] - p_info.cropbox[0]) * (p_info.cropbox[3] - p_info.cropbox[1])) if p_info is not None else None
-                p_chars = len(independent_page_texts.get(page, "")) if page is not None else 0
                 reason = exclusion_reason(
-                    native_figure,
-                    page_layout(page) if native_figure.get("role") == "text" else None,
-                    page_area=p_area,
-                    page_text_chars=p_chars,
-                    repeated_signatures=rep_image_sigs,
+                    native_figure, page_layout(page) if native_figure.get("role") == "text" else None,
                 )
                 if architecture_fragment(native_figure, source_sha256=source_sha256):
                     group_id = f"figure-{page}-architecture"
@@ -813,14 +830,8 @@ class PDFRepair:
         for fig_id, native_figure in figure_blocks.items():
             if fig_id not in image_eligible and fig_id not in image_skips:
                 pg = native_figure.get("page")
-                p_info = physical_pages.get(pg) if pg is not None else None
-                p_area = ((p_info.cropbox[2] - p_info.cropbox[0]) * (p_info.cropbox[3] - p_info.cropbox[1])) if p_info is not None else None
-                p_chars = len(independent_page_texts.get(pg, "")) if pg is not None else 0
                 reason = exclusion_reason(
-                    native_figure,
-                    page_area=p_area,
-                    page_text_chars=p_chars,
-                    repeated_signatures=rep_image_sigs,
+                    native_figure, page_layout(pg) if native_figure.get("role") == "text" else None,
                 )
                 if reason:
                     image_skips[fig_id] = reason
@@ -918,6 +929,51 @@ class PDFRepair:
                   and issue.target_id not in det_report.resolved_target_ids]
         detection_ms = (time.perf_counter() - t_detect0) * 1000.0
 
+        # Allocate the same dispatch allowance across structural and visual work.
+        pending_headings = headings
+        pending_regions = damaged_regions
+        pending_source_figures = list(source_figures)
+        pending_assets = list(images)
+        dispatch_limit = max(0, max_pending_tasks)
+        deadline = t_start + max_job_seconds
+        if not deterministic_only:
+            pending_regions = []
+            for reg in damaged_regions:
+                reason = None
+                if source_pdf is None:
+                    reason = "source_pdf_required"
+                elif reg.page not in physical_pages:
+                    reason = "ambiguous_or_missing_page"
+                elif reg.kind == "table":
+                    grid = local_table_candidates.get(reg.target_id)
+                    if grid is None:
+                        reason = "insufficient_source_table_grid"
+                    elif reg.start_line < reg.end_line and not grid.matches_extraction(
+                        "".join(lines[reg.start_line:reg.end_line])
+                    ):
+                        reason = "table_source_span_unverified"
+                if reason:
+                    issues.append(RepairIssue(reg.kind, reg.start_line + 1 if reg.start_line < len(lines) else None,
+                                              reg.page, reg.target_id, reason))
+                else:
+                    pending_regions.append(reg)
+
+            pending_regions, deferred_regions = pending_regions[:dispatch_limit], pending_regions[dispatch_limit:]
+            remaining = dispatch_limit - len(pending_regions)
+            pending_headings, deferred_headings = headings[:remaining], headings[remaining:]
+            remaining -= len(pending_headings)
+            pending_source_figures, deferred_figures = pending_source_figures[:remaining], pending_source_figures[remaining:]
+            remaining -= len(pending_source_figures)
+            pending_assets, deferred_assets = pending_assets[:remaining], pending_assets[remaining:]
+            issues.extend(RepairIssue(reg.kind, reg.start_line + 1 if reg.start_line < len(lines) else None,
+                                      reg.page, reg.target_id, "pending_limit_exceeded") for reg in deferred_regions)
+            issues.extend(RepairIssue("heading", h.line, h.page, h.target_id, "pending_limit_exceeded")
+                          for h in deferred_headings)
+            issues.extend(replace(issue, reason="pending_limit_exceeded")
+                          for tid in deferred_figures for issue in source_figures[tid][2])
+            issues.extend(replace(issue, reason="pending_limit_exceeded")
+                          for asset in deferred_assets for issue in images[asset])
+
         # Stage 2: Source-backed rendering (each targeted page rendered once per job)
         t_render0 = time.perf_counter()
         rendered_crops: dict[str, bytes] = {}
@@ -928,49 +984,46 @@ class PDFRepair:
         total_decoded_pixels = 0
         total_buffered_bytes = 0
 
-        if deterministic_only:
-            unrenderable_regions = set()
-        elif source_pdf is not None and (damaged_regions or source_figures):
+        render_failures: dict[str, str] = {}
+        if not deterministic_only and source_pdf is not None:
             by_page: dict[int, list[CropRequest]] = defaultdict(list)
-            unrenderable_regions: set[str] = set()
-            for reg in damaged_regions:
-                if reg.page is None or reg.page not in physical_pages:
-                    unrenderable_regions.add(reg.target_id)
-                    issues.append(RepairIssue(reg.kind, line=reg.start_line + 1 if reg.start_line < len(lines) else None, page=reg.page, target_id=reg.target_id, reason="ambiguous_or_missing_page"))
-                else:
-                    # A caption box does not include the source table grid.
-                    crop_bbox = None if reg.kind == "table" and reg.target_id.startswith("table-") else reg.bbox
-                    by_page[reg.page].append(CropRequest(reg.target_id, crop_bbox))
-            for fig_id, (pg, bbox, _) in source_figures.items():
+            for reg in pending_regions:
+                # A caption box does not include the source table grid.
+                crop_bbox = None if reg.kind == "table" and reg.target_id.startswith("table-") else reg.bbox
+                by_page[reg.page].append(CropRequest(reg.target_id, crop_bbox))
+            for fig_id in pending_source_figures:
+                pg, bbox, _ = source_figures[fig_id]
                 by_page[pg].append(CropRequest(fig_id, bbox))
 
             for pg, reqs in sorted(by_page.items()):
-                if total_decoded_pixels >= max_decoded_pixels or total_buffered_bytes >= max_buffered_bytes:
-                    for req in reqs:
-                        unrenderable_regions.add(req.target_id)
+                time_left = deadline - time.perf_counter()
+                if time_left <= 0:
+                    render_failures.update((req.target_id, "job_deadline_exceeded") for req in reqs)
                     continue
-                crops_map, rstats = render_page_crops(
-                    source_pdf,
-                    pg,
-                    physical_pages[pg],
-                    reqs,
-                    max_decoded_pixels=max(1, max_decoded_pixels - total_decoded_pixels),
-                )
+                if total_decoded_pixels >= max_decoded_pixels or total_buffered_bytes >= max_buffered_bytes:
+                    render_failures.update((req.target_id, "render_budget_exceeded") for req in reqs)
+                    continue
+                try:
+                    crops_map, rstats = render_page_crops(
+                        source_pdf, pg, physical_pages[pg], reqs,
+                        max_decoded_pixels=max_decoded_pixels - total_decoded_pixels,
+                        max_temp_disk_bytes=max_temp_disk_bytes,
+                        timeout_s=min(30.0, time_left),
+                    )
+                except (OSError, SubprocessError, ValueError):
+                    render_failures.update((req.target_id, "source_render_unavailable") for req in reqs)
+                    logger.warning("pdf_repair.source_render_failed page=%d", pg)
+                    continue
                 pages_rendered += rstats.pages_rendered
                 peak_temp_disk = max(peak_temp_disk, rstats.peak_temp_disk_bytes)
                 total_decoded_pixels += rstats.decoded_pixels
                 for tid, crop in crops_map.items():
                     if total_buffered_bytes + len(crop.image_bytes) > max_buffered_bytes:
-                        unrenderable_regions.add(tid)
+                        render_failures[tid] = "render_budget_exceeded"
                         continue
                     rendered_crops[tid] = crop.image_bytes
                     repair_paths[tid] = "full_page" if crop.used_full_page else "localized_crop"
                     total_buffered_bytes += len(crop.image_bytes)
-        else:
-            unrenderable_regions = {r.target_id for r in damaged_regions}
-            for r in damaged_regions:
-                issues.append(RepairIssue(r.kind, line=r.start_line + 1 if r.start_line < len(lines) else None, page=r.page, target_id=r.target_id, reason="source_pdf_required"))
-
         rendering_ms = (time.perf_counter() - t_render0) * 1000.0
 
         # Stage 3: Bounded parallel model calls & independent verification
@@ -985,16 +1038,18 @@ class PDFRepair:
         verify_ms = 0.0
         queued: set[str] = set()
 
-        renderable_regions = [
-            reg for reg in damaged_regions
-            if reg.target_id not in unrenderable_regions
-            and (deterministic_only or reg.target_id in rendered_crops)
-        ]
+        renderable_regions = [reg for reg in pending_regions
+                              if deterministic_only or reg.target_id in rendered_crops]
         if not deterministic_only:
-            for reg in damaged_regions:
-                if reg.target_id not in unrenderable_regions and reg.target_id not in rendered_crops:
-                    issues.append(RepairIssue(reg.kind, page=reg.page, target_id=reg.target_id,
-                                              reason="source_render_unavailable"))
+            for reg in pending_regions:
+                if reg.target_id not in rendered_crops:
+                    issues.append(RepairIssue(reg.kind, reg.start_line + 1 if reg.start_line < len(lines) else None,
+                                              reg.page, reg.target_id,
+                                              render_failures.get(reg.target_id, "source_render_unavailable")))
+            for tid in pending_source_figures:
+                if tid not in rendered_crops:
+                    issues.extend(replace(issue, reason=render_failures.get(tid, "source_render_unavailable"))
+                                  for issue in source_figures[tid][2])
         if deterministic_only:
             for r in renderable_regions:
                 issues.append(RepairIssue(
@@ -1008,7 +1063,7 @@ class PDFRepair:
                 issues.append(RepairIssue("heading", line=h.line, page=h.page, target_id=h.target_id, reason="deterministic_only_unresolved"))
             has_work = False
         else:
-            has_work = bool(headings or images or renderable_regions or rendered_crops.keys() & source_figures.keys())
+            has_work = bool(pending_headings or pending_assets or renderable_regions or rendered_crops.keys() & source_figures.keys())
 
         published_regions = dict(deterministic_formulas)
         if has_work:
@@ -1018,35 +1073,32 @@ class PDFRepair:
                 workspace_id=workspace_id,
                 job_id=active_job_id,
                 ledger=active_ledger,
+                dispatch_limit=dispatch_limit,
+                deadline=deadline,
             )
-            pending_count = len(headings) + len(images) + len(renderable_regions) + len(source_figures)
-            if pending_count > max_pending_tasks:
-                logger.warning("pdf_repair.pending_bounded pending=%d max=%d", pending_count, max_pending_tasks)
 
             image_cache: dict[str, str | None] = {}
             image_inflight: dict[str, Event] = {}
             image_cache_lock = Lock()
             with ThreadPoolExecutor(max_workers=max(1, max_workers)) as pool:
-                heading_job = pool.submit(self._repair_headings, adapter, headings) if headings else None
+                heading_job = pool.submit(self._repair_headings, adapter, pending_headings) if pending_headings else None
                 image_jobs = {
                     asset: pool.submit(self._describe_image_url, adapter, asset, tuple(
-                        issue.target_id for issue in image_issues if issue.target_id is not None
+                        issue.target_id for issue in images[asset] if issue.target_id is not None
                     ), image_cache=image_cache, image_inflight=image_inflight, image_cache_lock=image_cache_lock)
-                    for asset, image_issues in images.items()
+                    for asset in pending_assets
                 }
                 source_fig_jobs = {
                     fig_id: pool.submit(
                         self._describe_image_bytes, adapter, rendered_crops[fig_id], (fig_id,),
                         image_cache=image_cache, image_inflight=image_inflight, image_cache_lock=image_cache_lock,
                     )
-                    for fig_id in source_figures
+                    for fig_id in pending_source_figures
                     if fig_id in rendered_crops
                 }
                 fragment_by_page: dict[int, list[_DamagedRegion]] = defaultdict(list)
                 single_regions: list[_DamagedRegion] = []
-                for reg in renderable_regions[:max_pending_tasks]:
-                    if reg.target_id not in rendered_crops:
-                        continue
+                for reg in renderable_regions:
                     if reg.target_id.startswith("fragment-") and reg.page is not None:
                         fragment_by_page[reg.page].append(reg)
                     else:
@@ -1081,8 +1133,8 @@ class PDFRepair:
                 for regs in fragment_by_page.values():
                     queued.update(r.target_id for r in regs)
                 queued.update(source_fig_jobs)
-                queued.update(heading.target_id for heading in headings)
-                queued.update(issue.target_id for image_issues in images.values() for issue in image_issues if issue.target_id)
+                queued.update(heading.target_id for heading in pending_headings)
+                queued.update(issue.target_id for asset in pending_assets for issue in images[asset] if issue.target_id)
 
                 proposals = heading_job.result() if heading_job else {}
                 resolved_region_patches: dict[str, RepairPatch | None] = {
@@ -1092,7 +1144,7 @@ class PDFRepair:
                     resolved_region_patches.update(fut.result())
 
                 t_ver0 = time.perf_counter()
-                for heading in headings:
+                for heading in pending_headings:
                     replacement = heading.repair_with(proposals.get(str(heading.line)))
                     if replacement is None:
                         if str(heading.line) in proposals:
@@ -1105,9 +1157,6 @@ class PDFRepair:
                         verified_unchanged_headings.add(heading.target_id)
 
                 for reg in renderable_regions:
-                    if reg.target_id not in queued:
-                        issues.append(RepairIssue(reg.kind, page=reg.page, target_id=reg.target_id, reason="pending_limit_exceeded"))
-                        continue
                     patch = resolved_region_patches.get(reg.target_id)
                     if patch is None:
                         issues.append(RepairIssue(
@@ -1134,13 +1183,6 @@ class PDFRepair:
                         formula_source[reg.target_id] != extracted_equations(reg.suspect_text)
                     ):
                         ok, reject_reason = False, "formula_source_layout_mismatch"
-                    if ok and reg.kind == "table":
-                        if grid is None:
-                            ok, reject_reason = False, "insufficient_source_table_grid"
-                        elif reg.start_line < reg.end_line and not grid.matches_extraction(
-                            "".join(lines[reg.start_line:reg.end_line])
-                        ):
-                            ok, reject_reason = False, "table_source_span_unverified"
                     is_fragment = reg.target_id.startswith("fragment-")
                     figure = fragment_figures.get(reg.target_id)
                     if ok and is_fragment and detect_short_line_runs(
@@ -1595,7 +1637,7 @@ class PDFRepair:
                 omitted = tuple(h.target_id for h in batch if repairs.get(str(h.line)) is None)
                 adapter.record_reason(omitted, "heading_patch_omitted")
             except (BedrockError, BudgetExceeded, ValueError) as error:
-                adapter.record_reason(target_ids, "budget_exceeded" if isinstance(error, BudgetExceeded) else "heading_request_failed")
+                adapter.record_reason(target_ids, _request_failure(error, "heading_request_failed"))
                 logger.warning("pdf_repair.heading_batch_failed count=%d", len(batch))
         return repairs
 
@@ -1652,7 +1694,7 @@ class PDFRepair:
                 evidence_text=data.get("evidence_text") if isinstance(data.get("evidence_text"), str) else None,
             )
         except (BedrockError, BudgetExceeded, OSError, ValueError) as error:
-            adapter.record_reason((region.target_id,), "budget_exceeded" if isinstance(error, BudgetExceeded) else "region_request_failed")
+            adapter.record_reason((region.target_id,), _request_failure(error, "region_request_failed"))
             logger.warning("pdf_repair.region_repair_failed target_id=%s", region.target_id)
             return None
 
@@ -1727,7 +1769,7 @@ class PDFRepair:
                 )
             return out
         except (BedrockError, BudgetExceeded, OSError, ValueError) as error:
-            adapter.record_reason(target_ids, "budget_exceeded" if isinstance(error, BudgetExceeded) else "fragment_batch_failed")
+            adapter.record_reason(target_ids, _request_failure(error, "fragment_batch_failed"))
             logger.warning("pdf_repair.fragment_batch_failed page=%d count=%d", page, len(regions))
             return {tid: None for tid in target_ids}
 
@@ -1805,7 +1847,8 @@ class PDFRepair:
             adapter.record_reason(target_ids, "model_reported_unreadable" if unreadable(text) else "empty_vision_response")
             for target_id in target_ids:
                 adapter.mark_last_rejected(BedrockModelName.NOVA_LITE.value, "image", target_id)
-        except (BedrockError, BudgetExceeded, OSError, ValueError):
+        except (BedrockError, BudgetExceeded, OSError, ValueError) as error:
+            adapter.record_reason(target_ids, _request_failure(error, "vision_failed"))
             logger.warning("pdf_repair.figure_description_failed")
         finally:
             if owner_event is not None and image_inflight is not None and image_cache_lock is not None:

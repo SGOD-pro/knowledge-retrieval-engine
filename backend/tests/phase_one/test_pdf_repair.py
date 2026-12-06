@@ -158,3 +158,67 @@ def test_repairs_a_section_misclassified_as_a_list_when_a_numbered_child_corrobo
         "### 5.1 Datasets\n\n"
         "- 2 Ordinary list item.\n"
     )
+
+
+def test_pending_limit_is_shared_by_headings_and_asset_images():
+    from phase1.pdf_repair import PDFRepair
+
+    original = f"###### Ambiguous\n\n{_IMAGE_LINE}\n"
+    extraction = _extraction(original, assets=[{"url": _ASSET_URL, "s3_uri": _ASSET_URI}])
+
+    class Runtime:
+        def converse(self, **kwargs):
+            assert kwargs["modelId"] == BedrockModelName.NOVA_MICRO
+            return _response('{"1":{"level":2,"title":"Ambiguous"}}')
+
+    repair = PDFRepair(lambda: BedrockClient(Runtime()),
+                       load_image=lambda _: pytest.fail("Deferred asset downloaded"))
+    result = repair.repair(extraction, max_pending_tasks=1)
+    assert _IMAGE_LINE in result.markdown
+    assert [(issue.line, issue.reason) for issue in result.unresolved] == [(3, "pending_limit_exceeded")]
+    assert result.telemetry.calls_attempted == 1
+
+
+def test_page_sized_and_repeated_images_keep_unresolved_evidence(tmp_path, monkeypatch):
+    from PIL import Image
+    from phase1.pdf_repair import PDFRepair
+
+    source = tmp_path / "figures.pdf"
+    pages = [Image.new("RGB", (100, 100), "white") for _ in range(3)]
+    pages[0].save(source, save_all=True, append_images=pages[1:])
+    monkeypatch.setattr("pypdf._page.PageObject.extract_text", lambda _: "source prose " * 20)
+    original = "# Paper\n"
+    images = [
+        {"id": index, "type": "image", "page number": page, "bounding box": box}
+        for index, (page, box) in enumerate([
+            (1, [0, 0, 100, 100]), *((page, [5, 5, 15, 15]) for page in range(1, 4)),
+        ], start=1)
+    ]
+
+    result = PDFRepair().repair(_extraction(original, elements=images), source_pdf=source,
+                                deterministic_only=True)
+    assert result.markdown == original
+    assert {issue.target_id for issue in result.unresolved} == {"1", "2", "3", "4"}
+    assert all(block["status"] == "unresolved" for block in result.blocks if block["type"] == "image")
+    assert result.image_counts["skipped"] == 0
+
+
+def test_transport_retry_shares_dispatch_limit(monkeypatch):
+    from phase1.pdf_repair import PDFRepair
+
+    monkeypatch.setattr("aws.bedrock.time.sleep", lambda _: None)
+    requests = []
+
+    class Runtime:
+        def converse(self, **kwargs):
+            requests.append(kwargs)
+            raise ClientError({"Error": {"Code": "ThrottlingException"}}, "Converse")
+
+    repair = PDFRepair(lambda: BedrockClient(Runtime()), load_image=lambda _: _PNG)
+    result = repair.repair(
+        _extraction(_IMAGE_LINE, assets=[{"url": _ASSET_URL, "s3_uri": _ASSET_URI}]),
+        max_pending_tasks=1,
+    )
+    assert len(requests) == 1
+    assert result.markdown == _IMAGE_LINE
+    assert [issue.reason for issue in result.unresolved] == ["pending_limit_exceeded"]

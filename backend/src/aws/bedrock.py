@@ -1,5 +1,6 @@
 """Bedrock Runtime client wrapper for invoking Nova LLMs."""
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from enum import StrEnum
 from io import BytesIO
@@ -152,6 +153,7 @@ class BedrockClient:
         max_output_tokens: int = 1024,
         temperature: float = 0.0,
         tool_config: dict[str, Any] | None = None,
+        before_retry: Callable[[], None] | None = None,
     ) -> BedrockResponse:
         """Invoke a Nova model and return generated text with token usage."""
         resolved_model = BedrockModelName(model)
@@ -184,6 +186,8 @@ class BedrockClient:
             if limiter is not None:
                 limiter.acquire()
             try:
+                if attempt and before_retry is not None:
+                    before_retry()
                 response = self._bedrock.converse(**kwargs)
                 if limiter is not None:
                     limiter.on_success()

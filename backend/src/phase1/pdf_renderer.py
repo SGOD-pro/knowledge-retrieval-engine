@@ -178,6 +178,7 @@ def render_page_crops(
     dpi: int = 150,
     max_image_bytes: int = MAX_BEDROCK_IMAGE_BYTES,
     max_decoded_pixels: int = MAX_BEDROCK_IMAGE_PIXELS,
+    max_temp_disk_bytes: int | None = None,
     timeout_s: float = 30.0,
 ) -> tuple[dict[str, RenderedCrop], RenderStats]:
     """Render one PDF page once via pdftoppm, produce bounded crops, and clean up temp disk."""
@@ -205,6 +206,8 @@ def render_page_crops(
             raise RuntimeError(f"pdftoppm did not produce rendered image for page {page}")
 
         temp_bytes = png_path.stat().st_size
+        if max_temp_disk_bytes is not None and temp_bytes > max_temp_disk_bytes:
+            raise ValueError(f"Rendered page {page} exceeds temporary disk limit")
         results: dict[str, RenderedCrop] = {}
         full_page_cache: tuple[bytes, int, int] | None = None
 
