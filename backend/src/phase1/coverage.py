@@ -31,6 +31,10 @@ def classify_block(block, figures, source_version, *, attach_description=False):
     has_text = isinstance(content, str) and bool(content.strip())
     if block.get("exclusion_reason"):
         return "excluded", block["exclusion_reason"]
+    if block.get("figure_axis_ticks"):
+        return "excluded", "figure_axis_ticks"
+    if block.get("running_header_footer"):
+        return "excluded", "running_header_footer"
     if kind == "list":
         return ("container", None) if block.get("child_ids") else ("unresolved", "list_children_unavailable")
     if kind in FIGURE_TYPES:

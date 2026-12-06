@@ -95,6 +95,7 @@ class BedrockResponse:
     usage_status: Literal["reported", "partial", "missing"] = "reported"
     stop_reason: str | None = None
     tool_use: dict[str, Any] | None = None
+    attempts: int = 1
 
 
 class _AdaptiveRateLimiter:
@@ -270,4 +271,5 @@ class BedrockClient:
             usage_status=usage_status,
             stop_reason=stop_reason,
             tool_use=tool_use,
+            attempts=attempt + 1,
         )

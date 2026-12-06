@@ -556,3 +556,42 @@ def test_bedrock_retries_on_throttling_and_single_flight_dedup(monkeypatch):
         ))
     assert all(r == "Diagonal line chart." for r in results)
     assert invocations["count"] == 1
+
+
+def test_table_below_caption_numeric_missing_header_and_interrupted_body():
+    from phase1.source_layout import PageLayout, SourceText, table_below_caption
+
+    layout = PageLayout(
+        height=792.0,
+        rows=(
+            (SourceText("Table 1", 70, 90, 40, 10),),
+            (SourceText("2023", 200, 110, 24, 10), SourceText("2024", 300, 110, 24, 10)),
+            (SourceText("Ablation", 70, 125, 45, 10),),
+            (SourceText("Ours", 70, 140, 25, 10), SourceText("91.2", 200, 140, 24, 10), SourceText("94.5", 300, 140, 24, 10)),
+            (SourceText("Base", 70, 155, 25, 10), SourceText("88.0", 200, 155, 24, 10), SourceText("89.1", 300, 155, 24, 10)),
+        ),
+    )
+    table = table_below_caption(layout, [65, 690, 350, 705])
+    assert table is not None
+    assert table.headers == ("", "2023", "2024")
+    assert len(table.rows) == 3
+    assert table.rows[0][0].text == "Ablation" and table.rows[0][0].colspan == 3
+
+
+def test_geometric_figure_fragment_grouping_and_narrative_isolation():
+    from phase1.figure_fragments import group_geometric_image_fragments
+
+    blocks = [
+        {"id": "img1", "type": "image", "page": 4, "bbox": [100, 400, 250, 500]},
+        {"id": "img2", "type": "image", "page": 4, "bbox": [260, 400, 400, 500]},
+        {"id": "cap", "type": "caption", "page": 4, "bbox": [100, 360, 400, 380], "content": "Figure 2: Two panels."},
+    ]
+    groups = group_geometric_image_fragments(blocks)
+    assert "cap" in groups
+    assert groups["cap"]["member_ids"] == ["img1", "img2"]
+    assert groups["cap"]["union_bbox"] == [100, 400, 400, 500]
+
+    tick_blk = {"id": "t1", "type": "paragraph", "page": 4, "content": "0 25 50", "figure_axis_ticks": True}
+    hf_blk = {"id": "h1", "type": "paragraph", "page": 4, "content": "Header", "running_header_footer": True}
+    assert classify_block(tick_blk, {}, "v1") == ("excluded", "figure_axis_ticks")
+    assert classify_block(hf_blk, {}, "v1") == ("excluded", "running_header_footer")

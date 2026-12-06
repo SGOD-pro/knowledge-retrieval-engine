@@ -191,6 +191,9 @@ def table_below_caption(layout: PageLayout | None, bbox: tuple[float, ...] | lis
     data_start = next((i for i, row in enumerate(rows) if len(row) > 1 and any(
         re.search(r"\d", cell.text) for cell in row[1:]
     )), 0)
+    if data_start == 0 and len(rows) >= 3 and len(rows[0]) >= 2 and any(len(r) >= 2 for r in rows[1:]):
+        # Support numeric column headers (e.g. years/thresholds) by treating row 0 as header.
+        data_start = 1
     if not data_start or len(rows) - data_start < 2:
         return None
     body = rows[data_start:]
@@ -214,10 +217,15 @@ def table_below_caption(layout: PageLayout | None, bbox: tuple[float, ...] | lis
             else:
                 nearest = min(range(1, len(centers)), key=lambda i: abs(centers[i] - cell.center))
                 headings[nearest].append(cell.text)
-    if any(not parts for parts in headings):
+    if any(not parts for parts in headings[1:]):
         return None
+    if not headings[0]:
+        headings[0] = [""]
     result_rows: list[tuple[TableCell, ...]] = []
     for row in body:
+        if len(row) == 1 and row[0].text.strip():
+            result_rows.append((TableCell(row[0].text, len(centers)),))
+            continue
         if len(row) < 2 or abs(row[0].x - sample[0].x) > 4:
             return None
         placed: dict[int, TableCell] = {0: TableCell(row[0].text)}

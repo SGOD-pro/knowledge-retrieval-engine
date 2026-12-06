@@ -56,3 +56,37 @@ def group_figure_fragments(
                 labels.append(before)
         figures[panels[0].start_line] = FragmentFigure(line, caption, tuple(panels), tuple(labels))
     return figures
+
+
+def group_geometric_image_fragments(blocks, max_vertical_gap: float = 240.0):
+    """Group multiple image fragments above a shared Figure caption on the same page."""
+    captions = [
+        b for b in blocks
+        if b.get("type") == "caption" and b.get("page") is not None
+        and b.get("bbox") and len(b["bbox"]) == 4
+        and re.match(r"^Figure\s+\d+\s*[:.]", (b.get("content") or "").strip(), re.I)
+    ]
+    groups = {}
+    for cap in captions:
+        pg = cap["page"]
+        cbox = cap["bbox"]
+        members = [
+            b for b in blocks
+            if b.get("type") in {"image", "figure", "picture"} and b.get("page") == pg
+            and not b.get("exclusion_reason")
+            and b.get("bbox") and len(b["bbox"]) == 4
+            and 0 <= b["bbox"][1] - cbox[3] <= max_vertical_gap
+            and b["bbox"][2] >= cbox[0] - 24 and b["bbox"][0] <= cbox[2] + 24
+        ]
+        if len(members) >= 2:
+            xs = [m["bbox"][0] for m in members]
+            ys = [m["bbox"][1] for m in members]
+            x2s = [m["bbox"][2] for m in members]
+            y2s = [m["bbox"][3] for m in members]
+            groups[str(cap["id"])] = {
+                "page": pg,
+                "caption": (cap.get("content") or "").strip(),
+                "union_bbox": [min(xs), min(ys), max(x2s), max(y2s)],
+                "member_ids": [str(m["id"]) for m in members],
+            }
+    return groups
