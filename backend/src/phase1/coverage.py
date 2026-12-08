@@ -15,7 +15,9 @@ def _cell_text(cell):
 def _has_meaningful_table_content(block):
     for row in block.get("rows") or ():
         if isinstance(row, dict):
-            if any(_cell_text(child) for cell in row.get("cells", ()) for child in cell.get("kids", ())):
+            if any(_cell_text(cell) or (
+                isinstance(cell, dict) and any(_cell_text(child) for child in cell.get("kids", ()))
+            ) for cell in row.get("cells", ())):
                 return True
         elif isinstance(row, (list, tuple)) and any(_cell_text(cell) for cell in row):
             return True

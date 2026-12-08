@@ -28,6 +28,7 @@ from aws.infra import AWSClient
 from aws.payroll import Usage, UsageLedger
 from phase1.extractor import DocumentExtractor
 from phase1.pdf_repair import PDFRepair
+from phase1.publication import publication_version
 from phase1.replay import recover_legacy
 from phase1.upload import DocumentUploadService
 from phase2.doc_chunking import ContextAwareChunker
@@ -321,6 +322,9 @@ def process_document(
         blocks_payload.update(
             extension=extracted.extension,
             source_version=extracted.source_version,
+            published_version=publication_version(
+                document_id, extracted.source_version, markdown, extracted.ordered_blocks, {},
+            ),
             extraction_status=status,
             blocks=list(extracted.ordered_blocks),
             native_structure=extracted.native_structure,

@@ -1,0 +1,423 @@
+{
+  "baseline": "480153c1f9ed0a1c0cce56edabfa080708d79d06",
+  "documents": [
+    {
+      "build_ms_traced": 48.3,
+      "by_type": {
+        "caption": {
+          "excluded": 10,
+          "max_input_bytes": 0,
+          "utf8_bytes": 0
+        },
+        "figure": {
+          "eligible": 6,
+          "max_input_bytes": 785,
+          "utf8_bytes": 3541
+        },
+        "formula": {
+          "eligible": 1,
+          "max_input_bytes": 192,
+          "utf8_bytes": 192
+        },
+        "list": {
+          "excluded": 16,
+          "max_input_bytes": 0,
+          "utf8_bytes": 0
+        },
+        "narrative": {
+          "eligible": 35,
+          "max_input_bytes": 2098,
+          "utf8_bytes": 37390
+        },
+        "table": {
+          "eligible": 4,
+          "max_input_bytes": 1872,
+          "utf8_bytes": 4463
+        }
+      },
+      "canonical_status": "COMPLETE",
+      "coverage": {
+        "canonical_narrative_bytes": 33373,
+        "duplicated_bytes": 1303,
+        "duplication_ratio": 0.03757642173261045,
+        "eligible_unique_bytes": 33373,
+        "missing_narrative_bytes": 0
+      },
+      "exclusions": {
+        "canonical_container": 16,
+        "standalone_caption": 10
+      },
+      "file": "1706.03762v7.pdf",
+      "integrity": "upstream_digests_verified",
+      "manifest_sha256": "d13875a76cb85327e21f98e5e2e0ac61677d0c42c729a0c9d9b7e5f9fad2e590",
+      "peak_traced_bytes": 1939809
+    },
+    {
+      "build_ms_traced": 46.1,
+      "by_type": {
+        "caption": {
+          "excluded": 5,
+          "max_input_bytes": 0,
+          "utf8_bytes": 0
+        },
+        "figure": {
+          "eligible": 7,
+          "max_input_bytes": 754,
+          "utf8_bytes": 3590
+        },
+        "list": {
+          "excluded": 11,
+          "max_input_bytes": 0,
+          "utf8_bytes": 0
+        },
+        "narrative": {
+          "eligible": 28,
+          "max_input_bytes": 2203,
+          "utf8_bytes": 36741
+        }
+      },
+      "canonical_status": "PARTIAL",
+      "coverage": {
+        "canonical_narrative_bytes": 31145,
+        "duplicated_bytes": 1478,
+        "duplication_ratio": 0.04530545933850351,
+        "eligible_unique_bytes": 31145,
+        "missing_narrative_bytes": 0
+      },
+      "exclusions": {
+        "canonical_container": 11,
+        "standalone_caption": 5
+      },
+      "file": "2304.10557v6.pdf",
+      "integrity": "upstream_digests_verified",
+      "manifest_sha256": "9af6641f897f9dd958c4dadfaf6d3370cc0a39390fa15838f0c9e004acba8ad9",
+      "peak_traced_bytes": 1373629
+    },
+    {
+      "file": "2103.16775v1.pdf",
+      "status": "missing_canonical_fixture"
+    },
+    {
+      "file": "2203.14263v1.pdf",
+      "status": "missing_canonical_fixture"
+    },
+    {
+      "build_ms_traced": 93.4,
+      "by_type": {
+        "caption": {
+          "excluded": 18,
+          "max_input_bytes": 0,
+          "utf8_bytes": 0
+        },
+        "code": {
+          "eligible": 1,
+          "max_input_bytes": 523,
+          "utf8_bytes": 523
+        },
+        "figure": {
+          "eligible": 5,
+          "max_input_bytes": 624,
+          "utf8_bytes": 1996
+        },
+        "heading": {
+          "excluded": 1,
+          "max_input_bytes": 0,
+          "utf8_bytes": 0
+        },
+        "image": {
+          "excluded": 5,
+          "max_input_bytes": 0,
+          "utf8_bytes": 0
+        },
+        "list": {
+          "excluded": 21,
+          "max_input_bytes": 0,
+          "utf8_bytes": 0
+        },
+        "list item": {
+          "excluded": 2,
+          "max_input_bytes": 0,
+          "utf8_bytes": 0
+        },
+        "narrative": {
+          "eligible": 58,
+          "max_input_bytes": 2188,
+          "utf8_bytes": 52038
+        },
+        "paragraph": {
+          "excluded": 10,
+          "max_input_bytes": 0,
+          "utf8_bytes": 0
+        },
+        "table": {
+          "eligible": 16,
+          "excluded": 7,
+          "max_input_bytes": 3963,
+          "utf8_bytes": 17312
+        },
+        "text block": {
+          "excluded": 1,
+          "max_input_bytes": 0,
+          "utf8_bytes": 0
+        }
+      },
+      "canonical_status": "PARTIAL",
+      "coverage": {
+        "canonical_narrative_bytes": 44372,
+        "duplicated_bytes": 1874,
+        "duplication_ratio": 0.04052242356095662,
+        "eligible_unique_bytes": 44372,
+        "missing_narrative_bytes": 0
+      },
+      "exclusions": {
+        "canonical_container": 21,
+        "grouped_source_fragment": 1,
+        "source_figure_component": 24,
+        "standalone_caption": 16,
+        "unresolved_canonical_evidence": 3
+      },
+      "file": "2212.14776v3.pdf",
+      "integrity": "upstream_digests_verified",
+      "manifest_sha256": "6e4f1f76f67a401126e265b79fb12f447f602f5f9b533a34834eab1952fd05d4",
+      "peak_traced_bytes": 3908871
+    },
+    {
+      "build_ms_traced": 75.2,
+      "by_type": {
+        "caption": {
+          "excluded": 33,
+          "max_input_bytes": 0,
+          "utf8_bytes": 0
+        },
+        "figure": {
+          "eligible": 4,
+          "excluded": 13,
+          "max_input_bytes": 464,
+          "utf8_bytes": 946
+        },
+        "image": {
+          "excluded": 67,
+          "max_input_bytes": 0,
+          "utf8_bytes": 0
+        },
+        "list": {
+          "excluded": 43,
+          "max_input_bytes": 0,
+          "utf8_bytes": 0
+        },
+        "list item": {
+          "excluded": 2,
+          "max_input_bytes": 0,
+          "utf8_bytes": 0
+        },
+        "narrative": {
+          "eligible": 33,
+          "max_input_bytes": 2102,
+          "utf8_bytes": 49175
+        },
+        "paragraph": {
+          "excluded": 26,
+          "max_input_bytes": 0,
+          "utf8_bytes": 0
+        },
+        "sidenote": {
+          "excluded": 1,
+          "max_input_bytes": 0,
+          "utf8_bytes": 0
+        },
+        "table": {
+          "eligible": 9,
+          "max_input_bytes": 3282,
+          "utf8_bytes": 14730
+        }
+      },
+      "canonical_status": "PARTIAL",
+      "coverage": {
+        "canonical_narrative_bytes": 43788,
+        "duplicated_bytes": 3165,
+        "duplication_ratio": 0.06740783336528017,
+        "eligible_unique_bytes": 43788,
+        "missing_narrative_bytes": 0
+      },
+      "exclusions": {
+        "canonical_container": 40,
+        "source_figure_component": 98,
+        "source_list_consumed_by_repair": 2,
+        "standalone_caption": 28,
+        "unresolved_canonical_evidence": 16,
+        "unsupported_evidence_type": 1
+      },
+      "file": "2412.20875v1.pdf",
+      "integrity": "chunked_artifact_only",
+      "manifest_sha256": "83a32b82908b442b8ed2a56411da232be796597965e015d073539becaefbacb2",
+      "peak_traced_bytes": 1921028
+    },
+    {
+      "file": "2501.05730v1.pdf",
+      "status": "missing_canonical_fixture"
+    },
+    {
+      "file": "2501.09166v1.pdf",
+      "status": "missing_canonical_fixture"
+    },
+    {
+      "file": "SEC-Form-10Q.pdf",
+      "status": "missing_canonical_fixture"
+    },
+    {
+      "file": "CR640_20026D3C6848957549C28BC67D580FE05683.pdf",
+      "status": "missing_canonical_fixture"
+    },
+    {
+      "build_ms_traced": 0.4,
+      "by_type": {
+        "dataset_schema": {
+          "eligible": 1,
+          "max_input_bytes": 146,
+          "utf8_bytes": 146
+        }
+      },
+      "canonical_status": "COMPLETE",
+      "coverage": {
+        "canonical_narrative_bytes": 0,
+        "duplicated_bytes": 0,
+        "duplication_ratio": 0,
+        "eligible_unique_bytes": 0,
+        "missing_narrative_bytes": 0
+      },
+      "exclusions": {},
+      "file": "MO_Post_2024_25.csv",
+      "integrity": "in_memory",
+      "manifest_sha256": "67589d49b6d4d0736d6c631c67262bfdac07322a9ff67c760b2be519d106b5b8",
+      "peak_traced_bytes": 9182
+    },
+    {
+      "build_ms_traced": 0.5,
+      "by_type": {
+        "dataset_schema": {
+          "eligible": 1,
+          "max_input_bytes": 277,
+          "utf8_bytes": 277
+        }
+      },
+      "canonical_status": "COMPLETE",
+      "coverage": {
+        "canonical_narrative_bytes": 0,
+        "duplicated_bytes": 0,
+        "duplication_ratio": 0,
+        "eligible_unique_bytes": 0,
+        "missing_narrative_bytes": 0
+      },
+      "exclusions": {},
+      "file": "Tirthdarshandata_0.csv",
+      "integrity": "in_memory",
+      "manifest_sha256": "95f49fab245536214357bcf475f7881d70a900c8a8465f6ce15456473c56d9e9",
+      "peak_traced_bytes": 24568
+    },
+    {
+      "build_ms_traced": 231.4,
+      "by_type": {
+        "dataset_schema": {
+          "eligible": 1,
+          "max_input_bytes": 426,
+          "utf8_bytes": 426
+        }
+      },
+      "canonical_status": "COMPLETE",
+      "coverage": {
+        "canonical_narrative_bytes": 0,
+        "duplicated_bytes": 0,
+        "duplication_ratio": 0,
+        "eligible_unique_bytes": 0,
+        "missing_narrative_bytes": 0
+      },
+      "exclusions": {},
+      "file": "machine-readable-business-employment-data-mar-2026-quarter.csv",
+      "integrity": "in_memory",
+      "manifest_sha256": "726986bf83459e42a0f70dfb5059a50130a04403556b8878ed9856cade1e72f1",
+      "peak_traced_bytes": 23391805
+    },
+    {
+      "build_ms_traced": 5.5,
+      "by_type": {
+        "dataset_schema": {
+          "eligible": 1,
+          "max_input_bytes": 398,
+          "utf8_bytes": 398
+        }
+      },
+      "canonical_status": "COMPLETE",
+      "coverage": {
+        "canonical_narrative_bytes": 0,
+        "duplicated_bytes": 0,
+        "duplication_ratio": 0,
+        "eligible_unique_bytes": 0,
+        "missing_narrative_bytes": 0
+      },
+      "exclusions": {},
+      "file": "rs_status_bill_passed_assent-1952-2016.csv",
+      "integrity": "in_memory",
+      "manifest_sha256": "c333a05d9d13a6b78db3ac32c85f97e0f760a0aef2e6db4f5e1d9ecafdda2c87",
+      "peak_traced_bytes": 802392
+    },
+    {
+      "build_ms_traced": 1.8,
+      "by_type": {
+        "dataset_schema": {
+          "eligible": 10,
+          "max_input_bytes": 76,
+          "utf8_bytes": 735
+        }
+      },
+      "canonical_status": "COMPLETE",
+      "coverage": {
+        "canonical_narrative_bytes": 0,
+        "duplicated_bytes": 0,
+        "duplication_ratio": 0,
+        "eligible_unique_bytes": 0,
+        "missing_narrative_bytes": 0
+      },
+      "exclusions": {},
+      "file": "sample.xlsx",
+      "integrity": "in_memory",
+      "manifest_sha256": "8d486140562d6c944d245372c30b29bb564a7bef2ced669bbca3e9f2da6cf2d9",
+      "peak_traced_bytes": 27079
+    },
+    {
+      "build_ms_traced": 419.7,
+      "by_type": {
+        "dataset_schema": {
+          "eligible": 1,
+          "max_input_bytes": 320,
+          "utf8_bytes": 320
+        }
+      },
+      "canonical_status": "COMPLETE",
+      "coverage": {
+        "canonical_narrative_bytes": 0,
+        "duplicated_bytes": 0,
+        "duplication_ratio": 0,
+        "eligible_unique_bytes": 0,
+        "missing_narrative_bytes": 0
+      },
+      "exclusions": {},
+      "file": "survay.csv",
+      "integrity": "in_memory",
+      "manifest_sha256": "1a93e0a1da96bea1d2419347a5a5d41eaa7f0b66217e7cd398a67237c372bcdf",
+      "peak_traced_bytes": 46905179
+    },
+    {
+      "file": "2022050694-NFRA-Annual-Report.pdf",
+      "status": "missing_canonical_fixture"
+    },
+    {
+      "file": "National-Strategy-for-Artificial-Intelligence.pdf",
+      "status": "missing_canonical_fixture"
+    },
+    {
+      "file": "Newsletter-NITI-SandhanOct-25.pdf",
+      "status": "missing_canonical_fixture"
+    }
+  ],
+  "model_calls": 0
+}
