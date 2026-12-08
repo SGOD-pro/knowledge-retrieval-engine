@@ -285,6 +285,8 @@ class PDFRepair:
         damaged_regions: list[_DamagedRegion] = []
         images: dict[_ImageAsset, list[RepairIssue]] = defaultdict(list)
         source_figures: dict[str, tuple[int, object, list[RepairIssue]]] = {}
+        source_figure_assets: dict[str, _ImageAsset] = {}
+        table_image_lines: set[int] = set()
         figure_descriptions: dict[str, dict[str, Any]] = {}
         issues: list[RepairIssue] = []
 
@@ -573,19 +575,23 @@ class PDFRepair:
                             continue
                 suspected_merge = len(text.split()) > 5 and _MERGED_HEADING.search(text)
                 depth = number[1].rstrip(".").count(".") + 2 if number else None
-                heading_candidate = (
-                    suspected_merge and depth is not None and depth <= 6
-                    and (heading or number[1].rstrip(".") in parents)
+                heading_candidate = suspected_merge and (
+                    (depth is not None and depth <= 6 and (heading or number[1].rstrip(".") in parents))
+                    or (depth is None and 1 <= level <= 5)
                 )
-                if heading_candidate and index in matched_blocks and (
-                    title := heading_prefix(page_layout(page), block.get("bounding box"), text)
+                bbox = block.get("bounding box")
+                if (
+                    heading_candidate and index in matched_blocks and page in physical_pages
+                    and normalize_odl_bbox(bbox, physical_pages[page]) is not None
+                    and (title := heading_prefix(page_layout(page), bbox, text, require_size_change=depth is None))
                 ):
                     candidate = _Heading(index + 1, level, text, page, odl_level, f"h-{index + 1}", block.get("bounding box"))
-                    replacement = candidate.repair_with({"level": depth, "title": title})
+                    repaired_level = depth if depth is not None else level
+                    replacement = candidate.repair_with({"level": repaired_level, "title": title})
                     if replacement is not None:
                         edits[index] = replacement
                         source_headings[candidate.target_id] = candidate
-                        previous_level = depth
+                        previous_level = repaired_level
                         continue
                 if not heading:
                     if number and number[1].rstrip(".") in parents:
@@ -600,11 +606,16 @@ class PDFRepair:
                 if heading:
                     previous_level = level
 
-            if image := _IMAGE.fullmatch(raw):
+            table_image = raw.startswith("|") and raw.endswith("|")
+            if image := _IMAGE.fullmatch(raw[1:-1].strip() if table_image else raw):
                 alt, ref = image[1].strip(), image[2].strip("<>")
                 asset = assets.get(ref) or assets.get(ref.partition("?")[0])
                 evidence_ref = ref.partition("?")[0]
                 candidates = figures.get(evidence_ref) or (figures.get(asset.url.partition("?")[0]) if asset else None)
+                if table_image:
+                    if not candidates:
+                        continue
+                    table_image_lines.add(index + 1)
                 if candidates:
                     position = figure_references_seen[evidence_ref]
                     alt_source, page, fig_id, fig_bbox = candidates[min(position, len(candidates) - 1)]
@@ -652,12 +663,16 @@ class PDFRepair:
                     continue
                 image_eligible.add(fig_id)
                 issue = RepairIssue("image", index + 1, page, target_id=fig_id)
-                if asset is not None:
-                    images[asset].append(issue)
-                elif source_pdf is not None and page is not None and page in physical_pages:
+                if page is not None and page in physical_pages and (
+                    asset is None or normalize_odl_bbox(fig_bbox, physical_pages[page]) is not None
+                ):
                     if fig_id not in source_figures:
                         source_figures[fig_id] = (page, fig_bbox, [])
                     source_figures[fig_id][2].append(issue)
+                    if asset is not None:
+                        source_figure_assets[fig_id] = asset
+                elif asset is not None:
+                    images[asset].append(issue)
                 else:
                     issues.append(RepairIssue("image", index + 1, page, target_id=fig_id, reason="missing_asset_or_page"))
 
@@ -886,7 +901,7 @@ class PDFRepair:
                                               reg.page, reg.target_id,
                                               render_failures.get(reg.target_id, "source_render_unavailable")))
             for tid in pending_source_figures:
-                if tid not in rendered_crops:
+                if tid not in rendered_crops and tid not in source_figure_assets:
                     issues.extend(replace(issue, reason=render_failures.get(tid, "source_render_unavailable"))
                                   for issue in source_figures[tid][2])
         if deterministic_only:
@@ -902,7 +917,9 @@ class PDFRepair:
                 issues.append(RepairIssue("heading", line=h.line, page=h.page, target_id=h.target_id, reason="deterministic_only_unresolved"))
             has_work = False
         else:
-            has_work = bool(pending_headings or pending_assets or renderable_regions or rendered_crops.keys() & source_figures.keys())
+            has_work = bool(pending_headings or pending_assets or renderable_regions or any(
+                tid in rendered_crops or tid in source_figure_assets for tid in pending_source_figures
+            ))
 
         published_regions = dict(deterministic_formulas)
         if has_work:
@@ -916,25 +933,11 @@ class PDFRepair:
                 deadline=deadline,
             )
 
-            image_cache: dict[str, str | None] = {}
+            image_cache: dict[str, tuple[str | None, str | None]] = {}
             image_inflight: dict[str, Event] = {}
             image_cache_lock = Lock()
             with ThreadPoolExecutor(max_workers=max(1, max_workers)) as pool:
                 heading_job = pool.submit(self._repair_headings, adapter, pending_headings) if pending_headings else None
-                image_jobs = {
-                    asset: pool.submit(self._describe_image_url, adapter, asset, tuple(
-                        issue.target_id for issue in images[asset] if issue.target_id is not None
-                    ), image_cache=image_cache, image_inflight=image_inflight, image_cache_lock=image_cache_lock)
-                    for asset in pending_assets
-                }
-                source_fig_jobs = {
-                    fig_id: pool.submit(
-                        self._describe_image_bytes, adapter, rendered_crops[fig_id], (fig_id,),
-                        image_cache=image_cache, image_inflight=image_inflight, image_cache_lock=image_cache_lock,
-                    )
-                    for fig_id in pending_source_figures
-                    if fig_id in rendered_crops
-                }
                 fragment_by_page: dict[int, list[_DamagedRegion]] = defaultdict(list)
                 single_regions: list[_DamagedRegion] = []
                 for reg in renderable_regions:
@@ -968,6 +971,24 @@ class PDFRepair:
                     )
                     for pg, regs in sorted(fragment_by_page.items())
                 }
+                image_jobs = {
+                    asset: pool.submit(self._describe_image_url, adapter, asset, tuple(
+                        issue.target_id for issue in images[asset] if issue.target_id is not None
+                    ), image_cache=image_cache, image_inflight=image_inflight, image_cache_lock=image_cache_lock)
+                    for asset in pending_assets
+                }
+                source_fig_jobs = {}
+                for fig_id in pending_source_figures:
+                    if fig_id in rendered_crops:
+                        describe = partial(self._describe_image_bytes, adapter, rendered_crops[fig_id])
+                    elif fig_id in source_figure_assets:
+                        describe = partial(self._describe_image_url, adapter, source_figure_assets[fig_id])
+                    else:
+                        continue
+                    source_fig_jobs[fig_id] = pool.submit(
+                        describe, (fig_id,), image_cache=image_cache, image_inflight=image_inflight,
+                        image_cache_lock=image_cache_lock,
+                    )
                 queued.update(region_jobs)
                 for regs in fragment_by_page.values():
                     queued.update(r.target_id for r in regs)
@@ -1104,6 +1125,8 @@ class PDFRepair:
                                     "description": description,
                                     "source_version": active_version,
                                 }
+                            if issue.line in table_image_lines:
+                                continue
                             row = issue.line - 1
                             source_line = lines[row].rstrip("\r\n")
                             edits[row] = f"{source_line}\n\n{_DESCRIPTION_LABEL} {description}"
@@ -1132,6 +1155,8 @@ class PDFRepair:
                                             start, end, f"{replacement}\n{_DESCRIPTION_LABEL} {description}\n",
                                         )
                                         break
+                                continue
+                            if issue.line in table_image_lines:
                                 continue
                             row = issue.line - 1
                             source_line = lines[row].rstrip("\r\n")
@@ -1328,10 +1353,11 @@ class PDFRepair:
 
 
 def main(argv: list[str] | None = None, *, bedrock_factory: Callable[[], BedrockClient] | None = None) -> None:
-    parser = argparse.ArgumentParser(description="Extract an S3 PDF and write repaired Markdown with telemetry.")
+    parser = argparse.ArgumentParser(description="Extract an S3 PDF and write repaired Markdown and canonical blocks.")
     parser.add_argument("--s3-key", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--source-pdf", type=Path, default=None)
+    parser.add_argument("--deterministic-only", action="store_true", help="Publish verified repairs without Bedrock calls")
     parser.add_argument("--telemetry-json", type=Path, default=None)
     parser.add_argument("--run-root", type=Path, default=None, help="Write a complete report bundle under the run ID")
     parser.add_argument("--run-sha", default=None, help="Exact source commit when supplied by the runner")
@@ -1342,6 +1368,12 @@ def main(argv: list[str] | None = None, *, bedrock_factory: Callable[[], Bedrock
     parser.add_argument("--max-cost-usd", default=None)
     parser.add_argument("--max-image-requests", type=int, default=None)
     args = parser.parse_args(argv)
+    filename = Path(args.s3_key).name
+    blocks_path = args.output.with_name(
+        "blocks.json" if args.output.name == "repaired.md" else f"{args.output.stem}.blocks.json"
+    )
+    if args.telemetry_json is not None and args.telemetry_json.resolve() in {args.output.resolve(), blocks_path.resolve()}:
+        parser.error("--telemetry-json must have a separate output path")
     budget = None
     if any(x is not None for x in (args.max_calls, args.max_input_tokens, args.max_output_tokens, args.max_cost_usd, args.max_image_requests)):
         budget = Usage(
@@ -1363,17 +1395,21 @@ def main(argv: list[str] | None = None, *, bedrock_factory: Callable[[], Bedrock
         budget=budget,
         ledger=UsageLedger() if budget is not None else None,
         odl_ms=odl_ms,
+        deterministic_only=args.deterministic_only,
     )
+    reported_pages = extraction.page_metadata.get("reported_page_count")
     result.write_markdown(args.output)
+    result.write_blocks(blocks_path, filename=filename, reported_page_count=reported_pages)
     if args.run_root is not None:
-        run_dir = result.write_run(args.run_root, extraction.markdown, run_sha=args.run_sha)
+        run_dir = result.write_run(args.run_root, extraction.markdown, run_sha=args.run_sha,
+                                   filename=filename, reported_page_count=reported_pages)
         print(f"Run report saved to {run_dir / 'report.txt'}")
     if result.telemetry is not None:
         print(result.telemetry.format_summary())
         if args.telemetry_json is not None:
             args.telemetry_json.write_text(result.telemetry.to_json(), encoding="utf-8")
-    if result.unresolved:
-        parser.exit(1, f"Wrote {args.output} with {len(result.unresolved)} unresolved regions\n")
+    if result.document_status != "COMPLETE":
+        parser.exit(1, f"Wrote {args.output} and {blocks_path} with status {result.document_status}\n")
 
 
 if __name__ == "__main__":

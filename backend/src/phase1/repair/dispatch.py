@@ -14,6 +14,7 @@ from aws.bedrock import (
     BedrockImage,
     BedrockModelName,
     BedrockResponse,
+    BedrockThrottled,
     BedrockToolUseError,
     reported_tokens,
 )
@@ -30,6 +31,8 @@ class _DispatchDeferred(BedrockError):
 def _request_failure(error: Exception, fallback: str) -> str:
     if isinstance(error, _DispatchDeferred):
         return str(error)
+    if isinstance(error, BedrockThrottled):
+        return "bedrock_throttled"
     return "budget_exceeded" if isinstance(error, BudgetExceeded) else fallback
 
 

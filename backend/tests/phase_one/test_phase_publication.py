@@ -37,6 +37,49 @@ def repair(markdown, elements, **kwargs):
     )
 
 
+def test_markdown_only_chunking_explains_partial_status():
+    from phase2.doc_chunking import ContextAwareChunker
+
+    result = ContextAwareChunker().chunk("# Title\n\nBody text.\n")
+    assert result["status"] == "PARTIAL"
+    assert result["unresolved"] == [{"kind": "extraction", "reason": "canonical_blocks_missing"}]
+
+
+@pytest.mark.parametrize("page_count, status", [(1, "COMPLETE"), (2, "PARTIAL")])
+def test_repair_cli_publishes_canonical_blocks_for_chunking(tmp_path, monkeypatch, page_count, status):
+    from phase1 import pdf_repair
+    from phase2.doc_chunking import chunk_document_dir
+
+    extraction = ODLExtractionResult(
+        "fixture", "# Title\n\nBody text.\n", [
+            {"id": "title", "type": "heading", "content": "Title", "page number": 1},
+            {"id": "body", "type": "paragraph", "content": "Body text.", "page number": 1},
+        ], [], {}, {"reported_page_count": page_count},
+        incomplete=page_count > 1,
+        incomplete_reasons=("incomplete_page_coverage",) if page_count > 1 else (),
+    )
+    monkeypatch.setattr(pdf_repair, "AWSClient", lambda: object())
+    monkeypatch.setattr(pdf_repair.PDFExtractor, "extract_pdf", lambda *_: extraction)
+    args = ["--s3-key", "uploads/workspace/report.pdf", "--output", str(tmp_path / "repaired.md")]
+    if status == "PARTIAL":
+        with pytest.raises(SystemExit) as error:
+            pdf_repair.main(args, bedrock_factory=no_cloud)
+        assert error.value.code == 1
+    else:
+        pdf_repair.main(args, bedrock_factory=no_cloud)
+
+    blocks = json.loads((tmp_path / "blocks.json").read_text())
+    assert blocks["filename"] == "report.pdf"
+    assert blocks["source_pages"] == list(range(1, page_count + 1))
+    result = json.loads(chunk_document_dir(tmp_path).read_text())
+    assert result["status"] == status
+    assert result["chunks"][0]["page_refs"] == [1]
+    assert result["missing_pages"] == list(range(2, page_count + 1))
+    (tmp_path / "repaired.md").write_text("Different repair run.\n")
+    with pytest.raises(ValueError, match="blocks.json does not match repaired.md"):
+        chunk_document_dir(tmp_path)
+
+
 def test_publication_keeps_table_cells_lists_and_markdown_order():
     table = {
         "id": 3, "type": "table", "page number": 2, "headers": ["Left", "Right"],

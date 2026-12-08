@@ -3,6 +3,7 @@
 import json
 import re
 from dataclasses import asdict, dataclass, field
+from hashlib import sha256
 from pathlib import Path
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 from typing import Any, Literal
@@ -60,7 +61,33 @@ class PDFRepairResult:
     image_counts: dict[str, int] = field(default_factory=dict, compare=False)
     image_requests_avoided: int = field(default=0, compare=False)
 
-    def write_run(self, root: Path, raw_markdown: str, *, run_sha: str | None = None) -> Path:
+    def blocks_payload(self, *, filename: str | None = None, reported_page_count: int | None = None) -> dict[str, Any]:
+        source_pages = {page.page for page in self.page_report}
+        if type(reported_page_count) is int and 0 < reported_page_count <= 100_000:
+            source_pages.update(range(1, reported_page_count + 1))
+        return {
+            "run_id": self.telemetry.job_id if self.telemetry else None,
+            "document_id": self.telemetry.document_id if self.telemetry else None,
+            "filename": filename,
+            "source_version": self.source_version,
+            "source_sha256": self.source_sha256,
+            "published_version": self.published_version,
+            "publication_schema": 2,
+            "document_status": self.document_status,
+            "source_pages": sorted(source_pages),
+            "unresolved": [asdict(issue) for issue in self.unresolved],
+            "blocks": self.blocks,
+            "headings": self.headings,
+            "figures": self.figure_descriptions,
+        }
+
+    def write_blocks(self, path: Path, *, filename: str, reported_page_count: int | None = None) -> None:
+        blocks = self.blocks_payload(filename=filename, reported_page_count=reported_page_count)
+        blocks["markdown_sha256"] = sha256(self.markdown.encode("utf-8")).hexdigest()
+        self._write_artifact(path, json.dumps(blocks, ensure_ascii=False, indent=2) + "\n")
+
+    def write_run(self, root: Path, raw_markdown: str, *, run_sha: str | None = None,
+                  filename: str | None = None, reported_page_count: int | None = None) -> Path:
         """Publish the report and all outputs together in a single run directory."""
         telemetry = self.telemetry
         if telemetry is None:
@@ -91,18 +118,7 @@ class PDFRepairResult:
             "unresolved": [asdict(issue) for issue in self.unresolved],
             "page_report": [asdict(page) for page in self.page_report],
         }
-        blocks = {
-            "run_id": run_id,
-            "published_version": self.published_version,
-            "document_id": telemetry.document_id,
-            "source_version": self.source_version,
-            "document_status": self.document_status,
-            "publication_schema": 2,
-            "unresolved": outcomes["unresolved"],
-            "blocks": self.blocks,
-            "headings": self.headings,
-            "figures": self.figure_descriptions,
-        }
+        blocks = self.blocks_payload(filename=filename, reported_page_count=reported_page_count)
         report = [telemetry.format_summary(), f"  Publication: {self.document_status}"]
         report.extend(f"    {kind}: " + ", ".join(f"{key}={value}" for key, value in row.items())
                       for kind, row in sorted(counts.items()))
@@ -118,11 +134,15 @@ class PDFRepairResult:
 
     def write_markdown(self, path: Path) -> None:
         """Publish the complete Markdown with an atomic replacement."""
+        self._write_artifact(path, self.markdown)
+
+    @staticmethod
+    def _write_artifact(path: Path, content: str) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         with NamedTemporaryFile(dir=path.parent, mode="w", encoding="utf-8", newline="", delete=False) as pending:
             staged = Path(pending.name)
             try:
-                pending.write(self.markdown)
+                pending.write(content)
                 pending.close()
                 staged.replace(path)
             finally:

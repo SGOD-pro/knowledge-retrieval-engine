@@ -126,11 +126,17 @@ def text_rows_in_box(
     )
 
 
-def heading_prefix(layout: PageLayout | None, bbox: tuple[float, ...] | list[float] | None, text: str) -> str | None:
-    rows = [" ".join(span.text for span in row) for row in text_rows_in_box(layout, bbox)]
-    if len(rows) > 1 and " ".join(" ".join(rows).split()) == " ".join(text.split()):
-        return rows[0]
-    return None
+def heading_prefix(layout: PageLayout | None, bbox: tuple[float, ...] | list[float] | None, text: str,
+                   *, require_size_change: bool = False) -> str | None:
+    rows = text_rows_in_box(layout, bbox)
+    if len(rows) < 2:
+        return None
+    if require_size_change and min(span.height for span in rows[0]) < 1.2 * max(
+        span.height for row in rows[1:] for span in row
+    ):
+        return None
+    row_text = [" ".join(span.text for span in row) for row in rows]
+    return row_text[0] if " ".join(" ".join(row_text).split()) == " ".join(text.split()) else None
 
 
 def _row_y(row: tuple[SourceText, ...]) -> float:

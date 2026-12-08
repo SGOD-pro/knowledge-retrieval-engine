@@ -27,6 +27,10 @@ class BedrockToolUseError(BedrockError):
     """Bedrock rejected the model's tool output before returning a response."""
 
 
+class BedrockThrottled(BedrockError):
+    """Bedrock continued throttling through the allowed retries."""
+
+
 class BedrockModelName(StrEnum):
     """Supported Amazon Nova models."""
 
@@ -125,6 +129,7 @@ class _AdaptiveRateLimiter:
     def on_throttle(self) -> None:
         with self._lock:
             self._min_interval_s = min(2.0, max(self._min_interval_s * 1.5, 0.5))
+            self._next_allowed = max(self._next_allowed, time.monotonic() + self._min_interval_s)
 
     def on_success(self) -> None:
         with self._lock:
@@ -234,7 +239,8 @@ class BedrockClient:
                     logger.warning("aws.bedrock.retry model=%s attempt=%d code=%s delay=%.2fs", resolved_model.value, attempt + 1, code or type(exc).__name__, delay)
                 else:
                     logger.exception("aws.bedrock.invoke_failed model=%s", resolved_model.value)
-                    raise BedrockError(f"Bedrock invoke failed for {resolved_model.value}: {exc}") from exc
+                    error_type = BedrockThrottled if is_throttle else BedrockError
+                    raise error_type(f"Bedrock invoke failed for {resolved_model.value}: {exc}") from exc
             finally:
                 if limiter is not None:
                     limiter.release()

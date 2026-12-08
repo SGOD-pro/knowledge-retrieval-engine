@@ -468,6 +468,33 @@ def test_numbered_list_note_does_not_dispatch_as_a_heading(tmp_path, monkeypatch
     assert next(block for block in result.blocks if block["id"] == "note")["content"] == note
 
 
+def test_source_typography_splits_unnumbered_merged_heading_without_bedrock(tmp_path, monkeypatch):
+    import pytest
+    from phase1.source_layout import PageLayout, SourceText
+
+    source = tmp_path / "source.pdf"
+    writer = PdfWriter()
+    writer.add_blank_page(612, 792)
+    writer.write(source)
+    layout = PageLayout(792, (
+        (SourceText("Methods", 72, 80, 54, 16),),
+        (SourceText("We ran the experiment twice.", 72, 100, 150, 10),),
+    ))
+    monkeypatch.setattr("phase1.pdf_repair.read_page_layout", lambda *_: layout)
+    text = "Methods We ran the experiment twice."
+    extraction = ODLExtractionResult("paper", f"# Paper\n\n## {text}\n", [
+        {"id": "title", "type": "heading", "content": "Paper", "page number": 1},
+        {"id": "methods", "type": "heading", "content": text, "page number": 1,
+         "bounding box": [72, 680, 225, 714]},
+    ], [], {}, {})
+    result = PDFRepair(lambda: pytest.fail("Verified split called Bedrock")).repair(extraction, source_pdf=source)
+    assert result.markdown == "# Paper\n\n## Methods\n\nWe ran the experiment twice.\n"
+    assert result.blocks[-1]["content"] == "We ran the experiment twice."
+    assert result.blocks[-1]["page"] == 1
+    assert result.telemetry.calls_attempted == 0
+    assert result.document_status == "COMPLETE"
+
+
 def test_image_eligibility_filters_decorative_background_repeated_and_blank_without_dropping_evidence():
     import io
     from PIL import Image

@@ -6,6 +6,7 @@ import logging
 import sys
 from collections import Counter, defaultdict
 from copy import deepcopy
+from hashlib import sha256
 from pathlib import Path
 
 _SRC_DIR = Path(__file__).resolve().parents[2]
@@ -54,6 +55,8 @@ class ContextAwareChunker:
 
     def chunk(self, text, blocks_data=None):
         data = blocks_data or {}
+        if (digest := data.get("markdown_sha256")) is not None and digest != sha256(text.encode("utf-8")).hexdigest():
+            raise ValueError("blocks.json does not match repaired.md")
         supplied = data.get("blocks")
         if supplied is not None and not isinstance(supplied, (list, tuple)):
             raise ValueError("Malformed structured blocks")
@@ -83,6 +86,8 @@ class ContextAwareChunker:
         identity = [data.get(field) for field in ("document_id", "source_version", "published_version")]
         coverage = Counter(dict.fromkeys(sorted(_STATUSES), 0))
         issues = list(data.get("unresolved") or ())
+        if supplied is None:
+            issues.append({"kind": "extraction", "reason": "canonical_blocks_missing"})
 
         def flush():
             if run:
@@ -174,7 +179,7 @@ class ContextAwareChunker:
         if status_value in {"FAILED", "FAILURE", "ERROR"} or not coverage["evidence"]:
             final_status = "FAILED"
         elif (
-            status_value in {"PARTIAL", "INCOMPLETE"} or issues or missing_pages or supplied is None
+            status_value in {"PARTIAL", "INCOMPLETE"} or issues or missing_pages
             or (str(data.get("filename") or "").lower().endswith(".pdf")
                 and any(row["page"] is None and row["status"] == "evidence" for row in blocks.values()))
         ):
@@ -197,7 +202,7 @@ class ContextAwareChunker:
 
 
 def chunk_document_dir(doc_dir, output_filename="chunked.json"):
-    markdown = (doc_dir / "repaired.md").read_text(encoding="utf-8")
+    markdown = (doc_dir / "repaired.md").read_bytes().decode("utf-8")
     blocks = json.loads((doc_dir / "blocks.json").read_text(encoding="utf-8"))
     result = ContextAwareChunker().chunk(markdown, blocks)
     output_path = doc_dir / output_filename

@@ -95,6 +95,7 @@ def test_bad_heading_proposal_and_failed_vision_preserve_original_markdown():
     result = repair.repair(_extraction(original, assets=[{"url": _ASSET_URL, "s3_uri": _ASSET_URI}]))
     assert result.markdown == original
     assert [item.line for item in result.unresolved] == [1, 3]
+    assert result.unresolved[1].reason == "bedrock_throttled"
 
 
 def test_unlisted_image_cannot_trigger_download_or_bedrock():
@@ -106,6 +107,65 @@ def test_unlisted_image_cannot_trigger_download_or_bedrock():
     result = repair.repair(_extraction(original))
     assert result.markdown == original
     assert [item.line for item in result.unresolved] == [1]
+
+
+@pytest.mark.parametrize("render_available", [True, False])
+def test_repairs_figure_in_table_without_rewriting_table(tmp_path, monkeypatch, render_available):
+    from phase1.pdf_repair import PDFRepair
+    from tests.phase_one.test_phase1_comprehensive import _make_pdf_from_quadrant_image
+
+    path = _make_pdf_from_quadrant_image(tmp_path / "figure.pdf", pages=1)
+    original = f"|{_IMAGE_LINE}|\n|---|\n"
+    extraction = _extraction(original, elements=[
+        {"id": "figure", "type": "image", "source": _ASSET_URL, "page number": 1,
+         "bounding box": [10, 10, 90, 90]},
+    ], assets=[{"url": _ASSET_URL, "s3_uri": _ASSET_URI}])
+
+    class Runtime:
+        def converse(self, **kwargs):
+            return _response("Colored squares appear in a grid.")
+
+    if not render_available:
+        def unavailable(*args, **kwargs):
+            raise FileNotFoundError("pdftoppm")
+
+        monkeypatch.setattr("phase1.pdf_repair.render_page_crops", unavailable)
+
+    downloads = []
+
+    def load_image(url):
+        downloads.append(url)
+        return _PNG
+
+    result = PDFRepair(lambda: BedrockClient(Runtime()), load_image=load_image).repair(extraction, source_pdf=path)
+    assert result.markdown == original
+    assert result.figure_descriptions["figure"]["description"] == "Colored squares appear in a grid."
+    assert downloads == ([] if render_available else [_ASSET_URL])
+    assert result.telemetry.pages_rendered == int(render_available)
+    assert result.telemetry.calls_attempted == 1
+    assert not result.unresolved
+
+
+@pytest.mark.parametrize("workers", [1, 4])
+def test_identical_unreadable_images_make_one_request_and_report_both(workers):
+    from phase1.pdf_repair import PDFRepair
+
+    other_url = _ASSET_URL.replace("plot.png", "other.png")
+    other_uri = _ASSET_URI.replace("plot.png", "other.png")
+    extraction = _extraction(f"{_IMAGE_LINE}\n\n![]({other_url})\n", elements=[
+        {"id": "first", "type": "image", "source": _ASSET_URL, "page number": 1},
+        {"id": "second", "type": "image", "source": other_url, "page number": 1},
+    ], assets=[{"url": _ASSET_URL, "s3_uri": _ASSET_URI}, {"url": other_url, "s3_uri": other_uri}])
+
+    class Runtime:
+        def converse(self, **kwargs):
+            return _response("UNREADABLE")
+
+    result = PDFRepair(lambda: BedrockClient(Runtime()), load_image=lambda _: _PNG).repair(extraction, max_workers=workers)
+    assert result.telemetry.calls_attempted == 1
+    assert [(issue.target_id, issue.reason) for issue in result.unresolved] == [
+        ("first", "model_reported_unreadable"), ("second", "model_reported_unreadable"),
+    ]
 
 
 def test_signed_and_stable_references_share_description_and_keep_original_line_endings():

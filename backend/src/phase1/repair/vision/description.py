@@ -58,22 +58,20 @@ class FigureDescription:
         asset: _ImageAsset,
         target_ids: tuple[str, ...],
         *,
-        image_cache: dict[str, str | None] | None = None,
+        image_cache: dict[str, tuple[str | None, str | None]] | None = None,
         image_inflight: dict[str, Event] | None = None,
         image_cache_lock: Lock | None = None,
     ) -> str | None:
         try:
-            return self._describe_image_bytes(
-                adapter,
-                self._load_image(asset.url),
-                target_ids,
-                image_cache=image_cache,
-                image_inflight=image_inflight,
-                image_cache_lock=image_cache_lock,
-            )
+            raw = self._load_image(asset.url)
         except (OSError, ValueError):
             logger.warning("pdf_repair.figure_download_failed")
+            adapter.record_reason(target_ids, "figure_download_failed")
             return None
+        return self._describe_image_bytes(
+            adapter, raw, target_ids, image_cache=image_cache, image_inflight=image_inflight,
+            image_cache_lock=image_cache_lock,
+        )
 
     @staticmethod
     def _describe_image_bytes(
@@ -81,7 +79,7 @@ class FigureDescription:
         raw: bytes,
         target_ids: tuple[str, ...],
         *,
-        image_cache: dict[str, str | None] | None = None,
+        image_cache: dict[str, tuple[str | None, str | None]] | None = None,
         image_inflight: dict[str, Event] | None = None,
         image_cache_lock: Lock | None = None,
     ) -> str | None:
@@ -91,20 +89,27 @@ class FigureDescription:
         digest = hashlib.sha256(raw).hexdigest()
         owner_event: Event | None = None
         wait_event: Event | None = None
+        cached = None
         if image_cache is not None and image_cache_lock is not None:
             with image_cache_lock:
-                if digest in image_cache:
-                    return image_cache[digest]
-                if image_inflight is not None:
+                cached = image_cache.get(digest)
+                if cached is None and image_inflight is not None:
                     if digest in image_inflight:
                         wait_event = image_inflight[digest]
                     else:
                         owner_event = Event()
                         image_inflight[digest] = owner_event
-        if wait_event is not None:
+        if wait_event is not None and image_cache is not None and image_cache_lock is not None:
             wait_event.wait()
-            with image_cache_lock:  # type: ignore[union-attr]
-                return image_cache.get(digest)  # type: ignore[union-attr]
+            with image_cache_lock:
+                cached = image_cache.get(digest)
+            if cached is None:
+                return None
+        if cached is not None:
+            description, reason = cached
+            if reason:
+                adapter.record_reason(target_ids, reason)
+            return description
         try:
             image = BedrockImage.from_bytes(raw)
             reply = adapter.invoke(
@@ -121,9 +126,13 @@ class FigureDescription:
                 escaped = _escape_description(text)
                 if image_cache is not None and image_cache_lock is not None:
                     with image_cache_lock:
-                        image_cache[digest] = escaped
+                        image_cache[digest] = (escaped, None)
                 return escaped
-            adapter.record_reason(target_ids, "model_reported_unreadable" if unreadable(text) else "empty_vision_response")
+            reason = "model_reported_unreadable" if unreadable(text) else "empty_vision_response"
+            adapter.record_reason(target_ids, reason)
+            if reason == "model_reported_unreadable" and image_cache is not None and image_cache_lock is not None:
+                with image_cache_lock:
+                    image_cache[digest] = (None, reason)
             for target_id in target_ids:
                 adapter.mark_last_rejected(BedrockModelName.NOVA_LITE.value, "image", target_id)
         except (BedrockError, BudgetExceeded, OSError, ValueError) as error:
