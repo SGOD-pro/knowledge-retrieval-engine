@@ -1,7 +1,72 @@
 {
-  "artifact_origin": "Markdown and telemetry only",
+  "artifact_origin": "local positioned PDF text recovery with partial layout coverage",
+  "automated_failures": [],
+  "automated_flags": {
+    "embed-6341685f135ce6dfb5fcb7ee2256dc46a23e2d814cbd999e4dad0bf217c5304c": [
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
+    ]
+  },
+  "before": {
+    "status": "missing_canonical_fixture"
+  },
+  "binding_notes": {},
+  "build_ms_traced": 19.5,
+  "by_type": {
+    "narrative": {
+      "eligible": 18,
+      "max_input_bytes": 1647,
+      "utf8_bytes": 13584
+    },
+    "paragraph": {
+      "excluded": 109,
+      "max_input_bytes": 0,
+      "utf8_bytes": 0
+    }
+  },
+  "canonical_issue_counts": {
+    "offline_text_requires_layout_review": 109,
+    "offline_visual_layout_unverified": 1
+  },
+  "canonical_issues": 110,
+  "canonical_status": "PARTIAL",
+  "coverage": {
+    "canonical_narrative_bytes": 12743,
+    "duplicated_bytes": 189,
+    "duplication_ratio": 0.01461490875347974,
+    "eligible_unique_bytes": 12743,
+    "missing_narrative_bytes": 0
+  },
   "document": "Newsletter-NITI-SandhanOct-25.pdf",
-  "embedding_inputs_generated": false,
+  "eligible_inputs": 18,
+  "excluded_inputs": 109,
+  "exclusion_reasons": {
+    "unresolved_canonical_evidence": 109
+  },
+  "exclusions": {
+    "unresolved_canonical_evidence": 109
+  },
+  "file": "Newsletter-NITI-SandhanOct-25.pdf",
+  "flag_counts": {
+    "less_than_100_new_narrative_bytes": 1,
+    "tiny_body_under_120_bytes": 1
+  },
+  "integrity": "upstream_digests_verified",
+  "manifest_sha256": "a9e19992049094496e4747c8bff8239a8ed8e6fdbcf9273882d8143e9f49770c",
+  "max_input_bytes": 1647,
+  "missing_pages": [],
   "model_calls": 0,
-  "status": "missing_canonical_fixture"
+  "neighbor_section_transitions": 0,
+  "offline_stub_requests": 0,
+  "peak_traced_bytes": 1051371,
+  "provider_tokens": null,
+  "recovery_ms": 87.2,
+  "relationship_counts": {
+    "next_chunk_id": 17,
+    "previous_chunk_id": 17
+  },
+  "reproducible": true,
+  "source_sha256": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+  "status": "pending_manual_review",
+  "table_checks": []
 }

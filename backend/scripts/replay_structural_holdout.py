@@ -11,6 +11,7 @@ from pathlib import Path
 from aws.bedrock import BedrockClient, BedrockImage
 from phase1.extraction.odl import ODLExtractionResult
 from phase1.publication import FIGURE_TYPES, native_blocks
+from phase1.publication.grounding import ground_publication
 from phase1.repair.service import PDFRepair
 from phase1.repair.vision.rendering import (
     CropRequest,
@@ -167,6 +168,17 @@ def replay(output):
     )
     run = result.write_run(output, extraction.markdown)
     data = json.loads((run / "blocks.json").read_text())
+    figure_boxes = {str(block["id"]): block.get("bbox") for block in data["blocks"]}
+    for ident, transcription in VISUAL_TRANSCRIPTIONS.items():
+        crop_sha = digest(crops[ident])
+        if ((record := data["figures"].get(ident)) and record["description"] == transcription
+                and record.get("crop_sha256") == crop_sha):
+            record["verification"] = {
+                "kind": "source_transcription", "pdf_sha256": PDF_SHA,
+                "crop_sha256": crop_sha, "bbox": figure_boxes[ident],
+            }
+    data = ground_publication(result.markdown, data, PDF)
+    write_json(run / "blocks.json", data)
     chunks = ContextAwareChunker().chunk(result.markdown, {**data, "filename": PDF.name, "source_pages": list(pages)})
     checks, tables = read_source_checks(data, result.markdown)
     contaminated_ids = FIGURE_LABELS.union(*TABLE_IDS)

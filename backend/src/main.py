@@ -204,6 +204,10 @@ def replay_document(source: Path, output: Path, *, source_pdf: Path | None = Non
         if source_pdf is not None and source_pdf.name != blocks.get("filename"):
             raise ValueError("The source PDF filename does not match the extraction artifact")
         markdown, blocks = recover_legacy(markdown, blocks, source_pdf=source_pdf)
+    if source_pdf is not None:
+        from phase1.publication.grounding import ground_publication
+
+        blocks = ground_publication(markdown, blocks, source_pdf)
     return {**_publish_artifacts(output, markdown, blocks), "llm_calls": 0}
 
 

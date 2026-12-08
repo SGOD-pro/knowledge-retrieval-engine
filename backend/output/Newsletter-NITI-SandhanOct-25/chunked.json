@@ -1,0 +1,4760 @@
+{
+  "schema_version": "2.0",
+  "document_id": "pdf-cc6990e2e356ac3668cfe353",
+  "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+  "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+  "published_version": "88a5a8da99530b88",
+  "document_status": "PARTIAL",
+  "status": "PARTIAL",
+  "total_pages": 8,
+  "missing_pages": [],
+  "total_blocks": 137,
+  "coverage": {
+    "container": 0,
+    "evidence": 28,
+    "excluded": 0,
+    "unresolved": 109
+  },
+  "unresolved": [
+    {
+      "kind": "extraction",
+      "reason": "offline_visual_layout_unverified"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-1-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-2-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-3-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-4-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-4-2",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-4-4",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-5-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-6-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-7-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-8-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-8-3",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-9-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-10-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-11-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-11-2",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-12-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-13-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-14-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-15-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-16-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-17-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-18-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-19-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-20-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-21-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-22-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-23-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-1-1",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-1-2",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-2-1",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-3-1",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-4-1",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-4-2",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-4-3",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-5-1",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-6-1",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-6-2",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-7-1",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-7-2",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-8-1",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-8-2",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-9-1",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-10-1",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-12-1",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-13-1",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-15-1",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-15-2",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-3-1-1",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-3-2-1",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-3-2-2",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-3-3-1",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-3-4-1",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-3-5-1",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-3-6-1",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-3-6-2",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-3-6-3",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-3-7-1",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-3-8-1",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-3-8-2",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-3-10-1",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-4-1-1",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-4-2-1",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-4-2-2",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-4-3-4",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-4-3-5",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-4-4-1",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-4-4-2",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-4-5-1",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-4-5-2",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-4-6-1",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-4-8-1",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-4-9-1",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-4-10-1",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-5-1-1",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-5-2-1",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-5-2-2",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-5-3-5",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-5-4-1",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-5-5-1",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-5-5-2",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-5-6-3",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-5-6-4",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-6-1-1",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-6-2-1",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-6-2-2",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-6-4-1",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-7-1-1",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-7-2-1",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-7-2-2",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-7-3-2",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-7-4-1",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-7-5-1",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-7-6-1",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-7-6-2",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-7-7-1",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-7-8-1",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-7-9-1",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-7-10-1",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-7-11-1",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-8-1-1",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-8-2-1",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-8-2-2",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-8-3-2",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-8-4-1",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-8-4-2",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-8-5-1",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-8-7-1",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-8-7-2",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-8-8-4",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review"
+    }
+  ],
+  "blocks": {
+    "local-1-1-1": {
+      "id": "local-1-1-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "07 October 2025",
+      "bbox": [
+        452.237,
+        786.174,
+        559.277,
+        806.382
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 1,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 1,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-2-1": {
+      "id": "local-1-2-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "NITIसंधान",
+      "bbox": [
+        217.545,
+        686.476,
+        479.507,
+        797.288
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 2,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 2,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-3-1": {
+      "id": "local-1-3-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "Quarterly newsletter by Research and Networking (R&N) Division of NITI Aayog",
+      "bbox": [
+        142.214,
+        690.984,
+        554.843,
+        708.403
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 3,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 3,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-4-1": {
+      "id": "local-1-4-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "Message from Vice\nChairperson",
+      "bbox": [
+        119.764,
+        629.054,
+        246.189,
+        667.339
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 4,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 4,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-4-2": {
+      "id": "local-1-4-2",
+      "page": 1,
+      "type": "paragraph",
+      "content": "This edition of NITIसंधान underscores NITI Aayog’s\nsteadfast commitment to advancing India’s\ndevelopmental vision through evidence-based\npolicymaking, strategic foresight, and cooperative\nfederalism. The diverse research outputs featured\nherein reflect concerted efforts to address critical\nnational priorities with rigour and depth.",
+      "bbox": [
+        119.492,
+        553.232,
+        291.645,
+        628.54
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 4,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 5,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-4-3": {
+      "id": "local-1-4-3",
+      "page": 1,
+      "type": "paragraph",
+      "content": "The report on India’s chemical industry outlines interventions critical to\nstrengthening competitiveness in global value chains, while the North\nEastern Region District SDG Index offers a pioneering framework for\nmonitoring progress in a region of profound strategic importance. The\nroadmap for strengthening State Science and Technology Councils\nunderscores the imperative of empowering regional innovation\necosystems through structural reforms and capacity building.",
+      "bbox": [
+        35.613,
+        474.716,
+        291.653,
+        550.025
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 4,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 6,
+      "status": "evidence"
+    },
+    "local-1-4-4": {
+      "id": "local-1-4-4",
+      "page": 1,
+      "type": "paragraph",
+      "content": "Equally noteworthy are sectoral studies on electric mobility, pulses,\nhomestays, and artificial intelligence, each providing forward-looking\ninsights into sustainability, livelihoods, and technological transformation.\nCollectively, these initiatives embody NITI Aayog’s role as a catalyst\nfor inclusive, resilient, and innovation-driven growth, guiding India with\nconviction towards the vision of a Viksit Bharat @ 2047.\nShri Suman Bery\nVice Chairperson, NITI Aayog",
+      "bbox": [
+        35.613,
+        385.697,
+        291.656,
+        471.509
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 4,
+        "block": 4
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 7,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-5-1": {
+      "id": "local-1-5-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "About Research and Networking (R&N) Division",
+      "bbox": [
+        36.0,
+        347.723,
+        277.81,
+        364.863
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 5,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 8,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-5-2": {
+      "id": "local-1-5-2",
+      "page": 1,
+      "type": "paragraph",
+      "content": "In 2024, NITI Aayog established a dedicated Research & Networking\n(R&N) Division to strengthen and streamline its policy research efforts\nby developing a robust pipeline of high-impact research studies. It also\nfosters partnerships with premier think tanks and relevant subject divisions\nto build a resource network and enhance collaboration across the policy\necosystem. The Division further plays a key role in evolving a multi-pronged\ndissemination strategy—ensuring that findings are shared widely through\nnewsletters, reports, and policy briefs—so that knowledge becomes\naccessible, actionable, and aligned with national priorities. Through this\nmechanism, the Research & Networking Division positions NITI Aayog as\nboth a facilitator of research excellence and an enabler of meaningful\nnational and international partnerships.",
+      "bbox": [
+        36.0,
+        217.371,
+        291.67,
+        344.999
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 5,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 9,
+      "status": "evidence"
+    },
+    "local-1-6-1": {
+      "id": "local-1-6-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "Ms. Anna Roy (Programme Director, R&N Division, NITI Aayog)",
+      "bbox": [
+        35.858,
+        204.651,
+        288.353,
+        218.706
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 6,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 10,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-7-1": {
+      "id": "local-1-7-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "From the desk of CEO",
+      "bbox": [
+        385.058,
+        643.401,
+        533.206,
+        667.397
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 7,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 11,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-8-1": {
+      "id": "local-1-8-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "NITI Aayog continues to uphold its mandate of\ndriving transformative reforms through rigorous\nresearch, structured policy interventions, and the\ncreation of enabling ecosystems for sustainable\ndevelopment. The recent publications — ‘Electric\nVehicles: Unlocking a $200 Billion Opportunity’\nand the ‘India Electric Mobility Index 2024’ —\nconstitute important contributions to the national\ndiscourse on clean mobility. Together, they highlight the considerable\nprogress made while drawing attention to the challenges that remain in\nachieving the target of 30% electric vehicle penetration by 2030.",
+      "bbox": [
+        303.636,
+        526.875,
+        559.296,
+        644.196
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 8,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 12,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-8-2": {
+      "id": "local-1-8-2",
+      "page": 1,
+      "type": "paragraph",
+      "content": "In pursuit of this critical agenda, it gives me great satisfaction to\nannounce the establishment of a dedicated Division of E-Mobility within\nNITI Aayog. This Division shall function as the institutional anchor for inter-\nministerial coordination, industry collaboration, and evidence-based\npolicy formulation, thereby accelerating the adoption of sustainable\ntransport solutions and fostering innovation across the ecosystem.",
+      "bbox": [
+        303.636,
+        458.863,
+        559.289,
+        523.668
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 8,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 13,
+      "status": "evidence"
+    },
+    "local-1-8-3": {
+      "id": "local-1-8-3",
+      "page": 1,
+      "type": "paragraph",
+      "content": "Through NITIसंधान, our endeavour is to disseminate knowledge, catalyse\ninformed debate, and inspire collective action. These initiatives\nwill contribute meaningfully towards shaping an energy-efficient,\ntechnologically advanced, and environmentally sustainable future in\nalignment with the national aspiration of Viksit Bharat @2047.\nShri B.V.R. Subrahmanyam\nCEO, NITI Aayog",
+      "bbox": [
+        303.636,
+        379.344,
+        559.296,
+        454.652
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 8,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 14,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-9-1": {
+      "id": "local-1-9-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "NITI Spotlight: Ideas, Impact, Insights",
+      "bbox": [
+        303.73,
+        347.723,
+        492.18,
+        364.863
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 9,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 15,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-10-1": {
+      "id": "local-1-10-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "Scan this QR to\naccess the WEP\nWebsite",
+      "bbox": [
+        473.355,
+        284.141,
+        539.099,
+        317.853
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 10,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 16,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-10-2": {
+      "id": "local-1-10-2",
+      "page": 1,
+      "type": "paragraph",
+      "content": "The Women Entrepreneurship Platform (WEP), established by NITI\nAayog in 2018, serves as a comprehensive ecosystem designed to\npromote and facilitate women-led enterprises. It provides access\nto mentorship, financial linkages, capacity-building initiatives, and\nknowledge-sharing networks, thereby fostering innovation, enterprise\ngrowth, and inclusive economic development through enhanced\nparticipation of women entrepreneurs.",
+      "bbox": [
+        303.874,
+        199.222,
+        559.842,
+        272.158
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 10,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 17,
+      "status": "evidence"
+    },
+    "local-1-11-1": {
+      "id": "local-1-11-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "Research Publications this Quarter",
+      "bbox": [
+        36.0,
+        170.871,
+        230.458,
+        189.725
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 11,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 18,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-11-2": {
+      "id": "local-1-11-2",
+      "page": 1,
+      "type": "paragraph",
+      "content": "AI for Viksit Bharat - The\nOpportunity for Accelerated\nEconomic Growth",
+      "bbox": [
+        64.396,
+        140.104,
+        147.268,
+        164.206
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 11,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 19,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-12-1": {
+      "id": "local-1-12-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "Stories of change- Aspirational\nDistricts and Blocks",
+      "bbox": [
+        207.892,
+        143.704,
+        299.806,
+        160.606
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 12,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 20,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-13-1": {
+      "id": "local-1-13-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "A Roadmap for Strengthening\nState S&T Council",
+      "bbox": [
+        349.546,
+        143.704,
+        438.076,
+        160.606
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 13,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 21,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-14-1": {
+      "id": "local-1-14-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "Strategies and Pathways for\nAccelerating Growth in Pulses\ntowards the Goal of Atmanirbharta",
+      "bbox": [
+        64.394,
+        106.928,
+        164.284,
+        131.03
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 14,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 22,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-15-1": {
+      "id": "local-1-15-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "Unlocking a $200 Billion\nOpportunity: Electric Vehicles in\nIndia",
+      "bbox": [
+        207.892,
+        106.504,
+        300.334,
+        130.606
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 15,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 23,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-16-1": {
+      "id": "local-1-16-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "North Eastern Region District SDG\nIndex 2023-24",
+      "bbox": [
+        349.546,
+        111.58,
+        447.016,
+        128.482
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 16,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 24,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-17-1": {
+      "id": "local-1-17-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "India Voluntary National Review\n2025",
+      "bbox": [
+        64.396,
+        75.25,
+        157.66,
+        92.152
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 17,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 25,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-18-1": {
+      "id": "local-1-18-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "India Electric Mobility Index 2024",
+      "bbox": [
+        207.892,
+        78.85,
+        302.71,
+        88.552
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 18,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 26,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-19-1": {
+      "id": "local-1-19-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "Chemical Industry: Powering\nIndia's participation in Global\nValue Chains",
+      "bbox": [
+        349.546,
+        71.65,
+        435.724,
+        95.752
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 19,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 27,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-20-1": {
+      "id": "local-1-20-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "Rethinking Homestays: Navigating\nPolicy Pathways",
+      "bbox": [
+        64.396,
+        41.692,
+        164.902,
+        58.594
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 20,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 28,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-21-1": {
+      "id": "local-1-21-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "Trade Watch- Quarterly (October\n- December [Q3] FY25)",
+      "bbox": [
+        207.892,
+        41.692,
+        306.76,
+        58.594
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 21,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 29,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-22-1": {
+      "id": "local-1-22-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "SCAN this\nQR to access NITI\npublications",
+      "bbox": [
+        479.766,
+        51.857,
+        551.71,
+        85.569
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 22,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 30,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-23-1": {
+      "id": "local-1-23-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "For queries or suggestions, reach out to: Chaheti Singh Sisodia, Young Professional, R&N Division, NITI Aayog | E-mail: chahetisingh.s@niti.gov.in",
+      "bbox": [
+        37.715,
+        16.282,
+        542.114,
+        28.28
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 23,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 31,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-1-1": {
+      "id": "local-2-1-1",
+      "page": 2,
+      "type": "paragraph",
+      "content": "Voice of our\nResearchers",
+      "bbox": [
+        36.0,
+        724.536,
+        180.371,
+        789.948
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 1,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 32,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-1-2": {
+      "id": "local-2-1-2",
+      "page": 2,
+      "type": "paragraph",
+      "content": "Unlocking a $200 Billion\nOpportunity: Electric Vehicles\nin India",
+      "bbox": [
+        41.669,
+        680.685,
+        193.509,
+        723.825
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 1,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 33,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-2-1": {
+      "id": "local-2-2-1",
+      "page": 2,
+      "type": "paragraph",
+      "content": "07 October 2025",
+      "bbox": [
+        452.237,
+        786.174,
+        559.277,
+        806.382
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 2,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 34,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-3-1": {
+      "id": "local-2-3-1",
+      "page": 2,
+      "type": "paragraph",
+      "content": "I",
+      "bbox": [
+        210.105,
+        701.123,
+        220.641,
+        779.437
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 3,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 35,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-4-1": {
+      "id": "local-2-4-1",
+      "page": 2,
+      "type": "paragraph",
+      "content": "ndia has committed to an accelerated transition toward electric mobility with the",
+      "bbox": [
+        220.64,
+        748.427,
+        552.555,
+        761.363
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 4,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 36,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-4-2": {
+      "id": "local-2-4-2",
+      "page": 2,
+      "type": "paragraph",
+      "content": "objectives of reducing dependence on imported fuel and lowering greenhouse gas",
+      "bbox": [
+        220.64,
+        736.179,
+        552.548,
+        749.115
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 4,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 37,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-4-3": {
+      "id": "local-2-4-3",
+      "page": 2,
+      "type": "paragraph",
+      "content": "emissions, while simultaneously improving air quality, enhancing renewable energy",
+      "bbox": [
+        220.64,
+        723.931,
+        552.51,
+        736.867
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 4,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 38,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-5-1": {
+      "id": "local-2-5-1",
+      "page": 2,
+      "type": "paragraph",
+      "content": "integration, and positioning itself as a global Electric Vehicles (EV) leader. The country has",
+      "bbox": [
+        213.785,
+        711.683,
+        552.494,
+        724.619
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 5,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 39,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-5-2": {
+      "id": "local-2-5-2",
+      "page": 2,
+      "type": "paragraph",
+      "content": "set an ambitious target of achieving a 30% EV share in total vehicle sales by 2030.",
+      "bbox": [
+        213.785,
+        699.435,
+        519.792,
+        712.371
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 5,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 40,
+      "status": "evidence"
+    },
+    "local-2-6-1": {
+      "id": "local-2-6-1",
+      "page": 2,
+      "type": "paragraph",
+      "content": "Significant progress has been made in recent years, but the transition remains slower",
+      "bbox": [
+        213.785,
+        682.931,
+        552.529,
+        695.867
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 6,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 41,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-6-2": {
+      "id": "local-2-6-2",
+      "page": 2,
+      "type": "paragraph",
+      "content": "compared to global leaders such as China, the EU, and the US. EV sales in India increased",
+      "bbox": [
+        213.785,
+        670.683,
+        552.479,
+        683.619
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 6,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 42,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-7-1": {
+      "id": "local-2-7-1",
+      "page": 2,
+      "type": "paragraph",
+      "content": "from 50,000 in 2016 to 2.08 million in 2024, against a global increase from 918,000 to 18.78",
+      "bbox": [
+        213.785,
+        658.435,
+        552.487,
+        671.371
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 7,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 43,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-7-2": {
+      "id": "local-2-7-2",
+      "page": 2,
+      "type": "paragraph",
+      "content": "million in the same period.",
+      "bbox": [
+        213.785,
+        646.187,
+        312.57,
+        659.123
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 7,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 44,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-8-1": {
+      "id": "local-2-8-1",
+      "page": 2,
+      "type": "paragraph",
+      "content": "Author:\nSHRI SUDHENDU J. SINHA,",
+      "bbox": [
+        42.03,
+        531.472,
+        186.669,
+        563.988
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 8,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 45,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-8-2": {
+      "id": "local-2-8-2",
+      "page": 2,
+      "type": "paragraph",
+      "content": "Programme Director,\ne-Mobility Division",
+      "bbox": [
+        42.03,
+        512.794,
+        134.382,
+        537.095
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 8,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 46,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-9-1": {
+      "id": "local-2-9-1",
+      "page": 2,
+      "type": "paragraph",
+      "content": "Co-Authors: Shri Amarjeet Singh,\nConsultant, e-Mobility Division",
+      "bbox": [
+        42.03,
+        477.519,
+        188.247,
+        501.82
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 9,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 47,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-10-1": {
+      "id": "local-2-10-1",
+      "page": 2,
+      "type": "paragraph",
+      "content": "EV Sales and EV Stock over the years (Global and India)",
+      "bbox": [
+        280.249,
+        440.176,
+        494.355,
+        453.185
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 10,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 48,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-11-1": {
+      "id": "local-2-11-1",
+      "page": 2,
+      "type": "paragraph",
+      "content": "India’s EV penetration rose from one-fifth of the global average in 2020 to over two-fifths in 2024, yet at ~7.7% of sales, the country remains\nfar behind its 30% goal. Growth has largely been concentrated in e-2W and e-3W, with some progress in e-buses. However, passenger\ne-car adoption has been sluggish, and the electrification of trucks is still at a nascent stage. Achieving the target will require India to\nincrease EV penetration by 22% within just the next five years, calling for urgent and decisive measures.",
+      "bbox": [
+        43.266,
+        390.624,
+        552.533,
+        436.56
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 11,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 49,
+      "status": "evidence"
+    },
+    "local-2-12-1": {
+      "id": "local-2-12-1",
+      "page": 2,
+      "type": "paragraph",
+      "content": "EV Penetration Rate – Global & India",
+      "bbox": [
+        137.62,
+        197.455,
+        277.375,
+        210.464
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 12,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 50,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-13-1": {
+      "id": "local-2-13-1",
+      "page": 2,
+      "type": "paragraph",
+      "content": "To chart the way forward, 7 stakeholder\nconsultations were convened at NITI Aayog in\nFebruary 2025. These discussions outlined 9 key\napproaches to accelerate the EV transition. First,\nIndia must move from incentives to mandates/\ndisincentives. Second, policies should prioritize\nthe vehicle segment where electrification\nyields the greatest benefits. Third, efforts should\nfocus on saturating select geographies rather\nthan thinly distributing resources nationwide,\nas concentrated adoption brings visibility\nand encourages replication. Fourth, financing\nchallenges for e-buses and e-trucks must be\naddressed, given their outsized role in emissions\nreduction. Fifth, emphasis should be placed on\nservices delivered rather than assets procured,",
+      "bbox": [
+        376.474,
+        202.525,
+        552.543,
+        380.461
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 13,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 51,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-14-1": {
+      "id": "local-2-14-1",
+      "page": 2,
+      "type": "paragraph",
+      "content": "ensuring public value derives from utilisation rather than underused infrastructure. Sixth, shifting capital costs to operating costs.\nSeventh, Research & Development (R&D) must be scaled on new battery chemistries to reduce costs, improve performance, and lower\ndependence on imported minerals. Eighth, charging infrastructure should be strategically deployed after viability assessments, avoiding\nunderutilization. Finally, awareness and data systems must be strengthened to enable evidence-based policymaking.",
+      "bbox": [
+        43.267,
+        150.013,
+        552.566,
+        195.949
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 14,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 52,
+      "status": "evidence"
+    },
+    "local-2-14-2": {
+      "id": "local-2-14-2",
+      "page": 2,
+      "type": "paragraph",
+      "content": "To kickstart the effort, four immediate priorities are identified. First, develop a clear national EV policy with specific targets and timelines.\nSecond, design a program of progressively stringent regulations mandating EV adoption within defined timeframes.\nThird, launch a new initiative to saturate 5 cities with 100% e-buses, e-paratransit, and e-freight vehicles in urban\ntransport. Fourth, establish and operationalize a blended financing mechanism to bring down the cost of capital for\ne-trucks and e-buses.",
+      "bbox": [
+        43.267,
+        90.757,
+        552.534,
+        147.693
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 14,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 53,
+      "status": "evidence"
+    },
+    "local-2-14-3": {
+      "id": "local-2-14-3",
+      "page": 2,
+      "type": "paragraph",
+      "content": "This report thus serves as a blueprint for accelerating India’s EV transition. By identifying barriers, proposing strategic\nunlocks, and recommending actionable steps, it highlights a pathway for India to achieve its EV targets. Through\ndata-driven decisions, financing innovation, and cross-sector collaboration, the country can deliver a unified national\npush toward zero-emission mobility.",
+      "bbox": [
+        43.267,
+        42.501,
+        480.784,
+        88.437
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 14,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 54,
+      "status": "evidence"
+    },
+    "local-2-15-1": {
+      "id": "local-2-15-1",
+      "page": 2,
+      "type": "paragraph",
+      "content": "Scan this QR",
+      "bbox": [
+        496.652,
+        54.222,
+        542.287,
+        67.009
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 15,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 55,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-15-2": {
+      "id": "local-2-15-2",
+      "page": 2,
+      "type": "paragraph",
+      "content": "to access full\nreport",
+      "bbox": [
+        498.233,
+        39.38,
+        540.706,
+        58.376
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 15,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 56,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-3-1-1": {
+      "id": "local-3-1-1",
+      "page": 3,
+      "type": "paragraph",
+      "content": "07 October 2025",
+      "bbox": [
+        452.237,
+        807.236,
+        559.277,
+        827.444
+      ],
+      "locator": {
+        "page": 3,
+        "flow": 1,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 57,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-3-2-1": {
+      "id": "local-3-2-1",
+      "page": 3,
+      "type": "paragraph",
+      "content": "Trade Watch Quarterly [October - December (Q3) FY25]",
+      "bbox": [
+        42.048,
+        779.984,
+        406.815,
+        802.266
+      ],
+      "locator": {
+        "page": 3,
+        "flow": 2,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 58,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-3-2-2": {
+      "id": "local-3-2-2",
+      "page": 3,
+      "type": "paragraph",
+      "content": "Economics & Finance-I Division",
+      "bbox": [
+        42.048,
+        770.222,
+        192.228,
+        786.392
+      ],
+      "locator": {
+        "page": 3,
+        "flow": 2,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 59,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-3-3-1": {
+      "id": "local-3-3-1",
+      "page": 3,
+      "type": "paragraph",
+      "content": "Global trade in goods and services increased\nby approximately 3.7% in the Q3 FY25, driven\nby modest expansion in goods trade (2%) and\nstrong momentum in services trade (9%). Over\nthe past four quarters, developing economies\nhave generally registered higher overall trade\ngrowth than their developed counterparts.",
+      "bbox": [
+        360.0,
+        674.5,
+        558.941,
+        762.547
+      ],
+      "locator": {
+        "page": 3,
+        "flow": 3,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 60,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-3-4-1": {
+      "id": "local-3-4-1",
+      "page": 3,
+      "type": "paragraph",
+      "content": "Trade performance in Apr-Dec FY25",
+      "bbox": [
+        113.608,
+        569.603,
+        268.328,
+        584.534
+      ],
+      "locator": {
+        "page": 3,
+        "flow": 4,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 61,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-3-5-1": {
+      "id": "local-3-5-1",
+      "page": 3,
+      "type": "paragraph",
+      "content": "India’s merchandise and services trade\nperformance remained steady between April\nand December. During this\nperiod, total trade amounted to\n$1290.35 bn, reflecting a year-\non-year increase of ~7%. In Apr-\nDec 2024, exports rose by 6.63%\nyear-on-year, reaching $606\nScan this QR\nbn, while imports grew by 7.29%,\nto access full\nreport\nreaching $684.4 bn.",
+      "bbox": [
+        360.0,
+        547.753,
+        558.941,
+        672.547
+      ],
+      "locator": {
+        "page": 3,
+        "flow": 5,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 62,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-3-6-1": {
+      "id": "local-3-6-1",
+      "page": 3,
+      "type": "paragraph",
+      "content": "Harnessing Industrial Growth, Bridging Productivity and Output Gap",
+      "bbox": [
+        42.048,
+        514.251,
+        483.866,
+        536.533
+      ],
+      "locator": {
+        "page": 3,
+        "flow": 6,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 63,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-3-6-2": {
+      "id": "local-3-6-2",
+      "page": 3,
+      "type": "paragraph",
+      "content": "Services and Economic Intelligence Unit Division",
+      "bbox": [
+        42.048,
+        504.489,
+        273.748,
+        520.659
+      ],
+      "locator": {
+        "page": 3,
+        "flow": 6,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 64,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-3-6-3": {
+      "id": "local-3-6-3",
+      "page": 3,
+      "type": "paragraph",
+      "content": "In FY25, India’s Gross Value Added (GVA)\nrecorded a growth of 6.4%, moderating from\n8.6% in FY24. GVA reflects the value of goods\nand services produced across agriculture,\nindustry, and services. The manufacturing\nsector, contributing 17% of overall GVA,\nregistered the fastest growth at 12.3% in FY24,\nsurpassing agriculture and services. The\nservices sector, with the largest share of 55%,\nexpanded by ~9%, while agriculture continued\nto engage 46% of the workforce, compared\nto 29.7% in services and 24.2% in industry. The\nAnnual Survey of Industries (ASI) 2023-24\noffers a detailed assessment of the organised\nmanufacturing sector, covering industrial GVA,\nlabour productivity, wage growth, and capital\nformation.",
+      "bbox": [
+        36.0,
+        318.356,
+        213.327,
+        499.228
+      ],
+      "locator": {
+        "page": 3,
+        "flow": 6,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 65,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-3-7-1": {
+      "id": "local-3-7-1",
+      "page": 3,
+      "type": "paragraph",
+      "content": "Source: ASI 2023-24, MoSPI",
+      "bbox": [
+        148.543,
+        111.454,
+        263.865,
+        126.385
+      ],
+      "locator": {
+        "page": 3,
+        "flow": 7,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 66,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-3-8-1": {
+      "id": "local-3-8-1",
+      "page": 3,
+      "type": "paragraph",
+      "content": "Source: ASI 2023-24, MoSPI",
+      "bbox": [
+        331.376,
+        311.582,
+        446.699,
+        326.513
+      ],
+      "locator": {
+        "page": 3,
+        "flow": 8,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 67,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-3-8-2": {
+      "id": "local-3-8-2",
+      "page": 3,
+      "type": "paragraph",
+      "content": "The ASI 2023-24 underscores a dual trend—\nstrong industrial GVA growth coupled with a\ncontraction in labour productivity. Industrial\nGVA rose by 11.9% in FY24, the second-\nhighest in the past decade, though below\nthe 2003–13 average of 17%. Total invested\ncapital increased to ₹68.01 lakh crore in FY24\nfrom ₹61.4 lakh crore in FY23, with formal\nmanufacturing employment rising to 1.95 crore\nfrom 1.85 crore. However, labour productivity\ncontracted by 0.1%—the first decline since\nFY20—following 13.1% growth in FY23. Output\ngrowth also slowed sharply to 5.8% in FY24\nfrom 21.5% in FY23. Industrial activity remains\nconcentrated, with the top 10 industries\ncontributing 71% of manufacturing GVA; basic\nmetals, motor vehicles, chemicals, food, and\npharmaceuticals together accounted for ~48%.",
+      "bbox": [
+        370.488,
+        113.052,
+        559.293,
+        303.524
+      ],
+      "locator": {
+        "page": 3,
+        "flow": 8,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 68,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-3-9-1": {
+      "id": "local-3-9-1",
+      "page": 3,
+      "type": "paragraph",
+      "content": "Wage growth continues to lag. Average wages rose by 5.6% in FY24, marginally ahead of inflation (5.2%), limiting real income\ngains. At the state level, Tamil Nadu retained the highest share of factories (15.4%) and employees (15%), while Gujarat (17.2%)\nand Maharashtra (14.5%) led in output. While India’s industrial sector demonstrates robust expansion, the policy priority lies in\ntranslating scale into productivity gains by strengthening efficiency, fostering innovation, and investing in workforce upskilling.",
+      "bbox": [
+        36.0,
+        61.72,
+        559.308,
+        107.656
+      ],
+      "locator": {
+        "page": 3,
+        "flow": 9,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 69,
+      "status": "evidence"
+    },
+    "local-3-10-1": {
+      "id": "local-3-10-1",
+      "page": 3,
+      "type": "paragraph",
+      "content": "Authors: Dr. Sonia Pant, Programme Director; Ms. Mansi Nautiyal, Young Professional; Ms. Anisha Sawhney, Young\nProfessional",
+      "bbox": [
+        35.992,
+        40.885,
+        559.269,
+        65.45
+      ],
+      "locator": {
+        "page": 3,
+        "flow": 10,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 70,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-4-1-1": {
+      "id": "local-4-1-1",
+      "page": 4,
+      "type": "paragraph",
+      "content": "07 October 2025",
+      "bbox": [
+        452.237,
+        807.236,
+        559.277,
+        827.444
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 1,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 71,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-4-2-1": {
+      "id": "local-4-2-1",
+      "page": 4,
+      "type": "paragraph",
+      "content": "Rethinking Homestays: Navigating Policy Pathways",
+      "bbox": [
+        42.048,
+        779.275,
+        378.085,
+        801.557
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 2,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 72,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-4-2-2": {
+      "id": "local-4-2-2",
+      "page": 4,
+      "type": "paragraph",
+      "content": "Tourism and Culture Division",
+      "bbox": [
+        42.048,
+        769.513,
+        179.698,
+        785.683
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 2,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 73,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-4-3-1": {
+      "id": "local-4-3-1",
+      "page": 4,
+      "type": "paragraph",
+      "content": "Post-pandemic, India’s tourism sector is recovering strongly, led by booming domestic travel and demand for experiential journeys.\nHomestays present a significant opportunity, offering localised cultural experiences while expanding accommodation capacity. By scaling\nsuccessful models from states like Goa and Kerala, India can unlock growth, support micro-entrepreneurs, and strengthen tourism’s future.",
+      "bbox": [
+        36.0,
+        730.442,
+        559.283,
+        765.379
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 3,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 74,
+      "status": "evidence"
+    },
+    "local-4-3-2": {
+      "id": "local-4-3-2",
+      "page": 4,
+      "type": "paragraph",
+      "content": "For tourism to truly be a driver in achieving the Government’s vision for a Viksit Bharat by 2047, an enabling regulatory framework for\nhomestays is an essential step. Following the introduction of the Incredible India Bed & Breakfast by the centre, 18 states in India have\nformulated their guidelines/schemes for homestays, offering various fiscal, non-fiscal, tax, marketing, and capacity-building incentives and\nfocusing on diverse purposes from livelihood promotion to rural tourism development.",
+      "bbox": [
+        36.0,
+        682.194,
+        559.336,
+        728.13
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 3,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 75,
+      "status": "evidence"
+    },
+    "local-4-3-3": {
+      "id": "local-4-3-3",
+      "page": 4,
+      "type": "paragraph",
+      "content": "The homestay sector in India is constrained by regulatory ambiguities, onerous registration processes, and stakeholder divergences,\nimpeding its growth potential. Nevertheless, it offers significant opportunities to enhance livelihoods, expand tourism-linked services, and\npromote cultural exchange.",
+      "bbox": [
+        36.0,
+        644.938,
+        559.282,
+        679.875
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 3,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 76,
+      "status": "evidence"
+    },
+    "local-4-3-4": {
+      "id": "local-4-3-4",
+      "page": 4,
+      "type": "paragraph",
+      "content": "The report recommendations outline a model policy framework\nfor the homestay sector, drawing on best practices from across\nstates. Core proposals include streamlined digital registration,\nsingle-window clearances, proportionate fee\nstructures, and targeted incentives. Emphasis\nis placed on experiential tourism, destination\npromotion, anchor hubs, thematic circuits, and\nhomestay clusters. Streamlined, forward-looking\nregulations, coupled with capacity building and\nScan this QR\ntargeted incentives, can foster a sustainable,\nto access full\ninclusive ecosystem that advances India’s\nreport\ntourism sector.",
+      "bbox": [
+        310.677,
+        504.356,
+        559.288,
+        638.292
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 3,
+        "block": 4
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 77,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-4-3-5": {
+      "id": "local-4-3-5",
+      "page": 4,
+      "type": "paragraph",
+      "content": "Registration Roadmap – Goa",
+      "bbox": [
+        113.321,
+        478.283,
+        224.889,
+        491.555
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 3,
+        "block": 5
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 78,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-4-4-1": {
+      "id": "local-4-4-1",
+      "page": 4,
+      "type": "paragraph",
+      "content": "Chemical Industry: Powering India's\nparticipation in Global Value Chains",
+      "bbox": [
+        42.048,
+        426.897,
+        276.672,
+        464.779
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 4,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 79,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-4-4-2": {
+      "id": "local-4-4-2",
+      "page": 4,
+      "type": "paragraph",
+      "content": "Industry & Foreign Investment Division",
+      "bbox": [
+        42.048,
+        417.135,
+        225.958,
+        433.305
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 4,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 80,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-4-5-1": {
+      "id": "local-4-5-1",
+      "page": 4,
+      "type": "paragraph",
+      "content": "A Compendium on NITI-State\nWorkshop Series",
+      "bbox": [
+        309.685,
+        427.605,
+        501.435,
+        465.487
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 5,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 81,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-4-5-2": {
+      "id": "local-4-5-2",
+      "page": 4,
+      "type": "paragraph",
+      "content": "State Support Mission",
+      "bbox": [
+        309.685,
+        417.843,
+        413.555,
+        434.013
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 5,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 82,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-4-6-1": {
+      "id": "local-4-6-1",
+      "page": 4,
+      "type": "paragraph",
+      "content": "The Compendium on NITI-State Workshop\nSeries FY 2024-25 presents a collection of\nworkshops held across Indian states under\nNITI Aayog’s “States Support Mission.” It covers\nthemes like climate change, governance,\neconomy, health, infrastructure, and capacity\nbuilding, summarising key discussions, best\npractices, and lessons for state-level policy\nimplementation.",
+      "bbox": [
+        303.637,
+        306.776,
+        492.669,
+        409.313
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 6,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 83,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-4-7-1": {
+      "id": "local-4-7-1",
+      "page": 4,
+      "type": "paragraph",
+      "content": "With a market size of $220 billion in 2023, the chemical industry is a\npillar of India’s economy. India is the world’s sixth-largest and Asia’s\nthird-largest producer, supplying raw materials to pharmaceuticals,\ntextiles, automotive, agriculture, and construction. The sector\ncontributes 7% to GDP and is key to India’s $5-trillion economy goal.",
+      "bbox": [
+        36.0,
+        201.75,
+        291.665,
+        258.685
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 7,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 84,
+      "status": "evidence"
+    },
+    "local-4-7-2": {
+      "id": "local-4-7-2",
+      "page": 4,
+      "type": "paragraph",
+      "content": "Despite its strengths, India accounts for only 3–3.5% of global\nconsumption. Heavy import reliance, especially in petrochemical\nintermediates and specialty chemicals, has created a $31-billion\ntrade deficit.",
+      "bbox": [
+        36.0,
+        153.494,
+        291.641,
+        199.429
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 7,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 85,
+      "status": "evidence"
+    },
+    "local-4-8-1": {
+      "id": "local-4-8-1",
+      "page": 4,
+      "type": "paragraph",
+      "content": "Scan this QR\nto access full\nreport",
+      "bbox": [
+        44.317,
+        60.128,
+        88.559,
+        87.916
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 8,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 86,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-4-9-1": {
+      "id": "local-4-9-1",
+      "page": 4,
+      "type": "paragraph",
+      "content": "Targeted\ngovernment\ninterventions—across\ninfrastructure, technology, trade, and skills—are\nvital to make India a global hub. With a structured\nroadmap, India can raise its global market\nshare to 5–6% by 2030, achieve net-zero import\ndependence, and create 700,000–1 million jobs.",
+      "bbox": [
+        102.582,
+        83.245,
+        291.65,
+        151.182
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 9,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 87,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-4-10-1": {
+      "id": "local-4-10-1",
+      "page": 4,
+      "type": "paragraph",
+      "content": "Scan this QR\nto access full\nreport",
+      "bbox": [
+        506.682,
+        318.644,
+        550.925,
+        346.432
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 10,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 88,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-5-1-1": {
+      "id": "local-5-1-1",
+      "page": 5,
+      "type": "paragraph",
+      "content": "07 October 2025",
+      "bbox": [
+        452.237,
+        807.236,
+        559.277,
+        827.444
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 1,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 89,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-5-2-1": {
+      "id": "local-5-2-1",
+      "page": 5,
+      "type": "paragraph",
+      "content": "Your Data Genie for Effortless Research",
+      "bbox": [
+        42.048,
+        781.401,
+        294.209,
+        803.683
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 2,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 90,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-5-2-2": {
+      "id": "local-5-2-2",
+      "page": 5,
+      "type": "paragraph",
+      "content": "National Data and Analytics Platform Initiative",
+      "bbox": [
+        42.048,
+        771.639,
+        258.058,
+        787.809
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 2,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 91,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-5-3-1": {
+      "id": "local-5-3-1",
+      "page": 5,
+      "type": "paragraph",
+      "content": "Are you a student struggling to find reliable secondary data for your dissertation? A market analyst juggling economic indicators across\nsectors? A journalist racing against deadlines? Or maybe a policymaker, NGO leader, or bureaucrat who needs socio-economic metrics but\nhas no time to dig through multiple reports?",
+      "bbox": [
+        36.0,
+        731.867,
+        558.935,
+        766.803
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 3,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 92,
+      "status": "evidence"
+    },
+    "local-5-3-2": {
+      "id": "local-5-3-2",
+      "page": 5,
+      "type": "paragraph",
+      "content": "Your data struggles end here. Meet the National Data Analytics Platform (NDAP), launched by NITI Aayog in 2022. It’s not just another portal—it’s\nan open-access platform democratising government data with an intuitive, NLP-powered interface that feels like magic. Imagine exploring\nover 6,000 standardized datasets from 52 ministries across 31 sectors, all interoperable and ready for analysis with a click.",
+      "bbox": [
+        36.0,
+        694.619,
+        558.971,
+        729.555
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 3,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 93,
+      "status": "evidence"
+    },
+    "local-5-3-3": {
+      "id": "local-5-3-3",
+      "page": 5,
+      "type": "paragraph",
+      "content": "NDAP’s ‘use-case-based approach’ suits all users. Want to link a state’s per-capita GDP, literacy, and infant mortality rates? Traditionally,\nyou’d gather GSDP from MoSPI, literacy from NSSO, and mortality from NFHS—a tedious task. NDAP consolidates these into one platform,\nstandardising data (e.g., state names, year formats) for instant merging and comparison across themes without manual cleaning. As a market\nresearcher exploring the textile or processed-food trade without knowing HS codes, you’d once hunt through Ministry of Textiles and APEDA\nreports, extracting tables manually. NDAP’s NLP search finds the right datasets\nwith keywords like ‘textile exports.’ Need FDI inflows? Forget downloading and\nmerging quarterly Excel files—NDAP filters data by state, year, or variables\ninstantly, using only official sources to avoid verification hassles.",
+      "bbox": [
+        36.0,
+        602.363,
+        558.986,
+        692.299
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 3,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 94,
+      "status": "evidence"
+    },
+    "local-5-3-4": {
+      "id": "local-5-3-4",
+      "page": 5,
+      "type": "paragraph",
+      "content": "Beyond finding data, NDAP offers built-in analytics. A few\nclicks create line graphs, bar charts, bubble plots, or scatter\nplots to export or share. Its pivot-table feature lets you drag\n‘state’ into rows, ‘year’ into columns, and indicators like\nliteracy rate into values for instant averages or sums. In short,\nNDAP transforms raw numbers into clear insights — fast. Next\ntime you need numbers, skip the chaos — just head to NDAP.",
+      "bbox": [
+        270.308,
+        521.107,
+        492.532,
+        600.043
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 3,
+        "block": 4
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 95,
+      "status": "evidence"
+    },
+    "local-5-3-5": {
+      "id": "local-5-3-5",
+      "page": 5,
+      "type": "paragraph",
+      "content": "Author: Ripudaman Bharadwaj, Young Professional",
+      "bbox": [
+        269.995,
+        506.345,
+        477.786,
+        520.057
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 3,
+        "block": 5
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 96,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-5-4-1": {
+      "id": "local-5-4-1",
+      "page": 5,
+      "type": "paragraph",
+      "content": "Scan this QR\nto access full\nreport",
+      "bbox": [
+        506.541,
+        504.94,
+        550.783,
+        532.728
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 4,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 97,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-5-5-1": {
+      "id": "local-5-5-1",
+      "page": 5,
+      "type": "paragraph",
+      "content": "Strategies and Pathways for Accelerating Growth in Pulses towards the Goal of\nAtmanirbharta",
+      "bbox": [
+        42.048,
+        456.51,
+        550.283,
+        495.796
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 5,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 98,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-5-5-2": {
+      "id": "local-5-5-2",
+      "page": 5,
+      "type": "paragraph",
+      "content": "Agriculture Technology Division",
+      "bbox": [
+        42.048,
+        446.752,
+        193.398,
+        462.922
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 5,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 99,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-5-6-1": {
+      "id": "local-5-6-1",
+      "page": 5,
+      "type": "paragraph",
+      "content": "Pulses, nutrient-dense legumes, play a critical role in\nensuring food security, promoting human and animal\nhealth, and advancing sustainable agriculture. Their\nnitrogen-fixing properties enhance soil fertility, reduce\ndependence on synthetic fertilizers, conserve water, and\nlower the carbon footprint. By contributing to SDGs on\nhunger, health, climate action, land, and responsible\nconsumption, pulses are integral to nutrition, environmental\nsustainability, and resilient agricultural systems. India\nrecognises their strategic importance as the world’s largest\nproducer and consumer of pulses.",
+      "bbox": [
+        42.048,
+        317.143,
+        262.935,
+        440.078
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 6,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 100,
+      "status": "evidence"
+    },
+    "local-5-6-2": {
+      "id": "local-5-6-2",
+      "page": 5,
+      "type": "paragraph",
+      "content": "Pulses are a vital, affordable source of plant-based protein\nin India. Following a production shortfall in 2015–16, the\nGovernment introduced various farmer-focused initiatives,\nincluding irrigation, crop insurance, organic farming,\nsoil health management, and digital market platforms,\nsupported by price stabilization mechanisms and the\ne-Samridhi portal, to ensure procurement, price support,\nand market access for pulse producers.",
+      "bbox": [
+        42.048,
+        224.894,
+        262.938,
+        314.831
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 6,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 101,
+      "status": "evidence"
+    },
+    "local-5-6-3": {
+      "id": "local-5-6-3",
+      "page": 5,
+      "type": "paragraph",
+      "content": "The report outlines a dual approach of horizontal and\nvertical expansion. Horizontal expansion focuses on\nincreasing cultivation area through rice fallows and\nintercropping, while vertical expansion emphasizes\nyield enhancement via improved seed varieties, timely\nsowing, and integrated nutrient and pest management.\nA district-wise quadrant approach tailors interventions\nto local conditions. Key initiatives include promoting\nclimate-resilient varieties, implementing\ndata-driven monitoring systems, and\nstrengthening local seed systems through\nFarmer-Producer Organizations. Special\nprograms target major pulse crops like\npigeonpea, black gram, and lentil to\nScan this QR\nreduce import dependence.",
+      "bbox": [
+        42.048,
+        55.646,
+        262.927,
+        222.582
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 6,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 102,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-5-6-4": {
+      "id": "local-5-6-4",
+      "page": 5,
+      "type": "paragraph",
+      "content": "to access full\nreport",
+      "bbox": [
+        44.453,
+        43.829,
+        88.695,
+        63.617
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 6,
+        "block": 4
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 103,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-6-1-1": {
+      "id": "local-6-1-1",
+      "page": 6,
+      "type": "paragraph",
+      "content": "07 October 2025",
+      "bbox": [
+        452.237,
+        807.236,
+        559.277,
+        827.444
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 1,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 104,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-6-2-1": {
+      "id": "local-6-2-1",
+      "page": 6,
+      "type": "paragraph",
+      "content": "North Eastern Region District SDG Index 2023-24",
+      "bbox": [
+        42.048,
+        780.693,
+        354.23,
+        802.975
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 2,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 105,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-6-2-2": {
+      "id": "local-6-2-2",
+      "page": 6,
+      "type": "paragraph",
+      "content": "Sustainable Development Goals Division",
+      "bbox": [
+        42.048,
+        770.931,
+        235.158,
+        787.101
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 2,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 106,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-6-3-1": {
+      "id": "local-6-3-1",
+      "page": 6,
+      "type": "paragraph",
+      "content": "The North Eastern Region (NER) District SDG Index, a collaborative effort by the Ministry of Development of\nNorth Eastern Region (MDoNER) and NITI Aayog – with technical support from United Nations Development\nProgramme (UNDP), is the first of its kind progress tracking tool for the NER, which is of critical significance to the\ncountry’s development trajectory. The Index measures the performance of the NER districts on the Sustainable\nDevelopment Goals (SDGs). It is based on the methodology adopted by the NITI Aayog’s SDG India Index, the\nprincipal and official tool for monitoring progress on the SDGs at the national and State/Union Territory levels.",
+      "bbox": [
+        36.0,
+        686.756,
+        500.522,
+        762.554
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 3,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 107,
+      "status": "evidence"
+    },
+    "local-6-4-1": {
+      "id": "local-6-4-1",
+      "page": 6,
+      "type": "paragraph",
+      "content": "Scan this QR\nto access full\nreport",
+      "bbox": [
+        509.877,
+        671.176,
+        554.119,
+        698.964
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 4,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 108,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-7-1-1": {
+      "id": "local-7-1-1",
+      "page": 7,
+      "type": "paragraph",
+      "content": "07 October 2025",
+      "bbox": [
+        452.237,
+        807.236,
+        559.277,
+        827.444
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 1,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 109,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-7-2-1": {
+      "id": "local-7-2-1",
+      "page": 7,
+      "type": "paragraph",
+      "content": "India Voluntary National Review 2025",
+      "bbox": [
+        42.048,
+        779.984,
+        283.783,
+        802.266
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 2,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 110,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-7-2-2": {
+      "id": "local-7-2-2",
+      "page": 7,
+      "type": "paragraph",
+      "content": "Sustainable Development Goals Division",
+      "bbox": [
+        42.048,
+        770.222,
+        235.158,
+        786.392
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 2,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 111,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-7-3-1": {
+      "id": "local-7-3-1",
+      "page": 7,
+      "type": "paragraph",
+      "content": "India’s Third Voluntary National Review 2025,\nprepared by NITI Aayog, showcases the country’s\nprogress towards the UN Sustainable Development\nGoals (SDGs). Highlighting poverty reduction, clean\nenergy transition, digital inclusion, and localised\nimplementation, the report emphasises India’s\ndata-driven, inclusive, and participatory approach\nto achieving SDGs, aligned with the vision of Viksit\nBharat @2047.",
+      "bbox": [
+        364.547,
+        673.009,
+        558.94,
+        765.945
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 3,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 112,
+      "status": "evidence"
+    },
+    "local-7-3-2": {
+      "id": "local-7-3-2",
+      "page": 7,
+      "type": "paragraph",
+      "content": "The report underscores substantial progress in\npoverty alleviation, healthcare access, clean\nenergy advancement, and the expansion of digital\npublic infrastructure. Localisation through state\nand district-level programmes, supported by\ndata-driven tools and participatory governance,\nhas significantly advanced SDG\nimplementation.\nNonetheless,\nregional\ndisparities,\nhealth\noutcomes, and environmental\nsustainability remain pressing\nchallenges,\nnecessitating\naccelerated action, enhanced\ninvestment, and inclusive policy\nScan this QR\nto access full\nmeasures.",
+      "bbox": [
+        364.547,
+        518.761,
+        558.944,
+        671.697
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 3,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 113,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-7-4-1": {
+      "id": "local-7-4-1",
+      "page": 7,
+      "type": "paragraph",
+      "content": "SDG Goal Wise Performance",
+      "bbox": [
+        140.746,
+        520.103,
+        249.738,
+        533.112
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 4,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 114,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-7-5-1": {
+      "id": "local-7-5-1",
+      "page": 7,
+      "type": "paragraph",
+      "content": "report",
+      "bbox": [
+        518.434,
+        512.428,
+        539.242,
+        524.216
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 5,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 115,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-7-6-1": {
+      "id": "local-7-6-1",
+      "page": 7,
+      "type": "paragraph",
+      "content": "India Electric Mobility Index (IEMI) 2024",
+      "bbox": [
+        42.048,
+        485.37,
+        295.587,
+        507.652
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 6,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 116,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-7-6-2": {
+      "id": "local-7-6-2",
+      "page": 7,
+      "type": "paragraph",
+      "content": "e-Mobility Division",
+      "bbox": [
+        42.048,
+        475.608,
+        129.328,
+        491.778
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 6,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 117,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-7-7-1": {
+      "id": "local-7-7-1",
+      "page": 7,
+      "type": "paragraph",
+      "content": "The IEMI is a first-of-its-\nkind tool to benchmark the\nprogress of states and UTs in\nachieving e-mobility goals.\nBy promoting data-driven\ndecision-making, fostering\nhealthy competition among\nStates/UTs, and enabling the\nsharing of best practices,\nIEMI serves as a catalyst for\naccelerated and harmonized\nEV adoption across India. The\n3 themes and 16 indicators\nof the India Electric Mobility\nIndex (IEMI) 2024, along\nwith their weightages are\nIndicated in the diagram.",
+      "bbox": [
+        42.05,
+        262.93,
+        163.832,
+        469.435
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 7,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 118,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-7-8-1": {
+      "id": "local-7-8-1",
+      "page": 7,
+      "type": "paragraph",
+      "content": "EV Penetration Rate – Global & India",
+      "bbox": [
+        295.18,
+        202.833,
+        434.934,
+        215.842
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 8,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 119,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-7-9-1": {
+      "id": "local-7-9-1",
+      "page": 7,
+      "type": "paragraph",
+      "content": "Scan this QR\nto access full\nreport",
+      "bbox": [
+        507.005,
+        152.216,
+        551.247,
+        180.004
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 9,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 120,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-7-10-1": {
+      "id": "local-7-10-1",
+      "page": 7,
+      "type": "paragraph",
+      "content": "IEMI Scores 2024",
+      "bbox": [
+        205.754,
+        20.977,
+        269.533,
+        33.986
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 10,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 121,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-7-11-1": {
+      "id": "local-7-11-1",
+      "page": 7,
+      "type": "paragraph",
+      "content": "A higher score reflects\nstronger\nprogress\nin\ne-mobility. States are\nclassified as frontrunners\n(robust\necosystems),\nperformers\n(steady\nprogress), or aspirants\n(needing intervention).",
+      "bbox": [
+        450.0,
+        31.846,
+        559.07,
+        130.378
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 11,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 122,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-8-1-1": {
+      "id": "local-8-1-1",
+      "page": 8,
+      "type": "paragraph",
+      "content": "07 October 2025",
+      "bbox": [
+        452.237,
+        807.236,
+        559.277,
+        827.444
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 1,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 123,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-8-2-1": {
+      "id": "local-8-2-1",
+      "page": 8,
+      "type": "paragraph",
+      "content": "A Roadmap for Strengthening State S&T Council",
+      "bbox": [
+        42.013,
+        779.984,
+        354.052,
+        802.266
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 2,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 124,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-8-2-2": {
+      "id": "local-8-2-2",
+      "page": 8,
+      "type": "paragraph",
+      "content": "Science & Technology Division",
+      "bbox": [
+        42.013,
+        770.222,
+        189.103,
+        786.392
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 2,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 125,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-8-3-1": {
+      "id": "local-8-3-1",
+      "page": 8,
+      "type": "paragraph",
+      "content": "The Roadmap for Strengthening State Science & Technology\n(S&T) Councils outlines a strategic vision to transform these\nbodies into dynamic enablers of regional innovation and\nsustainable development. Despite limited resources, councils\nhave made notable contributions in patent facilitation, remote\nsensing, grassroots innovation, science popularisation, and\nstate-specific initiatives such as digital heritage, healthcare\nequipment, farm-to-food products, and lab-to-market\nprojects. However, councils face wide heterogeneity in\ngovernance, funding, manpower, and focus.",
+      "bbox": [
+        314.646,
+        650.608,
+        559.054,
+        762.544
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 3,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 126,
+      "status": "evidence"
+    },
+    "local-8-3-2": {
+      "id": "local-8-3-2",
+      "page": 8,
+      "type": "paragraph",
+      "content": "The roadmap calls for a shift from ad-hoc initiatives to an\nintegrated, forward-looking ecosystem built on structural\nreforms, capacity building, and strategic\npartnerships. It proposes a Key Coordination\nGroup to oversee implementation, prioritise\nactions, and monitor progress through\ndynamic feedback mechanisms. Success\nwill depend on strong coordination among\nScan this QR\ngovernments, funding bodies, academia, and industry. If executed effectively, the roadmap can empower State\nto access full\nS&T Councils as engines of innovation-led growth, contributing to technological self-reliance, knowledge-based\nreport\ndevelopment, and India’s long-term vision of a resilient, self-reliant Viksit Bharat.",
+      "bbox": [
+        35.998,
+        525.36,
+        559.049,
+        648.296
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 3,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 127,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-8-4-1": {
+      "id": "local-8-4-1",
+      "page": 8,
+      "type": "paragraph",
+      "content": "Stories of Change - Aspirational Districts and Blocks",
+      "bbox": [
+        42.048,
+        497.452,
+        380.204,
+        519.734
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 4,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 128,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-8-4-2": {
+      "id": "local-8-4-2",
+      "page": 8,
+      "type": "paragraph",
+      "content": "Aspirational Districts/ Blocks Programme",
+      "bbox": [
+        42.048,
+        487.69,
+        236.498,
+        503.86
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 4,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 129,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-8-5-1": {
+      "id": "local-8-5-1",
+      "page": 8,
+      "type": "paragraph",
+      "content": "Scan this QR\nto access full\nreport",
+      "bbox": [
+        50.4,
+        395.101,
+        94.642,
+        422.889
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 5,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 130,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-8-6-1": {
+      "id": "local-8-6-1",
+      "page": 8,
+      "type": "paragraph",
+      "content": "The report highlights innovation from India’s most\nunderdeveloped districts/blocks under the Aspirational\nDistricts Programme (ADP) and the Aspirational Blocks\nProgramme (ABP). It showcases how data-driven\ngovernance, inter-departmental convergence, community\nparticipation, and adaptive local solutions have improved\noutcomes in key indicators.",
+      "bbox": [
+        108.662,
+        395.496,
+        354.663,
+        483.543
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 6,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 131,
+      "status": "evidence"
+    },
+    "local-8-7-1": {
+      "id": "local-8-7-1",
+      "page": 8,
+      "type": "paragraph",
+      "content": "AI for Viksit Bharat - The Opportunity for Accelerated Economic Growth",
+      "bbox": [
+        42.048,
+        356.04,
+        502.833,
+        378.322
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 7,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 132,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-8-7-2": {
+      "id": "local-8-7-2",
+      "page": 8,
+      "type": "paragraph",
+      "content": "Frontier Tech Hub Initiative",
+      "bbox": [
+        42.048,
+        346.278,
+        169.168,
+        362.448
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 7,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 133,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-8-8-1": {
+      "id": "local-8-8-1",
+      "page": 8,
+      "type": "paragraph",
+      "content": "Over the next decade, the adoption of Artificial Intelligence (AI) across sectors is expected to add $17–26 trillion (T) to the global economy.\nIndia’s combination of a large STEM workforce, expanding R&D ecosystem, and growing digital and technology capabilities positions the\ncountry to participate in this transformation, with the potential to capture 10–15% of global AI value.",
+      "bbox": [
+        42.312,
+        307.576,
+        552.622,
+        342.512
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 8,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 134,
+      "status": "evidence"
+    },
+    "local-8-8-2": {
+      "id": "local-8-8-2",
+      "page": 8,
+      "type": "paragraph",
+      "content": "Placed against India’s economic outlook, this potential becomes more significant. At its current growth rate of 5.7% (as of writing of\nthe roadmap), India’s GDP is projected to reach $6.6T by 2035. However, under the aspirational 8% growth trajectory outlined in the\ngovernment’s vision for the nation, India’s GDP could increase to $8.3T, representing an incremental $1.7T compared with the current\ngrowth path.",
+      "bbox": [
+        42.312,
+        259.32,
+        552.623,
+        305.256
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 8,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 135,
+      "status": "evidence"
+    },
+    "local-8-8-3": {
+      "id": "local-8-8-3",
+      "page": 8,
+      "type": "paragraph",
+      "content": "The roadmap underscores AI as a pivotal driver of\neconomic growth, capable of enhancing productivity\nand fostering innovation across sectors. Key insights\ninclude AI’s transformative potential in industries such\nas banking and manufacturing, its role in advancing\nresearch and frontier technologies, and the necessity\nof coordinated efforts among government, industry,\nand academia.",
+      "bbox": [
+        350.648,
+        163.08,
+        552.633,
+        253.016
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 8,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 136,
+      "status": "evidence"
+    },
+    "local-8-8-4": {
+      "id": "local-8-8-4",
+      "page": 8,
+      "type": "paragraph",
+      "content": "The roadmap recommends establishing a robust\npolicy framework to guide AI adoption, investing\nin advanced digital infrastructure,\nfostering public–private–academic\ncollaboration for research and\ninnovation,\nand\nimplementing\ninclusive, ethical governance. These\nmeasures aim to accelerate AI-\ndriven\nproductivity,\ninnovation,\nScan this QR\nto access full\nand equitable economic growth,\nreport\npositioning India as a global AI\nleader.",
+      "bbox": [
+        350.648,
+        26.824,
+        552.625,
+        160.76
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 8,
+        "block": 4
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "sequence": 137,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    }
+  },
+  "sections": [],
+  "root_block_ids": [
+    "local-1-1-1",
+    "local-1-2-1",
+    "local-1-3-1",
+    "local-1-4-1",
+    "local-1-4-2",
+    "local-1-4-3",
+    "local-1-4-4",
+    "local-1-5-1",
+    "local-1-5-2",
+    "local-1-6-1",
+    "local-1-7-1",
+    "local-1-8-1",
+    "local-1-8-2",
+    "local-1-8-3",
+    "local-1-9-1",
+    "local-1-10-1",
+    "local-1-10-2",
+    "local-1-11-1",
+    "local-1-11-2",
+    "local-1-12-1",
+    "local-1-13-1",
+    "local-1-14-1",
+    "local-1-15-1",
+    "local-1-16-1",
+    "local-1-17-1",
+    "local-1-18-1",
+    "local-1-19-1",
+    "local-1-20-1",
+    "local-1-21-1",
+    "local-1-22-1",
+    "local-1-23-1",
+    "local-2-1-1",
+    "local-2-1-2",
+    "local-2-2-1",
+    "local-2-3-1",
+    "local-2-4-1",
+    "local-2-4-2",
+    "local-2-4-3",
+    "local-2-5-1",
+    "local-2-5-2",
+    "local-2-6-1",
+    "local-2-6-2",
+    "local-2-7-1",
+    "local-2-7-2",
+    "local-2-8-1",
+    "local-2-8-2",
+    "local-2-9-1",
+    "local-2-10-1",
+    "local-2-11-1",
+    "local-2-12-1",
+    "local-2-13-1",
+    "local-2-14-1",
+    "local-2-14-2",
+    "local-2-14-3",
+    "local-2-15-1",
+    "local-2-15-2",
+    "local-3-1-1",
+    "local-3-2-1",
+    "local-3-2-2",
+    "local-3-3-1",
+    "local-3-4-1",
+    "local-3-5-1",
+    "local-3-6-1",
+    "local-3-6-2",
+    "local-3-6-3",
+    "local-3-7-1",
+    "local-3-8-1",
+    "local-3-8-2",
+    "local-3-9-1",
+    "local-3-10-1",
+    "local-4-1-1",
+    "local-4-2-1",
+    "local-4-2-2",
+    "local-4-3-1",
+    "local-4-3-2",
+    "local-4-3-3",
+    "local-4-3-4",
+    "local-4-3-5",
+    "local-4-4-1",
+    "local-4-4-2",
+    "local-4-5-1",
+    "local-4-5-2",
+    "local-4-6-1",
+    "local-4-7-1",
+    "local-4-7-2",
+    "local-4-8-1",
+    "local-4-9-1",
+    "local-4-10-1",
+    "local-5-1-1",
+    "local-5-2-1",
+    "local-5-2-2",
+    "local-5-3-1",
+    "local-5-3-2",
+    "local-5-3-3",
+    "local-5-3-4",
+    "local-5-3-5",
+    "local-5-4-1",
+    "local-5-5-1",
+    "local-5-5-2",
+    "local-5-6-1",
+    "local-5-6-2",
+    "local-5-6-3",
+    "local-5-6-4",
+    "local-6-1-1",
+    "local-6-2-1",
+    "local-6-2-2",
+    "local-6-3-1",
+    "local-6-4-1",
+    "local-7-1-1",
+    "local-7-2-1",
+    "local-7-2-2",
+    "local-7-3-1",
+    "local-7-3-2",
+    "local-7-4-1",
+    "local-7-5-1",
+    "local-7-6-1",
+    "local-7-6-2",
+    "local-7-7-1",
+    "local-7-8-1",
+    "local-7-9-1",
+    "local-7-10-1",
+    "local-7-11-1",
+    "local-8-1-1",
+    "local-8-2-1",
+    "local-8-2-2",
+    "local-8-3-1",
+    "local-8-3-2",
+    "local-8-4-1",
+    "local-8-4-2",
+    "local-8-5-1",
+    "local-8-6-1",
+    "local-8-7-1",
+    "local-8-7-2",
+    "local-8-8-1",
+    "local-8-8-2",
+    "local-8-8-3",
+    "local-8-8-4"
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "block_ids": [
+        "local-1-1-1",
+        "local-1-2-1",
+        "local-1-3-1",
+        "local-1-4-1",
+        "local-1-4-2",
+        "local-1-4-3",
+        "local-1-4-4",
+        "local-1-5-1",
+        "local-1-5-2",
+        "local-1-6-1",
+        "local-1-7-1",
+        "local-1-8-1",
+        "local-1-8-2",
+        "local-1-8-3",
+        "local-1-9-1",
+        "local-1-10-1",
+        "local-1-10-2",
+        "local-1-11-1",
+        "local-1-11-2",
+        "local-1-12-1",
+        "local-1-13-1",
+        "local-1-14-1",
+        "local-1-15-1",
+        "local-1-16-1",
+        "local-1-17-1",
+        "local-1-18-1",
+        "local-1-19-1",
+        "local-1-20-1",
+        "local-1-21-1",
+        "local-1-22-1",
+        "local-1-23-1"
+      ]
+    },
+    {
+      "page": 2,
+      "block_ids": [
+        "local-2-1-1",
+        "local-2-1-2",
+        "local-2-2-1",
+        "local-2-3-1",
+        "local-2-4-1",
+        "local-2-4-2",
+        "local-2-4-3",
+        "local-2-5-1",
+        "local-2-5-2",
+        "local-2-6-1",
+        "local-2-6-2",
+        "local-2-7-1",
+        "local-2-7-2",
+        "local-2-8-1",
+        "local-2-8-2",
+        "local-2-9-1",
+        "local-2-10-1",
+        "local-2-11-1",
+        "local-2-12-1",
+        "local-2-13-1",
+        "local-2-14-1",
+        "local-2-14-2",
+        "local-2-14-3",
+        "local-2-15-1",
+        "local-2-15-2"
+      ]
+    },
+    {
+      "page": 3,
+      "block_ids": [
+        "local-3-1-1",
+        "local-3-2-1",
+        "local-3-2-2",
+        "local-3-3-1",
+        "local-3-4-1",
+        "local-3-5-1",
+        "local-3-6-1",
+        "local-3-6-2",
+        "local-3-6-3",
+        "local-3-7-1",
+        "local-3-8-1",
+        "local-3-8-2",
+        "local-3-9-1",
+        "local-3-10-1"
+      ]
+    },
+    {
+      "page": 4,
+      "block_ids": [
+        "local-4-1-1",
+        "local-4-2-1",
+        "local-4-2-2",
+        "local-4-3-1",
+        "local-4-3-2",
+        "local-4-3-3",
+        "local-4-3-4",
+        "local-4-3-5",
+        "local-4-4-1",
+        "local-4-4-2",
+        "local-4-5-1",
+        "local-4-5-2",
+        "local-4-6-1",
+        "local-4-7-1",
+        "local-4-7-2",
+        "local-4-8-1",
+        "local-4-9-1",
+        "local-4-10-1"
+      ]
+    },
+    {
+      "page": 5,
+      "block_ids": [
+        "local-5-1-1",
+        "local-5-2-1",
+        "local-5-2-2",
+        "local-5-3-1",
+        "local-5-3-2",
+        "local-5-3-3",
+        "local-5-3-4",
+        "local-5-3-5",
+        "local-5-4-1",
+        "local-5-5-1",
+        "local-5-5-2",
+        "local-5-6-1",
+        "local-5-6-2",
+        "local-5-6-3",
+        "local-5-6-4"
+      ]
+    },
+    {
+      "page": 6,
+      "block_ids": [
+        "local-6-1-1",
+        "local-6-2-1",
+        "local-6-2-2",
+        "local-6-3-1",
+        "local-6-4-1"
+      ]
+    },
+    {
+      "page": 7,
+      "block_ids": [
+        "local-7-1-1",
+        "local-7-2-1",
+        "local-7-2-2",
+        "local-7-3-1",
+        "local-7-3-2",
+        "local-7-4-1",
+        "local-7-5-1",
+        "local-7-6-1",
+        "local-7-6-2",
+        "local-7-7-1",
+        "local-7-8-1",
+        "local-7-9-1",
+        "local-7-10-1",
+        "local-7-11-1"
+      ]
+    },
+    {
+      "page": 8,
+      "block_ids": [
+        "local-8-1-1",
+        "local-8-2-1",
+        "local-8-2-2",
+        "local-8-3-1",
+        "local-8-3-2",
+        "local-8-4-1",
+        "local-8-4-2",
+        "local-8-5-1",
+        "local-8-6-1",
+        "local-8-7-1",
+        "local-8-7-2",
+        "local-8-8-1",
+        "local-8-8-2",
+        "local-8-8-3",
+        "local-8-8-4"
+      ]
+    }
+  ],
+  "unknown_page_block_ids": [],
+  "chunks": [
+    {
+      "id": "chunk-d946b1c5cd786482c8591948",
+      "type": "narrative",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "heading_ids": [],
+      "heading_path": [],
+      "page_refs": [
+        1
+      ],
+      "source_block_ids": [
+        "local-1-4-3"
+      ],
+      "spans": [
+        {
+          "block_id": "local-1-4-3",
+          "start": 0,
+          "end": 468
+        }
+      ],
+      "token_upper_bound": 470,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": null,
+      "next_chunk_id": "chunk-83116a3e7a264d56267dfebb"
+    },
+    {
+      "id": "chunk-83116a3e7a264d56267dfebb",
+      "type": "narrative",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "heading_ids": [],
+      "heading_path": [],
+      "page_refs": [
+        1
+      ],
+      "source_block_ids": [
+        "local-1-5-2"
+      ],
+      "spans": [
+        {
+          "block_id": "local-1-5-2",
+          "start": 0,
+          "end": 831
+        }
+      ],
+      "token_upper_bound": 835,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-d946b1c5cd786482c8591948",
+      "next_chunk_id": "chunk-43adad251346466235cef95c"
+    },
+    {
+      "id": "chunk-43adad251346466235cef95c",
+      "type": "narrative",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "heading_ids": [],
+      "heading_path": [],
+      "page_refs": [
+        1
+      ],
+      "source_block_ids": [
+        "local-1-8-2"
+      ],
+      "spans": [
+        {
+          "block_id": "local-1-8-2",
+          "start": 0,
+          "end": 426
+        }
+      ],
+      "token_upper_bound": 426,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-83116a3e7a264d56267dfebb",
+      "next_chunk_id": "chunk-e1c7fe61986ad88027d10e75"
+    },
+    {
+      "id": "chunk-e1c7fe61986ad88027d10e75",
+      "type": "narrative",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "heading_ids": [],
+      "heading_path": [],
+      "page_refs": [
+        1
+      ],
+      "source_block_ids": [
+        "local-1-10-2"
+      ],
+      "spans": [
+        {
+          "block_id": "local-1-10-2",
+          "start": 0,
+          "end": 427
+        }
+      ],
+      "token_upper_bound": 427,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-43adad251346466235cef95c",
+      "next_chunk_id": "chunk-9305f69667e27afe34bd9e8b"
+    },
+    {
+      "id": "chunk-9305f69667e27afe34bd9e8b",
+      "type": "narrative",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "heading_ids": [],
+      "heading_path": [],
+      "page_refs": [
+        2
+      ],
+      "source_block_ids": [
+        "local-2-5-2"
+      ],
+      "spans": [
+        {
+          "block_id": "local-2-5-2",
+          "start": 0,
+          "end": 83
+        }
+      ],
+      "token_upper_bound": 83,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-e1c7fe61986ad88027d10e75",
+      "next_chunk_id": "chunk-9ab5eb9db4d3e064b2d6dc80"
+    },
+    {
+      "id": "chunk-9ab5eb9db4d3e064b2d6dc80",
+      "type": "narrative",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "heading_ids": [],
+      "heading_path": [],
+      "page_refs": [
+        2
+      ],
+      "source_block_ids": [
+        "local-2-11-1"
+      ],
+      "spans": [
+        {
+          "block_id": "local-2-11-1",
+          "start": 0,
+          "end": 519
+        }
+      ],
+      "token_upper_bound": 521,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-9305f69667e27afe34bd9e8b",
+      "next_chunk_id": "chunk-d285ebbad03098998b5a73c1"
+    },
+    {
+      "id": "chunk-d285ebbad03098998b5a73c1",
+      "type": "narrative",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "heading_ids": [],
+      "heading_path": [],
+      "page_refs": [
+        2
+      ],
+      "source_block_ids": [
+        "local-2-14-1",
+        "local-2-14-2",
+        "local-2-14-3"
+      ],
+      "spans": [
+        {
+          "block_id": "local-2-14-1",
+          "start": 0,
+          "end": 512
+        },
+        {
+          "block_id": "local-2-14-2",
+          "start": 0,
+          "end": 514
+        },
+        {
+          "block_id": "local-2-14-3",
+          "start": 0,
+          "end": 392
+        }
+      ],
+      "token_upper_bound": 1424,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-9ab5eb9db4d3e064b2d6dc80",
+      "next_chunk_id": "chunk-1647c16dc8bf5514f1afe66c"
+    },
+    {
+      "id": "chunk-1647c16dc8bf5514f1afe66c",
+      "type": "narrative",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "heading_ids": [],
+      "heading_path": [],
+      "page_refs": [
+        3
+      ],
+      "source_block_ids": [
+        "local-3-9-1"
+      ],
+      "spans": [
+        {
+          "block_id": "local-3-9-1",
+          "start": 0,
+          "end": 515
+        }
+      ],
+      "token_upper_bound": 517,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-d285ebbad03098998b5a73c1",
+      "next_chunk_id": "chunk-c17b413b510ed32b839ff503"
+    },
+    {
+      "id": "chunk-c17b413b510ed32b839ff503",
+      "type": "narrative",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "heading_ids": [],
+      "heading_path": [],
+      "page_refs": [
+        4
+      ],
+      "source_block_ids": [
+        "local-4-3-1",
+        "local-4-3-2",
+        "local-4-3-3"
+      ],
+      "spans": [
+        {
+          "block_id": "local-4-3-1",
+          "start": 0,
+          "end": 404
+        },
+        {
+          "block_id": "local-4-3-2",
+          "start": 0,
+          "end": 499
+        },
+        {
+          "block_id": "local-4-3-3",
+          "start": 0,
+          "end": 299
+        }
+      ],
+      "token_upper_bound": 1212,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-1647c16dc8bf5514f1afe66c",
+      "next_chunk_id": "chunk-f7a7a99d5c1efae4957f1e9f"
+    },
+    {
+      "id": "chunk-f7a7a99d5c1efae4957f1e9f",
+      "type": "narrative",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "heading_ids": [],
+      "heading_path": [],
+      "page_refs": [
+        4
+      ],
+      "source_block_ids": [
+        "local-4-7-1",
+        "local-4-7-2"
+      ],
+      "spans": [
+        {
+          "block_id": "local-4-7-1",
+          "start": 0,
+          "end": 345
+        },
+        {
+          "block_id": "local-4-7-2",
+          "start": 0,
+          "end": 207
+        }
+      ],
+      "token_upper_bound": 564,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-c17b413b510ed32b839ff503",
+      "next_chunk_id": "chunk-3b9c34c378aac2aef3ff776a"
+    },
+    {
+      "id": "chunk-3b9c34c378aac2aef3ff776a",
+      "type": "narrative",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "heading_ids": [],
+      "heading_path": [],
+      "page_refs": [
+        5
+      ],
+      "source_block_ids": [
+        "local-5-3-1",
+        "local-5-3-2",
+        "local-5-3-3"
+      ],
+      "spans": [
+        {
+          "block_id": "local-5-3-1",
+          "start": 0,
+          "end": 316
+        },
+        {
+          "block_id": "local-5-3-2",
+          "start": 0,
+          "end": 407
+        },
+        {
+          "block_id": "local-5-3-3",
+          "start": 0,
+          "end": 857
+        }
+      ],
+      "token_upper_bound": 1614,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-f7a7a99d5c1efae4957f1e9f",
+      "next_chunk_id": "chunk-43f6ceaae6a64135457ff4a4"
+    },
+    {
+      "id": "chunk-43f6ceaae6a64135457ff4a4",
+      "type": "narrative",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "heading_ids": [],
+      "heading_path": [],
+      "page_refs": [
+        5
+      ],
+      "source_block_ids": [
+        "local-5-3-3",
+        "local-5-3-4"
+      ],
+      "spans": [
+        {
+          "block_id": "local-5-3-3",
+          "start": 670,
+          "end": 857
+        },
+        {
+          "block_id": "local-5-3-4",
+          "start": 0,
+          "end": 432
+        }
+      ],
+      "token_upper_bound": 635,
+      "overlap_token_upper_bound": 191,
+      "previous_chunk_id": "chunk-3b9c34c378aac2aef3ff776a",
+      "next_chunk_id": "chunk-a19432e23bc1ab478a875d18"
+    },
+    {
+      "id": "chunk-a19432e23bc1ab478a875d18",
+      "type": "narrative",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "heading_ids": [],
+      "heading_path": [],
+      "page_refs": [
+        5
+      ],
+      "source_block_ids": [
+        "local-5-6-1",
+        "local-5-6-2"
+      ],
+      "spans": [
+        {
+          "block_id": "local-5-6-1",
+          "start": 0,
+          "end": 596
+        },
+        {
+          "block_id": "local-5-6-2",
+          "start": 0,
+          "end": 434
+        }
+      ],
+      "token_upper_bound": 1036,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-43f6ceaae6a64135457ff4a4",
+      "next_chunk_id": "chunk-b0ba29fb05239b8046a7ab54"
+    },
+    {
+      "id": "chunk-b0ba29fb05239b8046a7ab54",
+      "type": "narrative",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "heading_ids": [],
+      "heading_path": [],
+      "page_refs": [
+        6
+      ],
+      "source_block_ids": [
+        "local-6-3-1"
+      ],
+      "spans": [
+        {
+          "block_id": "local-6-3-1",
+          "start": 0,
+          "end": 658
+        }
+      ],
+      "token_upper_bound": 664,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-a19432e23bc1ab478a875d18",
+      "next_chunk_id": "chunk-60d7532ae89bb5cae4cd46f7"
+    },
+    {
+      "id": "chunk-60d7532ae89bb5cae4cd46f7",
+      "type": "narrative",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "heading_ids": [],
+      "heading_path": [],
+      "page_refs": [
+        7
+      ],
+      "source_block_ids": [
+        "local-7-3-1"
+      ],
+      "spans": [
+        {
+          "block_id": "local-7-3-1",
+          "start": 0,
+          "end": 409
+        }
+      ],
+      "token_upper_bound": 415,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-b0ba29fb05239b8046a7ab54",
+      "next_chunk_id": "chunk-4bd52a8a3e613cdd06aaed76"
+    },
+    {
+      "id": "chunk-4bd52a8a3e613cdd06aaed76",
+      "type": "narrative",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "heading_ids": [],
+      "heading_path": [],
+      "page_refs": [
+        8
+      ],
+      "source_block_ids": [
+        "local-8-3-1"
+      ],
+      "spans": [
+        {
+          "block_id": "local-8-3-1",
+          "start": 0,
+          "end": 571
+        }
+      ],
+      "token_upper_bound": 571,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-60d7532ae89bb5cae4cd46f7",
+      "next_chunk_id": "chunk-75b99ebc8e7d643c3b2e6077"
+    },
+    {
+      "id": "chunk-75b99ebc8e7d643c3b2e6077",
+      "type": "narrative",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "heading_ids": [],
+      "heading_path": [],
+      "page_refs": [
+        8
+      ],
+      "source_block_ids": [
+        "local-8-6-1"
+      ],
+      "spans": [
+        {
+          "block_id": "local-8-6-1",
+          "start": 0,
+          "end": 345
+        }
+      ],
+      "token_upper_bound": 347,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-4bd52a8a3e613cdd06aaed76",
+      "next_chunk_id": "chunk-fc928e2cfa0b3e77c9225a57"
+    },
+    {
+      "id": "chunk-fc928e2cfa0b3e77c9225a57",
+      "type": "narrative",
+      "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+      "published_version": "88a5a8da99530b88",
+      "heading_ids": [],
+      "heading_path": [],
+      "page_refs": [
+        8
+      ],
+      "source_block_ids": [
+        "local-8-8-1",
+        "local-8-8-2",
+        "local-8-8-3"
+      ],
+      "spans": [
+        {
+          "block_id": "local-8-8-1",
+          "start": 0,
+          "end": 381
+        },
+        {
+          "block_id": "local-8-8-2",
+          "start": 0,
+          "end": 412
+        },
+        {
+          "block_id": "local-8-8-3",
+          "start": 0,
+          "end": 382
+        }
+      ],
+      "token_upper_bound": 1195,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-75b99ebc8e7d643c3b2e6077",
+      "next_chunk_id": null
+    }
+  ],
+  "typed_evidence_ids": [],
+  "token_budget": {
+    "count": "utf8_bpe_upper_bound",
+    "max_tokens": 2048,
+    "overlap_tokens": 192
+  },
+  "inputs": {
+    "markdown_sha256": "8976a6fcd7ef9742602c872a43c652b04fefb38315ee6c6a732faa3f9aeb4e16",
+    "blocks_sha256": "02b44988bc1e4c21738af7a43b602ff8cacc6c84d513bab11f5125f535527b74"
+  }
+}

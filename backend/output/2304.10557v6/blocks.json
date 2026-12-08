@@ -3,7 +3,7 @@
   "filename": "2304.10557v6.pdf",
   "publication_schema": 2,
   "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-  "published_version": "24f6d067b1aec73a",
+  "published_version": "6a3fb7b388618d22",
   "document_status": "PARTIAL",
   "blocks": [
     {
@@ -30,7 +30,7 @@
       "markdown_line": 1,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "heading",
@@ -56,7 +56,7 @@
       "markdown_line": 3,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -80,7 +80,7 @@
       "markdown_line": 5,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -104,7 +104,7 @@
       "markdown_line": 7,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -128,7 +128,7 @@
       "markdown_line": 9,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "heading",
@@ -154,7 +154,7 @@
       "markdown_line": 11,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -178,7 +178,7 @@
       "markdown_line": 13,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list",
@@ -205,7 +205,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -237,7 +237,7 @@
       "markdown_line": 15,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -265,7 +265,7 @@
       "markdown_line": 17,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list",
@@ -296,7 +296,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -326,7 +326,7 @@
       "markdown_line": 19,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -356,7 +356,7 @@
       "markdown_line": 20,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -384,7 +384,7 @@
       "markdown_line": 23,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -412,7 +412,7 @@
       "markdown_line": 25,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -438,7 +438,7 @@
       "markdown_line": 27,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -462,7 +462,7 @@
       "markdown_line": 30,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "heading",
@@ -488,7 +488,7 @@
       "markdown_line": 32,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -512,7 +512,7 @@
       "markdown_line": 34,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -536,7 +536,7 @@
       "markdown_line": 36,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -560,7 +560,7 @@
       "markdown_line": 38,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "image",
@@ -583,7 +583,10 @@
       "markdown_line": 40,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "caption_id": "blk-23",
+      "caption": "Figure 1: The input to a transformer is N vectors",
+      "caption_provenance": "source_caption_geometry"
     },
     {
       "type": "list",
@@ -611,7 +614,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "caption",
@@ -646,7 +649,7 @@
       "markdown_line": 44,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -674,7 +677,7 @@
       "markdown_line": 46,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list",
@@ -705,7 +708,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -735,7 +738,7 @@
       "markdown_line": 48,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -765,7 +768,7 @@
       "markdown_line": 49,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "image",
@@ -792,7 +795,10 @@
       "markdown_line": 52,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "caption_id": "blk-29",
+      "caption": "Figure 2: Encoding an image: an example [Doso- vitskiy et al., 2021]. An image is split into N patches. Each patch is reshaped into a vector by the vec operator. This vector is acted upon by a matrix W which maps the patch to a D dimen-",
+      "caption_provenance": "source_caption_geometry"
     },
     {
       "type": "caption",
@@ -800,7 +806,7 @@
       "font": "LMSans8-Regular",
       "font size": 7.97,
       "text color": "[0.0]",
-      "content": "Figure 2: Encoding an image: an example [Dosovitskiy et al., 2021]. An image is split into N patches. Each patch is reshaped into a vector by the vec operator. This vector is acted upon by a matrix W which maps the patch to a D dimen-",
+      "content": "Figure 2: Encoding an image: an example [Doso- vitskiy et al., 2021]. An image is split into N patches. Each patch is reshaped into a vector by the vec operator. This vector is acted upon by a matrix W which maps the patch to a D dimen-",
       "id": "blk-29",
       "page": 2,
       "bbox": [
@@ -825,7 +831,8 @@
       "markdown_line": 56,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "native_caption": "Figure 2: Encoding an image: an example [Dosovitskiy et al., 2021]. An image is split into N patches. Each patch is reshaped into a vector by the vec operator. This vector is acted upon by a matrix W which maps the patch to a D dimen-"
     },
     {
       "type": "paragraph",
@@ -853,7 +860,7 @@
       "markdown_line": 58,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -879,7 +886,7 @@
       "markdown_line": 60,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "heading",
@@ -905,7 +912,7 @@
       "markdown_line": 63,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -929,7 +936,7 @@
       "markdown_line": 65,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -953,7 +960,7 @@
       "markdown_line": 67,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -977,7 +984,284 @@
       "markdown_line": 69,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
+    },
+    {
+      "id": "display-3-1-17896",
+      "type": "formula",
+      "page": 3,
+      "bbox": [
+        166.51,
+        592.877083,
+        385.227357,
+        623.423817
+      ],
+      "label": "1",
+      "content": "            N\n  (m )     X       (m − 1)   (m  )\ny      =         x         A      .\n  n                n ′       n ′,n\n           n′=1",
+      "formula_provenance": "source_positioned_glyphs",
+      "locator": {
+        "page": 3,
+        "bbox": [
+          166.51,
+          592.877083,
+          385.227357,
+          623.423817
+        ]
+      },
+      "source_block_ids": [
+        84,
+        85,
+        87,
+        86
+      ],
+      "source_fragments": [
+        {
+          "text": "y",
+          "bbox": [
+            166.51,
+            604.197255,
+            172.390923,
+            613.044044
+          ]
+        },
+        {
+          "text": "n",
+          "bbox": [
+            172.391,
+            602.314083,
+            177.315898,
+            608.506817
+          ]
+        },
+        {
+          "text": "(",
+          "bbox": [
+            172.76,
+            608.891083,
+            175.87310399999998,
+            615.048948
+          ]
+        },
+        {
+          "text": "m",
+          "bbox": [
+            175.873104,
+            608.891083,
+            182.94244500000002,
+            615.083817
+          ]
+        },
+        {
+          "text": ")",
+          "bbox": [
+            182.942445,
+            608.891083,
+            186.05554899999998,
+            615.048948
+          ]
+        },
+        {
+          "text": "=",
+          "bbox": [
+            189.322,
+            604.197255,
+            197.07091,
+            612.994231
+          ]
+        },
+        {
+          "text": "X",
+          "bbox": [
+            201.496,
+            611.60996,
+            215.886976,
+            615.993504
+          ]
+        },
+        {
+          "text": "N",
+          "bbox": [
+            205.162,
+            617.231083,
+            211.47259200000002,
+            623.423817
+          ]
+        },
+        {
+          "text": "x",
+          "bbox": [
+            219.205,
+            604.197255,
+            225.770353,
+            613.044044
+          ]
+        },
+        {
+          "text": "(",
+          "bbox": [
+            225.771,
+            609.952083,
+            228.88410399999998,
+            616.109948
+          ]
+        },
+        {
+          "text": "n",
+          "bbox": [
+            225.771,
+            601.855083,
+            230.695898,
+            608.047817
+          ]
+        },
+        {
+          "text": "m",
+          "bbox": [
+            228.884104,
+            609.952083,
+            235.95344500000002,
+            616.144817
+          ]
+        },
+        {
+          "text": "′",
+          "bbox": [
+            230.696,
+            604.2346279999999,
+            232.892753,
+            608.936975
+          ]
+        },
+        {
+          "text": "−",
+          "bbox": [
+            235.953445,
+            609.952083,
+            242.18035099999997,
+            616.53535
+          ]
+        },
+        {
+          "text": "1)",
+          "bbox": [
+            242.180351,
+            609.952083,
+            249.264337,
+            616.109948
+          ]
+        },
+        {
+          "text": "A",
+          "bbox": [
+            249.763,
+            604.197255,
+            257.23495,
+            613.044044
+          ]
+        },
+        {
+          "text": "(",
+          "bbox": [
+            257.235,
+            609.952083,
+            260.34810400000003,
+            616.109948
+          ]
+        },
+        {
+          "text": "n",
+          "bbox": [
+            257.235,
+            601.855083,
+            262.159898,
+            608.047817
+          ]
+        },
+        {
+          "text": "m",
+          "bbox": [
+            260.348104,
+            609.952083,
+            267.417445,
+            616.144817
+          ]
+        },
+        {
+          "text": "′",
+          "bbox": [
+            262.16,
+            604.2346279999999,
+            264.356753,
+            608.936975
+          ]
+        },
+        {
+          "text": ",n",
+          "bbox": [
+            264.855,
+            601.855083,
+            272.146108,
+            608.047817
+          ]
+        },
+        {
+          "text": ")",
+          "bbox": [
+            267.417445,
+            609.952083,
+            270.530549,
+            616.109948
+          ]
+        },
+        {
+          "text": ".",
+          "bbox": [
+            272.644,
+            604.197255,
+            275.41161,
+            613.044044
+          ]
+        },
+        {
+          "text": "n",
+          "bbox": [
+            199.838,
+            592.877083,
+            204.762898,
+            599.0698170000001
+          ]
+        },
+        {
+          "text": "′",
+          "bbox": [
+            204.763,
+            595.256628,
+            206.959753,
+            599.958975
+          ]
+        },
+        {
+          "text": "=1",
+          "bbox": [
+            207.458,
+            592.8770830000001,
+            217.544904,
+            599.034948
+          ]
+        },
+        {
+          "text": "(1)",
+          "bbox": [
+            372.497147,
+            604.197255,
+            385.227357,
+            613.044044
+          ]
+        }
+      ],
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "status": "evidence",
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -999,9 +1283,12 @@
         19
       ],
       "markdown_line": 71,
-      "status": "evidence",
+      "status": "excluded",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "exclusion_reason": "source_display_component",
+      "formula_id": "display-3-1-17896",
+      "reason": "source_display_component"
     },
     {
       "type": "paragraph",
@@ -1023,9 +1310,12 @@
         20
       ],
       "markdown_line": 73,
-      "status": "evidence",
+      "status": "excluded",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "exclusion_reason": "source_display_component",
+      "formula_id": "display-3-1-17896",
+      "reason": "source_display_component"
     },
     {
       "type": "paragraph",
@@ -1047,9 +1337,12 @@
         21
       ],
       "markdown_line": 75,
-      "status": "evidence",
+      "status": "excluded",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "exclusion_reason": "source_display_component",
+      "formula_id": "display-3-1-17896",
+      "reason": "source_display_component"
     },
     {
       "type": "paragraph",
@@ -1071,9 +1364,12 @@
         22
       ],
       "markdown_line": 77,
-      "status": "evidence",
+      "status": "excluded",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "exclusion_reason": "source_display_component",
+      "formula_id": "display-3-1-17896",
+      "reason": "source_display_component"
     },
     {
       "type": "paragraph",
@@ -1097,7 +1393,7 @@
       "markdown_line": 79,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -1121,7 +1417,180 @@
       "markdown_line": 81,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
+    },
+    {
+      "id": "display-3-2-32029",
+      "type": "formula",
+      "page": 3,
+      "bbox": [
+        174.892,
+        462.86125499999997,
+        385.223904,
+        474.13735
+      ],
+      "label": "2",
+      "content": "   (m )       (m  − 1)  (m  )\nY       =  X          A      ,",
+      "formula_provenance": "source_positioned_glyphs",
+      "locator": {
+        "page": 3,
+        "bbox": [
+          174.892,
+          462.86125499999997,
+          385.223904,
+          474.13735
+        ]
+      },
+      "source_block_ids": [],
+      "source_fragments": [
+        {
+          "text": "Y",
+          "bbox": [
+            174.892,
+            462.86125499999997,
+            180.676286,
+            471.708044
+          ]
+        },
+        {
+          "text": "(",
+          "bbox": [
+            182.89,
+            467.554083,
+            186.00310399999998,
+            473.711948
+          ]
+        },
+        {
+          "text": "m",
+          "bbox": [
+            186.003104,
+            467.55408300000005,
+            193.07244500000002,
+            473.746817
+          ]
+        },
+        {
+          "text": ")",
+          "bbox": [
+            193.072445,
+            467.554083,
+            196.18554899999998,
+            473.711948
+          ]
+        },
+        {
+          "text": "=",
+          "bbox": [
+            199.452,
+            462.861255,
+            207.20091,
+            471.658231
+          ]
+        },
+        {
+          "text": "X",
+          "bbox": [
+            209.970513,
+            462.86125499999997,
+            218.22452700000002,
+            471.708044
+          ]
+        },
+        {
+          "text": "(",
+          "bbox": [
+            219.003,
+            467.554083,
+            222.11610399999998,
+            473.711948
+          ]
+        },
+        {
+          "text": "m",
+          "bbox": [
+            222.116104,
+            467.55408300000005,
+            229.18544500000002,
+            473.746817
+          ]
+        },
+        {
+          "text": "−",
+          "bbox": [
+            229.185445,
+            467.55408300000005,
+            235.412351,
+            474.13735
+          ]
+        },
+        {
+          "text": "1)",
+          "bbox": [
+            235.412351,
+            467.554083,
+            242.496337,
+            473.711948
+          ]
+        },
+        {
+          "text": "A",
+          "bbox": [
+            242.996,
+            462.86125499999997,
+            250.46795,
+            471.708044
+          ]
+        },
+        {
+          "text": "(",
+          "bbox": [
+            250.468,
+            467.554083,
+            253.58110399999998,
+            473.711948
+          ]
+        },
+        {
+          "text": "m",
+          "bbox": [
+            253.581104,
+            467.55408300000005,
+            260.650445,
+            473.746817
+          ]
+        },
+        {
+          "text": ")",
+          "bbox": [
+            260.650445,
+            467.554083,
+            263.763549,
+            473.711948
+          ]
+        },
+        {
+          "text": ",",
+          "bbox": [
+            264.262,
+            462.86125499999997,
+            267.02961,
+            471.708044
+          ]
+        },
+        {
+          "text": "(2)",
+          "bbox": [
+            372.493694,
+            462.86125499999997,
+            385.223904,
+            471.708044
+          ]
+        }
+      ],
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "status": "evidence",
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "image",
@@ -1144,7 +1613,10 @@
       "markdown_line": 83,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "caption_id": 91,
+      "caption": "Figure 3: The output of an element of the attention mechanism, Y d,n ( m ) , is produced by the dot product of the input horizontally sliced through time X d, ( m : ) with a vertical slice from the attention matrix A ( : ,n m ) . Here the shading in the attention matrix represent the elements with a high value in white and those with a low value, near to 0, in black.",
+      "caption_provenance": "source_caption_geometry"
     },
     {
       "type": "caption",
@@ -1154,7 +1626,7 @@
       "font": "LMSans10-Regular",
       "font size": 9.963,
       "text color": "[0.0]",
-      "content": "Figure 3: The output of an element of the attention mechanism, Yd,n(m), is produced by the dot product of the input horizontally sliced through time Xd,(m: ) with a vertical slice from the attention matrix A(:,nm). Here the shading in the attention matrix represent the elements with a high value in white and those with a low value, near to 0, in black.",
+      "content": "Figure 3: The output of an element of the attention mechanism, Y d,n ( m ) , is produced by the dot product of the input horizontally sliced through time X d, ( m : ) with a vertical slice from the attention matrix A ( : ,n m ) . Here the shading in the attention matrix represent the elements with a high value in white and those with a low value, near to 0, in black.",
       "page": 3,
       "bbox": [
         56.693,
@@ -1169,7 +1641,8 @@
       "markdown_line": 87,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "native_caption": "Figure 3: The output of an element of the attention mechanism, Yd,n(m), is produced by the dot product of the input horizontally sliced through time Xd,(m: ) with a vertical slice from the attention matrix A(:,nm). Here the shading in the attention matrix represent the elements with a high value in white and those with a low value, near to 0, in black."
     },
     {
       "type": "paragraph",
@@ -1193,7 +1666,7 @@
       "markdown_line": 89,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -1217,7 +1690,7 @@
       "markdown_line": 91,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -1241,7 +1714,7 @@
       "markdown_line": 93,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -1265,7 +1738,7 @@
       "markdown_line": 95,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -1290,7 +1763,7 @@
       "markdown_line": 97,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -1314,7 +1787,7 @@
       "markdown_line": 99,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -1338,7 +1811,7 @@
       "markdown_line": 101,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list",
@@ -1367,7 +1840,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -1396,7 +1869,7 @@
       "markdown_line": 103,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -1424,7 +1897,7 @@
       "markdown_line": 105,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -1450,7 +1923,7 @@
       "markdown_line": 107,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -1476,7 +1949,7 @@
       "markdown_line": 108,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -1502,7 +1975,7 @@
       "markdown_line": 109,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -1526,7 +1999,7 @@
       "markdown_line": 112,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -1550,7 +2023,7 @@
       "markdown_line": 114,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -1574,7 +2047,7 @@
       "markdown_line": 116,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -1598,7 +2071,7 @@
       "markdown_line": 118,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -1622,7 +2095,7 @@
       "markdown_line": 120,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -1646,7 +2119,7 @@
       "markdown_line": 122,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -1670,7 +2143,367 @@
       "markdown_line": 124,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
+    },
+    {
+      "id": "display-4-3-29589",
+      "type": "formula",
+      "page": 4,
+      "bbox": [
+        142.002,
+        476.16008300000004,
+        385.226361,
+        505.74735
+      ],
+      "label": "3",
+      "content": "                  exp    x ⊤ U  ⊤ U   x\n                           n        q   n′\n                               k\nA       =                                         .\n  n,n ′\n            P  N                ⊤     ⊤\n                       exp    x    U    U   x\n                 ′′              ′′       q   n′\n               n   =1           n    k",
+      "formula_provenance": "source_positioned_glyphs",
+      "locator": {
+        "page": 4,
+        "bbox": [
+          142.002,
+          476.16008300000004,
+          385.226361,
+          505.74735
+        ]
+      },
+      "source_block_ids": [
+        111,
+        116,
+        110,
+        113,
+        114,
+        115
+      ],
+      "source_fragments": [
+        {
+          "text": "A",
+          "bbox": [
+            142.002,
+            487.264255,
+            149.47395,
+            496.111044
+          ]
+        },
+        {
+          "text": "n,n",
+          "bbox": [
+            149.474,
+            486.35008300000004,
+            161.69000499999999,
+            492.542817
+          ]
+        },
+        {
+          "text": "′",
+          "bbox": [
+            161.69,
+            488.728628,
+            163.886753,
+            493.430975
+          ]
+        },
+        {
+          "text": "=",
+          "bbox": [
+            167.65,
+            487.26425500000005,
+            175.39891,
+            496.061231
+          ]
+        },
+        {
+          "text": "P",
+          "bbox": [
+            179.362,
+            484.00596,
+            189.878521,
+            488.389504
+          ]
+        },
+        {
+          "text": "N",
+          "bbox": [
+            189.878,
+            484.17508300000003,
+            196.18859199999997,
+            490.367817
+          ]
+        },
+        {
+          "text": "n",
+          "bbox": [
+            189.878,
+            476.17708300000004,
+            194.802898,
+            482.369817
+          ]
+        },
+        {
+          "text": "′′",
+          "bbox": [
+            194.803,
+            478.555628,
+            199.196507,
+            483.257975
+          ]
+        },
+        {
+          "text": "exp",
+          "bbox": [
+            197.446,
+            494.968255,
+            212.667857,
+            503.765231
+          ]
+        },
+        {
+          "text": "=1",
+          "bbox": [
+            199.695,
+            476.177083,
+            209.781904,
+            482.334948
+          ]
+        },
+        {
+          "text": "exp",
+          "bbox": [
+            211.94,
+            478.58625500000005,
+            227.161857,
+            487.383231
+          ]
+        },
+        {
+          "text": "x",
+          "bbox": [
+            218.894,
+            494.968255,
+            225.459353,
+            503.815044
+          ]
+        },
+        {
+          "text": "⊤",
+          "bbox": [
+            225.459,
+            499.164083,
+            231.685906,
+            505.74735
+          ]
+        },
+        {
+          "text": "n",
+          "bbox": [
+            225.459,
+            493.08508300000005,
+            230.38389800000002,
+            499.277817
+          ]
+        },
+        {
+          "text": "U",
+          "bbox": [
+            232.184,
+            494.968255,
+            238.986463,
+            503.815044
+          ]
+        },
+        {
+          "text": "x",
+          "bbox": [
+            233.388,
+            478.586255,
+            239.953353,
+            487.433044
+          ]
+        },
+        {
+          "text": "k",
+          "bbox": [
+            238.986,
+            492.72708300000005,
+            243.783974,
+            498.919817
+          ]
+        },
+        {
+          "text": "⊤",
+          "bbox": [
+            239.954,
+            482.597083,
+            246.180906,
+            489.18035
+          ]
+        },
+        {
+          "text": "n",
+          "bbox": [
+            239.954,
+            476.243083,
+            244.87889800000002,
+            482.435817
+          ]
+        },
+        {
+          "text": "⊤",
+          "bbox": [
+            240.072,
+            499.164083,
+            246.298906,
+            505.74735
+          ]
+        },
+        {
+          "text": "′′",
+          "bbox": [
+            244.878,
+            478.622628,
+            249.27150699999999,
+            483.324975
+          ]
+        },
+        {
+          "text": "U",
+          "bbox": [
+            246.797,
+            494.968255,
+            253.599463,
+            503.815044
+          ]
+        },
+        {
+          "text": "U",
+          "bbox": [
+            250.268,
+            478.586255,
+            257.070463,
+            487.433044
+          ]
+        },
+        {
+          "text": "q",
+          "bbox": [
+            253.599,
+            493.08508300000005,
+            257.865571,
+            499.277817
+          ]
+        },
+        {
+          "text": "k",
+          "bbox": [
+            257.07,
+            476.16008300000004,
+            261.867974,
+            482.352817
+          ]
+        },
+        {
+          "text": "⊤",
+          "bbox": [
+            258.156,
+            482.597083,
+            264.382906,
+            489.18035
+          ]
+        },
+        {
+          "text": "x",
+          "bbox": [
+            258.622,
+            494.968255,
+            265.18735300000003,
+            503.815044
+          ]
+        },
+        {
+          "text": "U",
+          "bbox": [
+            264.881,
+            478.586255,
+            271.68346299999996,
+            487.433044
+          ]
+        },
+        {
+          "text": "n",
+          "bbox": [
+            265.188,
+            494.05408300000005,
+            270.112898,
+            500.246817
+          ]
+        },
+        {
+          "text": "′",
+          "bbox": [
+            270.113,
+            496.432628,
+            272.309753,
+            501.134975
+          ]
+        },
+        {
+          "text": "q",
+          "bbox": [
+            271.683,
+            476.70308300000005,
+            275.949571,
+            482.895817
+          ]
+        },
+        {
+          "text": "x",
+          "bbox": [
+            276.706,
+            478.586255,
+            283.27135300000003,
+            487.433044
+          ]
+        },
+        {
+          "text": "n",
+          "bbox": [
+            283.272,
+            477.671083,
+            288.196898,
+            483.863817
+          ]
+        },
+        {
+          "text": "′",
+          "bbox": [
+            288.197,
+            480.050628,
+            290.393753,
+            484.752975
+          ]
+        },
+        {
+          "text": ".",
+          "bbox": [
+            297.151,
+            487.264255,
+            299.91861,
+            496.111044
+          ]
+        },
+        {
+          "text": "(3)",
+          "bbox": [
+            372.496151,
+            487.264255,
+            385.226361,
+            496.111044
+          ]
+        }
+      ],
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "status": "evidence",
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -1692,9 +2525,12 @@
         42
       ],
       "markdown_line": 126,
-      "status": "evidence",
+      "status": "excluded",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "exclusion_reason": "source_display_component",
+      "formula_id": "display-4-3-29589",
+      "reason": "source_display_component"
     },
     {
       "type": "paragraph",
@@ -1717,9 +2553,12 @@
         43
       ],
       "markdown_line": 128,
-      "status": "evidence",
+      "status": "excluded",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "exclusion_reason": "source_display_component",
+      "formula_id": "display-4-3-29589",
+      "reason": "source_display_component"
     },
     {
       "type": "paragraph",
@@ -1741,9 +2580,12 @@
         44
       ],
       "markdown_line": 130,
-      "status": "evidence",
+      "status": "excluded",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "exclusion_reason": "source_display_component",
+      "formula_id": "display-4-3-29589",
+      "reason": "source_display_component"
     },
     {
       "type": "paragraph",
@@ -1765,9 +2607,12 @@
         45
       ],
       "markdown_line": 132,
-      "status": "evidence",
+      "status": "excluded",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "exclusion_reason": "source_display_component",
+      "formula_id": "display-4-3-29589",
+      "reason": "source_display_component"
     },
     {
       "type": "paragraph",
@@ -1789,9 +2634,12 @@
         46
       ],
       "markdown_line": 134,
-      "status": "evidence",
+      "status": "excluded",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "exclusion_reason": "source_display_component",
+      "formula_id": "display-4-3-29589",
+      "reason": "source_display_component"
     },
     {
       "type": "paragraph",
@@ -1813,9 +2661,12 @@
         47
       ],
       "markdown_line": 136,
-      "status": "evidence",
+      "status": "excluded",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "exclusion_reason": "source_display_component",
+      "formula_id": "display-4-3-29589",
+      "reason": "source_display_component"
     },
     {
       "type": "paragraph",
@@ -1839,7 +2690,7 @@
       "markdown_line": 138,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -1863,7 +2714,7 @@
       "markdown_line": 140,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -1887,7 +2738,7 @@
       "markdown_line": 142,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -1911,7 +2762,365 @@
       "markdown_line": 144,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
+    },
+    {
+      "id": "display-4-4-50980",
+      "type": "formula",
+      "page": 4,
+      "bbox": [
+        94.045,
+        261.947083,
+        385.2287,
+        292.575817
+      ],
+      "label": "4",
+      "content": "                                         H\n   (m )                   (m − 1)      X       (m )    (m − 1)   (m )\nY       =  MHSA       (X          ) =        V      X         A      ,  where\n                    θ                         h                  h\n                                       h =1",
+      "formula_provenance": "source_positioned_glyphs",
+      "locator": {
+        "page": 4,
+        "bbox": [
+          94.045,
+          261.947083,
+          385.2287,
+          292.575817
+        ]
+      },
+      "source_block_ids": [
+        122,
+        124,
+        121,
+        123
+      ],
+      "source_fragments": [
+        {
+          "text": "Y",
+          "bbox": [
+            94.045,
+            273.35025500000006,
+            99.829286,
+            282.197044
+          ]
+        },
+        {
+          "text": "(",
+          "bbox": [
+            102.043,
+            278.043083,
+            105.156104,
+            284.200948
+          ]
+        },
+        {
+          "text": "m",
+          "bbox": [
+            105.156104,
+            278.043083,
+            112.225445,
+            284.235817
+          ]
+        },
+        {
+          "text": ")",
+          "bbox": [
+            112.225445,
+            278.043083,
+            115.338549,
+            284.200948
+          ]
+        },
+        {
+          "text": "=",
+          "bbox": [
+            118.604,
+            273.35025499999995,
+            126.35291,
+            282.147231
+          ]
+        },
+        {
+          "text": "MHSA",
+          "bbox": [
+            129.122513,
+            273.35025500000006,
+            157.07358399999998,
+            282.197044
+          ]
+        },
+        {
+          "text": "θ",
+          "bbox": [
+            157.071,
+            272.4350830000001,
+            160.865445,
+            278.62781700000005
+          ]
+        },
+        {
+          "text": "(",
+          "bbox": [
+            161.579,
+            273.35025499999995,
+            165.45345500000002,
+            282.147231
+          ]
+        },
+        {
+          "text": "X",
+          "bbox": [
+            165.453455,
+            273.35025500000006,
+            173.707469,
+            282.197044
+          ]
+        },
+        {
+          "text": "(",
+          "bbox": [
+            174.489,
+            278.043083,
+            177.602104,
+            284.200948
+          ]
+        },
+        {
+          "text": "m",
+          "bbox": [
+            177.602104,
+            278.043083,
+            184.671445,
+            284.235817
+          ]
+        },
+        {
+          "text": "−",
+          "bbox": [
+            184.671445,
+            278.043083,
+            190.898351,
+            284.62635
+          ]
+        },
+        {
+          "text": "1)",
+          "bbox": [
+            190.898351,
+            278.043083,
+            197.982337,
+            284.200948
+          ]
+        },
+        {
+          "text": ") =",
+          "bbox": [
+            198.481,
+            273.35025499999995,
+            212.873968,
+            282.147231
+          ]
+        },
+        {
+          "text": "X",
+          "bbox": [
+            215.819,
+            280.76196000000004,
+            230.20997599999998,
+            285.145504
+          ]
+        },
+        {
+          "text": "V",
+          "bbox": [
+            232.051,
+            273.35025500000006,
+            237.86218499999998,
+            282.197044
+          ]
+        },
+        {
+          "text": "h",
+          "bbox": [
+            237.862,
+            270.924083,
+            242.526077,
+            277.11681699999997
+          ]
+        },
+        {
+          "text": "(",
+          "bbox": [
+            240.076,
+            279.10508300000004,
+            243.189104,
+            285.262948
+          ]
+        },
+        {
+          "text": "m",
+          "bbox": [
+            243.189104,
+            279.10508300000004,
+            250.258445,
+            285.297817
+          ]
+        },
+        {
+          "text": ")",
+          "bbox": [
+            250.258445,
+            279.10508300000004,
+            253.371549,
+            285.262948
+          ]
+        },
+        {
+          "text": "X",
+          "bbox": [
+            253.871,
+            273.35025500000006,
+            262.125014,
+            282.197044
+          ]
+        },
+        {
+          "text": "(",
+          "bbox": [
+            262.906,
+            278.043083,
+            266.019104,
+            284.200948
+          ]
+        },
+        {
+          "text": "m",
+          "bbox": [
+            266.019104,
+            278.043083,
+            273.08844500000004,
+            284.235817
+          ]
+        },
+        {
+          "text": "−",
+          "bbox": [
+            273.088445,
+            278.043083,
+            279.31535099999996,
+            284.62635
+          ]
+        },
+        {
+          "text": "1)",
+          "bbox": [
+            279.315351,
+            278.043083,
+            286.399337,
+            284.200948
+          ]
+        },
+        {
+          "text": "A",
+          "bbox": [
+            286.898,
+            273.35025500000006,
+            294.36995,
+            282.197044
+          ]
+        },
+        {
+          "text": "(",
+          "bbox": [
+            294.37,
+            279.10508300000004,
+            297.483104,
+            285.262948
+          ]
+        },
+        {
+          "text": "h",
+          "bbox": [
+            294.37,
+            270.924083,
+            299.034077,
+            277.11681699999997
+          ]
+        },
+        {
+          "text": "m",
+          "bbox": [
+            297.483104,
+            279.10508300000004,
+            304.55244500000003,
+            285.297817
+          ]
+        },
+        {
+          "text": ")",
+          "bbox": [
+            304.552445,
+            279.10508300000004,
+            307.665549,
+            285.262948
+          ]
+        },
+        {
+          "text": ",",
+          "bbox": [
+            308.165,
+            273.35025500000006,
+            310.93261,
+            282.197044
+          ]
+        },
+        {
+          "text": "where",
+          "bbox": [
+            318.125607,
+            273.35025500000006,
+            342.341699,
+            282.197044
+          ]
+        },
+        {
+          "text": "H",
+          "bbox": [
+            219.486,
+            286.383083,
+            226.010687,
+            292.575817
+          ]
+        },
+        {
+          "text": "h",
+          "bbox": [
+            215.639,
+            261.947083,
+            220.303077,
+            268.139817
+          ]
+        },
+        {
+          "text": "=1",
+          "bbox": [
+            220.303077,
+            261.947083,
+            230.389981,
+            268.10494800000004
+          ]
+        },
+        {
+          "text": "(4)",
+          "bbox": [
+            372.49849,
+            273.35025500000006,
+            385.2287,
+            282.197044
+          ]
+        }
+      ],
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "status": "evidence",
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -1933,9 +3142,12 @@
         52
       ],
       "markdown_line": 146,
-      "status": "evidence",
+      "status": "excluded",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "exclusion_reason": "source_display_component",
+      "formula_id": "display-4-4-50980",
+      "reason": "source_display_component"
     },
     {
       "type": "paragraph",
@@ -1957,9 +3169,12 @@
         53
       ],
       "markdown_line": 148,
-      "status": "evidence",
+      "status": "excluded",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "exclusion_reason": "source_display_component",
+      "formula_id": "display-4-4-50980",
+      "reason": "source_display_component"
     },
     {
       "type": "paragraph",
@@ -1981,9 +3196,12 @@
         54
       ],
       "markdown_line": 150,
-      "status": "evidence",
+      "status": "excluded",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "exclusion_reason": "source_display_component",
+      "formula_id": "display-4-4-50980",
+      "reason": "source_display_component"
     },
     {
       "type": "paragraph",
@@ -2005,9 +3223,437 @@
         55
       ],
       "markdown_line": 152,
-      "status": "evidence",
+      "status": "excluded",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "exclusion_reason": "source_display_component",
+      "formula_id": "display-4-4-50980",
+      "reason": "source_display_component"
+    },
+    {
+      "id": "display-4-5-55456",
+      "type": "formula",
+      "page": 4,
+      "bbox": [
+        161.622,
+        212.81408299999998,
+        385.22821,
+        258.09735
+      ],
+      "label": "5",
+      "content": "                                          ⊤\n                                    (m )       (m )\n                        exp       k          q\n                                    h,n        h,n ′\n   (m  )\n[A      ]      =\n         n,n ′\n   h                                            ⊤\n                      N                  (m )        (m )\n                  P          exp       k           q\n                      n′′=1              h,n′′       h,n′",
+      "formula_provenance": "source_positioned_glyphs",
+      "locator": {
+        "page": 4,
+        "bbox": [
+          161.622,
+          212.81408299999998,
+          385.22821,
+          258.09735
+        ]
+      },
+      "source_block_ids": [
+        127,
+        126,
+        128,
+        125,
+        133,
+        131,
+        130,
+        132
+      ],
+      "source_fragments": [
+        {
+          "text": "[",
+          "bbox": [
+            161.622,
+            228.58925499999998,
+            164.38961,
+            237.38623099999995
+          ]
+        },
+        {
+          "text": "A",
+          "bbox": [
+            164.439423,
+            228.5892550000001,
+            171.911373,
+            237.43604400000004
+          ]
+        },
+        {
+          "text": "(",
+          "bbox": [
+            171.911,
+            234.34408299999996,
+            175.024104,
+            240.50194799999997
+          ]
+        },
+        {
+          "text": "h",
+          "bbox": [
+            171.911,
+            226.164083,
+            176.575077,
+            232.35681699999998
+          ]
+        },
+        {
+          "text": "m",
+          "bbox": [
+            175.024104,
+            234.34408300000007,
+            182.093445,
+            240.53681700000004
+          ]
+        },
+        {
+          "text": ")",
+          "bbox": [
+            182.093445,
+            234.34408299999996,
+            185.206549,
+            240.50194799999997
+          ]
+        },
+        {
+          "text": "]",
+          "bbox": [
+            185.705,
+            228.58925499999998,
+            188.47261,
+            237.38623099999995
+          ]
+        },
+        {
+          "text": "n,n",
+          "bbox": [
+            188.473,
+            227.67508299999997,
+            200.689005,
+            233.86781699999995
+          ]
+        },
+        {
+          "text": "′",
+          "bbox": [
+            200.689,
+            230.05462799999998,
+            202.885753,
+            234.756975
+          ]
+        },
+        {
+          "text": "=",
+          "bbox": [
+            206.649,
+            228.58925499999998,
+            214.39791,
+            237.38623099999995
+          ]
+        },
+        {
+          "text": "P",
+          "bbox": [
+            218.361,
+            220.65995999999996,
+            228.877521,
+            225.04350399999998
+          ]
+        },
+        {
+          "text": "N",
+          "bbox": [
+            228.877,
+            220.82908300000008,
+            235.187592,
+            227.02181700000006
+          ]
+        },
+        {
+          "text": "n",
+          "bbox": [
+            228.877,
+            212.83108300000004,
+            233.80189800000002,
+            219.023817
+          ]
+        },
+        {
+          "text": "′′",
+          "bbox": [
+            233.802,
+            215.20962799999995,
+            238.195507,
+            219.91197499999998
+          ]
+        },
+        {
+          "text": "exp",
+          "bbox": [
+            236.333,
+            241.939255,
+            251.554857,
+            250.73623099999998
+          ]
+        },
+        {
+          "text": "=1",
+          "bbox": [
+            238.693,
+            212.83108300000004,
+            248.77990400000002,
+            218.98894800000005
+          ]
+        },
+        {
+          "text": "exp",
+          "bbox": [
+            250.939,
+            215.24025500000005,
+            266.16085699999996,
+            224.03723100000002
+          ]
+        },
+        {
+          "text": "k",
+          "bbox": [
+            266.498,
+            241.939255,
+            272.512422,
+            250.78604399999995
+          ]
+        },
+        {
+          "text": "h,n",
+          "bbox": [
+            272.512,
+            239.51408300000003,
+            284.467185,
+            245.706817
+          ]
+        },
+        {
+          "text": "(",
+          "bbox": [
+            272.696,
+            247.69408299999998,
+            275.80910400000005,
+            253.851948
+          ]
+        },
+        {
+          "text": "m",
+          "bbox": [
+            275.809104,
+            247.69408299999998,
+            282.878445,
+            253.88681699999995
+          ]
+        },
+        {
+          "text": "k",
+          "bbox": [
+            281.104,
+            215.24025500000005,
+            287.118422,
+            224.087044
+          ]
+        },
+        {
+          "text": ")",
+          "bbox": [
+            282.878445,
+            247.69408299999998,
+            285.991549,
+            253.851948
+          ]
+        },
+        {
+          "text": "h,n",
+          "bbox": [
+            287.118,
+            212.81408299999998,
+            299.07318499999997,
+            219.00681699999996
+          ]
+        },
+        {
+          "text": "(",
+          "bbox": [
+            287.303,
+            220.99508300000002,
+            290.416104,
+            227.15294800000004
+          ]
+        },
+        {
+          "text": "m",
+          "bbox": [
+            290.416104,
+            220.99508300000002,
+            297.485445,
+            227.187817
+          ]
+        },
+        {
+          "text": "⊤",
+          "bbox": [
+            292.441,
+            251.51408300000003,
+            298.66790599999996,
+            258.09735
+          ]
+        },
+        {
+          "text": ")",
+          "bbox": [
+            297.485445,
+            220.99508300000002,
+            300.59854900000005,
+            227.15294800000004
+          ]
+        },
+        {
+          "text": "′′",
+          "bbox": [
+            299.073,
+            215.193628,
+            303.466507,
+            219.89597500000002
+          ]
+        },
+        {
+          "text": "q",
+          "bbox": [
+            300.826,
+            241.939255,
+            306.22672500000004,
+            250.78604399999995
+          ]
+        },
+        {
+          "text": "h,n",
+          "bbox": [
+            306.227,
+            239.51408300000003,
+            318.182185,
+            245.706817
+          ]
+        },
+        {
+          "text": "(",
+          "bbox": [
+            306.596,
+            247.69408299999998,
+            309.709104,
+            253.851948
+          ]
+        },
+        {
+          "text": "m",
+          "bbox": [
+            309.709104,
+            247.69408299999998,
+            316.77844500000003,
+            253.88681699999995
+          ]
+        },
+        {
+          "text": "⊤",
+          "bbox": [
+            310.413,
+            224.81408299999998,
+            316.639906,
+            231.39734999999996
+          ]
+        },
+        {
+          "text": ")",
+          "bbox": [
+            316.778445,
+            247.69408299999998,
+            319.891549,
+            253.851948
+          ]
+        },
+        {
+          "text": "′",
+          "bbox": [
+            318.182,
+            241.89362799999992,
+            320.378753,
+            246.59597499999995
+          ]
+        },
+        {
+          "text": "q",
+          "bbox": [
+            318.798,
+            215.24025500000005,
+            324.198725,
+            224.087044
+          ]
+        },
+        {
+          "text": "h,n",
+          "bbox": [
+            324.199,
+            212.81408299999998,
+            336.154185,
+            219.00681699999996
+          ]
+        },
+        {
+          "text": "(",
+          "bbox": [
+            324.568,
+            220.99508300000002,
+            327.681104,
+            227.15294800000004
+          ]
+        },
+        {
+          "text": "m",
+          "bbox": [
+            327.681104,
+            220.99508300000002,
+            334.750445,
+            227.187817
+          ]
+        },
+        {
+          "text": ")",
+          "bbox": [
+            334.750445,
+            220.99508300000002,
+            337.86354900000003,
+            227.15294800000004
+          ]
+        },
+        {
+          "text": "′",
+          "bbox": [
+            336.154,
+            215.193628,
+            338.350753,
+            219.89597500000002
+          ]
+        },
+        {
+          "text": "(5)",
+          "bbox": [
+            372.498,
+            228.5892550000001,
+            385.22821,
+            237.43604400000004
+          ]
+        }
+      ],
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "status": "evidence",
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -2029,9 +3675,12 @@
         56
       ],
       "markdown_line": 154,
-      "status": "evidence",
+      "status": "excluded",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "exclusion_reason": "source_display_component",
+      "formula_id": "display-4-5-55456",
+      "reason": "source_display_component"
     },
     {
       "type": "paragraph",
@@ -2053,9 +3702,12 @@
         57
       ],
       "markdown_line": 156,
-      "status": "evidence",
+      "status": "excluded",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "exclusion_reason": "source_display_component",
+      "formula_id": "display-4-5-55456",
+      "reason": "source_display_component"
     },
     {
       "type": "paragraph",
@@ -2077,9 +3729,12 @@
         58
       ],
       "markdown_line": 158,
-      "status": "evidence",
+      "status": "excluded",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "exclusion_reason": "source_display_component",
+      "formula_id": "display-4-5-55456",
+      "reason": "source_display_component"
     },
     {
       "type": "paragraph",
@@ -2101,9 +3756,12 @@
         59
       ],
       "markdown_line": 160,
-      "status": "evidence",
+      "status": "excluded",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "exclusion_reason": "source_display_component",
+      "formula_id": "display-4-5-55456",
+      "reason": "source_display_component"
     },
     {
       "type": "paragraph",
@@ -2126,9 +3784,12 @@
         60
       ],
       "markdown_line": 162,
-      "status": "evidence",
+      "status": "excluded",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "exclusion_reason": "source_display_component",
+      "formula_id": "display-4-5-55456",
+      "reason": "source_display_component"
     },
     {
       "type": "paragraph",
@@ -2150,9 +3811,12 @@
         61
       ],
       "markdown_line": 164,
-      "status": "evidence",
+      "status": "excluded",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "exclusion_reason": "source_display_component",
+      "formula_id": "display-4-5-55456",
+      "reason": "source_display_component"
     },
     {
       "type": "paragraph",
@@ -2174,9 +3838,12 @@
         62
       ],
       "markdown_line": 166,
-      "status": "evidence",
+      "status": "excluded",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "exclusion_reason": "source_display_component",
+      "formula_id": "display-4-5-55456",
+      "reason": "source_display_component"
     },
     {
       "type": "paragraph",
@@ -2198,9 +3865,394 @@
         63
       ],
       "markdown_line": 168,
-      "status": "evidence",
+      "status": "excluded",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "exclusion_reason": "source_display_component",
+      "formula_id": "display-4-5-55456",
+      "reason": "source_display_component"
+    },
+    {
+      "id": "display-4-6-59177",
+      "type": "formula",
+      "page": 4,
+      "bbox": [
+        148.351,
+        188.95908300000008,
+        385.224405,
+        203.331817
+      ],
+      "label": "6",
+      "content": "  (m )       (m )   (m − 1)           (m )       (m  )  (m − 1)\nq      =   U      x          and    k      =   U      x         .\n  h,n        q,h    n                 h,n        k,h    n",
+      "formula_provenance": "source_positioned_glyphs",
+      "locator": {
+        "page": 4,
+        "bbox": [
+          148.351,
+          188.95908300000008,
+          385.224405,
+          203.331817
+        ]
+      },
+      "source_block_ids": [
+        134
+      ],
+      "source_fragments": [
+        {
+          "text": "q",
+          "bbox": [
+            148.351,
+            191.38425500000005,
+            153.751725,
+            200.231044
+          ]
+        },
+        {
+          "text": "h,n",
+          "bbox": [
+            153.752,
+            188.95908300000008,
+            165.707185,
+            195.15181700000005
+          ]
+        },
+        {
+          "text": "(",
+          "bbox": [
+            154.121,
+            197.13908300000003,
+            157.234104,
+            203.29694800000004
+          ]
+        },
+        {
+          "text": "m",
+          "bbox": [
+            157.234104,
+            197.13908300000003,
+            164.303445,
+            203.331817
+          ]
+        },
+        {
+          "text": ")",
+          "bbox": [
+            164.303445,
+            197.13908300000003,
+            167.416549,
+            203.29694800000004
+          ]
+        },
+        {
+          "text": "=",
+          "bbox": [
+            170.683,
+            191.38425500000005,
+            178.43191,
+            200.18123100000003
+          ]
+        },
+        {
+          "text": "U",
+          "bbox": [
+            181.201513,
+            191.38425500000005,
+            188.003976,
+            200.231044
+          ]
+        },
+        {
+          "text": "q",
+          "bbox": [
+            188.001,
+            188.95908300000008,
+            192.267571,
+            195.15181700000005
+          ]
+        },
+        {
+          "text": "(",
+          "bbox": [
+            189.088,
+            197.13908300000003,
+            192.201104,
+            203.29694800000004
+          ]
+        },
+        {
+          "text": "m",
+          "bbox": [
+            192.201104,
+            197.13908300000003,
+            199.270445,
+            203.331817
+          ]
+        },
+        {
+          "text": ",h",
+          "bbox": [
+            192.525601,
+            188.95908300000008,
+            199.555889,
+            195.15181700000005
+          ]
+        },
+        {
+          "text": ")",
+          "bbox": [
+            199.270445,
+            197.13908300000003,
+            202.383549,
+            203.29694800000004
+          ]
+        },
+        {
+          "text": "x",
+          "bbox": [
+            202.882,
+            191.38425500000005,
+            209.447353,
+            200.231044
+          ]
+        },
+        {
+          "text": "(",
+          "bbox": [
+            209.448,
+            196.078083,
+            212.561104,
+            202.235948
+          ]
+        },
+        {
+          "text": "n",
+          "bbox": [
+            209.448,
+            189.501083,
+            214.37289800000002,
+            195.69381699999997
+          ]
+        },
+        {
+          "text": "m",
+          "bbox": [
+            212.561104,
+            196.078083,
+            219.630445,
+            202.27081699999997
+          ]
+        },
+        {
+          "text": "−",
+          "bbox": [
+            219.630445,
+            196.078083,
+            225.857351,
+            202.66134999999997
+          ]
+        },
+        {
+          "text": "1)",
+          "bbox": [
+            225.857351,
+            196.078083,
+            232.941337,
+            202.235948
+          ]
+        },
+        {
+          "text": "and",
+          "bbox": [
+            238.974,
+            191.38425500000005,
+            254.05737599999998,
+            200.231044
+          ]
+        },
+        {
+          "text": "k",
+          "bbox": [
+            259.586619,
+            191.38425500000005,
+            265.601041,
+            200.231044
+          ]
+        },
+        {
+          "text": "h,n",
+          "bbox": [
+            265.606,
+            188.95908300000008,
+            277.561185,
+            195.15181700000005
+          ]
+        },
+        {
+          "text": "(",
+          "bbox": [
+            265.79,
+            197.13908300000003,
+            268.90310400000004,
+            203.29694800000004
+          ]
+        },
+        {
+          "text": "m",
+          "bbox": [
+            268.903104,
+            197.13908300000003,
+            275.972445,
+            203.331817
+          ]
+        },
+        {
+          "text": ")",
+          "bbox": [
+            275.972445,
+            197.13908300000003,
+            279.085549,
+            203.29694800000004
+          ]
+        },
+        {
+          "text": "=",
+          "bbox": [
+            282.352,
+            191.38425500000005,
+            290.10091,
+            200.18123100000003
+          ]
+        },
+        {
+          "text": "U",
+          "bbox": [
+            292.870513,
+            191.38425500000005,
+            299.672976,
+            200.231044
+          ]
+        },
+        {
+          "text": "k",
+          "bbox": [
+            299.671,
+            188.95908300000008,
+            304.468974,
+            195.15181700000005
+          ]
+        },
+        {
+          "text": "(",
+          "bbox": [
+            300.757,
+            197.13908300000003,
+            303.870104,
+            203.29694800000004
+          ]
+        },
+        {
+          "text": "m",
+          "bbox": [
+            303.870104,
+            197.13908300000003,
+            310.93944500000003,
+            203.331817
+          ]
+        },
+        {
+          "text": ",h",
+          "bbox": [
+            304.517791,
+            188.95908300000008,
+            311.548079,
+            195.15181700000005
+          ]
+        },
+        {
+          "text": ")",
+          "bbox": [
+            310.939445,
+            197.13908300000003,
+            314.052549,
+            203.29694800000004
+          ]
+        },
+        {
+          "text": "x",
+          "bbox": [
+            314.551,
+            191.38425500000005,
+            321.116353,
+            200.231044
+          ]
+        },
+        {
+          "text": "(",
+          "bbox": [
+            321.117,
+            196.078083,
+            324.23010400000004,
+            202.235948
+          ]
+        },
+        {
+          "text": "n",
+          "bbox": [
+            321.117,
+            189.501083,
+            326.041898,
+            195.69381699999997
+          ]
+        },
+        {
+          "text": "m",
+          "bbox": [
+            324.230104,
+            196.078083,
+            331.299445,
+            202.27081699999997
+          ]
+        },
+        {
+          "text": "−",
+          "bbox": [
+            331.299445,
+            196.078083,
+            337.526351,
+            202.66134999999997
+          ]
+        },
+        {
+          "text": "1)",
+          "bbox": [
+            337.526351,
+            196.078083,
+            344.61033699999996,
+            202.235948
+          ]
+        },
+        {
+          "text": ".",
+          "bbox": [
+            345.109,
+            191.38425500000005,
+            347.87660999999997,
+            200.231044
+          ]
+        },
+        {
+          "text": "(6)",
+          "bbox": [
+            372.494195,
+            191.38425500000005,
+            385.224405,
+            200.231044
+          ]
+        }
+      ],
+      "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+      "status": "evidence",
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -2222,9 +4274,12 @@
         64
       ],
       "markdown_line": 170,
-      "status": "evidence",
+      "status": "excluded",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "exclusion_reason": "source_display_component",
+      "formula_id": "display-4-6-59177",
+      "reason": "source_display_component"
     },
     {
       "type": "paragraph",
@@ -2248,7 +4303,7 @@
       "markdown_line": 172,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -2272,7 +4327,7 @@
       "markdown_line": 174,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -2296,7 +4351,7 @@
       "markdown_line": 176,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list",
@@ -2327,7 +4382,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -2364,7 +4419,7 @@
       "markdown_line": 178,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -2392,7 +4447,7 @@
       "markdown_line": 180,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -2420,7 +4475,7 @@
       "markdown_line": 182,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -2448,7 +4503,7 @@
       "markdown_line": 184,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -2476,7 +4531,7 @@
       "markdown_line": 186,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -2504,7 +4559,7 @@
       "markdown_line": 188,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -2532,7 +4587,7 @@
       "markdown_line": 190,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -2560,7 +4615,7 @@
       "markdown_line": 192,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -2589,7 +4644,7 @@
       "markdown_line": 194,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -2617,7 +4672,7 @@
       "markdown_line": 196,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -2643,7 +4698,7 @@
       "markdown_line": 198,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -2675,7 +4730,7 @@
       "markdown_line": 199,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -2703,7 +4758,7 @@
       "markdown_line": 201,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -2731,7 +4786,7 @@
       "markdown_line": 203,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -2759,7 +4814,7 @@
       "markdown_line": 205,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -2787,7 +4842,7 @@
       "markdown_line": 207,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -2813,7 +4868,7 @@
       "markdown_line": 209,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -2839,7 +4894,7 @@
       "markdown_line": 210,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -2865,7 +4920,7 @@
       "markdown_line": 211,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "caption",
@@ -2890,7 +4945,7 @@
       "markdown_line": 214,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "image",
@@ -2913,16 +4968,19 @@
       "markdown_line": 216,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "caption_id": 142,
+      "caption": "Figure 4: Multi-head self-attention applies H self- attention operations in parallel and then linearly projects the HD × N dimensional output down to D × N by applying a linear transform, implemented here by the H matrices V h .",
+      "caption_provenance": "source_caption_geometry"
     },
     {
-      "type": "paragraph",
+      "type": "caption",
       "pdfua_tag": "P",
       "id": 142,
       "font": "LMSans8-Regular",
       "font size": 7.97,
       "text color": "[0.0]",
-      "content": "Figure 4: Multi-head self-attention applies H selfattention operations in parallel and then linearly projects the HD × N dimensional output down to D ×N by applying a linear transform, implemented here by the H matrices Vh.",
+      "content": "Figure 4: Multi-head self-attention applies H self- attention operations in parallel and then linearly projects the HD × N dimensional output down to D × N by applying a linear transform, implemented here by the H matrices V h .",
       "page": 5,
       "bbox": [
         395.191,
@@ -2937,7 +4995,8 @@
       "markdown_line": 220,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "native_caption": "Figure 4: Multi-head self-attention applies H selfattention operations in parallel and then linearly projects the HD × N dimensional output down to D ×N by applying a linear transform, implemented here by the H matrices Vh."
     },
     {
       "type": "heading",
@@ -2963,7 +5022,7 @@
       "markdown_line": 222,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -2987,7 +5046,7 @@
       "markdown_line": 224,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -3011,7 +5070,7 @@
       "markdown_line": 226,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -3035,7 +5094,7 @@
       "markdown_line": 228,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "heading",
@@ -3061,7 +5120,7 @@
       "markdown_line": 230,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -3085,7 +5144,7 @@
       "markdown_line": 232,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -3109,7 +5168,7 @@
       "markdown_line": 234,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -3133,7 +5192,7 @@
       "markdown_line": 236,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -3157,7 +5216,7 @@
       "markdown_line": 238,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -3181,7 +5240,7 @@
       "markdown_line": 240,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -3205,7 +5264,7 @@
       "markdown_line": 242,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -3229,7 +5288,7 @@
       "markdown_line": 244,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -3253,7 +5312,7 @@
       "markdown_line": 246,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list",
@@ -3281,7 +5340,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -3307,7 +5366,7 @@
       "markdown_line": 248,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -3333,7 +5392,7 @@
       "markdown_line": 249,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -3359,7 +5418,7 @@
       "markdown_line": 250,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "image",
@@ -3382,16 +5441,19 @@
       "markdown_line": 253,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "caption_id": 162,
+      "caption": "Figure 5: Transformers perform layer normali- sation (left hand schematic) which normalises the mean and standard deviation of each individual to- ken in each sequence in the batch. Batch normal- isation (right hand schematic), which normalises over the sequence and batch dimension together, is found to be far less stable [Shen et al., 2020].",
+      "caption_provenance": "source_caption_geometry"
     },
     {
-      "type": "paragraph",
+      "type": "caption",
       "pdfua_tag": "P",
       "id": 162,
       "font": "LMSans8-Regular",
       "font size": 7.97,
       "text color": "[0.0]",
-      "content": "Figure 5: Transformers perform layer normalisation (left hand schematic) which normalises the mean and standard deviation of each individual token in each sequence in the batch. Batch normalisation (right hand schematic), which normalises over the sequence and batch dimension together, is found to be far less stable [Shen et al., 2020].",
+      "content": "Figure 5: Transformers perform layer normali- sation (left hand schematic) which normalises the mean and standard deviation of each individual to- ken in each sequence in the batch. Batch normal- isation (right hand schematic), which normalises over the sequence and batch dimension together, is found to be far less stable [Shen et al., 2020].",
       "page": 6,
       "bbox": [
         395.191,
@@ -3406,7 +5468,8 @@
       "markdown_line": 257,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "native_caption": "Figure 5: Transformers perform layer normalisation (left hand schematic) which normalises the mean and standard deviation of each individual token in each sequence in the batch. Batch normalisation (right hand schematic), which normalises over the sequence and batch dimension together, is found to be far less stable [Shen et al., 2020]."
     },
     {
       "type": "paragraph",
@@ -3430,7 +5493,7 @@
       "markdown_line": 259,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -3454,7 +5517,7 @@
       "markdown_line": 261,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -3478,7 +5541,7 @@
       "markdown_line": 263,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "image",
@@ -3501,7 +5564,10 @@
       "markdown_line": 265,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "caption_id": 168,
+      "caption": "Figure 7: The transformer block. Residual connections are added to the multi- head self-attention (MHSA) stage and the multi-layer perceptron (MLP) stage. Layer normalisation is also applied to the inputs of both the MHSA and the MLP. They are then stacked. This block can then be repeated M times.",
+      "caption_provenance": "source_caption_geometry"
     },
     {
       "type": "caption",
@@ -3511,7 +5577,7 @@
       "font": "LMSans10-Regular",
       "font size": 9.963,
       "text color": "[0.0]",
-      "content": "Figure 7: The transformer block. Residual connections are added to the multihead self-attention (MHSA) stage and the multi-layer perceptron (MLP) stage. Layer normalisation is also applied to the inputs of both the MHSA and the MLP. They are then stacked. This block can then be repeated M times.",
+      "content": "Figure 7: The transformer block. Residual connections are added to the multi- head self-attention (MHSA) stage and the multi-layer perceptron (MLP) stage. Layer normalisation is also applied to the inputs of both the MHSA and the MLP. They are then stacked. This block can then be repeated M times.",
       "page": 6,
       "bbox": [
         56.693,
@@ -3526,7 +5592,8 @@
       "markdown_line": 269,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "native_caption": "Figure 7: The transformer block. Residual connections are added to the multihead self-attention (MHSA) stage and the multi-layer perceptron (MLP) stage. Layer normalisation is also applied to the inputs of both the MHSA and the MLP. They are then stacked. This block can then be repeated M times."
     },
     {
       "type": "list",
@@ -3553,7 +5620,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -3583,7 +5650,7 @@
       "markdown_line": 271,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "image",
@@ -3610,16 +5677,19 @@
       "markdown_line": 273,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "caption_id": 31,
+      "caption": "Figure 6: In CNNs LayerNorm is ambigu- ous applied sometimes referring to normalising across both the features and the feature maps (i.e. across the height and width of the images) and sometimes just across the features (left hand schematic). As the height and width dimension in CNNs corresponds to the sequence dimen- sion, 1 . . . N of transformers, the term ’Layer- Norm’ is arguably used inconsistently (compare to figure 5). I would prefer to call the normali- sation used in transformers ’token normalisation’ instead to avoid confusion. Batch normalisation (right hand schematic) is consistently defined.",
+      "caption_provenance": "source_caption_geometry"
     },
     {
-      "type": "paragraph",
+      "type": "caption",
       "pdfua_tag": "P",
       "id": 31,
       "font": "LMSans8-Regular",
       "font size": 7.97,
       "text color": "[0.0]",
-      "content": "Figure 6: In CNNs LayerNorm is ambiguous applied sometimes referring to normalising across both the features and the feature maps (i.e. across the height and width of the images) and sometimes just across the features (left hand schematic). As the height and width dimension in CNNs corresponds to the sequence dimension, 1 . . . N of transformers, the term ’LayerNorm’ is arguably used inconsistently (compare to figure 5). I would prefer to call the normalisation used in transformers ’token normalisation’ instead to avoid confusion. Batch normalisation (right hand schematic) is consistently defined.",
+      "content": "Figure 6: In CNNs LayerNorm is ambigu- ous applied sometimes referring to normalising across both the features and the feature maps (i.e. across the height and width of the images) and sometimes just across the features (left hand schematic). As the height and width dimension in CNNs corresponds to the sequence dimen- sion, 1 . . . N of transformers, the term ’Layer- Norm’ is arguably used inconsistently (compare to figure 5). I would prefer to call the normali- sation used in transformers ’token normalisation’ instead to avoid confusion. Batch normalisation (right hand schematic) is consistently defined.",
       "page": 6,
       "bbox": [
         405.071,
@@ -3638,7 +5708,8 @@
       "markdown_line": 277,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22",
+      "native_caption": "Figure 6: In CNNs LayerNorm is ambiguous applied sometimes referring to normalising across both the features and the feature maps (i.e. across the height and width of the images) and sometimes just across the features (left hand schematic). As the height and width dimension in CNNs corresponds to the sequence dimension, 1 . . . N of transformers, the term ’LayerNorm’ is arguably used inconsistently (compare to figure 5). I would prefer to call the normalisation used in transformers ’token normalisation’ instead to avoid confusion. Batch normalisation (right hand schematic) is consistently defined."
     },
     {
       "type": "list item",
@@ -3664,7 +5735,7 @@
       "markdown_line": 279,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "heading",
@@ -3690,7 +5761,7 @@
       "markdown_line": 282,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -3714,7 +5785,7 @@
       "markdown_line": 284,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -3738,7 +5809,7 @@
       "markdown_line": 286,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -3762,7 +5833,7 @@
       "markdown_line": 288,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "heading",
@@ -3788,7 +5859,7 @@
       "markdown_line": 290,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -3812,7 +5883,7 @@
       "markdown_line": 292,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "heading",
@@ -3838,7 +5909,7 @@
       "markdown_line": 294,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -3862,7 +5933,7 @@
       "markdown_line": 296,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -3886,7 +5957,7 @@
       "markdown_line": 298,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -3910,7 +5981,7 @@
       "markdown_line": 300,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -3934,7 +6005,7 @@
       "markdown_line": 302,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -3958,7 +6029,7 @@
       "markdown_line": 304,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list",
@@ -3985,7 +6056,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -4020,7 +6091,7 @@
       "markdown_line": 306,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4048,7 +6119,7 @@
       "markdown_line": 308,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4076,7 +6147,7 @@
       "markdown_line": 310,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4104,7 +6175,7 @@
       "markdown_line": 312,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4133,7 +6204,7 @@
       "markdown_line": 314,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4161,7 +6232,7 @@
       "markdown_line": 316,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list",
@@ -4192,7 +6263,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -4222,7 +6293,7 @@
       "markdown_line": 318,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -4252,7 +6323,7 @@
       "markdown_line": 319,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4280,7 +6351,7 @@
       "markdown_line": 322,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -4306,7 +6377,7 @@
       "markdown_line": 324,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4330,7 +6401,7 @@
       "markdown_line": 327,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4354,7 +6425,7 @@
       "markdown_line": 329,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4378,7 +6449,7 @@
       "markdown_line": 331,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4402,7 +6473,7 @@
       "markdown_line": 333,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4426,7 +6497,7 @@
       "markdown_line": 335,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4450,7 +6521,7 @@
       "markdown_line": 337,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4475,7 +6546,7 @@
       "markdown_line": 339,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4499,7 +6570,7 @@
       "markdown_line": 341,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "heading",
@@ -4525,7 +6596,7 @@
       "markdown_line": 343,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4549,7 +6620,7 @@
       "markdown_line": 345,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4573,7 +6644,7 @@
       "markdown_line": 347,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4597,7 +6668,7 @@
       "markdown_line": 349,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4621,7 +6692,7 @@
       "markdown_line": 351,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "heading",
@@ -4647,7 +6718,7 @@
       "markdown_line": 353,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4671,7 +6742,7 @@
       "markdown_line": 355,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "heading",
@@ -4697,7 +6768,7 @@
       "markdown_line": 357,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4721,7 +6792,7 @@
       "markdown_line": 359,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4745,7 +6816,7 @@
       "markdown_line": 361,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list",
@@ -4772,7 +6843,7 @@
       ],
       "status": "container",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -4798,7 +6869,7 @@
       "markdown_line": 363,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "list item",
@@ -4824,7 +6895,7 @@
       "markdown_line": 364,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4848,7 +6919,7 @@
       "markdown_line": 367,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4872,7 +6943,7 @@
       "markdown_line": 369,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "heading",
@@ -4898,7 +6969,7 @@
       "markdown_line": 371,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4922,7 +6993,7 @@
       "markdown_line": 373,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4946,7 +7017,7 @@
       "markdown_line": 375,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4970,7 +7041,7 @@
       "markdown_line": 377,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -4994,7 +7065,7 @@
       "markdown_line": 379,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -5018,7 +7089,7 @@
       "markdown_line": 381,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -5042,7 +7113,7 @@
       "markdown_line": 383,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -5066,7 +7137,7 @@
       "markdown_line": 385,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -5090,7 +7161,7 @@
       "markdown_line": 387,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -5114,7 +7185,7 @@
       "markdown_line": 389,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -5138,7 +7209,7 @@
       "markdown_line": 391,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -5162,7 +7233,7 @@
       "markdown_line": 393,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "type": "paragraph",
@@ -5186,7 +7257,7 @@
       "markdown_line": 395,
       "status": "evidence",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     }
   ],
   "headings": [
@@ -5196,7 +7267,7 @@
       "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026",
       "line": 1,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "id": "heading-3",
@@ -5204,7 +7275,7 @@
       "text": "An Introduction to Transformers",
       "line": 3,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "id": "heading-11",
@@ -5212,7 +7283,7 @@
       "text": "1 Preliminaries",
       "line": 11,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "id": "heading-32",
@@ -5220,7 +7291,7 @@
       "text": "2 The transformer block",
       "line": 32,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "id": "heading-63",
@@ -5228,7 +7299,7 @@
       "text": "2.1 Stage 1: self-attention across the sequence",
       "line": 63,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "id": "heading-222",
@@ -5236,7 +7307,7 @@
       "text": "2.2 Stage 2: multi-layer perceptron across features",
       "line": 222,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "id": "heading-230",
@@ -5244,7 +7315,7 @@
       "text": "2.3 The transformer block: Putting it all together with residual connections and layer normalisation",
       "line": 230,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "id": "heading-282",
@@ -5252,7 +7323,7 @@
       "text": "3 Position encoding",
       "line": 282,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "id": "heading-290",
@@ -5260,7 +7331,7 @@
       "text": "4 Application specific transformer variants",
       "line": 290,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "id": "heading-294",
@@ -5268,7 +7339,7 @@
       "text": "4.1 Auto-regressive language modelling",
       "line": 294,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "id": "heading-343",
@@ -5276,7 +7347,7 @@
       "text": "4.2 Image classification",
       "line": 343,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "id": "heading-353",
@@ -5284,7 +7355,7 @@
       "text": "4.3 More complex uses",
       "line": 353,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "id": "heading-357",
@@ -5292,7 +7363,7 @@
       "text": "5 Conclusion",
       "line": 357,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     },
     {
       "id": "heading-371",
@@ -5300,7 +7371,7 @@
       "text": "References",
       "line": 371,
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-      "published_version": "24f6d067b1aec73a"
+      "published_version": "6a3fb7b388618d22"
     }
   ],
   "figures": {

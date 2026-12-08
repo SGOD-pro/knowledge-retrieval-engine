@@ -1,9 +1,35 @@
 {
-  "artifact_origin": "local CSV/Excel adapter and Phase 2 chunker",
+  "artifact_origin": "native worksheet or CSV extraction",
   "automated_failures": [],
   "automated_flags": {},
+  "before": {
+    "build_ms_traced": 0.5,
+    "by_type": {
+      "dataset_schema": {
+        "eligible": 1,
+        "max_input_bytes": 277,
+        "utf8_bytes": 277
+      }
+    },
+    "canonical_issues": [],
+    "canonical_status": "COMPLETE",
+    "coverage": {
+      "canonical_narrative_bytes": 0,
+      "duplicated_bytes": 0,
+      "duplication_ratio": 0,
+      "eligible_unique_bytes": 0,
+      "missing_narrative_bytes": 0
+    },
+    "eligible_inputs": 1,
+    "excluded_inputs": 0,
+    "exclusion_reasons": {},
+    "flag_counts": {},
+    "missing_pages": [],
+    "relationship_counts": {},
+    "status": "reviewed"
+  },
   "binding_notes": {},
-  "build_ms": 0.11,
+  "build_ms_traced": 1.1,
   "by_type": {
     "dataset_schema": {
       "eligible": 1,
@@ -11,11 +37,8 @@
       "utf8_bytes": 277
     }
   },
-  "canonical_artifact": {
-    "integrity": "in_memory",
-    "sha256": "793ebdf306435e6c3b1d82a424c1e03ed2b7919af365ccd73f5cb2428a9a2b10"
-  },
-  "canonical_issues": [],
+  "canonical_issue_counts": {},
+  "canonical_issues": 0,
   "canonical_status": "COMPLETE",
   "coverage": {
     "canonical_narrative_bytes": 0,
@@ -24,37 +47,26 @@
     "eligible_unique_bytes": 0,
     "missing_narrative_bytes": 0
   },
-  "dataset_schema_checks": [
-    [
-      null,
-      7,
-      36
-    ]
-  ],
   "document": "Tirthdarshandata_0.csv",
   "eligible_inputs": 1,
   "excluded_inputs": 0,
   "exclusion_reasons": {},
+  "exclusions": {},
+  "file": "Tirthdarshandata_0.csv",
   "flag_counts": {},
-  "manifest_sha256": "95f49fab245536214357bcf475f7881d70a900c8a8465f6ce15456473c56d9e9",
+  "integrity": "chunked_artifact_only",
+  "manifest_sha256": "cd01cb3740daed921feb49273c21b206fd081a68f12dbb51afa858d9882b7366",
   "max_input_bytes": 277,
   "missing_pages": [],
   "model_calls": 0,
   "neighbor_section_transitions": 0,
+  "offline_stub_requests": 0,
+  "peak_traced_bytes": 26090,
+  "provider_tokens": null,
+  "recovery_ms": 0.53,
   "relationship_counts": {},
   "reproducible": true,
-  "semantic_judgments": [
-    "Schema preserves Taluka, District, and the application outcome columns in order."
-  ],
-  "status": "reviewed",
-  "table_checks": [],
-  "token_budget": {
-    "bound_applies_to": "byte_covering_tokenizers",
-    "max_input_tokens": 4096,
-    "method": "utf8_byte_count",
-    "model_id": "amazon.titan-embed-text-v2:0",
-    "model_max_characters": 50000,
-    "model_max_tokens": 8192,
-    "provider_tokenizer_verified": false
-  }
+  "source_sha256": "543b750900687d69d6eba6ebd913a61c7486596c50578e73d5204919190afa6f",
+  "status": "pending_manual_review",
+  "table_checks": []
 }

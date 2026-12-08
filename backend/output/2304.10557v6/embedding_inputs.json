@@ -1,7 +1,7 @@
 {
   "canonical_artifact": {
     "integrity": "upstream_digests_verified",
-    "sha256": "219f1f4c4c12b567b18ec437a4638d8c7d39c3fc2348b444eeb4e3dd025a4bf5"
+    "sha256": "c40ee8f582756c2b603ae151463bec56a39468a0b153bc478ffab45f3f7a7d10"
   },
   "canonical_issues": [
     {
@@ -10,33 +10,70 @@
       "page": 2,
       "reason": "patch_rejected",
       "target_id": "h-47"
+    },
+    {
+      "kind": "image",
+      "page": 2,
+      "reason": "visual_description_unverified",
+      "target_id": 68
+    },
+    {
+      "kind": "image",
+      "page": 2,
+      "reason": "visual_description_unverified",
+      "target_id": 61
+    },
+    {
+      "kind": "image",
+      "page": 3,
+      "reason": "visual_description_unverified",
+      "target_id": 90
+    },
+    {
+      "kind": "image",
+      "page": 5,
+      "reason": "visual_description_unverified",
+      "target_id": 141
+    },
+    {
+      "kind": "image",
+      "page": 6,
+      "reason": "visual_description_unverified",
+      "target_id": 161
+    },
+    {
+      "kind": "image",
+      "page": 6,
+      "reason": "visual_description_unverified",
+      "target_id": 167
+    },
+    {
+      "kind": "image",
+      "page": 6,
+      "reason": "visual_description_unverified",
+      "target_id": 30
     }
   ],
   "coverage": {
-    "canonical_narrative_bytes": 31145,
-    "duplicated_bytes": 1478,
-    "duplication_ratio": 0.04530545933850351,
-    "eligible_unique_bytes": 31145,
+    "canonical_narrative_bytes": 29646,
+    "duplicated_bytes": 510,
+    "duplication_ratio": 0.016912057302029448,
+    "eligible_unique_bytes": 29646,
     "missing_narrative_bytes": 0
   },
   "document": {
     "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
     "filename": "2304.10557v6.pdf",
-    "published_version": "24f6d067b1aec73a",
+    "published_version": "6a3fb7b388618d22",
     "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4"
   },
   "document_status": "PARTIAL",
   "inputs": [
     {
       "content_sha256": "782f16d94d43299644bc26a1a0f40c1b50c8b4367cfacc901d151d98ea871009",
-      "id": "embed-43cc3803e9f5e770d65a87ad6bcafcdd64a495615e9eb53a95b526269f52aa8c",
+      "id": "embed-9fb9cf5fb838d4bc02fc8c8c7b53d7ed1247d31a83ab892687ec5ecfcaf95856",
       "reason": null,
       "relationships": [
-        {
-          "kind": "next_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-f523d140cf7376dc362d6b99"
-        },
         {
           "kind": "section",
           "strength": "explicit",
@@ -44,7 +81,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-f8ef6047efe8ce8755de9d46",
+        "anchor_id": "chunk-2f8e34d3273f8d78d755fbc9",
         "asset_refs": [],
         "block_ids": [
           64,
@@ -63,7 +100,7 @@
           1
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           64,
           65,
@@ -101,14 +138,9 @@
     },
     {
       "content_sha256": "a0bc983ee99d1309191f57bbe973c6df4f2370c7230adf42fd47522010eb81f7",
-      "id": "embed-ac42f4d13887316efd4db007f02c1a78f1b3541c0df7b7e87c22b6faff292fcc",
+      "id": "embed-4e5d140c924505cfa543ab66723ab3e85a2c6ebc1cc4ba7cc5a4ee2b822cf75c",
       "reason": null,
       "relationships": [
-        {
-          "kind": "next_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-b8d5052c69a5078772f94b87"
-        },
         {
           "kind": "parent_id",
           "strength": "explicit",
@@ -125,11 +157,6 @@
           "target_id": "blk-8"
         },
         {
-          "kind": "previous_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-f8ef6047efe8ce8755de9d46"
-        },
-        {
           "kind": "section",
           "strength": "explicit",
           "target_id": "63"
@@ -141,7 +168,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-f523d140cf7376dc362d6b99",
+        "anchor_id": "chunk-46904791578f72cf923e60f6",
         "asset_refs": [],
         "block_ids": [
           71,
@@ -168,7 +195,7 @@
           2
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           71,
           "blk-8",
@@ -242,18 +269,13 @@
     },
     {
       "content_sha256": "df5578dfcbc17173ab9dbe765366a3dbe79c0bfcf103fcea070c202147dc6bf3",
-      "id": "embed-b798545481987b58c0704d3cf80215a08c1df926d22641752160634647d55012",
+      "id": "embed-68ff07483505798a05a8c093885c81b8e9c782652c40c0c2b48f397847647320",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-b4deea389a577681b050b947"
-        },
-        {
-          "kind": "previous_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-f523d140cf7376dc362d6b99"
+          "target_id": "chunk-5e3eafb0b8044b4a32457018"
         },
         {
           "kind": "section",
@@ -267,7 +289,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-b8d5052c69a5078772f94b87",
+        "anchor_id": "chunk-4729ca9b186d740a71947b0b",
         "asset_refs": [],
         "block_ids": [
           75,
@@ -288,7 +310,7 @@
           2
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           75,
           76,
@@ -326,13 +348,13 @@
     },
     {
       "content_sha256": "f3423424b5fa10e7801e4169e3cb13b02cf4a52ed7ff1f70282d86c32407af50",
-      "id": "embed-fb4001afdef2ddd5f0d46498297b8c647f4594500b98f4a1f3d130fe32a8821c",
+      "id": "embed-bf54528692755a18e4e433cc491209bce50322a179f64d31e73b73331cf7499a",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-ca821bedc79c1179b2ee18ce"
+          "target_id": "chunk-8af49406a6f1d02ce07d7b36"
         },
         {
           "kind": "parent_id",
@@ -347,7 +369,7 @@
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-b8d5052c69a5078772f94b87"
+          "target_id": "chunk-4729ca9b186d740a71947b0b"
         },
         {
           "kind": "section",
@@ -361,7 +383,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-b4deea389a577681b050b947",
+        "anchor_id": "chunk-5e3eafb0b8044b4a32457018",
         "asset_refs": [],
         "block_ids": [
           59,
@@ -382,7 +404,7 @@
           2
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           59,
           "blk-26",
@@ -420,14 +442,9 @@
     },
     {
       "content_sha256": "b0925aed43d83938aa132e8752a384af71eab7cd0e301c90674f0c7178d7c03c",
-      "id": "embed-d1cdda36311ae89d310c11c988ff5c18bf047c14a36cc1508c5ae6ead93ac4c6",
+      "id": "embed-3eac0a1d3031d766f75dd96532add96f4b30d6c226e39c72fa738933430bbac9",
       "reason": null,
       "relationships": [
-        {
-          "kind": "next_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-302fb48a070cd829ce39dc31"
-        },
         {
           "kind": "parent_id",
           "strength": "explicit",
@@ -441,7 +458,7 @@
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-b4deea389a577681b050b947"
+          "target_id": "chunk-5e3eafb0b8044b4a32457018"
         },
         {
           "kind": "section",
@@ -455,7 +472,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-ca821bedc79c1179b2ee18ce",
+        "anchor_id": "chunk-8af49406a6f1d02ce07d7b36",
         "asset_refs": [],
         "block_ids": [
           62,
@@ -475,7 +492,7 @@
           2
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           62,
           "blk-31"
@@ -506,19 +523,14 @@
       "type": "narrative"
     },
     {
-      "content_sha256": "3a14ae385bebbfa205d0aac3de4da8dececabac88425c78b0e2f606331b4cce2",
-      "id": "embed-c0e1edec7a402e4b95d1cecc864aa64afdfad4fc6c0e194256cccdca01396876",
+      "content_sha256": "5b0205380107213c9c99920a2bbe3a3ad23888d8360effbc781c047e76cae9d6",
+      "id": "embed-15c5c99fa09a212a31904af33edece04caefccd397e09f9f9c902bbfa521487a",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-f7fed261a5853d24ad1ec557"
-        },
-        {
-          "kind": "previous_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-ca821bedc79c1179b2ee18ce"
+          "target_id": "chunk-6c6210afd0744b6c839dc994"
         },
         {
           "kind": "section",
@@ -537,16 +549,100 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-302fb48a070cd829ce39dc31",
+        "anchor_id": "chunk-ad21fcbdfd2c31eb562d5903",
         "asset_refs": [],
         "block_ids": [
           81,
           82,
-          83,
-          84,
-          85,
-          87,
-          86,
+          83
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          81,
+          82,
+          83
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 81,
+            "end": 223,
+            "start": 0
+          },
+          {
+            "block_id": 82,
+            "end": 152,
+            "start": 0
+          },
+          {
+            "block_id": 83,
+            "end": 34,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\n\nThe output of the first stage of the transformer block is another D × N array, Y (m). The output is produced by aggregating information across the sequence independently for each feature using an operation called attention.\n\nAttention. Specifically, the output vector at location n, denoted yn(m), is produced by a simple weighted average of the input features at location n′ =\n\n1...N, denoted x(nm′ −1), that is4",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 564
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "69afb854897b2ad8bc251e608e68f299ab6f2f4a23b79ca481508e6cc89e5de3",
+      "id": "embed-e0637949c89e81a969df233cfec10aa62914215eea1d174926be2f0589ae656b",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-fb57bd76dbe0ece65e69d7ca"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-ad21fcbdfd2c31eb562d5903"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-6c6210afd0744b6c839dc994",
+        "asset_refs": [],
+        "block_ids": [
           88,
           89
         ],
@@ -566,55 +662,13 @@
           3
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
-          81,
-          82,
-          83,
-          84,
-          85,
-          87,
-          86,
           88,
           89
         ],
         "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
         "spans": [
-          {
-            "block_id": 81,
-            "end": 223,
-            "start": 0
-          },
-          {
-            "block_id": 82,
-            "end": 152,
-            "start": 0
-          },
-          {
-            "block_id": 83,
-            "end": 34,
-            "start": 0
-          },
-          {
-            "block_id": 84,
-            "end": 7,
-            "start": 0
-          },
-          {
-            "block_id": 85,
-            "end": 1,
-            "start": 0
-          },
-          {
-            "block_id": 87,
-            "end": 23,
-            "start": 0
-          },
-          {
-            "block_id": 86,
-            "end": 4,
-            "start": 0
-          },
           {
             "block_id": 88,
             "end": 513,
@@ -629,24 +683,29 @@
         "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
       },
       "status": "eligible",
-      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\n\nThe output of the first stage of the transformer block is another D × N array, Y (m). The output is produced by aggregating information across the sequence independently for each feature using an operation called attention.\n\nAttention. Specifically, the output vector at location n, denoted yn(m), is produced by a simple weighted average of the input features at location n′ =\n\n1...N, denoted x(nm′ −1), that is4\n\nyn(m) =\n\nN\n\nx(nm′ −1)A(nm′,n) . (1)\n\nn′=1\n\nHere the weighting is given by a so-called attention matrix A(nm′,n) which is of size5 N × N and normalises over its columns Nn′=1 A(nm′,n) = 1. Intuitively speaking A(nm′,n) will take a high value for locations in the sequence n′ which are of high relevance for location n. For irrelevant locations, it will take the value 0. For example, all patches of a visual scene coming from a single object might have high corresponding attention values. We can compactly write the relationship as a matrix multiplication,\n\nY (m) = X(m−1)A(m), (2) and we illustrate it below in figure 3.6",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\n\nHere the weighting is given by a so-called attention matrix A(nm′,n) which is of size5 N × N and normalises over its columns Nn′=1 A(nm′,n) = 1. Intuitively speaking A(nm′,n) will take a high value for locations in the sequence n′ which are of high relevance for location n. For irrelevant locations, it will take the value 0. For example, all patches of a visual scene coming from a single object might have high corresponding attention values. We can compactly write the relationship as a matrix multiplication,\n\nY (m) = X(m−1)A(m), (2) and we illustrate it below in figure 3.6",
       "token_budget": {
         "estimated_tokens": null,
         "limit": 4096,
         "provider_tokens": null,
-        "utf8_bytes": 1209
+        "utf8_bytes": 736
       },
       "type": "narrative"
     },
     {
       "content_sha256": "446147bc5f151e033934bc56819f57f960aa4dad16bc2006e7253a82ff4f73ba",
-      "id": "embed-fc2abf5d85b29ad79f43360f035f3dfc12cfdbbe0f9d7ff72f768716f90193e6",
+      "id": "embed-ac3053c14aebd64372d03be7128362bfa1f0629a75c7dc28ba720ac29c56f756",
       "reason": null,
       "relationships": [
         {
+          "kind": "explicit_reference",
+          "strength": "explicit",
+          "target_id": "display-3-1-17896"
+        },
+        {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-3d8d2af4a05e72ba1aada405"
+          "target_id": "chunk-fc74bb8e9a85416eff4074d3"
         },
         {
           "kind": "parent_id",
@@ -661,7 +720,7 @@
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-302fb48a070cd829ce39dc31"
+          "target_id": "chunk-6c6210afd0744b6c839dc994"
         },
         {
           "kind": "section",
@@ -680,7 +739,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-f7fed261a5853d24ad1ec557",
+        "anchor_id": "chunk-fb57bd76dbe0ece65e69d7ca",
         "asset_refs": [],
         "block_ids": [
           92,
@@ -711,7 +770,7 @@
           3
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           92,
           93,
@@ -796,14 +855,14 @@
       "type": "narrative"
     },
     {
-      "content_sha256": "4c4ac524c31c2e51e3d89482886eeacb04e7158603d475127e6ffd4a186e3c3e",
-      "id": "embed-1270e5773bf8a93ff9ed2911d42eaec8f89334c56e8e0be6786ee1a648ddd442",
+      "content_sha256": "40cfa70ee4750a35a62209eb66a7b2cf00dba7a19c26049578ddf39b19f70a04",
+      "id": "embed-5488c8d598ac813be91027cd1b450fc9956c0999ce44fa9b3db7e53ea271b79f",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-ee2d1b45ec190ce1c33555d6"
+          "target_id": "chunk-76a54efbeaa8692dabb53aea"
         },
         {
           "kind": "parent_id",
@@ -813,7 +872,7 @@
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-f7fed261a5853d24ad1ec557"
+          "target_id": "chunk-fb57bd76dbe0ece65e69d7ca"
         },
         {
           "kind": "section",
@@ -832,7 +891,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-3d8d2af4a05e72ba1aada405",
+        "anchor_id": "chunk-fc74bb8e9a85416eff4074d3",
         "asset_refs": [],
         "block_ids": [
           "blk-55",
@@ -843,16 +902,7 @@
           106,
           107,
           108,
-          109,
-          111,
-          116,
-          110,
-          113,
-          114,
-          115,
-          117,
-          118,
-          119
+          109
         ],
         "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
         "filename": "2304.10557v6.pdf",
@@ -871,7 +921,7 @@
           4
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           "blk-55",
           "blk-56",
@@ -881,23 +931,14 @@
           106,
           107,
           108,
-          109,
-          111,
-          116,
-          110,
-          113,
-          114,
-          115,
-          117,
-          118,
-          119
+          109
         ],
         "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
         "spans": [
           {
             "block_id": "blk-55",
             "end": 586,
-            "start": 398
+            "start": 446
           },
           {
             "block_id": "blk-56",
@@ -938,89 +979,34 @@
             "block_id": 109,
             "end": 161,
             "start": 0
-          },
-          {
-            "block_id": 111,
-            "end": 16,
-            "start": 0
-          },
-          {
-            "block_id": 116,
-            "end": 5,
-            "start": 0
-          },
-          {
-            "block_id": 110,
-            "end": 7,
-            "start": 0
-          },
-          {
-            "block_id": 113,
-            "end": 14,
-            "start": 0
-          },
-          {
-            "block_id": 114,
-            "end": 5,
-            "start": 0
-          },
-          {
-            "block_id": 115,
-            "end": 7,
-            "start": 0
-          },
-          {
-            "block_id": 117,
-            "end": 142,
-            "start": 0
-          },
-          {
-            "block_id": 118,
-            "end": 149,
-            "start": 0
-          },
-          {
-            "block_id": 119,
-            "end": 183,
-            "start": 0
           }
         ],
         "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
       },
       "status": "eligible",
-      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\n\naffecting the representation at earlier tokens. Causal predictions can then be made for the entire sequence in one forward pass through the transformer. See section 4 for more information.\n\n7 We temporarily suppress the superscripts here to ease the notation so A(n,nm)′ becomes An,n′ and similarly x(nm) becomes xn.\n\nHowever, this naïve approach entangles information about the similarity between locations in the sequence with the content of the sequence itself. An alternative is to perform the same operation on a linear transformation of the sequence, Uxn, so that8\n\nexp(x⊤n U⊤Uxn′)\n\nAn,n′ =\n\nN n′′=1 exp(x⊤\n\nn′′U⊤Uxn′)\n\nTypically, U will project to a lower dimensional space i.e. U is K×D dimensional with K < D. In this way only some of the features in the input sequence need be used to compute the similarity, the others being projected out, thereby decoupling the attention computation from the content. However, the numerator in this construction is symmetric. This could be a disadvantage. For example, we might want the word ‘caulking iron’ to be strongly associated with the word ‘tool’ (as it is a type of tool), but have the word ‘tool’ more weakly associated with the word ‘caulking iron’ (because most of us rarely encounter it).9\n\nFortunately, it is simple to generalise the attention mechanism above to be asymmetric by applying two different linear transformations to the original sequence,\n\nexp x⊤n Uk⊤Uqxn′\n\n. (3)\n\nAn,n′ =\n\nN n′′=1 exp x⊤\n\nn′′U⊤\n\nk Uqxn′\n\nThe two quantities that are dot-producted together here qn = Uqxn and kn = Ukxn are typically known as the queries and the keys, respectively.\n\nTogether equations 2 and 3 define the self-attention mechanism. Notice that the K × D matrices Uq and Uk are the only parameters of this mechanism.10\n\nMulti-head self-attention (MHSA). In the self-attention mechanisms described above, there is one attention matrix which describes the similarity of two locations within the sequence. ",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\n\nCausal predictions can then be made for the entire sequence in one forward pass through the transformer. See section 4 for more information.\n\n7 We temporarily suppress the superscripts here to ease the notation so A(n,nm)′ becomes An,n′ and similarly x(nm) becomes xn.\n\nHowever, this naïve approach entangles information about the similarity between locations in the sequence with the content of the sequence itself. An alternative is to perform the same operation on a linear transformation of the sequence, Uxn, so that8\n\nexp(x⊤n U⊤Uxn′)\n\nAn,n′ =\n\nN n′′=1 exp(x⊤\n\nn′′U⊤Uxn′)\n\nTypically, U will project to a lower dimensional space i.e. U is K×D dimensional with K < D. In this way only some of the features in the input sequence need be used to compute the similarity, the others being projected out, thereby decoupling the attention computation from the content. However, the numerator in this construction is symmetric. This could be a disadvantage. For example, we might want the word ‘caulking iron’ to be strongly associated with the word ‘tool’ (as it is a type of tool), but have the word ‘tool’ more weakly associated with the word ‘caulking iron’ (because most of us rarely encounter it).9\n\nFortunately, it is simple to generalise the attention mechanism above to be asymmetric by applying two different linear transformations to the original sequence,",
       "token_budget": {
         "estimated_tokens": null,
         "limit": 4096,
         "provider_tokens": null,
-        "utf8_bytes": 2168
+        "utf8_bytes": 1551
       },
       "type": "narrative"
     },
     {
-      "content_sha256": "71ee6f48b9d2c1c6d7c7ca28376b1555f8bbb4006ecc9b5b33338629a2171429",
-      "id": "embed-605832e0fc6d48a3fb0821df7ed9b59ccdee5716481ddc67d0e2a8a733a12dcd",
+      "content_sha256": "c6e6fa1a7000496a65839054730d87bdca9b997995624c431d74ff08091215b8",
+      "id": "embed-ba04e337d86d6120fcacb03db52ad63fee7997478e3f4f5f5cfd43d7bc7eefb8",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-245c1a82cc50ea048f4abd42"
-        },
-        {
-          "kind": "parent_id",
-          "strength": "explicit",
-          "target_id": "101"
-        },
-        {
-          "kind": "parent_id",
-          "strength": "explicit",
-          "target_id": "blk-91"
+          "target_id": "chunk-e342d6b25597ef49a5adaf98"
         },
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-3d8d2af4a05e72ba1aada405"
+          "target_id": "chunk-fc74bb8e9a85416eff4074d3"
         },
         {
           "kind": "section",
@@ -1039,39 +1025,13 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-ee2d1b45ec190ce1c33555d6",
+        "anchor_id": "chunk-76a54efbeaa8692dabb53aea",
         "asset_refs": [],
         "block_ids": [
+          117,
+          118,
           119,
-          120,
-          122,
-          124,
-          121,
-          123,
-          127,
-          126,
-          128,
-          125,
-          133,
-          131,
-          130,
-          132,
-          134,
-          135,
-          136,
-          137,
-          "blk-91",
-          35,
-          36,
-          37,
-          39,
-          41,
-          42,
-          44,
-          45,
-          46,
-          "blk-101",
-          "blk-102"
+          120
         ],
         "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
         "filename": "2304.10557v6.pdf",
@@ -1089,23 +1049,98 @@
           4
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
+          117,
+          118,
           119,
-          120,
-          122,
-          124,
-          121,
-          123,
-          127,
-          126,
-          128,
-          125,
-          133,
-          131,
-          130,
-          132,
-          134,
+          120
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 117,
+            "end": 142,
+            "start": 0
+          },
+          {
+            "block_id": 118,
+            "end": 149,
+            "start": 0
+          },
+          {
+            "block_id": 119,
+            "end": 334,
+            "start": 0
+          },
+          {
+            "block_id": 120,
+            "end": 310,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\n\nThe two quantities that are dot-producted together here qn = Uqxn and kn = Ukxn are typically known as the queries and the keys, respectively.\n\nTogether equations 2 and 3 define the self-attention mechanism. Notice that the K × D matrices Uq and Uk are the only parameters of this mechanism.10\n\nMulti-head self-attention (MHSA). In the self-attention mechanisms described above, there is one attention matrix which describes the similarity of two locations within the sequence. This can act as a bottleneck in the architecture – it would be useful for pairs of points to be similar in some ‘dimensions’ and different in others.11\n\nIn order to increase capacity of the first self-attention stage, the transformer block applies H sets of self-attention in parallel12 (termed H heads) and then linearly projects the results down to the D × N array required for further processing. This slight generalisation is called multi-head self-attention.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 1093
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "31e1299112edd12fe48eed0ec33db7096944858dcdd17f516c70caec44c9c8f0",
+      "id": "embed-2f8e32f4a5bca81efad8c2cd53b33b4296a8b0b7107039f2f0149266e25af575",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-bbfe82a52501c4d67d133892"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "101"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "blk-102"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "blk-91"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-76a54efbeaa8692dabb53aea"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-e342d6b25597ef49a5adaf98",
+        "asset_refs": [],
+        "block_ids": [
           135,
           136,
           137,
@@ -1120,85 +1155,52 @@
           45,
           46,
           "blk-101",
-          "blk-102"
+          "blk-102",
+          47,
+          48,
+          49,
+          50
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          135,
+          136,
+          137,
+          "blk-91",
+          35,
+          36,
+          37,
+          39,
+          41,
+          42,
+          44,
+          45,
+          46,
+          "blk-101",
+          "blk-102",
+          47,
+          48,
+          49,
+          50
         ],
         "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
         "spans": [
-          {
-            "block_id": 119,
-            "end": 334,
-            "start": 0
-          },
-          {
-            "block_id": 120,
-            "end": 310,
-            "start": 0
-          },
-          {
-            "block_id": 122,
-            "end": 1,
-            "start": 0
-          },
-          {
-            "block_id": 124,
-            "end": 27,
-            "start": 0
-          },
-          {
-            "block_id": 121,
-            "end": 23,
-            "start": 0
-          },
-          {
-            "block_id": 123,
-            "end": 3,
-            "start": 0
-          },
-          {
-            "block_id": 127,
-            "end": 1,
-            "start": 0
-          },
-          {
-            "block_id": 126,
-            "end": 11,
-            "start": 0
-          },
-          {
-            "block_id": 128,
-            "end": 8,
-            "start": 0
-          },
-          {
-            "block_id": 125,
-            "end": 13,
-            "start": 0
-          },
-          {
-            "block_id": 133,
-            "end": 3,
-            "start": 0
-          },
-          {
-            "block_id": 131,
-            "end": 1,
-            "start": 0
-          },
-          {
-            "block_id": 130,
-            "end": 21,
-            "start": 0
-          },
-          {
-            "block_id": 132,
-            "end": 8,
-            "start": 0
-          },
-          {
-            "block_id": 134,
-            "end": 58,
-            "start": 0
-          },
           {
             "block_id": 135,
             "end": 124,
@@ -1271,114 +1273,6 @@
           },
           {
             "block_id": "blk-102",
-            "end": 53,
-            "start": 0
-          }
-        ],
-        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
-      },
-      "status": "eligible",
-      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\n\nMulti-head self-attention (MHSA). In the self-attention mechanisms described above, there is one attention matrix which describes the similarity of two locations within the sequence. This can act as a bottleneck in the architecture – it would be useful for pairs of points to be similar in some ‘dimensions’ and different in others.11\n\nIn order to increase capacity of the first self-attention stage, the transformer block applies H sets of self-attention in parallel12 (termed H heads) and then linearly projects the results down to the D × N array required for further processing. This slight generalisation is called multi-head self-attention.\n\nH\n\nVh(m)X(m−1)A(hm), where (4)\n\nY (m) = MHSAθ(X(m−1)) =\n\nh=1\n\n⊤\n\nexp kh,n(m)\n\nqh,n(m)′\n\n[A(hm)]n,n′ =\n\n(5)\n\n⊤\n\nN n′′=1 exp kh,n(m)′′\n\nqh,n(m)′\n\nqh,n(m) = Uq(m,h)x(nm−1) and kh,n(m) = Uk(m,h)x(nm−1). (6)\n\nHere the H matrices Vh(m) which are D ×D project the H self-attention stages down to the required output dimensionality D.13\n\nThe addition of the matrices Vh(m), and the fact that retaining just the diagonal elements of the attention matrix A(m) will interact the signal instantaneously\n\nwith itself, does mean there is some cross-feature processing in multi-head selfattention, as opposed to it containing purely cross-sequence processing. However, the stage has limited capacity for this type of processing and it is the job of the second stage to address this.\n\n8 Often you will see attention parameterised as\n\nAn,n′ =\n\nexp(x⊤n U⊤Uxn′/\n\n√\n\nD)\n\nN n′′=1 exp(x⊤n′′U⊤Uxn′/\n\n√\n\nD)\n\n.\n\nDividing the exponents by the square-root of the dimensionality of the projected vector helps numerical stability, but in this presentation we absorb this term into U to improve clarity.\n\n9 Some of this effect could be handled by the normalisation in the denominator, but asymmetric similarity allows more flexibility. However, I do not know of experimental evidence to support using Uq ̸= Uk.\n\n10 Relationship to Recurrent Neural Networks (RNNs). ",
-      "token_budget": {
-        "estimated_tokens": null,
-        "limit": 4096,
-        "provider_tokens": null,
-        "utf8_bytes": 2189
-      },
-      "type": "narrative"
-    },
-    {
-      "content_sha256": "a2474e3e4ab81c6429348985f873df4687fd826d7e7561af03908dc6312f1b92",
-      "id": "embed-c3709a62418c265659a4b229a235de8ab576eb956ec0355ad4ad2ae2ecbebcfb",
-      "reason": null,
-      "relationships": [
-        {
-          "kind": "next_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-4fd5de567d218b8a98a5b06f"
-        },
-        {
-          "kind": "parent_id",
-          "strength": "explicit",
-          "target_id": "101"
-        },
-        {
-          "kind": "parent_id",
-          "strength": "explicit",
-          "target_id": "blk-102"
-        },
-        {
-          "kind": "previous_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-ee2d1b45ec190ce1c33555d6"
-        },
-        {
-          "kind": "section",
-          "strength": "explicit",
-          "target_id": "63"
-        },
-        {
-          "kind": "section",
-          "strength": "explicit",
-          "target_id": "74"
-        },
-        {
-          "kind": "section",
-          "strength": "explicit",
-          "target_id": "80"
-        }
-      ],
-      "source": {
-        "anchor_id": "chunk-245c1a82cc50ea048f4abd42",
-        "asset_refs": [],
-        "block_ids": [
-          "blk-101",
-          "blk-102",
-          47,
-          48,
-          49,
-          50,
-          "blk-107",
-          "blk-108",
-          "blk-109"
-        ],
-        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
-        "filename": "2304.10557v6.pdf",
-        "heading_ids": [
-          63,
-          74,
-          80
-        ],
-        "heading_path": [
-          "An Introduction to Transformers",
-          "2 The transformer block",
-          "2.1 Stage 1: self-attention across the sequence"
-        ],
-        "page_refs": [
-          4
-        ],
-        "part": 1,
-        "published_version": "24f6d067b1aec73a",
-        "source_lineage_ids": [
-          "blk-101",
-          "blk-102",
-          47,
-          48,
-          49,
-          50,
-          "blk-107",
-          "blk-108",
-          "blk-109"
-        ],
-        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-        "spans": [
-          {
-            "block_id": "blk-101",
-            "end": 205,
-            "start": 80
-          },
-          {
-            "block_id": "blk-102",
             "end": 314,
             "start": 0
           },
@@ -1401,54 +1295,39 @@
             "block_id": 50,
             "end": 236,
             "start": 0
-          },
-          {
-            "block_id": "blk-107",
-            "end": 235,
-            "start": 0
-          },
-          {
-            "block_id": "blk-108",
-            "end": 160,
-            "start": 0
-          },
-          {
-            "block_id": "blk-109",
-            "end": 520,
-            "start": 0
           }
         ],
         "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
       },
       "status": "eligible",
-      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\n\nbut asymmetric similarity allows more flexibility. However, I do not know of experimental evidence to support using Uq ̸= Uk.\n\n10 Relationship to Recurrent Neural Networks (RNNs). It is illuminating to compare the temporal processing in the transformer to that of RNNs which recursively update a hidden state feature representation (x(1)n ) based on the current observation (x(0)n ) and the previous hidden state x(1)n = f(x(1)n−1; x(0)n ) =\n\nf(f(x(1)n−2; x(0)n−1); x(0)n ). Here we’ve unrolled the RNN one step to show that observations\n\nwhich are nearby to the hidden state (e.g. x(0)n ) are treated differently from observations that\n\nare further away (e.g. x(0)n−1), as information is propagated by recurrent application of the func-\n\ntion f(·). In contrast, in the transformer, selfattention treats all observations at all time-points in an identical manner, no matter how far away they are. This is one reason why they find it simpler to learn long-range relationships.\n\n11 If attention matrices are viewed as a datadriven version of filters in a CNN, then the need for more filters / channels is clear. Typical choices for the number of heads H is 8 or 16, lower than typical numbers of channels in a CNN.\n\n12 The computational cost of multi-head selfattention is usually dominated by the matrix multiplication involving the attention matrix and is therefore O(HDN2).\n\n13 The product of the matrices Vh(m)X(m−1) is related to the so-called values which are normally introduced in descriptions of self-attention along side queries and keys. In the usual presentation, there is a redundancy between the linear transform used to compute the values and the linear projection at the end of the multi-head selfattention, so we have not explicitly introduced them here. The standard presentation can be recovered by setting Vh to be a low-rank matrix Vh = UhUv,h where Uh is DxK and Uv,h is KxD. ",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\n\nHere the H matrices Vh(m) which are D ×D project the H self-attention stages down to the required output dimensionality D.13\n\nThe addition of the matrices Vh(m), and the fact that retaining just the diagonal elements of the attention matrix A(m) will interact the signal instantaneously\n\nwith itself, does mean there is some cross-feature processing in multi-head selfattention, as opposed to it containing purely cross-sequence processing. However, the stage has limited capacity for this type of processing and it is the job of the second stage to address this.\n\n8 Often you will see attention parameterised as\n\nAn,n′ =\n\nexp(x⊤n U⊤Uxn′/\n\n√\n\nD)\n\nN n′′=1 exp(x⊤n′′U⊤Uxn′/\n\n√\n\nD)\n\n.\n\nDividing the exponents by the square-root of the dimensionality of the projected vector helps numerical stability, but in this presentation we absorb this term into U to improve clarity.\n\n9 Some of this effect could be handled by the normalisation in the denominator, but asymmetric similarity allows more flexibility. However, I do not know of experimental evidence to support using Uq ̸= Uk.\n\n10 Relationship to Recurrent Neural Networks (RNNs). It is illuminating to compare the temporal processing in the transformer to that of RNNs which recursively update a hidden state feature representation (x(1)n ) based on the current observation (x(0)n ) and the previous hidden state x(1)n = f(x(1)n−1; x(0)n ) =\n\nf(f(x(1)n−2; x(0)n−1); x(0)n ). Here we’ve unrolled the RNN one step to show that observations\n\nwhich are nearby to the hidden state (e.g. x(0)n ) are treated differently from observations that\n\nare further away (e.g. x(0)n−1), as information is propagated by recurrent application of the func-\n\ntion f(·). In contrast, in the transformer, selfattention treats all observations at all time-points in an identical manner, no matter how far away they are. This is one reason why they find it simpler to learn long-range relationships.",
       "token_budget": {
         "estimated_tokens": null,
         "limit": 4096,
         "provider_tokens": null,
-        "utf8_bytes": 2054
+        "utf8_bytes": 2109
       },
       "type": "narrative"
     },
     {
-      "content_sha256": "f845772d6b1446cabe2128bc04e83ade1f0a8b226995de3416141e9433e89f53",
-      "id": "embed-9902011846256864ace36dd1d57b71efd6b545405e4c85fdaa3f4605cfd7d5f9",
+      "content_sha256": "acd3eece2ecca0e248571f444d757dac2be4adf0fe3ed81263f17c71113761bf",
+      "id": "embed-0ebf6d896122ca94f45825f930062ab70dd63e09d28841c633077856e944d5de",
       "reason": null,
       "relationships": [
-        {
-          "kind": "next_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-81d2cbe74fc24398557326bb"
-        },
         {
           "kind": "parent_id",
           "strength": "explicit",
           "target_id": "101"
         },
         {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "blk-102"
+        },
+        {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-245c1a82cc50ea048f4abd42"
+          "target_id": "chunk-e342d6b25597ef49a5adaf98"
         },
         {
           "kind": "section",
@@ -1467,9 +1346,12 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-4fd5de567d218b8a98a5b06f",
+        "anchor_id": "chunk-bbfe82a52501c4d67d133892",
         "asset_refs": [],
         "block_ids": [
+          50,
+          "blk-107",
+          "blk-108",
           "blk-109"
         ],
         "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
@@ -1488,122 +1370,53 @@
           4
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
+          50,
+          "blk-107",
+          "blk-108",
           "blk-109"
         ],
         "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
         "spans": [
           {
+            "block_id": 50,
+            "end": 236,
+            "start": 158
+          },
+          {
+            "block_id": "blk-107",
+            "end": 235,
+            "start": 0
+          },
+          {
+            "block_id": "blk-108",
+            "end": 160,
+            "start": 0
+          },
+          {
             "block_id": "blk-109",
             "end": 664,
-            "start": 331
-          }
-        ],
-        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
-      },
-      "status": "eligible",
-      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\n\nselfattention, so we have not explicitly introduced them here. The standard presentation can be recovered by setting Vh to be a low-rank matrix Vh = UhUv,h where Uh is DxK and Uv,h is KxD. Typically K is set to K = D/H so that changing the number of heads leads to models with similar numbers of parameters and computational demands.",
-      "token_budget": {
-        "estimated_tokens": null,
-        "limit": 4096,
-        "provider_tokens": null,
-        "utf8_bytes": 477
-      },
-      "type": "narrative"
-    },
-    {
-      "content_sha256": "f1ff02c1f958e99cb0598cd8c3191ec7f4c0850ee5388e7851b1b8dafc739a00",
-      "id": "embed-7215fb54f2110825e656016d05f699cbf0e06bb20d218fea661c881c3519c943",
-      "reason": null,
-      "relationships": [
-        {
-          "kind": "next_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-c9b97c22e85924402a6c619f"
-        },
-        {
-          "kind": "previous_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-4fd5de567d218b8a98a5b06f"
-        },
-        {
-          "kind": "section",
-          "strength": "explicit",
-          "target_id": "63"
-        },
-        {
-          "kind": "section",
-          "strength": "explicit",
-          "target_id": "74"
-        },
-        {
-          "kind": "section",
-          "strength": "explicit",
-          "target_id": "80"
-        }
-      ],
-      "source": {
-        "anchor_id": "chunk-81d2cbe74fc24398557326bb",
-        "asset_refs": [],
-        "block_ids": [
-          142
-        ],
-        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
-        "filename": "2304.10557v6.pdf",
-        "heading_ids": [
-          63,
-          74,
-          80
-        ],
-        "heading_path": [
-          "An Introduction to Transformers",
-          "2 The transformer block",
-          "2.1 Stage 1: self-attention across the sequence"
-        ],
-        "page_refs": [
-          5
-        ],
-        "part": 1,
-        "published_version": "24f6d067b1aec73a",
-        "source_lineage_ids": [
-          142
-        ],
-        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
-        "spans": [
-          {
-            "block_id": 142,
-            "end": 223,
             "start": 0
           }
         ],
         "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
       },
       "status": "eligible",
-      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\n\nFigure 4: Multi-head self-attention applies H selfattention operations in parallel and then linearly projects the HD × N dimensional output down to D ×N by applying a linear transform, implemented here by the H matrices Vh.",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\n\nThis is one reason why they find it simpler to learn long-range relationships.\n\n11 If attention matrices are viewed as a datadriven version of filters in a CNN, then the need for more filters / channels is clear. Typical choices for the number of heads H is 8 or 16, lower than typical numbers of channels in a CNN.\n\n12 The computational cost of multi-head selfattention is usually dominated by the matrix multiplication involving the attention matrix and is therefore O(HDN2).\n\n13 The product of the matrices Vh(m)X(m−1) is related to the so-called values which are normally introduced in descriptions of self-attention along side queries and keys. In the usual presentation, there is a redundancy between the linear transform used to compute the values and the linear projection at the end of the multi-head selfattention, so we have not explicitly introduced them here. The standard presentation can be recovered by setting Vh to be a low-rank matrix Vh = UhUv,h where Uh is DxK and Uv,h is KxD. Typically K is set to K = D/H so that changing the number of heads leads to models with similar numbers of parameters and computational demands.",
       "token_budget": {
         "estimated_tokens": null,
         "limit": 4096,
         "provider_tokens": null,
-        "utf8_bytes": 369
+        "utf8_bytes": 1289
       },
       "type": "narrative"
     },
     {
       "content_sha256": "4fbb6008ad5e3241591f43c35789256efad57f241161b25c8c2a9bf2e2625515",
-      "id": "embed-960de2445215f620579f6a7297824ae3cd122dec8c5ee358dd6a47044493adb5",
+      "id": "embed-f947fd4a1ff14428ca82115aa874ac8e6a5224c473099b363d562bcf5c8ac478",
       "reason": null,
       "relationships": [
-        {
-          "kind": "next_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-9fd753903854eed3d37c9ab2"
-        },
-        {
-          "kind": "previous_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-81d2cbe74fc24398557326bb"
-        },
         {
           "kind": "section",
           "strength": "explicit",
@@ -1621,7 +1434,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-c9b97c22e85924402a6c619f",
+        "anchor_id": "chunk-ca4c3a2dac5d9fade0fa478f",
         "asset_refs": [],
         "block_ids": [
           144,
@@ -1644,7 +1457,7 @@
           5
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           144,
           145,
@@ -1681,24 +1494,14 @@
       "type": "narrative"
     },
     {
-      "content_sha256": "d0760629737790ce6eff23a3f4b2fd1643d23b495d656b2d92344d30b77e9644",
-      "id": "embed-4e930547c7a90b9b8f7f609a46b6c5f65226a21044a25d3a2246ac0ffdc6cdb4",
+      "content_sha256": "3450cf5628a77ce79b4ab4588d9ca35fe48d521415273c2d0fa8438a8892d665",
+      "id": "embed-8941b88c7512756d57508de4e3587ab95d465a2fb4b9f2ebe79a0fa77d004a26",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-e7cbc16a3d4be59a23ec8f87"
-        },
-        {
-          "kind": "parent_id",
-          "strength": "explicit",
-          "target_id": "139"
-        },
-        {
-          "kind": "previous_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-c9b97c22e85924402a6c619f"
+          "target_id": "chunk-8c22ca6230894c083e3bf4c7"
         },
         {
           "kind": "section",
@@ -1717,7 +1520,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-9fd753903854eed3d37c9ab2",
+        "anchor_id": "chunk-a9a200e585c565174ad05da5",
         "asset_refs": [],
         "block_ids": [
           148,
@@ -1727,8 +1530,7 @@
           153,
           156,
           152,
-          157,
-          "blk-127"
+          157
         ],
         "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
         "filename": "2304.10557v6.pdf",
@@ -1746,7 +1548,7 @@
           5
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           148,
           149,
@@ -1755,8 +1557,7 @@
           153,
           156,
           152,
-          157,
-          "blk-127"
+          157
         ],
         "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
         "spans": [
@@ -1799,34 +1600,29 @@
             "block_id": 157,
             "end": 130,
             "start": 0
-          },
-          {
-            "block_id": "blk-127",
-            "end": 183,
-            "start": 0
           }
         ],
         "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
       },
       "status": "eligible",
-      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.3 The transformer block: Putting it all together with residual connections and layer normalisation\n\nWe can now stack MHSA and MLP layers to produce the transformer block. Rather than doing this directly, we make use of two ubiquitous transformations to produce a more stable model that trains more easily: residual connections and normalisation.\n\nResidual connections. The use of residual connections is widespread across machine learning as they make initialisation simple, have a sensible inductive bias towards simple functions, and stabilise learning [Szegedy et al., 2017]. Instead of directly specifying a function x(m) = fθ(x(m−1)), the idea is to parameterise it in terms of an identity mapping and a residual term\n\nx(m) = x(m−1) + resθ(x(m−1)). Equivalently, this can be viewed as modelling the differences between the representation x(m) − x(m−1) = resθ(x(m−1)) and will work well when the function that is being modelled is close to identity. This type of parameterisation is used for both the MHSA and MLP stages in the transformer, with the idea that each applies a mild non-linear transformation to the representation. Over many layers, these mild non-linear transformations compose to form large transformations.\n\nToken normalisation. The use of normalisation, such as LayerNorm and BatchNorm, is also widespread across the deep learning community as a means to stabilise learning. There are many potential choices for how to compute normalisation statistics (see figure 5 for a discussion), but the standard approach is to use LayerNorm [Ba et al., 2016] which normalises each token separately, removing the mean and dividing by the standard deviation,16\n\n1 var(xn)\n\n(xd,n − mean(xn))γd + βd = LayerNorm(X)d,n\n\nx¯d,n =\n\nwhere mean(xn) = D1 Dd=1 xd,n and var(xn) = D1 Dd=1(xd,n − mean(xn))2. The two parameters γd and βd are a learned scale and shift.\n\n14 The MLPs used typically have one or two hidden-layers with dimension equal to the number of features D (or larger). The computational cost of this step is therefore roughly N×D×D. ",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.3 The transformer block: Putting it all together with residual connections and layer normalisation\n\nWe can now stack MHSA and MLP layers to produce the transformer block. Rather than doing this directly, we make use of two ubiquitous transformations to produce a more stable model that trains more easily: residual connections and normalisation.\n\nResidual connections. The use of residual connections is widespread across machine learning as they make initialisation simple, have a sensible inductive bias towards simple functions, and stabilise learning [Szegedy et al., 2017]. Instead of directly specifying a function x(m) = fθ(x(m−1)), the idea is to parameterise it in terms of an identity mapping and a residual term\n\nx(m) = x(m−1) + resθ(x(m−1)). Equivalently, this can be viewed as modelling the differences between the representation x(m) − x(m−1) = resθ(x(m−1)) and will work well when the function that is being modelled is close to identity. This type of parameterisation is used for both the MHSA and MLP stages in the transformer, with the idea that each applies a mild non-linear transformation to the representation. Over many layers, these mild non-linear transformations compose to form large transformations.\n\nToken normalisation. The use of normalisation, such as LayerNorm and BatchNorm, is also widespread across the deep learning community as a means to stabilise learning. There are many potential choices for how to compute normalisation statistics (see figure 5 for a discussion), but the standard approach is to use LayerNorm [Ba et al., 2016] which normalises each token separately, removing the mean and dividing by the standard deviation,16\n\n1 var(xn)\n\n(xd,n − mean(xn))γd + βd = LayerNorm(X)d,n\n\nx¯d,n =\n\nwhere mean(xn) = D1 Dd=1 xd,n and var(xn) = D1 Dd=1(xd,n − mean(xn))2. The two parameters γd and βd are a learned scale and shift.",
       "token_budget": {
         "estimated_tokens": null,
         "limit": 4096,
         "provider_tokens": null,
-        "utf8_bytes": 2174
+        "utf8_bytes": 1987
       },
       "type": "narrative"
     },
     {
-      "content_sha256": "87bae83619ea707c86e8a8a73b8d0d51d2bcb4a2763e460a13508397ac2460b9",
-      "id": "embed-89b60936228c14f5ceed8c0d79c377be6c885ddf2a42c7093ab1434c6f31891a",
+      "content_sha256": "f336fb237907df195a8eec3552ad7653aa89b3fcb8ff9893fbb7705c97ed33fc",
+      "id": "embed-6b3cf8edb4657f4505960803b7dbd8b04850d44ba1490643494456eebf2d9c99",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-70fb662d3f9e1d42158d0e08"
+          "target_id": "chunk-9c4c47ce588a08442938de21"
         },
         {
           "kind": "parent_id",
@@ -1836,7 +1632,7 @@
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-9fd753903854eed3d37c9ab2"
+          "target_id": "chunk-a9a200e585c565174ad05da5"
         },
         {
           "kind": "section",
@@ -1855,9 +1651,11 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-e7cbc16a3d4be59a23ec8f87",
+        "anchor_id": "chunk-8c22ca6230894c083e3bf4c7",
         "asset_refs": [],
         "block_ids": [
+          152,
+          157,
           "blk-127",
           "blk-128",
           "blk-129"
@@ -1878,14 +1676,26 @@
           5
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
+          152,
+          157,
           "blk-127",
           "blk-128",
           "blk-129"
         ],
         "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
         "spans": [
+          {
+            "block_id": 152,
+            "end": 7,
+            "start": 0
+          },
+          {
+            "block_id": 157,
+            "end": 130,
+            "start": 0
+          },
           {
             "block_id": "blk-127",
             "end": 396,
@@ -1905,29 +1715,29 @@
         "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
       },
       "status": "eligible",
-      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.3 The transformer block: Putting it all together with residual connections and layer normalisation\n\n14 The MLPs used typically have one or two hidden-layers with dimension equal to the number of features D (or larger). The computational cost of this step is therefore roughly N×D×D. If the feature embedding size approaches the length of the sequence D ≈ N, the MLPs can start to dominate the computational complexity (e.g. this can be the case for vision transformers which embed large patches).\n\n15 Relationship to Graph Neural Networks (GNNs). At a high level, graph neural networks interleave two steps. First, a message passing step where each node receives messages from its neighbours which are then aggregated together. Second, a feature processing step where the incoming aggregated messages are used to update each node’s features. Through this lens, the transformer can be viewed as an unrolled GNN with each token corresponding to an edge of a fully connected graph. MHSA forms the message passing step, and the MLPs forming the feature update step. Each transformer block corresponds to one update of the GNN. Moreover, many methods for scaling transformers introduce sparse forms of attention where each token attends to only a restricted set of other tokens, that is they specify a sparse graph connectivity structure. Arguably, in this way transformers are more general as they can use different graphs at different layers in the transformer.\n\n16 This is also known as z-scoring in some fields and is related to whitening.",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.3 The transformer block: Putting it all together with residual connections and layer normalisation\n\nx¯d,n =\n\nwhere mean(xn) = D1 Dd=1 xd,n and var(xn) = D1 Dd=1(xd,n − mean(xn))2. The two parameters γd and βd are a learned scale and shift.\n\n14 The MLPs used typically have one or two hidden-layers with dimension equal to the number of features D (or larger). The computational cost of this step is therefore roughly N×D×D. If the feature embedding size approaches the length of the sequence D ≈ N, the MLPs can start to dominate the computational complexity (e.g. this can be the case for vision transformers which embed large patches).\n\n15 Relationship to Graph Neural Networks (GNNs). At a high level, graph neural networks interleave two steps. First, a message passing step where each node receives messages from its neighbours which are then aggregated together. Second, a feature processing step where the incoming aggregated messages are used to update each node’s features. Through this lens, the transformer can be viewed as an unrolled GNN with each token corresponding to an edge of a fully connected graph. MHSA forms the message passing step, and the MLPs forming the feature update step. Each transformer block corresponds to one update of the GNN. Moreover, many methods for scaling transformers introduce sparse forms of attention where each token attends to only a restricted set of other tokens, that is they specify a sparse graph connectivity structure. Arguably, in this way transformers are more general as they can use different graphs at different layers in the transformer.\n\n16 This is also known as z-scoring in some fields and is related to whitening.",
       "token_budget": {
         "estimated_tokens": null,
         "limit": 4096,
         "provider_tokens": null,
-        "utf8_bytes": 1641
+        "utf8_bytes": 1787
       },
       "type": "narrative"
     },
     {
-      "content_sha256": "bdae60673555069f14d16e697c4fe57f4aa2e902470d33e1b2bd49d8a1ae2972",
-      "id": "embed-0e33109a4be0fd3d6897a6d89ae21dfa0ba68eb26c66343accc2b8de24f612e6",
+      "content_sha256": "13fd2860c7a3bfd3621392021dbdc2b5552583f9fac8d3f112b0f60050ed5e64",
+      "id": "embed-bc8ada2fffd402175a7e924f82a1b68b5c785010ccc10e6b292e6cfb2b7dd730",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-c3505ee41801630f72cc27d4"
+          "target_id": "chunk-6fecd5bc5d63aa79ee2f1ffa"
         },
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-e7cbc16a3d4be59a23ec8f87"
+          "target_id": "chunk-8c22ca6230894c083e3bf4c7"
         },
         {
           "kind": "section",
@@ -1946,10 +1756,9 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-70fb662d3f9e1d42158d0e08",
+        "anchor_id": "chunk-9c4c47ce588a08442938de21",
         "asset_refs": [],
         "block_ids": [
-          162,
           164,
           165,
           166
@@ -1970,20 +1779,14 @@
           6
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
-          162,
           164,
           165,
           166
         ],
         "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
         "spans": [
-          {
-            "block_id": 162,
-            "end": 338,
-            "start": 0
-          },
           {
             "block_id": 164,
             "end": 178,
@@ -2003,24 +1806,24 @@
         "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
       },
       "status": "eligible",
-      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.3 The transformer block: Putting it all together with residual connections and layer normalisation\n\nFigure 5: Transformers perform layer normalisation (left hand schematic) which normalises the mean and standard deviation of each individual token in each sequence in the batch. Batch normalisation (right hand schematic), which normalises over the sequence and batch dimension together, is found to be far less stable [Shen et al., 2020].\n\nAs this transform normalises each token individually and as LayerNorm is sometimes applied differently in CNNs, see figure 6, I would prefer to call this normalisation TokenNorm.\n\nThis transform stops feature representations blowing up in magnitude as nonlinearities are repeatedly applied through neural networks.17 In transformers, LayerNorm is usually applied in the residual terms of both the MHSA and MLP stages.\n\nPutting this all together, we have the standard transformer block shown schematically in figure 7.18",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.3 The transformer block: Putting it all together with residual connections and layer normalisation\n\nAs this transform normalises each token individually and as LayerNorm is sometimes applied differently in CNNs, see figure 6, I would prefer to call this normalisation TokenNorm.\n\nThis transform stops feature representations blowing up in magnitude as nonlinearities are repeatedly applied through neural networks.17 In transformers, LayerNorm is usually applied in the residual terms of both the MHSA and MLP stages.\n\nPutting this all together, we have the standard transformer block shown schematically in figure 7.18",
       "token_budget": {
         "estimated_tokens": null,
         "limit": 4096,
         "provider_tokens": null,
-        "utf8_bytes": 1056
+        "utf8_bytes": 716
       },
       "type": "narrative"
     },
     {
       "content_sha256": "126c6cac5fb681565150a9db7e57f28046d8b0407ef8359c629d433f7cf94a86",
-      "id": "embed-2585d81c25635474fb73d7cf8ff676d38df2146dfe22a70fdae3ccd9e2de5237",
+      "id": "embed-d5c966bb531d24a23aba8b839fe5f3e4faa498e537b980abb879b63f6bfd02d8",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-c5ca83d98c0881c489319ab0"
+          "target_id": "chunk-c025574a5ee609abdfbea8b9"
         },
         {
           "kind": "parent_id",
@@ -2030,7 +1833,7 @@
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-70fb662d3f9e1d42158d0e08"
+          "target_id": "chunk-9c4c47ce588a08442938de21"
         },
         {
           "kind": "section",
@@ -2049,7 +1852,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-c3505ee41801630f72cc27d4",
+        "anchor_id": "chunk-6fecd5bc5d63aa79ee2f1ffa",
         "asset_refs": [],
         "block_ids": [
           "blk-138"
@@ -2070,7 +1873,7 @@
           6
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           "blk-138"
         ],
@@ -2095,29 +1898,19 @@
       "type": "narrative"
     },
     {
-      "content_sha256": "aa6bef27c4b2a112ef28a85be08fc7e940b06b36820a64ecec7cfb5aa64c40dc",
-      "id": "embed-18314ed362dff0b5cbbd49475177c82564c8f64c07a7ce61b80801dc0d87fdaa",
+      "content_sha256": "6767cf14afa1647c278677d70a61fe6baac445be16616d0b532ce583f6635d85",
+      "id": "embed-9bcc4d419015b11eafe241439095043e17716f2a13eceeceffb2c51c6f4e4648",
       "reason": null,
       "relationships": [
-        {
-          "kind": "next_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-b3d45776cfb1d1fa0206f0e9"
-        },
         {
           "kind": "parent_id",
           "strength": "explicit",
           "target_id": "163"
         },
         {
-          "kind": "parent_id",
-          "strength": "explicit",
-          "target_id": "blk-138"
-        },
-        {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-c3505ee41801630f72cc27d4"
+          "target_id": "chunk-6fecd5bc5d63aa79ee2f1ffa"
         },
         {
           "kind": "section",
@@ -2136,10 +1929,9 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-c5ca83d98c0881c489319ab0",
+        "anchor_id": "chunk-c025574a5ee609abdfbea8b9",
         "asset_refs": [],
         "block_ids": [
-          31,
           "blk-141"
         ],
         "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
@@ -2158,18 +1950,12 @@
           6
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
-          31,
           "blk-141"
         ],
         "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
         "spans": [
-          {
-            "block_id": 31,
-            "end": 604,
-            "start": 0
-          },
           {
             "block_id": "blk-141",
             "end": 135,
@@ -2179,30 +1965,20 @@
         "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
       },
       "status": "eligible",
-      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.3 The transformer block: Putting it all together with residual connections and layer normalisation\n\nFigure 6: In CNNs LayerNorm is ambiguous applied sometimes referring to normalising across both the features and the feature maps (i.e. across the height and width of the images) and sometimes just across the features (left hand schematic). As the height and width dimension in CNNs corresponds to the sequence dimension, 1 . . . N of transformers, the term ’LayerNorm’ is arguably used inconsistently (compare to figure 5). I would prefer to call the normalisation used in transformers ’token normalisation’ instead to avoid confusion. Batch normalisation (right hand schematic) is consistently defined.\n\n18 The exact configuration of the normalisation and residual layers can differ, but here we show a standard setup [Xiong et al., 2020].",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.3 The transformer block: Putting it all together with residual connections and layer normalisation\n\n18 The exact configuration of the normalisation and residual layers can differ, but here we show a standard setup [Xiong et al., 2020].",
       "token_budget": {
         "estimated_tokens": null,
         "limit": 4096,
         "provider_tokens": null,
-        "utf8_bytes": 946
+        "utf8_bytes": 332
       },
       "type": "narrative"
     },
     {
       "content_sha256": "8c202b3d81a2d176c92fa2cad40ca23249be97b5dae8ca63477a2e43bc685b5d",
-      "id": "embed-7e81e6db4cc961cb07b3f177e5db0c47a4616aec0755be17478a63109949a13d",
+      "id": "embed-8d9d75c58eb8996632d7e068b8908558155779e68dacb3e9a9add046a233e778",
       "reason": null,
       "relationships": [
-        {
-          "kind": "next_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-619854d2b4ab8215a52dbe95"
-        },
-        {
-          "kind": "previous_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-c5ca83d98c0881c489319ab0"
-        },
         {
           "kind": "section",
           "strength": "explicit",
@@ -2215,7 +1991,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-b3d45776cfb1d1fa0206f0e9",
+        "anchor_id": "chunk-1d38e4cbe5afe8384b4cd38a",
         "asset_refs": [],
         "block_ids": [
           170,
@@ -2237,7 +2013,7 @@
           7
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           170,
           173,
@@ -2275,19 +2051,9 @@
     },
     {
       "content_sha256": "338e5d9f9b9c6694f3b31840ed704836d852e36b755cb3960bd64d7c107f495d",
-      "id": "embed-ff7c7614ddcf524a109b2a01832a2f05156ca49ac0878dc8615f1b2f8c3a1bdb",
+      "id": "embed-257c62b1426b9088db34dc6545cdd4357e9dcdd7eca45374e617cab52e376aaa",
       "reason": null,
       "relationships": [
-        {
-          "kind": "next_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-a9037fd6d85be2c1f14725f5"
-        },
-        {
-          "kind": "previous_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-b3d45776cfb1d1fa0206f0e9"
-        },
         {
           "kind": "section",
           "strength": "explicit",
@@ -2300,7 +2066,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-619854d2b4ab8215a52dbe95",
+        "anchor_id": "chunk-f92b31b8fa71d1e4f6f5850c",
         "asset_refs": [],
         "block_ids": [
           176
@@ -2319,7 +2085,7 @@
           7
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           176
         ],
@@ -2344,29 +2110,19 @@
       "type": "narrative"
     },
     {
-      "content_sha256": "9df687e2cb9e62a23ad5d8c2521095ae5cfe69efad39ef657aa9d0f91b243854",
-      "id": "embed-e00875ec849e5ad7842d50b8c353b1f55d1bfb74b677ed376b68aa3791126fee",
+      "content_sha256": "3da57e1b9115e3cb3c06a0f8036cad3013d9e65e543aa6847f6cab64902c9cdb",
+      "id": "embed-cb3b5deda9fa139551fc0d057255de8acd70375ef39ab70696e8906c12f2cacf",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-7093abcb0e54f52f539d64ff"
+          "target_id": "chunk-62a102a2b5b7e534318c2595"
         },
         {
           "kind": "parent_id",
           "strength": "explicit",
           "target_id": "172"
-        },
-        {
-          "kind": "parent_id",
-          "strength": "explicit",
-          "target_id": "blk-155"
-        },
-        {
-          "kind": "previous_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-619854d2b4ab8215a52dbe95"
         },
         {
           "kind": "section",
@@ -2385,7 +2141,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-a9037fd6d85be2c1f14725f5",
+        "anchor_id": "chunk-a00f9a59880dff6aa78bdde6",
         "asset_refs": [],
         "block_ids": [
           178,
@@ -2393,8 +2149,7 @@
           180,
           181,
           182,
-          "blk-155",
-          23
+          "blk-155"
         ],
         "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
         "filename": "2304.10557v6.pdf",
@@ -2412,15 +2167,14 @@
           7
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           178,
           179,
           180,
           181,
           182,
-          "blk-155",
-          23
+          "blk-155"
         ],
         "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
         "spans": [
@@ -2453,34 +2207,29 @@
             "block_id": "blk-155",
             "end": 49,
             "start": 0
-          },
-          {
-            "block_id": 23,
-            "end": 227,
-            "start": 0
           }
         ],
         "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
       },
       "status": "eligible",
-      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n4 Application specific transformer variants\n4.1 Auto-regressive language modelling\n\nIn auto-regressive language modelling the goal is to predict the next word wn in the sequence given the previous words w1:n−1, that is to return p(wn = w|w1:n−1). Two modifications are required to use the transformer for this task — a change to the body to make the architecture efficient and the addition of a head to make the predictions for the next word.\n\nModification to the body: auto-regressive masking. Applying the version of the transformer we have covered so far to auto-regressive prediction is computationally expensive, both during training and testing. To see this, note that AR prediction requires making a sequence of predictions: you start by predicting the first word p(w1 = w), then you predict the second given the first p(w2 = w|w1), then the third word given the first two p(w2 = w|w1,w2), and so on until you predict the last item in the sequence p(wN = w|w1:N−1). This requires applying the transformer N − 1 times with input sequences that grow by one word each time: w1,w1:2,...,w1:N−1. This is very costly at both training-time and test-time.\n\nFortunately, there is a neat way around this by enabling the transformer to support incremental updates whereby if you add a new token to an existing sequence, you do not change the representation for the old tokens. To make this property clear, I will define it mathematically: let the output of the incremental transformer applied to the first n words be denoted20\n\nX(n) = transformer-incremental(w1:n). Then the output of the incremental transformer when applied to n + 1 words is X(n+1) = transformer-incremental(w1:n+1).\n\nIn the incremental transformer X(n) = X1:(nD,+1)1:n i.e. the representation of the old tokens has not changed by adding the new one. If we have this property\n\n19 Vision transformers [Dosovitskiy et al., 2021]\n\nuse x(0)n = Wpn + en where pn is the nth vectorised patch, en is the learned position embedding, and W is the patch embedding matrix. Arguably it would be more intuitive to append the position embedding to the patch embedding. ",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n4 Application specific transformer variants\n4.1 Auto-regressive language modelling\n\nIn auto-regressive language modelling the goal is to predict the next word wn in the sequence given the previous words w1:n−1, that is to return p(wn = w|w1:n−1). Two modifications are required to use the transformer for this task — a change to the body to make the architecture efficient and the addition of a head to make the predictions for the next word.\n\nModification to the body: auto-regressive masking. Applying the version of the transformer we have covered so far to auto-regressive prediction is computationally expensive, both during training and testing. To see this, note that AR prediction requires making a sequence of predictions: you start by predicting the first word p(w1 = w), then you predict the second given the first p(w2 = w|w1), then the third word given the first two p(w2 = w|w1,w2), and so on until you predict the last item in the sequence p(wN = w|w1:N−1). This requires applying the transformer N − 1 times with input sequences that grow by one word each time: w1,w1:2,...,w1:N−1. This is very costly at both training-time and test-time.\n\nFortunately, there is a neat way around this by enabling the transformer to support incremental updates whereby if you add a new token to an existing sequence, you do not change the representation for the old tokens. To make this property clear, I will define it mathematically: let the output of the incremental transformer applied to the first n words be denoted20\n\nX(n) = transformer-incremental(w1:n). Then the output of the incremental transformer when applied to n + 1 words is X(n+1) = transformer-incremental(w1:n+1).\n\nIn the incremental transformer X(n) = X1:(nD,+1)1:n i.e. the representation of the old tokens has not changed by adding the new one. If we have this property\n\n19 Vision transformers [Dosovitskiy et al., 2021]",
       "token_budget": {
         "estimated_tokens": null,
         "limit": 4096,
         "provider_tokens": null,
-        "utf8_bytes": 2203
+        "utf8_bytes": 1974
       },
       "type": "narrative"
     },
     {
-      "content_sha256": "24805b04ed2c27765269d3c2daf493821a52647e0c841c3d2bad86e2cc10f69f",
-      "id": "embed-efff0503e70deebdf0584ce16198085f2790abefa20f056a03e11e86d2a1794e",
+      "content_sha256": "6d54cf8a95f53cecaab6016a6fa8bcc5aa28b37b104a7325e06797a29d134404",
+      "id": "embed-d4540ba128cdda4478f85b1a4ba73f6babce55f8395f82c12e09541097fd7480",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-887bb324feee80553ae0f09d"
+          "target_id": "chunk-113826eefc47f82fd9600b5f"
         },
         {
           "kind": "parent_id",
@@ -2500,7 +2249,7 @@
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-a9037fd6d85be2c1f14725f5"
+          "target_id": "chunk-a00f9a59880dff6aa78bdde6"
         },
         {
           "kind": "section",
@@ -2519,9 +2268,11 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-7093abcb0e54f52f539d64ff",
+        "anchor_id": "chunk-62a102a2b5b7e534318c2595",
         "asset_refs": [],
         "block_ids": [
+          182,
+          "blk-155",
           23,
           24,
           25,
@@ -2534,10 +2285,7 @@
           185,
           186,
           187,
-          188,
-          190,
-          189,
-          192
+          188
         ],
         "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
         "filename": "2304.10557v6.pdf",
@@ -2556,8 +2304,10 @@
           8
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
+          182,
+          "blk-155",
           23,
           24,
           25,
@@ -2570,17 +2320,24 @@
           185,
           186,
           187,
-          188,
-          190,
-          189,
-          192
+          188
         ],
         "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
         "spans": [
           {
+            "block_id": 182,
+            "end": 157,
+            "start": 133
+          },
+          {
+            "block_id": "blk-155",
+            "end": 49,
+            "start": 0
+          },
+          {
             "block_id": 23,
             "end": 333,
-            "start": 37
+            "start": 0
           },
           {
             "block_id": 24,
@@ -2641,49 +2398,29 @@
             "block_id": 188,
             "end": 219,
             "start": 0
-          },
-          {
-            "block_id": 190,
-            "end": 37,
-            "start": 0
-          },
-          {
-            "block_id": 189,
-            "end": 38,
-            "start": 0
-          },
-          {
-            "block_id": 192,
-            "end": 1,
-            "start": 0
           }
         ],
         "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
       },
       "status": "eligible",
-      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n4 Application specific transformer variants\n4.1 Auto-regressive language modelling\n\nnth vectorised patch, en is the learned position embedding, and W is the patch embedding matrix. Arguably it would be more intuitive to append the position embedding to the patch embedding. However, if we use the concatenation approach and consider what happens after applying a linear transform,\n\nV\n\nWpn en\n\n= V11 V12 V21 V22\n\nWpn en\n\n= V11Wpn + V12en V21Wpn + V22en\n\n= W′pn + e′n\n\nwe recover the additive construction, which is one hint as to why the additive construction works.\n\n20 Note that I’m overloading the notation here: previously superscripts denoted layers in the transformer, but here I’m using them to denote the number of items in the input sequence.\n\nthen 1. at test-time auto-regressive generation can use incremental updates to compute the new representation efficiently, 2. at training time we can make the N auto-regressive predictions for the whole sequence p(w1 = w)p(w2 = w|w1)p(w2 = w|w1,w2)...p(wN = w|w1:N−1) in a single forwards pass.\n\nUnfortunately, the standard transformer introduced above does not have this property due to the form of the attention used. Every token attends to every other token, so if we add a new token to the sequence then the representation for every token changes throughout the transformer. However, if we mask the attention matrix so that it is upper-triangular An,n′ = 0 when n > n′ then the representation of each word only depends on the previous words.21 This then gives us the incremental property as none of the other operations in the transformer operate across the sequence.22\n\nAdding a head. We’re now almost set to perform auto-regressive language modelling. We apply the masked transformer block M times to the input se-\n\nquence of words. We then take the representation at token n − 1, that is x(nM−1) which captures causal information in the sequence at this point, and generate the probability of the next word through a softmax operation\n\nexp(gw⊤x(nM−1)) W w=1 exp(gw⊤x(nM−1))\n\np(wn = w|w1:n−1) = p(wn = w|x(nM−1)) =\n\n.",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n4 Application specific transformer variants\n4.1 Auto-regressive language modelling\n\nIf we have this property\n\n19 Vision transformers [Dosovitskiy et al., 2021]\n\nuse x(0)n = Wpn + en where pn is the nth vectorised patch, en is the learned position embedding, and W is the patch embedding matrix. Arguably it would be more intuitive to append the position embedding to the patch embedding. However, if we use the concatenation approach and consider what happens after applying a linear transform,\n\nV\n\nWpn en\n\n= V11 V12 V21 V22\n\nWpn en\n\n= V11Wpn + V12en V21Wpn + V22en\n\n= W′pn + e′n\n\nwe recover the additive construction, which is one hint as to why the additive construction works.\n\n20 Note that I’m overloading the notation here: previously superscripts denoted layers in the transformer, but here I’m using them to denote the number of items in the input sequence.\n\nthen 1. at test-time auto-regressive generation can use incremental updates to compute the new representation efficiently, 2. at training time we can make the N auto-regressive predictions for the whole sequence p(w1 = w)p(w2 = w|w1)p(w2 = w|w1,w2)...p(wN = w|w1:N−1) in a single forwards pass.\n\nUnfortunately, the standard transformer introduced above does not have this property due to the form of the attention used. Every token attends to every other token, so if we add a new token to the sequence then the representation for every token changes throughout the transformer. However, if we mask the attention matrix so that it is upper-triangular An,n′ = 0 when n > n′ then the representation of each word only depends on the previous words.21 This then gives us the incremental property as none of the other operations in the transformer operate across the sequence.22\n\nAdding a head. We’re now almost set to perform auto-regressive language modelling. We apply the masked transformer block M times to the input se-\n\nquence of words. We then take the representation at token n − 1, that is x(nM−1) which captures causal information in the sequence at this point, and generate the probability of the next word through a softmax operation",
       "token_budget": {
         "estimated_tokens": null,
         "limit": 4096,
         "provider_tokens": null,
-        "utf8_bytes": 2178
+        "utf8_bytes": 2198
       },
       "type": "narrative"
     },
     {
-      "content_sha256": "f085a7f1c155e246b2f7bd4dcedc97ce6d9fad4b091fb3bc7c6e7dd705ccec0a",
-      "id": "embed-429c0081e16b6f9966dd5a607d549f36ecb7ab6fc1214c1136dd3b5dce5dce31",
+      "content_sha256": "2637a3c7011b40c4fcad3ca9644549d7130f346de04a4283662db92179ce106b",
+      "id": "embed-ac78e9d8228364b57a983a3d2be8748c701e0e8fff4b7c2b8ebd7c5aa98ee492",
       "reason": null,
       "relationships": [
         {
-          "kind": "next_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-3db37978b3bfde404b8c6f30"
-        },
-        {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-7093abcb0e54f52f539d64ff"
+          "target_id": "chunk-62a102a2b5b7e534318c2595"
         },
         {
           "kind": "section",
@@ -2702,10 +2439,9 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-887bb324feee80553ae0f09d",
+        "anchor_id": "chunk-113826eefc47f82fd9600b5f",
         "asset_refs": [],
         "block_ids": [
-          188,
           190,
           189,
           192,
@@ -2727,9 +2463,8 @@
           8
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
-          188,
           190,
           189,
           192,
@@ -2737,11 +2472,6 @@
         ],
         "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
         "spans": [
-          {
-            "block_id": 188,
-            "end": 219,
-            "start": 131
-          },
           {
             "block_id": 190,
             "end": 37,
@@ -2766,30 +2496,20 @@
         "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
       },
       "status": "eligible",
-      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n4 Application specific transformer variants\n4.1 Auto-regressive language modelling\n\nat this point, and generate the probability of the next word through a softmax operation\n\nexp(gw⊤x(nM−1)) W w=1 exp(gw⊤x(nM−1))\n\np(wn = w|w1:n−1) = p(wn = w|x(nM−1)) =\n\n.\n\nHere W is the vocabulary size, the wth word is w and {gw}Ww=1 are softmax weights that will be learned.",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n4 Application specific transformer variants\n4.1 Auto-regressive language modelling\n\nexp(gw⊤x(nM−1)) W w=1 exp(gw⊤x(nM−1))\n\np(wn = w|w1:n−1) = p(wn = w|x(nM−1)) =\n\n.\n\nHere W is the vocabulary size, the wth word is w and {gw}Ww=1 are softmax weights that will be learned.",
       "token_budget": {
         "estimated_tokens": null,
         "limit": 4096,
         "provider_tokens": null,
-        "utf8_bytes": 442
+        "utf8_bytes": 352
       },
       "type": "narrative"
     },
     {
       "content_sha256": "42b1610c27e3c4ecc571fe504fc57c91964285d7b74f987bf0d5ab733d155b83",
-      "id": "embed-0318865fa836925f8467ebbbbb49aa02866901372dfa727f18cc52ffc50a5d1c",
+      "id": "embed-348a78a409270c896bfad18e461914bda7aa1ee1a193d9befbb248afd0efe9b1",
       "reason": null,
       "relationships": [
-        {
-          "kind": "next_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-eb84606b1ce30c2aaa02cd2d"
-        },
-        {
-          "kind": "previous_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-887bb324feee80553ae0f09d"
-        },
         {
           "kind": "section",
           "strength": "explicit",
@@ -2807,7 +2527,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-3db37978b3bfde404b8c6f30",
+        "anchor_id": "chunk-ac343ba9252bc3f508d992c3",
         "asset_refs": [],
         "block_ids": [
           195,
@@ -2831,7 +2551,7 @@
           8
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           195,
           196,
@@ -2875,19 +2595,9 @@
     },
     {
       "content_sha256": "c5a0a02dab52f9186e1ece4d5b85364fd78d5bf582ba5974c0ffe86591884395",
-      "id": "embed-9aa4ae64941f68a0ca7ec6e2f9b4fd722cdd8c730f176756396e67a8e1e241a4",
+      "id": "embed-e7b30cd611ceb00f9abf593ce8f9db2cd8d4919c035d0d0dcfe2ef077b6d1033",
       "reason": null,
       "relationships": [
-        {
-          "kind": "next_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-7e52e81592924a802eead5da"
-        },
-        {
-          "kind": "previous_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-3db37978b3bfde404b8c6f30"
-        },
         {
           "kind": "section",
           "strength": "explicit",
@@ -2905,7 +2615,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-eb84606b1ce30c2aaa02cd2d",
+        "anchor_id": "chunk-0903984e85b15962f6103e18",
         "asset_refs": [],
         "block_ids": [
           200
@@ -2926,7 +2636,7 @@
           8
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           200
         ],
@@ -2952,23 +2662,13 @@
     },
     {
       "content_sha256": "e228850d7be475ecc1c4805629bc4c586d4e627af4ce2c91f78767ba55eaebb3",
-      "id": "embed-4435b2fb01e0f4e39e3338ad5ef750d635855f4eff49559df7ffcb98875320d5",
+      "id": "embed-58613c88857cda500de9049f73511b2fc29d0de06dd5c6c115e3313b721bd9c0",
       "reason": null,
       "relationships": [
-        {
-          "kind": "next_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-3bbd6ff4315cb3ccd76850a4"
-        },
         {
           "kind": "parent_id",
           "strength": "explicit",
           "target_id": "184"
-        },
-        {
-          "kind": "previous_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-eb84606b1ce30c2aaa02cd2d"
         },
         {
           "kind": "section",
@@ -2982,7 +2682,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-7e52e81592924a802eead5da",
+        "anchor_id": "chunk-87839a5fa326de8405ec934f",
         "asset_refs": [],
         "block_ids": [
           202,
@@ -3007,7 +2707,7 @@
           9
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           202,
           203,
@@ -3062,19 +2762,14 @@
       "type": "narrative"
     },
     {
-      "content_sha256": "8171628c60752e735feb8665ef1ee362af830537c76e56ef9b3412fa659268d0",
-      "id": "embed-dabf694435049b9a1dcbbb2b373557e82ff47d7387a6dd1a3c063b79dc8dd3bd",
+      "content_sha256": "4fec62a2e4b2b67975e90cd30e5b4b7d247f6ae729b4bb540b2fe9ab5115b16c",
+      "id": "embed-3c91494732d723649343cb69031d3cb567eb828955fd18918c43b56ce47dbf05",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-0f71bb64725f15fd6470f74c"
-        },
-        {
-          "kind": "previous_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-7e52e81592924a802eead5da"
+          "target_id": "chunk-24ddf0792594cbd2b5add694"
         },
         {
           "kind": "section",
@@ -3093,7 +2788,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-3bbd6ff4315cb3ccd76850a4",
+        "anchor_id": "chunk-2a68f16b2c9ebcfaff19e5a6",
         "asset_refs": [],
         "block_ids": [
           208,
@@ -3102,8 +2797,7 @@
           211,
           212,
           213,
-          214,
-          215
+          214
         ],
         "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
         "filename": "2304.10557v6.pdf",
@@ -3121,7 +2815,7 @@
           9
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           208,
           209,
@@ -3129,8 +2823,7 @@
           211,
           212,
           213,
-          214,
-          215
+          214
         ],
         "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
         "spans": [
@@ -3168,34 +2861,29 @@
             "block_id": 214,
             "end": 393,
             "start": 0
-          },
-          {
-            "block_id": 215,
-            "end": 73,
-            "start": 0
           }
         ],
         "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
       },
       "status": "eligible",
-      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n5 Conclusion\nReferences\n\nJimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E Hinton. Layer normalization. arXiv preprint arXiv:1607.06450, 2016.\n\nKaifeng Bi, Lingxi Xie, Hengheng Zhang, Xin Chen, Xiaotao Gu, and Qi Tian. Pangu-weather: A 3d high-resolution model for fast and accurate global weather forecast, 2022.\n\nJacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. BERT: Pre-training of deep bidirectional transformers for language understanding. In Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers), pages 4171–4186, Minneapolis, Minnesota, June 2019. Association for Computational Linguistics. doi: 10.18653/v1/N19-1423. URL https://aclanthology.org/N19-1423.\n\nAlexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, Jakob Uszkoreit, and Neil Houlsby. An image is worth 16x16 words: Transformers for image recognition at scale. In 9th International Conference on Learning Representations, ICLR 2021, Virtual Event, Austria, May 3-7, 2021. OpenReview.net, 2021. URL https: //openreview.net/forum?id=YicbFdNTTy.\n\nKaiming He, Xinlei Chen, Saining Xie, Yanghao Li, Piotr Dollár, and Ross Girshick. Masked autoencoders are scalable vision learners, 2021.\n\nMary Phuong and Marcus Hutter. Formal algorithms for transformers. arXiv preprint arXiv:2207.09238, 2022.\n\nSheng Shen, Zhewei Yao, Amir Gholami, Michael Mahoney, and Kurt Keutzer. PowerNorm: Rethinking batch normalization in transformers. In Hal Daumé III and Aarti Singh, editors, Proceedings of the 37th International Conference on Machine Learning, volume 119 of Proceedings of Machine Learning Research, pages 8741–8751. PMLR, 13–18 Jul 2020. URL https: //proceedings.mlr.press/v119/shen20e.html.\n\nChristian Szegedy, Sergey Ioffe, Vincent Vanhoucke, and Alexander Alemi. ",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n5 Conclusion\nReferences\n\nJimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E Hinton. Layer normalization. arXiv preprint arXiv:1607.06450, 2016.\n\nKaifeng Bi, Lingxi Xie, Hengheng Zhang, Xin Chen, Xiaotao Gu, and Qi Tian. Pangu-weather: A 3d high-resolution model for fast and accurate global weather forecast, 2022.\n\nJacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. BERT: Pre-training of deep bidirectional transformers for language understanding. In Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers), pages 4171–4186, Minneapolis, Minnesota, June 2019. Association for Computational Linguistics. doi: 10.18653/v1/N19-1423. URL https://aclanthology.org/N19-1423.\n\nAlexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, Jakob Uszkoreit, and Neil Houlsby. An image is worth 16x16 words: Transformers for image recognition at scale. In 9th International Conference on Learning Representations, ICLR 2021, Virtual Event, Austria, May 3-7, 2021. OpenReview.net, 2021. URL https: //openreview.net/forum?id=YicbFdNTTy.\n\nKaiming He, Xinlei Chen, Saining Xie, Yanghao Li, Piotr Dollár, and Ross Girshick. Masked autoencoders are scalable vision learners, 2021.\n\nMary Phuong and Marcus Hutter. Formal algorithms for transformers. arXiv preprint arXiv:2207.09238, 2022.\n\nSheng Shen, Zhewei Yao, Amir Gholami, Michael Mahoney, and Kurt Keutzer. PowerNorm: Rethinking batch normalization in transformers. In Hal Daumé III and Aarti Singh, editors, Proceedings of the 37th International Conference on Machine Learning, volume 119 of Proceedings of Machine Learning Research, pages 8741–8751. PMLR, 13–18 Jul 2020. URL https: //proceedings.mlr.press/v119/shen20e.html.",
       "token_budget": {
         "estimated_tokens": null,
         "limit": 4096,
         "provider_tokens": null,
-        "utf8_bytes": 2065
+        "utf8_bytes": 1990
       },
       "type": "narrative"
     },
     {
-      "content_sha256": "d6df1e1f0838616fefd7e6e63d24dfad8e54c105fcc82de624e20714c7feb06d",
-      "id": "embed-52f9b92a8592d0f0ee6188dcdeda22483515ba91cef0769418d0aba38c6391a7",
+      "content_sha256": "dc9c4922db02ccc317f7d66e6da6befad9b0121cc1020719d43c0374458632d6",
+      "id": "embed-aea502c7ce55dde23bec58b7ccaefe633102d60831ca47fa24f36b45a0608716",
       "reason": null,
       "relationships": [
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-3bbd6ff4315cb3ccd76850a4"
+          "target_id": "chunk-2a68f16b2c9ebcfaff19e5a6"
         },
         {
           "kind": "section",
@@ -3214,7 +2902,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-0f71bb64725f15fd6470f74c",
+        "anchor_id": "chunk-24ddf0792594cbd2b5add694",
         "asset_refs": [],
         "block_ids": [
           214,
@@ -3241,7 +2929,7 @@
           10
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           214,
           215,
@@ -3255,7 +2943,7 @@
           {
             "block_id": 214,
             "end": 393,
-            "start": 282
+            "start": 318
           },
           {
             "block_id": 215,
@@ -3286,18 +2974,18 @@
         "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
       },
       "status": "eligible",
-      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n5 Conclusion\nReferences\n\nLearning Research, pages 8741–8751. PMLR, 13–18 Jul 2020. URL https: //proceedings.mlr.press/v119/shen20e.html.\n\nChristian Szegedy, Sergey Ioffe, Vincent Vanhoucke, and Alexander Alemi. Inception-v4, inception-resnet and the impact of residual connections on learning. In Proceedings of the AAAI conference on artificial intelligence, volume 31, 2017.\n\nAshish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Lukasz Kaiser, and Illia Polosukhin. Attention is all you need. In I. Guyon, U. Von Luxburg, S. Bengio, H. Wallach,\n\nR. Fergus, S. Vishwanathan, and R. Garnett, editors, Advances in Neural Information Processing Systems, volume 30. Curran Associates, Inc., 2017. URL https://proceedings.neurips.cc/paper_files/paper/ 2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf.\n\nK. Wu, H. Peng, M. Chen, J. Fu, and H. Chao. Rethinking and improving relative position encoding for vision transformer. In 2021 IEEE/CVF International Conference on Computer Vision (ICCV), pages 10013–10021, Los Alamitos, CA, USA, oct 2021. IEEE Computer Society. doi: 10.1109/ ICCV48922.2021.00988. URL https://doi.ieeecomputersociety.org/ 10.1109/ICCV48922.2021.00988.\n\nRuibin Xiong, Yunchang Yang, Di He, Kai Zheng, Shuxin Zheng, Chen Xing, Huishuai Zhang, Yanyan Lan, Liwei Wang, and Tieyan Liu. On layer normalization in the transformer architecture. In Hal Daumé III and Aarti Singh, editors, Proceedings of the 37th International Conference on Machine Learning, volume 119 of Proceedings of Machine Learning Research, pages 10524– 10533. PMLR, 13–18 Jul 2020. URL https://proceedings.mlr.press/ v119/xiong20b.html.",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n5 Conclusion\nReferences\n\nPMLR, 13–18 Jul 2020. URL https: //proceedings.mlr.press/v119/shen20e.html.\n\nChristian Szegedy, Sergey Ioffe, Vincent Vanhoucke, and Alexander Alemi. Inception-v4, inception-resnet and the impact of residual connections on learning. In Proceedings of the AAAI conference on artificial intelligence, volume 31, 2017.\n\nAshish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Lukasz Kaiser, and Illia Polosukhin. Attention is all you need. In I. Guyon, U. Von Luxburg, S. Bengio, H. Wallach,\n\nR. Fergus, S. Vishwanathan, and R. Garnett, editors, Advances in Neural Information Processing Systems, volume 30. Curran Associates, Inc., 2017. URL https://proceedings.neurips.cc/paper_files/paper/ 2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf.\n\nK. Wu, H. Peng, M. Chen, J. Fu, and H. Chao. Rethinking and improving relative position encoding for vision transformer. In 2021 IEEE/CVF International Conference on Computer Vision (ICCV), pages 10013–10021, Los Alamitos, CA, USA, oct 2021. IEEE Computer Society. doi: 10.1109/ ICCV48922.2021.00988. URL https://doi.ieeecomputersociety.org/ 10.1109/ICCV48922.2021.00988.\n\nRuibin Xiong, Yunchang Yang, Di He, Kai Zheng, Shuxin Zheng, Chen Xing, Huishuai Zhang, Yanyan Lan, Liwei Wang, and Tieyan Liu. On layer normalization in the transformer architecture. In Hal Daumé III and Aarti Singh, editors, Proceedings of the 37th International Conference on Machine Learning, volume 119 of Proceedings of Machine Learning Research, pages 10524– 10533. PMLR, 13–18 Jul 2020. URL https://proceedings.mlr.press/ v119/xiong20b.html.",
       "token_budget": {
         "estimated_tokens": null,
         "limit": 4096,
         "provider_tokens": null,
-        "utf8_bytes": 1742
+        "utf8_bytes": 1704
       },
       "type": "narrative"
     },
     {
       "content_sha256": null,
-      "id": "embed-050e773c5e0b40301c695fad3c782f979d28065bb3e100c284deb687f4af1edf",
+      "id": "embed-ae30dda3746a6accdd5fb70e824b80427d0db9c5a7a12e35bdb17ee442c5ef19",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -3341,7 +3029,7 @@
           2
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           72
         ],
@@ -3361,7 +3049,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-d6b294e44970b7f9067fd6cb87aa493b2396dcc5472dcef697099edb80007da6",
+      "id": "embed-50e2a29f9f7ae962e17ea68397474617f3d6e50bb7ae50f8efb004c41f2dc3da",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -3410,7 +3098,7 @@
           2
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           53
         ],
@@ -3429,10 +3117,15 @@
       "type": "list"
     },
     {
-      "content_sha256": "7a844959a511c1f2970bd178a33e93ab52f1bdb15842efd89d5ce2438df02859",
-      "id": "embed-056203a35037f2d853683d323adb14c12b497744b5e84b984daf5ccdf82e935e",
-      "reason": null,
+      "content_sha256": null,
+      "id": "embed-54e2136a6d981f04092823165f126e2352bde31f925dfddeeabdd199a0dd3c26",
+      "reason": "unresolved_canonical_evidence",
       "relationships": [
+        {
+          "kind": "caption_id",
+          "strength": "explicit",
+          "target_id": "blk-23"
+        },
         {
           "kind": "section",
           "strength": "explicit",
@@ -3466,7 +3159,7 @@
           2
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           68
         ],
@@ -3474,19 +3167,19 @@
         "spans": [],
         "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
       },
-      "status": "eligible",
-      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n\nVisual description: The figure shows a diagram of an input vector X^(0) with N columns, each representing a token. The vector of features for the nth token is labeled as x^(0)\\_n.",
+      "status": "excluded",
+      "text": null,
       "token_budget": {
         "estimated_tokens": null,
         "limit": 4096,
         "provider_tokens": null,
-        "utf8_bytes": 275
+        "utf8_bytes": 0
       },
-      "type": "figure"
+      "type": "image"
     },
     {
       "content_sha256": null,
-      "id": "embed-26b286f4118166eb175eea9baf42b22b264ee1f8d5222b9db00201c1bc6e22c4",
+      "id": "embed-f5af4d57fb76d64a610021823adfb941fba503e23248471287ac39ec3588c800",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -3535,7 +3228,7 @@
           2
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           69
         ],
@@ -3555,7 +3248,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-001fe94c46619f9ad896a435ff8c21981e9fb9c5d92dbde09a052c64c94ed7c9",
+      "id": "embed-237776909d1a1eb9acf9d238b407491a2ab2348c5e9856621e6ea7cb85ba9f77",
       "reason": "standalone_caption",
       "relationships": [
         {
@@ -3609,7 +3302,7 @@
           2
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           "blk-23"
         ],
@@ -3629,7 +3322,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-8fc2d08af9d03db91aed8303b57811e11d25b3c9aacd655b7d6264b2b8667ea7",
+      "id": "embed-2e5c86ed9b2dcf85d6762eeedc5fcfbb160f8f5d0a098926e162cacd9db44dd6",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -3678,7 +3371,7 @@
           2
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           60
         ],
@@ -3697,10 +3390,15 @@
       "type": "list"
     },
     {
-      "content_sha256": "ecd649c01c8fa85e9916bdec51b4e2be1286ee1d93f8b04c32e46c04a751b1e5",
-      "id": "embed-3b532e0aafb568cfb08ca59fff59c99b2f8d9602aeedfe72ebf236c62207e12b",
-      "reason": null,
+      "content_sha256": null,
+      "id": "embed-9b0e7230c031f01416235c076e59674da7c85691d326ed684566ed35249dc0dd",
+      "reason": "unresolved_canonical_evidence",
       "relationships": [
+        {
+          "kind": "caption_id",
+          "strength": "explicit",
+          "target_id": "blk-29"
+        },
         {
           "kind": "parent_id",
           "strength": "explicit",
@@ -3739,7 +3437,7 @@
           2
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           61
         ],
@@ -3747,19 +3445,19 @@
         "spans": [],
         "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
       },
-      "status": "eligible",
-      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n\nVisual description: The figure shows a process of transforming an image into a vector representation. It starts with an image divided into N patches, each represented as a vector. These vectors are then combined into a matrix X(0) with D rows and N columns. The equation x\\_n(0) = W vec shows the relationship between the nth patch and its vector representation.",
+      "status": "excluded",
+      "text": null,
       "token_budget": {
         "estimated_tokens": null,
         "limit": 4096,
         "provider_tokens": null,
-        "utf8_bytes": 458
+        "utf8_bytes": 0
       },
-      "type": "figure"
+      "type": "image"
     },
     {
       "content_sha256": null,
-      "id": "embed-0099c2dd5b0998bf1bff07012d3d1dd9b55b437ec8bbf7080114869880b2a07a",
+      "id": "embed-b56cbf2b4cb6d381a40f48310fe869ac6c43b6bb74356f7d48d35e32ce6499f3",
       "reason": "standalone_caption",
       "relationships": [
         {
@@ -3803,7 +3501,7 @@
           2
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           "blk-29"
         ],
@@ -3822,10 +3520,396 @@
       "type": "caption"
     },
     {
-      "content_sha256": "405db93d4eecf0ef9b628a41903fd7897dfe83c9a591670d5911fe5e739df09e",
-      "id": "embed-f3baf5e858cfcd7c13db9ca95f4288463f0fdf8146cf9153a8f7665d3fd138c1",
+      "content_sha256": "7b4128635740991c476c6882d5b6650a1adf0612a4c2a887903429234018edf6",
+      "id": "embed-17b1618449fa7338a0aca9d44f231ab7bb472d5624945d0edb27195ad5b18b95",
       "reason": null,
       "relationships": [
+        {
+          "kind": "referred_to_by",
+          "strength": "explicit",
+          "target_id": "51"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": "display-3-1-17896",
+        "asset_refs": [],
+        "block_ids": [
+          "display-3-1-17896",
+          84,
+          85,
+          87,
+          86,
+          51
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          "display-3-1-17896",
+          84,
+          85,
+          87,
+          86,
+          51
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\nEquation (1), positioned PDF glyphs\nand A(nm′,n) = A(nm′−)n then the attention mechanism in eq. 1 becomes a convolution.\n\n            N\n  (m )     X       (m − 1)   (m  )\ny      =         x         A      .\n  n                n ′       n ′,n\n           n′=1",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 414
+      },
+      "type": "formula"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-a0144c91d58dfb5d7558a49d383fd6bb06afa679053aef4cc7c7c69c168e5f83",
+      "reason": "source_display_component",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 84,
+        "asset_refs": [],
+        "block_ids": [
+          84
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          84
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-10f5dfa669a79e7b413d5159e383d98c49e356f36f59954cb428708ed406d1bd",
+      "reason": "source_display_component",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 85,
+        "asset_refs": [],
+        "block_ids": [
+          85
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          85
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-d7bcc9f22d36c20ed99b81b9d0e0e55640b0f5fc9101476c9e63a1190ccbc5ba",
+      "reason": "source_display_component",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 87,
+        "asset_refs": [],
+        "block_ids": [
+          87
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          87
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-39ff607bc10d6554a714b870ddbe5002748cff6e01e0173963974dfb4f354782",
+      "reason": "source_display_component",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 86,
+        "asset_refs": [],
+        "block_ids": [
+          86
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          86
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": "ce176d9f73a878c17452a4485cd8c6660edb959c31a05e60e54b94e16e668e76",
+      "id": "embed-a1c5416648835a658db8cc1434c89bf6a328c7bc1057597a40133985e2cf2990",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": "display-3-2-32029",
+        "asset_refs": [],
+        "block_ids": [
+          "display-3-2-32029"
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          "display-3-2-32029"
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\nEquation (2), positioned PDF glyphs\n\n   (m )       (m  − 1)  (m  )\nY       =  X          A      ,",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 242
+      },
+      "type": "formula"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-50ca6ad0fda264535578a1b68df0315748e973d20fcd3b78f06648dc80a81372",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "caption_id",
+          "strength": "explicit",
+          "target_id": "91"
+        },
         {
           "kind": "section",
           "strength": "explicit",
@@ -3866,7 +3950,7 @@
           3
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           90
         ],
@@ -3874,19 +3958,19 @@
         "spans": [],
         "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
       },
-      "status": "eligible",
-      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\n\nVisual description: The figure shows three matrices labeled as Y(m), X(m-1), and A(m). The matrix Y(m) has dimensions D x N, the matrix X(m-1) has dimensions D x N, and the matrix A(m) has dimensions N x N. The matrix Y(m) is multiplied by a scalar d and then added to the matrix X(m-1) to produce the matrix A(m).",
+      "status": "excluded",
+      "text": null,
       "token_budget": {
         "estimated_tokens": null,
         "limit": 4096,
         "provider_tokens": null,
-        "utf8_bytes": 458
+        "utf8_bytes": 0
       },
-      "type": "figure"
+      "type": "image"
     },
     {
       "content_sha256": null,
-      "id": "embed-4e466f3a76a13a7ec5c0bf97a7666859bebc801acd15124657672cb5b175bb6b",
+      "id": "embed-78513a2b1a0998c3b37d6cfba279bea30b638616e53566a28beae3806d0c203c",
       "reason": "standalone_caption",
       "relationships": [
         {
@@ -3927,7 +4011,7 @@
           3
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           91
         ],
@@ -3947,7 +4031,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-1af9effaad2270545caade4cb350af08d1ed57acdb00261539b1cc42db4a0ef2",
+      "id": "embed-70b06577c44247773ae7d59ee28ecdf5e9023ace5b0444d5c056ce94282224f8",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -4008,7 +4092,7 @@
           3
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           79
         ],
@@ -4027,8 +4111,1449 @@
       "type": "list"
     },
     {
+      "content_sha256": "732b718376b5aee8e75c23a8e14f4917d8f28e9e8c1045e6cb33521b94dd012e",
+      "id": "embed-1ecea639b58e66df96fb871fb880bb7ca4815a9ab73b42c3e8101cd3b75104e9",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": "display-4-3-29589",
+        "asset_refs": [],
+        "block_ids": [
+          "display-4-3-29589",
+          111,
+          116,
+          110,
+          113,
+          114,
+          115
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          "display-4-3-29589",
+          111,
+          116,
+          110,
+          113,
+          114,
+          115
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\nEquation (3), positioned PDF glyphs\n\n                  exp    x ⊤ U  ⊤ U   x\n                           n        q   n′\n                               k\nA       =                                         .\n  n,n ′\n            P  N                ⊤     ⊤\n                       exp    x    U    U   x\n                 ′′              ′′       q   n′\n               n   =1           n    k",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 551
+      },
+      "type": "formula"
+    },
+    {
       "content_sha256": null,
-      "id": "embed-921c15014dc8e663d98e8e5ad898c1af5d68563a57671316b7ab9b0785fd6df5",
+      "id": "embed-ac6f3b091a88b78985307c9f19a91280ca97aa6b1b441ac9fea824b4ca9796b3",
+      "reason": "source_display_component",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 111,
+        "asset_refs": [],
+        "block_ids": [
+          111
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          111
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-6698ab4c4499822210a0aa1e24b5ea7d39529182b13ce671fe69bbbcb8ad3d42",
+      "reason": "source_display_component",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 116,
+        "asset_refs": [],
+        "block_ids": [
+          116
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          116
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-e36f66fb476e0be310cdf0498e7e83eaaa376b035dabdd81c5444df35bdb0dc9",
+      "reason": "source_display_component",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 110,
+        "asset_refs": [],
+        "block_ids": [
+          110
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          110
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-e6db206807c8f4903a41df2035de3706457c838f003149314e21558b1f8bd42c",
+      "reason": "source_display_component",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 113,
+        "asset_refs": [],
+        "block_ids": [
+          113
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          113
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-352733ad676261e4590ca681cbc5becabc3eea10df2c19a4979789dfba45aff1",
+      "reason": "source_display_component",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 114,
+        "asset_refs": [],
+        "block_ids": [
+          114
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          114
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-126d149fd298d1ccaadb70552fd80c2fb9190a97460d1e8d3ffb624d8c7cf94e",
+      "reason": "source_display_component",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 115,
+        "asset_refs": [],
+        "block_ids": [
+          115
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          115
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": "c665aada016bcdf4bb132f76734b67fe7e358b39f0d90facb6d6d09a74aab61e",
+      "id": "embed-e381e3db0d280e3d9c46e2ecb4c6d0a3f9912764be86d534ec9bc23f76c42bcc",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": "display-4-4-50980",
+        "asset_refs": [],
+        "block_ids": [
+          "display-4-4-50980",
+          122,
+          124,
+          121,
+          123
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          "display-4-4-50980",
+          122,
+          124,
+          121,
+          123
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\nEquation (4), positioned PDF glyphs\n\n                                         H\n   (m )                   (m − 1)      X       (m )    (m − 1)   (m )\nY       =  MHSA       (X          ) =        V      X         A      ,  where\n                    θ                         h                  h\n                                       h =1",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 486
+      },
+      "type": "formula"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-e3da2ef6b901586e158214b31b829e7e44a281ddf414b470a14bb5a472fd17fc",
+      "reason": "source_display_component",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 122,
+        "asset_refs": [],
+        "block_ids": [
+          122
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          122
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-0ab8f390138b654d04a8dd1d06c6e6ee22f810ee725a18502f5105e6c67eedeb",
+      "reason": "source_display_component",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 124,
+        "asset_refs": [],
+        "block_ids": [
+          124
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          124
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-671ddf9ea2dd537b9011d3f311ad82c61d47e1d93b3540f0188c07c123c43ae4",
+      "reason": "source_display_component",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 121,
+        "asset_refs": [],
+        "block_ids": [
+          121
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          121
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-96dd9c4c7c62f192ddb70a652ac5ba9f4706e03fb14a78af0a4897ed6fd34e52",
+      "reason": "source_display_component",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 123,
+        "asset_refs": [],
+        "block_ids": [
+          123
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          123
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": "58a817ffd6b13c2cd2f84a01fb9bcc124c2d69d6bec5597943dc6ddfd2d09ae9",
+      "id": "embed-438c23f4fc417e70a373ab578f27d7b05a4beac231e18fc9028412df040eb2a9",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": "display-4-5-55456",
+        "asset_refs": [],
+        "block_ids": [
+          "display-4-5-55456",
+          127,
+          126,
+          128,
+          125,
+          133,
+          131,
+          130,
+          132
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          "display-4-5-55456",
+          127,
+          126,
+          128,
+          125,
+          133,
+          131,
+          130,
+          132
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\nEquation (5), positioned PDF glyphs\n\n                                          ⊤\n                                    (m )       (m )\n                        exp       k          q\n                                    h,n        h,n ′\n   (m  )\n[A      ]      =\n         n,n ′\n   h                                            ⊤\n                      N                  (m )        (m )\n                  P          exp       k           q\n                      n′′=1              h,n′′       h,n′",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 653
+      },
+      "type": "formula"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-b44c8b0a8b1878006ac88b564be2331198bc05655821f67aab7866a93976fde6",
+      "reason": "source_display_component",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 127,
+        "asset_refs": [],
+        "block_ids": [
+          127
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          127
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-8f195a207292a6e93eb0f225ba87efd57cf5e5caea8d6d78368cd00452dd8c12",
+      "reason": "source_display_component",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 126,
+        "asset_refs": [],
+        "block_ids": [
+          126
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          126
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-d6fb8867f40366468668932f306b6edd0913f275cd91f18a889cda9203f0dd2f",
+      "reason": "source_display_component",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 128,
+        "asset_refs": [],
+        "block_ids": [
+          128
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          128
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-8298ac9e0eaf4d85784156122d4dfd182ddf55794517c9c636a2ce12e0d31ead",
+      "reason": "source_display_component",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 125,
+        "asset_refs": [],
+        "block_ids": [
+          125
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          125
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-a6773b0f1219d8c2f4426d630c46abc363fc968dd333583154de0840f00b4fb7",
+      "reason": "source_display_component",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 133,
+        "asset_refs": [],
+        "block_ids": [
+          133
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          133
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-9daaf27175b92cbef25d7d2f45753fc54c939e2f4d8ba9066d50fef34ee2308d",
+      "reason": "source_display_component",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 131,
+        "asset_refs": [],
+        "block_ids": [
+          131
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          131
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-37340b61764aab7ffc0c87ffa63767e380a9ffd8c3d120bf9d6e72279067387f",
+      "reason": "source_display_component",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 130,
+        "asset_refs": [],
+        "block_ids": [
+          130
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          130
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-ebf4b9af59e470974468e4a1548555b0189a381eefb594806ae6cbb9752f0ba0",
+      "reason": "source_display_component",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 132,
+        "asset_refs": [],
+        "block_ids": [
+          132
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          132
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": "42266d063a179827d70068bf34f72ce43ba2787a33224fa8b2a38d3c1f008003",
+      "id": "embed-694c74f74cda0edc2d2249615a38b10698c0c9c787655541ba4061800f6dbc10",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": "display-4-6-59177",
+        "asset_refs": [],
+        "block_ids": [
+          "display-4-6-59177",
+          134
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          "display-4-6-59177",
+          134
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\nEquation (6), positioned PDF glyphs\n\n  (m )       (m )   (m − 1)           (m )       (m  )  (m − 1)\nq      =   U      x          and    k      =   U      x         .\n  h,n        q,h    n                 h,n        k,h    n",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 371
+      },
+      "type": "formula"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-724bdf440f3488f11bcb12d5419a1f557069e2e31c3a9a604133aa2ce51763db",
+      "reason": "source_display_component",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 134,
+        "asset_refs": [],
+        "block_ids": [
+          134
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          134
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-c50940e79004bf80994067bcae638dece22903d7803b7e6dd137e6f7cf091f0e",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -4099,7 +5624,7 @@
           4
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           101
         ],
@@ -4119,7 +5644,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-3d48256f66d5e4b73cafc5898e5ed8a8446889ffa00602701b1da79598491865",
+      "id": "embed-ead491bd94a115f4b6c777b77076f3756376b97cad59eb8de67a8e4f681ecb42",
       "reason": "standalone_caption",
       "relationships": [
         {
@@ -4160,7 +5685,7 @@
           5
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           140
         ],
@@ -4179,10 +5704,15 @@
       "type": "caption"
     },
     {
-      "content_sha256": "9bead66867154a7ba382681e70b6ed9a88824f75a4debeb3ecf1cc5850dd95a6",
-      "id": "embed-aec5c11f39e8bb96b719ef70aa5fbf2ab762fd04cdb15df8a1b12b489eeace63",
-      "reason": null,
+      "content_sha256": null,
+      "id": "embed-f585c0fec40e898334122777c0d48105f0c090bcc473cc35688b978554ee96a6",
+      "reason": "unresolved_canonical_evidence",
       "relationships": [
+        {
+          "kind": "caption_id",
+          "strength": "explicit",
+          "target_id": "142"
+        },
         {
           "kind": "section",
           "strength": "explicit",
@@ -4223,7 +5753,7 @@
           5
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           141
         ],
@@ -4231,19 +5761,80 @@
         "spans": [],
         "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
       },
-      "status": "eligible",
-      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\n\nVisual description: The figure shows a mathematical equation with matrices and vectors. The equation is Y(m) = sum from h=1 to H of Vh times X(m-1) times Ah(m). The dimensions of the matrices and vectors are shown below the equation.",
+      "status": "excluded",
+      "text": null,
       "token_budget": {
         "estimated_tokens": null,
         "limit": 4096,
         "provider_tokens": null,
-        "utf8_bytes": 377
+        "utf8_bytes": 0
       },
-      "type": "figure"
+      "type": "image"
     },
     {
       "content_sha256": null,
-      "id": "embed-860b2830f6e167ee8311d42939f84fd6e854d039950952f6b298e2655581b957",
+      "id": "embed-20ebcca29083cbac36d35bc5b2ea570dfbfb47360bad85150525917d07ec72f1",
+      "reason": "standalone_caption",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 142,
+        "asset_refs": [],
+        "block_ids": [
+          142
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          142
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "caption"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-214cb46be798cd98d675880026688e75bf2240647af3548c398b5647589adf1c",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -4299,7 +5890,7 @@
           5
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           139
         ],
@@ -4318,10 +5909,15 @@
       "type": "list"
     },
     {
-      "content_sha256": "b5935f3fdaf6ef95013633363802a65d3f8fcac8d40b5eb5a0937eb2c14a13f7",
-      "id": "embed-12740e30514d37d13f66553eb164e6fbbde55d0e54fde194624446e4e30f224a",
-      "reason": null,
+      "content_sha256": null,
+      "id": "embed-3b56ca6c409c14c0052cc66403196735ff793e1dcfdc4a7e2f827023b90b2e36",
+      "reason": "unresolved_canonical_evidence",
       "relationships": [
+        {
+          "kind": "caption_id",
+          "strength": "explicit",
+          "target_id": "162"
+        },
         {
           "kind": "section",
           "strength": "explicit",
@@ -4362,7 +5958,7 @@
           6
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           161
         ],
@@ -4370,21 +5966,87 @@
         "spans": [],
         "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
       },
-      "status": "eligible",
-      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.3 The transformer block: Putting it all together with residual connections and layer normalisation\n\nVisual description: The figure shows two 3D cubes representing different normalization methods for transformers. The left cube is labeled \"LayerNorm for transformers (TokenNorm)\" and the right cube is labeled \"BatchNorm for transformers.\" Each cube has dimensions labeled as \"d=1\" and \"d=D\" for depth, \"n=1\" and \"n=N\" for sequence length, and \"feature\" for the feature dimension. The left cube has a shaded area indicating the normalization applied to each token, while the right cube has a shaded area indicating the normalization applied across the batch.",
+      "status": "excluded",
+      "text": null,
       "token_budget": {
         "estimated_tokens": null,
         "limit": 4096,
         "provider_tokens": null,
-        "utf8_bytes": 754
+        "utf8_bytes": 0
       },
-      "type": "figure"
+      "type": "image"
     },
     {
-      "content_sha256": "1537f3421ea05b2203b323c6868bfa92a52cda994be301ff8cfb91c811c2d230",
-      "id": "embed-a3e74a8537b97cec653731a402a79722b82cc9f79ade713ae9922432befbc050",
-      "reason": null,
+      "content_sha256": null,
+      "id": "embed-1b8a5663543baece319f3cfcce1de411586c8adbd1f65bc16c004c9879d9c582",
+      "reason": "standalone_caption",
       "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "147"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        }
+      ],
+      "source": {
+        "anchor_id": 162,
+        "asset_refs": [],
+        "block_ids": [
+          162
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          147
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.3 The transformer block: Putting it all together with residual connections and layer normalisation"
+        ],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          162
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "caption"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-e276a2e8dc7dfc4707ca75035c00515e0618e05fb667b069a7b5f9a73ab0df48",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "caption_id",
+          "strength": "explicit",
+          "target_id": "168"
+        },
         {
           "kind": "section",
           "strength": "explicit",
@@ -4425,7 +6087,7 @@
           6
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           167
         ],
@@ -4433,19 +6095,19 @@
         "spans": [],
         "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
       },
-      "status": "eligible",
-      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.3 The transformer block: Putting it all together with residual connections and layer normalisation\n\nVisual description: The figure shows a flowchart of a mathematical model with equations and labeled components. The equations are X(m) = Y(m) + MLP(Y(m)), Y(m) = LayerNorm(Y(m)), Y(m) = X(m-1) + MHSA(X(m-1)), and X(m-1) = LayerNorm(X(m-1)). The flowchart includes arrows pointing from X(m) to Y(m), Y(m) to X(m-1), and X(m-1) to Y(m). The labels MLP, MHSA, and Norm are also present.",
+      "status": "excluded",
+      "text": null,
       "token_budget": {
         "estimated_tokens": null,
         "limit": 4096,
         "provider_tokens": null,
-        "utf8_bytes": 580
+        "utf8_bytes": 0
       },
-      "type": "figure"
+      "type": "image"
     },
     {
       "content_sha256": null,
-      "id": "embed-73bada9edba1f98c61d9301b19b50859644ecc5ea4adf3eaf8c5f766045a55e9",
+      "id": "embed-1fbcc6d1a913c5fd9593a868511f1ae471a71a02f09c5c25b22bd4b0ad37962d",
       "reason": "standalone_caption",
       "relationships": [
         {
@@ -4486,7 +6148,7 @@
           6
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           168
         ],
@@ -4506,7 +6168,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-48239f0672955200b34d953567f6e2c4c9e19465026bc84e61da45bcf221a050",
+      "id": "embed-377ae1ea9b18f303a05db7b9fc3df44f6d015be479fc6fd6256ebf10f86c9690",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -4557,7 +6219,7 @@
           6
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           163
         ],
@@ -4576,10 +6238,15 @@
       "type": "list"
     },
     {
-      "content_sha256": "0ca67052d0da62b0a19a155431f1db2272c7a3b27e40cc74a933877ca782cc94",
-      "id": "embed-4fd687bd7fc38009c19783ddfdad5de6a16ef78bad60e94e2a4cd860443f3557",
-      "reason": null,
+      "content_sha256": null,
+      "id": "embed-6c68a21a485a47a645857ddd36c84ef6575db2f0021c76f4ad14a95c7eb08e17",
+      "reason": "unresolved_canonical_evidence",
       "relationships": [
+        {
+          "kind": "caption_id",
+          "strength": "explicit",
+          "target_id": "31"
+        },
         {
           "kind": "parent_id",
           "strength": "explicit",
@@ -4625,7 +6292,7 @@
           6
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           30
         ],
@@ -4633,19 +6300,85 @@
         "spans": [],
         "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
       },
-      "status": "eligible",
-      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.3 The transformer block: Putting it all together with residual connections and layer normalisation\n\nVisual description: The figure is a diagram comparing two types of normalization techniques for CNNs: LayerNorm and BatchNorm. The left side shows LayerNorm for CNNs, represented by a cube with dimensions labeled as 'd=1', 'd=D', and 'batch'. The right side shows BatchNorm for CNNs, also represented by a cube with dimensions labeled as 'd=1', 'd=D', 'n=1', and 'n=N'. The cubes are divided into smaller squares, with the left side having a shaded area indicating the normalization process.",
+      "status": "excluded",
+      "text": null,
       "token_budget": {
         "estimated_tokens": null,
         "limit": 4096,
         "provider_tokens": null,
-        "utf8_bytes": 688
+        "utf8_bytes": 0
       },
-      "type": "figure"
+      "type": "image"
     },
     {
       "content_sha256": null,
-      "id": "embed-159fe2f25e4e84008917b7b823faa3b14ea995e3bfe5f7a1b89db95212f0190c",
+      "id": "embed-44b4d0e910b6d35fba224529e94adf6979be2b141fdef68458e2b329a9f37e15",
+      "reason": "standalone_caption",
+      "relationships": [
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "blk-138"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "147"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        }
+      ],
+      "source": {
+        "anchor_id": 31,
+        "asset_refs": [],
+        "block_ids": [
+          31
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          147
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.3 The transformer block: Putting it all together with residual connections and layer normalisation"
+        ],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "6a3fb7b388618d22",
+        "source_lineage_ids": [
+          31
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "caption"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-a89f7e624fe5d52341a994a30e09c91fea1bcfbc25e84011c24e2cc95be6c57e",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -4696,7 +6429,7 @@
           7
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           172
         ],
@@ -4716,7 +6449,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-3e81d12511c59af3a3cddad2e85416840678878be252d0f5dfba558408ee0bb3",
+      "id": "embed-318d6080786e612519eb93867d315b8769a621c6c89a9affa57d3115009fefdf",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -4772,7 +6505,7 @@
           7
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           28
         ],
@@ -4792,7 +6525,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-78770770adf7891768a4c415e74a98fda8aa846846f39a9427d25324d827b867",
+      "id": "embed-130e484b28b2ea5be9e1852e5b03093e663c716935045409f2e735b37db8894b",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -4836,7 +6569,7 @@
           8
         ],
         "part": 1,
-        "published_version": "24f6d067b1aec73a",
+        "published_version": "6a3fb7b388618d22",
         "source_lineage_ids": [
           184
         ],

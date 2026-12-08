@@ -2,6 +2,7 @@
 
 
 from concurrent.futures import Future
+from hashlib import sha256
 
 from phase1.repair.contracts import (
     RepairIssue,
@@ -17,7 +18,7 @@ from phase1.repair.vision.description import DESCRIPTION_LABEL
 def apply_descriptions(
     source: RepairSource, figures_to_repair: FigureTargets, changes: RepairChanges, resolved: ResolvedTargets,
     adapter: _LedgerAdapter, image_jobs: dict[_ImageAsset, Future[str | None]],
-    source_fig_jobs: dict[str, Future[str | None]], active_version: str,
+    source_fig_jobs: dict[str, Future[str | None]], active_version: str, rendered_crops: dict[str, bytes],
 ) -> None:
     for asset, future in image_jobs.items():
         description = future.result()
@@ -31,6 +32,8 @@ def apply_descriptions(
                         "page": issue.page,
                         "description": description,
                         "source_version": active_version,
+                        "generation_origin": "source_asset",
+                        "source_asset": asset.uri,
                     }
                 if issue.line in figures_to_repair.table_image_lines:
                     continue
@@ -53,6 +56,12 @@ def apply_descriptions(
                     "description": description,
                     "source_version": active_version,
                 }
+                record = changes.figure_descriptions[fig_id]
+                if fig_id in rendered_crops:
+                    record.update(generation_origin="source_crop", crop_sha256=sha256(rendered_crops[fig_id]).hexdigest())
+                elif fig_id in figures_to_repair.source_figure_assets:
+                    record.update(generation_origin="source_asset",
+                                  source_asset=figures_to_repair.source_figure_assets[fig_id].uri)
                 if issue.line is None:
                     group = resolved.geometric_figures[fig_id]
                     changes.figure_descriptions[fig_id].update(caption=group["caption"], caption_id=group["caption_id"])

@@ -1,0 +1,3023 @@
+{
+  "publication_schema": 2,
+  "filename": "2501.09166v1.pdf",
+  "document_id": "pdf-d5a727f2d0b04269389630b6",
+  "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+  "source_sha256": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+  "published_version": "aa7524b70f22e115",
+  "blocks": [
+    {
+      "id": "local-1-1-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "Attention is All You Need",
+      "bbox": [
+        228.995,
+        695.407,
+        400.871,
+        713.207
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 1,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-1-1-2",
+      "page": 1,
+      "type": "paragraph",
+      "content": "Until You Need “Retention”",
+      "bbox": [
+        219.89,
+        671.167,
+        410.0,
+        688.967
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 1,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-1-1-3",
+      "page": 1,
+      "type": "paragraph",
+      "content": "M. Murat Yaslioglu 1",
+      "bbox": [
+        265.878,
+        651.648,
+        363.96,
+        665.377
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 1,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-1-1-4",
+      "page": 1,
+      "type": "paragraph",
+      "content": "Istanbul University",
+      "bbox": [
+        268.765,
+        631.728,
+        361.083,
+        645.012
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 1,
+        "block": 4
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-1-1-5",
+      "page": 1,
+      "type": "paragraph",
+      "content": "Abstract",
+      "bbox": [
+        72.0,
+        603.888,
+        116.654,
+        617.172
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 1,
+        "block": 5
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-1-1-6",
+      "page": 1,
+      "type": "paragraph",
+      "content": "This work introduces a novel Retention Layer mechanism for Transformer-based architectures,\naddressing their inherent lack of intrinsic retention capabilities. Unlike human cognition, which\ncan encode and dynamically recall symbolic templates, Generative Pre-trained Transformers\n(GPTs) rely solely on fixed pretrained weights and ephemeral context windows, limiting their\nadaptability. The proposed Retention Layer incorporates a persistent memory module capable of\nreal-time data population, dynamic recall, and guided output generation. This enhancement\nallows models to store, update, and reuse observed patterns across sessions, enabling incremental\nlearning and bridging the gap between static pretraining and dynamic, context-sensitive\nadaptation.",
+      "bbox": [
+        72.0,
+        465.648,
+        538.865,
+        589.572
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 1,
+        "block": 6
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-1-1-7",
+      "page": 1,
+      "type": "paragraph",
+      "content": "The Retention Layer’s design parallels social learning processes, encompassing attention,\nretention, reproduction, and motivation stages. Technically, it integrates a memory-attention\nmechanism and episodic buffers to manage memory scalability, mitigate overfitting, and ensure\nefficient recall. Applications span adaptive personal assistants, real-time fraud detection,\nautonomous robotics, content moderation, and healthcare diagnostics. In each domain, the\nretention mechanism enables systems to learn incrementally, personalize outputs, and respond to\nevolving real-world challenges effectively.",
+      "bbox": [
+        72.0,
+        355.008,
+        536.197,
+        451.332
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 1,
+        "block": 7
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-1-1-8",
+      "page": 1,
+      "type": "paragraph",
+      "content": "By emulating key aspects of human learning, this retention-enhanced architecture fosters a more\nfluid and responsive AI paradigm, paving the way for dynamic, session-aware models that\nextend the capabilities of traditional Transformers into domains requiring continual adaptation.",
+      "bbox": [
+        72.0,
+        299.568,
+        534.826,
+        340.692
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 1,
+        "block": 8
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-1-1-9",
+      "page": 1,
+      "type": "paragraph",
+      "content": "Keywords",
+      "bbox": [
+        72.0,
+        271.728,
+        123.994,
+        285.012
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 1,
+        "block": 9
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-1-1-10",
+      "page": 1,
+      "type": "paragraph",
+      "content": "Attention Layer, Retention Layer, Transformer Architecture, Incremental Learning, Persistent\nMemory, Dynamic Recall, Adaptive Systems",
+      "bbox": [
+        72.0,
+        230.208,
+        523.141,
+        257.412
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 1,
+        "block": 10
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-1-2-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "1. Context: Social Learning and Retention",
+      "bbox": [
+        90.0,
+        197.647,
+        380.093,
+        215.447
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 2,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-1-2-2",
+      "page": 1,
+      "type": "paragraph",
+      "content": "According to social learning theory, imitation serves as a pivotal mechanism by which learning\ntakes place in social contexts, and this process is often described in terms of four key stages.\nFirst, Attention entails the active observation of another individual’s behavior, underscoring the\ncrucial role of focused engagement during the learning process. Second, Retention involves\nencoding the observed behavior into durable and organized mental representations, ensuring that",
+      "bbox": [
+        72.0,
+        115.008,
+        535.831,
+        183.492
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 2,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-1-2-3",
+      "page": 1,
+      "type": "paragraph",
+      "content": "1",
+      "bbox": [
+        72.0,
+        85.908,
+        75.204,
+        93.234
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 2,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-1-3-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "Assoc.Prof. Istanbul University, School of Business",
+      "bbox": [
+        77.151,
+        81.157,
+        293.879,
+        93.465
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 3,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-1-4-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "- AI tools such as Grammarly, deepl and chatgpt is used for language editing and prooﬁng",
+      "bbox": [
+        72.0,
+        72.062,
+        357.122,
+        81.146
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 4,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-2-1-1",
+      "page": 2,
+      "type": "paragraph",
+      "content": "transient observations become reliably stored for future recall. Third, Reproduction refers to the\nindividual’s subsequent reenactment or replication of the observed behavior, drawing upon the\npreviously formed symbolic templates. Finally, Motivation highlights the presence of\nreinforcements or incentives—whether intrinsic or extrinsic—that stimulate individuals to\nperform or persist in the observed behavior [1-3].",
+      "bbox": [
+        72.0,
+        650.928,
+        537.188,
+        719.652
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 1,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-2-1-2",
+      "page": 2,
+      "type": "paragraph",
+      "content": "The retention phase is particularly pivotal within this framework. Observation alone, as\nencapsulated in the attention stage, is insufficient for learning to occur unless the behavior is\nencoded into a form that facilitates recall and later reproduction. In human cognition, this\nencoding process frequently involves organizing the observed behavior into symbolic or\nconceptual schemas, often referred to as \"templates.\" These templates allow for efficient memory\nstorage and retrieval, enabling the learner to reconstruct the observed behavior in different\ncontexts.This theoretical perspective underscores the interplay between cognitive processes and\nbehavioral modeling, emphasizing the importance of retention as a bridge between observation\nand action [2-5].",
+      "bbox": [
+        72.0,
+        512.688,
+        539.587,
+        636.612
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 1,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-2-2-1",
+      "page": 2,
+      "type": "paragraph",
+      "content": "2. Why Transformers (GPTs) Lack Intrinsic Retention\nMechanisms",
+      "bbox": [
+        90.0,
+        461.887,
+        465.828,
+        498.167
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 2,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-2-2-2",
+      "page": 2,
+      "type": "paragraph",
+      "content": "Generative Pre-trained Transformer (GPT) models excel at a variety of tasks, they inherently\nlack the capacity for \"retention\" in the human sense of storing and dynamically recalling\nsymbolic representations or behavioral templates. This limitation arises from the architectural\nand operational design of GPT-like models, which can be analyzed through two primary factors:",
+      "bbox": [
+        72.0,
+        392.688,
+        535.197,
+        447.732
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 2,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-2-2-3",
+      "page": 2,
+      "type": "paragraph",
+      "content": "Positional Encoding and Contextual Constraints",
+      "bbox": [
+        72.0,
+        364.848,
+        319.378,
+        378.132
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 2,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-2-2-4",
+      "page": 2,
+      "type": "paragraph",
+      "content": "GPT models operate within the confines of a fixed-size context window—often spanning 2,000\nto 4,000 tokens, and potentially more in advanced systems such as GPT-4. This window\nfunctions as the core mechanism for short-term information retention during inference. However,\nonce the model processes a given context, there is no trainable internal state that carries these\nrepresentations forward across sessions. Instead, GPT relies exclusively on two components: (1)\nthe immediate input prompt, which delineates the present context for computation, and (2) the\npre-trained weights, which embody extensive knowledge amassed through large-scale training.\nConsequently, in contrast to human cognition—where past observations can be preserved as\nsymbolic templates to inform future behaviors—GPT models lack a means to store and\ndynamically incorporate representations from prior interactions [6-8].",
+      "bbox": [
+        72.0,
+        212.928,
+        538.838,
+        350.772
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 2,
+        "block": 4
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-2-2-5",
+      "page": 2,
+      "type": "paragraph",
+      "content": "Absence of Real-Time Parameter Updates",
+      "bbox": [
+        72.0,
+        185.088,
+        287.268,
+        198.372
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 2,
+        "block": 5
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-2-2-6",
+      "page": 2,
+      "type": "paragraph",
+      "content": "Standard GPT architectures are inherently unable to support on-the-fly modifications to their\ninternal parameters, primarily because any changes to these parameters require a dedicated\ntraining phase with back-propagation. In contrast to human cognition, which continuously\nencodes and refines symbolic templates for subsequent use, GPT models lack this form of\nadaptive mechanism. Specifically, their internal weights remain fixed during inference, reflecting\nonly what was learned during pretraining or any fine-tuning, and no external memory exists for\nstoring templates that can be accessed or altered in real-time. As a result, apparent instances of",
+      "bbox": [
+        72.0,
+        74.928,
+        538.684,
+        170.772
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 2,
+        "block": 6
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-3-1-1",
+      "page": 3,
+      "type": "paragraph",
+      "content": "“retention” in GPTs are essentially an outcome of patterns that have been compiled into large\nsets of weights during extensive pretraining. This mechanism enables GPT models to recognize\nand generate coherent outputs, yet it does not constitute genuine real-time memory or retention\nin the cognitive sense; any novel information introduced during interactions is transient, affecting\nthe response only within the immediate context window before being discarded [9-11]",
+      "bbox": [
+        72.0,
+        650.928,
+        539.97,
+        719.652
+      ],
+      "locator": {
+        "page": 3,
+        "flow": 1,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-3-2-1",
+      "page": 3,
+      "type": "paragraph",
+      "content": "3. Necessary Adjustments for Incorporating a Retention\nMechanism in GPT Architectures",
+      "bbox": [
+        90.0,
+        600.127,
+        474.574,
+        636.407
+      ],
+      "locator": {
+        "page": 3,
+        "flow": 2,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-3-2-2",
+      "page": 3,
+      "type": "paragraph",
+      "content": "To emulate a notion of “retention” comparable to human memory, a GPT-like model requires a\npersistent memory or symbolic store capable of three key functionalities. First, it must allow\nreal-time population, meaning that newly “observed behaviors” or patterns can be recorded\nimmediately during or immediately after inference. Second, it should provide dynamic recall,\nwhereby these stored patterns remain accessible for future inferences, thus allowing the model to\nrefine its outputs based on previously learned information. Finally, the model must incorporate a\nmechanism for guided output generation, ensuring that the recalled content is selectively and\npurposefully integrated into its processing pipeline, thereby enhancing the precision, consistency,\nand adaptability of its responses.",
+      "bbox": [
+        72.0,
+        462.048,
+        539.527,
+        585.972
+      ],
+      "locator": {
+        "page": 3,
+        "flow": 2,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-3-2-3",
+      "page": 3,
+      "type": "paragraph",
+      "content": "To implement such a retention mechanism, several architectural augmentations can be\nconsidered:",
+      "bbox": [
+        72.0,
+        420.288,
+        486.158,
+        447.732
+      ],
+      "locator": {
+        "page": 3,
+        "flow": 2,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-3-2-4",
+      "page": 3,
+      "type": "paragraph",
+      "content": "1. Augmented Memory/Retention Modules",
+      "bbox": [
+        90.0,
+        392.448,
+        314.633,
+        405.732
+      ],
+      "locator": {
+        "page": 3,
+        "flow": 2,
+        "block": 4
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-3-2-5",
+      "page": 3,
+      "type": "paragraph",
+      "content": "a) External Memory Integration\nIncorporating a Neural Turing Machine (NTM) or Differentiable Neural Computer\n(DNC)-style module into the Transformer architecture provides a robust read/write\nmemory mechanism[12,13].\no Storage: This memory component allows the model to store \"behavioral\ntemplates,\" represented as vector embeddings or sequence representations, during\nor after inference.\no Recall: During subsequent inferences, the model’s attention heads could query\nthis memory to retrieve stored templates, enabling dynamic and context-aware\noutput generation.\no Applications: This design mirrors the cognitive concept of long-term memory,\nwhere templates or observed patterns can influence future behavior.\nb) Episodic Buffer\nInspired by the episodic buffer in cognitive psychology, the model could maintain a\nshort- to mid-term storage mechanism for \"episodes\" that encapsulate exemplars of\nobserved behaviors, text patterns, or sequences[14,15].\no Selection Mechanism: A gating mechanism determines which episodes to retain\nor discard, functioning analogously to how humans prioritize certain behaviors for\nretention.\no Adaptive Retention: Episodes could be updated dynamically based on their\nrelevance to future tasks or contexts.",
+      "bbox": [
+        90.0,
+        89.088,
+        539.549,
+        378.372
+      ],
+      "locator": {
+        "page": 3,
+        "flow": 2,
+        "block": 5
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-4-1-1",
+      "page": 4,
+      "type": "paragraph",
+      "content": "c) Symbolic Storage of Behavior\nInstead of raw vector embeddings, the model could adopt a symbolic compression\napproach, storing data as simplified representations such as parse trees, knowledge-graph\ntriples, or tagged sequences.\no Parallel with social learning theory: This method aligns with concept of \"symbolic\nforms,\" where observed behaviors are actively organized into compact, easily\nretrievable templates.\no Efficiency: Symbolic representations reduce memory footprint while maintaining\ninterpretability and recall efficiency.",
+      "bbox": [
+        90.0,
+        595.728,
+        539.811,
+        719.652
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 1,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-4-1-2",
+      "page": 4,
+      "type": "paragraph",
+      "content": "2.",
+      "bbox": [
+        90.0,
+        567.888,
+        99.0,
+        581.172
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 1,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-4-2-1",
+      "page": 4,
+      "type": "paragraph",
+      "content": "Memory-Integrated Attention Mechanism",
+      "bbox": [
+        111.0,
+        567.888,
+        326.947,
+        581.172
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 2,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-4-3-1",
+      "page": 4,
+      "type": "paragraph",
+      "content": "To leverage the retention mechanism effectively, the attention mechanism of the Transformer\ncan be modified as follows:",
+      "bbox": [
+        72.0,
+        526.368,
+        521.129,
+        553.572
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 3,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-4-3-2",
+      "page": 4,
+      "type": "paragraph",
+      "content": "a) Self-Attention + Memory-Attention\nReplace the standard self-attention mechanism with a dual attention approach:\no Self-Attention: Processes the current input sequence in isolation, as in\nconventional Transformer architectures.\no Memory-Attention: Simultaneously attends to stored episodes or behaviors,\nweighting them by their relevance to the current input or query context.\no Memory Update: A learning signal (e.g., based on task performance or user\nfeedback) determines whether new representations are added to memory or if\nexisting entries are updated.\nb) Retention as a Separate Layer\nIntroduce a dedicated Retention Layer either after each Transformer block or at the end\nof the Transformer stack.\no Memory Management: This layer would manage all read/write operations to the\nexternal memory table, ensuring incremental updates akin to human observational\nlearning.\no Continuous Adaptation: The memory is updated dynamically, allowing the model\nto \"learn\" in an ongoing, session-aware manner.",
+      "bbox": [
+        90.0,
+        277.728,
+        537.859,
+        512.052
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 3,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-4-3-3",
+      "page": 4,
+      "type": "paragraph",
+      "content": "3.",
+      "bbox": [
+        90.0,
+        249.888,
+        99.0,
+        263.172
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 3,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-4-4-1",
+      "page": 4,
+      "type": "paragraph",
+      "content": "Selective Recall for Behavior Reproduction",
+      "bbox": [
+        111.0,
+        249.888,
+        332.278,
+        263.172
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 4,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-4-5-1",
+      "page": 4,
+      "type": "paragraph",
+      "content": "a) Scoring and Matching\nDuring inference, the model can implement a scoring mechanism to match the current\nprompt or input context with stored templates.\no High-Scoring Matches: Templates that achieve a high similarity score to the input\ncontext are retrieved and adapted for output generation.\no Behavioral Imitation: This mimics human imitation, where prior observations\ninform current responses.\nb) Retention Over Time\nA memory retention policy ensures efficient use of memory resources by periodically\ncompressing or fading out older templates that are rarely accessed or deemed irrelevant.",
+      "bbox": [
+        90.0,
+        98.208,
+        537.551,
+        235.572
+      ],
+      "locator": {
+        "page": 4,
+        "flow": 5,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-5-1-1",
+      "page": 5,
+      "type": "paragraph",
+      "content": "Relevance-Based Compression: Templates with high utility are preserved, while\nless useful ones are consolidated or discarded.\no Temporal Optimization: Retention policies mirror human forgetting mechanisms,\nenabling efficient prioritization of relevant information.",
+      "bbox": [
+        126.0,
+        664.848,
+        535.232,
+        719.652
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 1,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-5-1-2",
+      "page": 5,
+      "type": "paragraph",
+      "content": "o",
+      "bbox": [
+        126.0,
+        705.936,
+        132.048,
+        717.357
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 1,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-5-2-1",
+      "page": 5,
+      "type": "paragraph",
+      "content": "By integrating such retention mechanisms, GPT models could achieve a form of adaptive,\nsession-aware memory, bridging the gap between static, pretrained systems and dynamic,\ncontext-sensitive learning frameworks. This advancement would not only enhance the model’s\nperformance across diverse tasks but also move AI systems closer to emulating human-like\ncognitive capabilities. Such an architecture could partially emulate aspects of human social\nlearning, particularly the retention and recall of observed behaviors. However, fully replicating\nhuman social learning extends beyond memory systems. It would require incorporating elements\nsuch as motivation, contextual understanding, theory of mind, and more sophisticated\nimitation strategies—all integral to broader social learning framework [16-18].",
+      "bbox": [
+        72.0,
+        526.608,
+        536.547,
+        650.532
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 2,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-5-2-2",
+      "page": 5,
+      "type": "paragraph",
+      "content": "While technically challenging, implementing a retention mechanism in GPT models is not an\ninsurmountable task. By introducing a \"memory\" or \"retention\" layer, capable of systematically\nstoring and reusing newly observed patterns (e.g., textual behaviors), such models could\napproximate social learning concept of retention. This adaptation would move AI systems closer\nto dynamic, real-time learning, transcending the static nature of pretraining. However, achieving\nthis requires meticulous architectural design to ensure that the system remains computationally\nefficient, ethically sound (especially regarding privacy), and genuinely improves performance.",
+      "bbox": [
+        72.0,
+        415.968,
+        535.526,
+        512.292
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 2,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-5-2-3",
+      "page": 5,
+      "type": "paragraph",
+      "content": "Incorporating a persistent memory module and aligning it with social learning concept\nnecessitates deeper exploration of its integration with GPT architectures. The following section\nwill focus on the design and implementation of retention layers, exploring how these layers can\ntransform the conventional self-attention mechanism into a more socially aware and memory-\naugmented framework. This will provide the foundation for realizing dynamic, imitation-driven\nAI systems.",
+      "bbox": [
+        72.0,
+        319.248,
+        536.21,
+        401.652
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 2,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-5-3-1",
+      "page": 5,
+      "type": "paragraph",
+      "content": "4. A Conceptual Sketch and Mathematical Design",
+      "bbox": [
+        90.0,
+        286.687,
+        431.161,
+        304.487
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 3,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-5-3-2",
+      "page": 5,
+      "type": "paragraph",
+      "content": "This section extends the “Attention Is All You Need” framework by adding a Retention Layer\nthat stores and recalls patterns across time—akin to social learning concept of retention [19].",
+      "bbox": [
+        72.0,
+        245.088,
+        529.882,
+        272.532
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 3,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-5-3-3",
+      "page": 5,
+      "type": "paragraph",
+      "content": "1. Recall: Core Transformer Equations",
+      "bbox": [
+        72.0,
+        217.248,
+        266.347,
+        230.532
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 3,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-5-3-4",
+      "page": 5,
+      "type": "paragraph",
+      "content": "In the original Transformer, each layer has two primary sub-layers [19]:",
+      "bbox": [
+        72.0,
+        189.648,
+        417.541,
+        202.932
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 3,
+        "block": 4
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-5-3-5",
+      "page": 5,
+      "type": "paragraph",
+      "content": "1. Multi-Head Self-Attention\n2. Positionwise Feed-Forward Network (MLP)",
+      "bbox": [
+        90.0,
+        147.888,
+        320.977,
+        175.332
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 3,
+        "block": 5
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-5-3-6",
+      "page": 5,
+      "type": "paragraph",
+      "content": "We denote the input to layer 𝑙 by 𝐗 (\") ∈ ℝ $×& model , where:",
+      "bbox": [
+        72.0,
+        119.016,
+        349.077,
+        133.98
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 3,
+        "block": 6
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-5-3-7",
+      "page": 5,
+      "type": "paragraph",
+      "content": "•\n•",
+      "bbox": [
+        90.0,
+        77.462,
+        94.637,
+        103.97
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 3,
+        "block": 7
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-5-4-1",
+      "page": 5,
+      "type": "paragraph",
+      "content": "𝑛 is the sequence length (number of tokens),\n𝑑 model is the embedding dimension.",
+      "bbox": [
+        108.0,
+        75.466,
+        321.691,
+        105.24
+      ],
+      "locator": {
+        "page": 5,
+        "flow": 4,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-6-1-1",
+      "page": 6,
+      "type": "paragraph",
+      "content": "1.1. Self-Attention (Single-Head Formulation)",
+      "bbox": [
+        72.0,
+        706.128,
+        293.624,
+        719.412
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 1,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-6-1-2",
+      "page": 6,
+      "type": "paragraph",
+      "content": "For a single attention head (we typically have ℎ heads), the attention mechanism is[19]:",
+      "bbox": [
+        72.0,
+        677.976,
+        492.74,
+        692.04
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 1,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-6-1-3",
+      "page": 6,
+      "type": "paragraph",
+      "content": "Attention(𝐐, 𝐊, 𝐕) = softmax (",
+      "bbox": [
+        207.275,
+        640.056,
+        363.288,
+        654.84
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 1,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-6-2-1",
+      "page": 6,
+      "type": "paragraph",
+      "content": "𝐐𝐊 '",
+      "bbox": [
+        363.289,
+        649.896,
+        386.555,
+        664.86
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 2,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-6-2-2",
+      "page": 6,
+      "type": "paragraph",
+      "content": "0𝑑 (",
+      "bbox": [
+        364.32,
+        628.615,
+        385.277,
+        644.04
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 2,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-6-3-1",
+      "page": 6,
+      "type": "paragraph",
+      "content": ") 𝐕,",
+      "bbox": [
+        387.124,
+        640.776,
+        404.724,
+        654.84
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 3,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-6-4-1",
+      "page": 6,
+      "type": "paragraph",
+      "content": "where",
+      "bbox": [
+        72.0,
+        604.536,
+        103.759,
+        619.188
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 4,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-6-5-1",
+      "page": 6,
+      "type": "paragraph",
+      "content": "𝐐 = 𝐗 𝐖 ) , 𝐊 = 𝐗 𝐖 * , 𝐕 = 𝐗 𝐖 + ,",
+      "bbox": [
+        221.973,
+        555.096,
+        390.026,
+        570.06
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 5,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-6-5-2",
+      "page": 6,
+      "type": "paragraph",
+      "content": "and 𝑑 ( is the dimensionality of the query/key projections; 𝐖 ) , 𝐖 * , 𝐖 + are learnable\nparameter matrices.",
+      "bbox": [
+        72.0,
+        512.856,
+        503.08,
+        545.58
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 5,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-6-5-3",
+      "page": 6,
+      "type": "paragraph",
+      "content": "1.2. Positionwise Feed-Forward",
+      "bbox": [
+        72.0,
+        482.448,
+        227.989,
+        495.732
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 5,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-6-5-4",
+      "page": 6,
+      "type": "paragraph",
+      "content": "After attention, each token representation is passed through an MLP[19]:",
+      "bbox": [
+        72.0,
+        454.848,
+        422.568,
+        468.132
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 5,
+        "block": 4
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-6-5-5",
+      "page": 6,
+      "type": "paragraph",
+      "content": "FFN(𝐗) = max (0, 𝐗 𝐖 , + 𝐛 , ) 𝐖 - + 𝐛 - .",
+      "bbox": [
+        205.979,
+        425.095,
+        406.02,
+        440.76
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 5,
+        "block": 5
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-6-5-6",
+      "page": 6,
+      "type": "paragraph",
+      "content": "Then we have residual connections and layer normalization around both the attention and\nfeed-forward sub-layers.",
+      "bbox": [
+        72.0,
+        382.848,
+        514.571,
+        410.292
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 5,
+        "block": 6
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-6-5-7",
+      "page": 6,
+      "type": "paragraph",
+      "content": "2. High-Level Idea of a Retention Layer",
+      "bbox": [
+        72.0,
+        355.008,
+        269.623,
+        368.292
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 5,
+        "block": 7
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-6-5-8",
+      "page": 6,
+      "type": "paragraph",
+      "content": "We want a persistent (or semi-persistent) memory, denoted 𝐌, that can store, recall, and\norganize new “observations” or “behavioral patterns.” During each forward pass in the\nTransformer, we’d like to:",
+      "bbox": [
+        72.0,
+        299.328,
+        499.177,
+        341.16
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 5,
+        "block": 8
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-6-5-9",
+      "page": 6,
+      "type": "paragraph",
+      "content": "1. Read from the retention memory, injecting relevant context back into the token\nrepresentations (similar to attention).\n2. Write updated or new “templates” into the memory, so the model can reuse them later—\npotentially even across sessions.",
+      "bbox": [
+        90.0,
+        230.208,
+        535.518,
+        285.012
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 5,
+        "block": 9
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-6-5-10",
+      "page": 6,
+      "type": "paragraph",
+      "content": "This retention concept goes beyond standard self-attention: it isn’t just a function of the current\nsequence 𝐗, but of previously observed or stored states.",
+      "bbox": [
+        72.0,
+        188.376,
+        529.2,
+        215.892
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 5,
+        "block": 10
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-6-5-11",
+      "page": 6,
+      "type": "paragraph",
+      "content": "3. Inserting a Retention Layer",
+      "bbox": [
+        72.0,
+        160.608,
+        221.006,
+        173.892
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 5,
+        "block": 11
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-6-5-12",
+      "page": 6,
+      "type": "paragraph",
+      "content": "We can insert a Retention Layer after (or in parallel with) the Self-Attention sub-layer. The\nTransformer block for layer 𝑙 might look like this:",
+      "bbox": [
+        72.0,
+        118.536,
+        516.17,
+        146.292
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 5,
+        "block": 12
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-6-5-13",
+      "page": 6,
+      "type": "paragraph",
+      "content": "Self-Attention",
+      "bbox": [
+        72.0,
+        90.768,
+        140.653,
+        104.052
+      ],
+      "locator": {
+        "page": 6,
+        "flow": 5,
+        "block": 13
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-1-1",
+      "page": 7,
+      "type": "paragraph",
+      "content": "𝐙 (\") = MHA(𝐗 (\") ) ⟶ 𝐗 (\") + dropout(𝐙 (\") )",
+      "bbox": [
+        201.072,
+        705.096,
+        410.928,
+        720.06
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 1,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-1-2",
+      "page": 7,
+      "type": "paragraph",
+      "content": "(plus layer normalization).",
+      "bbox": [
+        72.0,
+        676.536,
+        206.2,
+        691.188
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 1,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-1-3",
+      "page": 7,
+      "type": "paragraph",
+      "content": "Retention Layer (new step)",
+      "bbox": [
+        72.0,
+        651.576,
+        211.547,
+        666.228
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 1,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-1-4",
+      "page": 7,
+      "type": "paragraph",
+      "content": "𝐑 (\") , 𝐌 (\".,) = Retention=𝐗 (\") , 𝐌 (\") >.",
+      "bbox": [
+        215.56,
+        625.416,
+        396.439,
+        641.58
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 1,
+        "block": 4
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-1-5",
+      "page": 7,
+      "type": "paragraph",
+      "content": "•\n•",
+      "bbox": [
+        90.0,
+        579.302,
+        94.637,
+        606.53
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 1,
+        "block": 5
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-2-1",
+      "page": 7,
+      "type": "paragraph",
+      "content": "𝐑 (\") is the read/attention output from memory, integrated with 𝐗 (\") .\n𝐌 (\".,) is the updated memory state.",
+      "bbox": [
+        108.0,
+        578.856,
+        430.314,
+        608.7
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 2,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-3-1",
+      "page": 7,
+      "type": "paragraph",
+      "content": "Feed-Forward",
+      "bbox": [
+        72.0,
+        551.088,
+        139.981,
+        564.372
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 3,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-3-2",
+      "page": 7,
+      "type": "paragraph",
+      "content": "𝐎 (\") = FFN(𝐗 (\") + 𝐑 (\") ) ⟶ 𝐗 (\".,) = 𝐗 (\") + 𝐑 (\") + dropout(𝐎 (\") )",
+      "bbox": [
+        145.485,
+        521.736,
+        466.514,
+        537.42
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 3,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-3-3",
+      "page": 7,
+      "type": "paragraph",
+      "content": "(plus layer normalization).",
+      "bbox": [
+        72.0,
+        492.288,
+        199.618,
+        505.572
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 3,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-3-4",
+      "page": 7,
+      "type": "paragraph",
+      "content": "Here, 𝐌 (\") is the memory carried over from the previous layer (or from the previous inference\nstep). If this is the first layer, you can initialize 𝐌 (,) to some default or empty state.",
+      "bbox": [
+        72.0,
+        448.776,
+        523.366,
+        478.62
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 3,
+        "block": 4
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-3-5",
+      "page": 7,
+      "type": "paragraph",
+      "content": "4. Detailing the Retention Layer",
+      "bbox": [
+        72.0,
+        421.008,
+        230.988,
+        434.292
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 3,
+        "block": 5
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-3-6",
+      "page": 7,
+      "type": "paragraph",
+      "content": "4.1 Memory Structure",
+      "bbox": [
+        72.0,
+        393.168,
+        177.646,
+        406.452
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 3,
+        "block": 6
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-3-7",
+      "page": 7,
+      "type": "paragraph",
+      "content": "Let 𝐌 (\") ∈ ℝ /×& model l be a matrix of “memory slots,” where:",
+      "bbox": [
+        72.0,
+        364.296,
+        364.167,
+        379.26
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 3,
+        "block": 7
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-3-8",
+      "page": 7,
+      "type": "paragraph",
+      "content": "•\n•",
+      "bbox": [
+        90.0,
+        322.502,
+        94.637,
+        349.01
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 3,
+        "block": 8
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-4-1",
+      "page": 7,
+      "type": "paragraph",
+      "content": "𝑚 is the number of stored templates or episodes.\nEach memory slot has the same dimension 𝑑 model as a token embedding.",
+      "bbox": [
+        108.0,
+        320.506,
+        459.424,
+        350.28
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 4,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-5-1",
+      "page": 7,
+      "type": "paragraph",
+      "content": "4.2 Retention Read (Memory Attention)",
+      "bbox": [
+        72.0,
+        294.288,
+        261.607,
+        307.572
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 5,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-5-2",
+      "page": 7,
+      "type": "paragraph",
+      "content": "Define a read operation analogous to multi-head attention:",
+      "bbox": [
+        72.0,
+        266.448,
+        352.235,
+        279.732
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 5,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-5-3",
+      "page": 7,
+      "type": "paragraph",
+      "content": "𝐐 0 = 𝐗 (\") 𝐖 0) , 𝐊 0 = 𝐌 (\") 𝐖 0* , 𝐕 0 = 𝐌 (\") 𝐖 0+ .",
+      "bbox": [
+        194.583,
+        234.775,
+        417.416,
+        253.5
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 5,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-5-4",
+      "page": 7,
+      "type": "paragraph",
+      "content": "Then compute:",
+      "bbox": [
+        72.0,
+        208.056,
+        149.802,
+        222.708
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 5,
+        "block": 4
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-5-5",
+      "page": 7,
+      "type": "paragraph",
+      "content": "𝐑 (\") = softmax A",
+      "bbox": [
+        235.095,
+        170.616,
+        319.608,
+        186.06
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 5,
+        "block": 5
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-5-6",
+      "page": 7,
+      "type": "paragraph",
+      "content": "•",
+      "bbox": [
+        90.0,
+        130.742,
+        94.637,
+        143.09
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 5,
+        "block": 6
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-6-1",
+      "page": 7,
+      "type": "paragraph",
+      "content": "𝐐 0 𝐊 ' 0",
+      "bbox": [
+        319.683,
+        178.135,
+        350.617,
+        194.7
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 6,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-6-2",
+      "page": 7,
+      "type": "paragraph",
+      "content": "0𝑑 (",
+      "bbox": [
+        324.48,
+        158.455,
+        345.506,
+        173.88
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 6,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-7-1",
+      "page": 7,
+      "type": "paragraph",
+      "content": "B 𝐕 0 .",
+      "bbox": [
+        351.12,
+        169.015,
+        376.904,
+        184.68
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 7,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-8-1",
+      "page": 7,
+      "type": "paragraph",
+      "content": "𝐑 (\") ∈ ℝ $×& model becomes a memory-derived representation that each token uses based on\nrelevant “slots” in 𝐌 (\") .",
+      "bbox": [
+        108.0,
+        115.416,
+        537.463,
+        145.26
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 8,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-7-9-1",
+      "page": 7,
+      "type": "paragraph",
+      "content": "4.3 Retention Write (Memory Update)",
+      "bbox": [
+        72.0,
+        87.648,
+        254.942,
+        100.932
+      ],
+      "locator": {
+        "page": 7,
+        "flow": 9,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-1-1",
+      "page": 8,
+      "type": "paragraph",
+      "content": "After reading, we update 𝐌 (\") to create 𝐌 (\".,) ). One simple approach:",
+      "bbox": [
+        72.0,
+        705.096,
+        410.748,
+        720.06
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 1,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-1-2",
+      "page": 8,
+      "type": "paragraph",
+      "content": "1. Generate a Write Vector\nSummarize 𝐗 (\") . For instance, use a mean pool:",
+      "bbox": [
+        90.0,
+        662.376,
+        336.345,
+        690.852
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 1,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-1-3",
+      "page": 8,
+      "type": "paragraph",
+      "content": "𝐮 = mean(𝐗 (\") ).",
+      "bbox": [
+        283.943,
+        633.576,
+        364.056,
+        648.54
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 1,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-1-4",
+      "page": 8,
+      "type": "paragraph",
+      "content": "Or a learned function that compresses the new information into 𝐮.",
+      "bbox": [
+        108.0,
+        605.496,
+        424.916,
+        619.56
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 1,
+        "block": 4
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-1-5",
+      "page": 8,
+      "type": "paragraph",
+      "content": "2. Memory Slot Update\no Option A (Append): Append u as a new row, possibly evicting the oldest slot.\no Option B (Attention-Based Write): Compute a write weight w that blends u into\nexisting slots. For example:",
+      "bbox": [
+        90.0,
+        535.968,
+        529.183,
+        591.252
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 1,
+        "block": 5
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-1-6",
+      "page": 8,
+      "type": "paragraph",
+      "content": "update",
+      "bbox": [
+        337.685,
+        512.506,
+        360.298,
+        521.804
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 1,
+        "block": 6
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-2-1",
+      "page": 8,
+      "type": "paragraph",
+      "content": "𝐌 (\".,) = 𝑓=𝐌 (\") , 𝐮 𝐖 0",
+      "bbox": [
+        227.148,
+        503.335,
+        340.605,
+        520.86
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 2,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-3-1",
+      "page": 8,
+      "type": "paragraph",
+      "content": ", 𝐰>.",
+      "bbox": [
+        360.84,
+        505.416,
+        384.851,
+        519.48
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 3,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-4-1",
+      "page": 8,
+      "type": "paragraph",
+      "content": "The write operation may happen conditionally (e.g., only when user feedback indicates\nsomething valuable to store).",
+      "bbox": [
+        72.0,
+        460.776,
+        515.142,
+        490.068
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 4,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-4-2",
+      "page": 8,
+      "type": "paragraph",
+      "content": "5. Putting It All Together",
+      "bbox": [
+        72.0,
+        433.008,
+        197.011,
+        446.292
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 4,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-4-3",
+      "page": 8,
+      "type": "paragraph",
+      "content": "A single Transformer layer with Retention could look like:",
+      "bbox": [
+        72.0,
+        405.168,
+        357.931,
+        418.452
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 4,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-4-4",
+      "page": 8,
+      "type": "paragraph",
+      "content": "𝐙 (\")",
+      "bbox": [
+        180.748,
+        375.816,
+        198.366,
+        391.26
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 4,
+        "block": 4
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-5-1",
+      "page": 8,
+      "type": "paragraph",
+      "content": "= MHA=𝐗 (\") >(Self-Attention),",
+      "bbox": [
+        264.818,
+        375.816,
+        415.708,
+        391.26
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 5,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-6-1",
+      "page": 8,
+      "type": "paragraph",
+      "content": "H (\")\n𝐗",
+      "bbox": [
+        180.478,
+        354.936,
+        198.606,
+        371.16
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 6,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-7-1",
+      "page": 8,
+      "type": "paragraph",
+      "content": "= LayerNorm I𝐗 (\") + dropout ⁣=𝐙 (\") >J ,",
+      "bbox": [
+        236.142,
+        354.696,
+        444.384,
+        370.14
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 7,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-8-1",
+      "page": 8,
+      "type": "paragraph",
+      "content": "𝐑 (\") , 𝐌 (\".,)",
+      "bbox": [
+        161.582,
+        333.816,
+        217.566,
+        349.26
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 8,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-8-2",
+      "page": 8,
+      "type": "paragraph",
+      "content": "𝐎 (\")",
+      "bbox": [
+        180.165,
+        315.336,
+        199.086,
+        330.78
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 8,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-9-1",
+      "page": 8,
+      "type": "paragraph",
+      "content": "H (\") , 𝐌 (\") >,\n= Retention=𝐗\nH (\") + 𝐑 (\") >,\n= FFN=𝐗",
+      "bbox": [
+        280.79,
+        315.336,
+        399.735,
+        350.04
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 9,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-10-1",
+      "page": 8,
+      "type": "paragraph",
+      "content": "𝐗 (\".,)",
+      "bbox": [
+        174.927,
+        294.456,
+        204.126,
+        309.9
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 10,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-11-1",
+      "page": 8,
+      "type": "paragraph",
+      "content": "H (\") + 𝐑 (\") + dropout=𝐎 (\") >J .\n= LayerNorm I𝐗",
+      "bbox": [
+        230.108,
+        294.216,
+        450.417,
+        310.68
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 11,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-12-1",
+      "page": 8,
+      "type": "paragraph",
+      "content": "Here:",
+      "bbox": [
+        72.0,
+        263.088,
+        98.65,
+        276.372
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 12,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-12-2",
+      "page": 8,
+      "type": "paragraph",
+      "content": "•\n•",
+      "bbox": [
+        90.0,
+        219.782,
+        94.637,
+        247.01
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 12,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-13-1",
+      "page": 8,
+      "type": "paragraph",
+      "content": "𝐗 (\".,) is the output to the next layer.\n𝐌 (\".,) is the new memory state the next layer (or next inference step) will see.",
+      "bbox": [
+        108.0,
+        219.336,
+        486.18,
+        249.18
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 13,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-14-1",
+      "page": 8,
+      "type": "paragraph",
+      "content": "5. Considerations",
+      "bbox": [
+        90.0,
+        186.847,
+        211.182,
+        204.647
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 14,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-14-2",
+      "page": 8,
+      "type": "paragraph",
+      "content": "Statefulness",
+      "bbox": [
+        72.0,
+        159.168,
+        129.324,
+        172.452
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 14,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-8-14-3",
+      "page": 8,
+      "type": "paragraph",
+      "content": "A defining characteristic of the Retention Layer is that the memory structure, 𝑀, can persist\nacross multiple sequences or interaction sessions. This persistence enables the model to\ncontinuously integrate new data “on-the-fly,” much like how organisms update their internal\nrepresentations in response to novel stimuli. Rather than discarding context between discrete",
+      "bbox": [
+        72.0,
+        90.048,
+        516.534,
+        145.32
+      ],
+      "locator": {
+        "page": 8,
+        "flow": 14,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-9-1-1",
+      "page": 9,
+      "type": "paragraph",
+      "content": "tasks, the model retains and accumulates information that may guide subsequent inferences and\npredictions.",
+      "bbox": [
+        72.0,
+        692.448,
+        530.174,
+        719.652
+      ],
+      "locator": {
+        "page": 9,
+        "flow": 1,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-9-1-2",
+      "page": 9,
+      "type": "paragraph",
+      "content": "Scalability and Efficiency",
+      "bbox": [
+        72.0,
+        664.608,
+        195.288,
+        677.892
+      ],
+      "locator": {
+        "page": 9,
+        "flow": 1,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-9-1-3",
+      "page": 9,
+      "type": "paragraph",
+      "content": "As 𝑀 grows larger with repeated updates, reading from a high-capacity memory can become\ncomputationally expensive. In such cases, strategies like sparse attention mechanisms or learned\nindexing methods may be essential to manage growth in memory usage. These techniques allow\nthe model to focus on the most relevant segments of memory, thereby preserving efficiency\nwithout sacrificing accuracy.",
+      "bbox": [
+        72.0,
+        581.328,
+        534.17,
+        650.52
+      ],
+      "locator": {
+        "page": 9,
+        "flow": 1,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-9-1-4",
+      "page": 9,
+      "type": "paragraph",
+      "content": "Overfitting and Drift",
+      "bbox": [
+        72.0,
+        553.488,
+        171.996,
+        566.772
+      ],
+      "locator": {
+        "page": 9,
+        "flow": 1,
+        "block": 4
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-9-1-5",
+      "page": 9,
+      "type": "paragraph",
+      "content": "An inherent challenge in continuously writing to memory is the potential accumulation of noisy\nor irrelevant patterns. If not managed, this could lead to overfitting or model drift, where the\nretained information begins to distort the model’s internal representations. To mitigate these\neffects, gating mechanisms or user-generated feedback loops might be incorporated, ensuring\nthat updates to memory are both meaningful and reflect valid signals.",
+      "bbox": [
+        72.0,
+        470.448,
+        531.552,
+        539.172
+      ],
+      "locator": {
+        "page": 9,
+        "flow": 1,
+        "block": 5
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-9-1-6",
+      "page": 9,
+      "type": "paragraph",
+      "content": "Social Learning Parallels",
+      "bbox": [
+        72.0,
+        442.608,
+        195.991,
+        455.892
+      ],
+      "locator": {
+        "page": 9,
+        "flow": 1,
+        "block": 6
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-9-1-7",
+      "page": 9,
+      "type": "paragraph",
+      "content": "In an analogy to social learning theory, the model’s behaviors can be conceptualized through\nfour parallel phases. First, Attention refers to the process by which the model “observes” or\nattends to incoming data, pinpointing salient features and patterns. Second, Retention occurs as\nnewly observed behaviors or templates are stored in the memory 𝑀, thereby augmenting the\nmodel’s accessible knowledge base. Third, Reproduction takes place during subsequent tasks or\ninteractions, when the model retrieves pertinent stored patterns from 𝑀 and incorporates them\ninto its current outputs. Finally, Motivation encompasses the role of reward or feedback signals,\nwhich determine whether certain observations merit long-term retention. This iterative cycle\nparallels the motivational dynamics found in social and biological learning systems, wherein\nboth intrinsic and extrinsic cues guide the ongoing accumulation of knowledge.",
+      "bbox": [
+        72.0,
+        290.208,
+        538.22,
+        428.292
+      ],
+      "locator": {
+        "page": 9,
+        "flow": 1,
+        "block": 7
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-9-2-1",
+      "page": 9,
+      "type": "paragraph",
+      "content": "6. Conclusion and Practical Implications",
+      "bbox": [
+        90.0,
+        257.647,
+        368.927,
+        275.447
+      ],
+      "locator": {
+        "page": 9,
+        "flow": 2,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-9-2-2",
+      "page": 9,
+      "type": "paragraph",
+      "content": "By adding a Retention Layer with its own read and write operations, here introduced a\nmechanism for stateful, incremental learning—reminiscent of retention in social learning.\nMathematically, this layer takes inspiration from the Transformer’s attention mechanism but\npoints it to a persistent memory structure M, allowing the system to store newly observed\nbehaviors or templates and recall them for subsequent use.",
+      "bbox": [
+        72.0,
+        174.528,
+        516.19,
+        243.492
+      ],
+      "locator": {
+        "page": 9,
+        "flow": 2,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-9-2-3",
+      "page": 9,
+      "type": "paragraph",
+      "content": "In essence, the “Retention Layer” confers upon a model the capacity to incrementally integrate\nnewly observed patterns, much like how individuals in social contexts observe and retain novel\nbehaviors for future reference. By incorporating a persistent memory structure (𝑀) and dedicated\nmechanisms for reading and writing, the model does not merely process new inputs once and\ndiscard them; instead, it actively commits significant information to memory and retrieves that",
+      "bbox": [
+        72.0,
+        91.488,
+        538.649,
+        160.212
+      ],
+      "locator": {
+        "page": 9,
+        "flow": 2,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-10-1-1",
+      "page": 10,
+      "type": "paragraph",
+      "content": "information for subsequent decision-making. This design facilitates continuous learning and\nadaptation, which proves advantageous across various real-world domains:",
+      "bbox": [
+        72.0,
+        692.448,
+        514.555,
+        719.652
+      ],
+      "locator": {
+        "page": 10,
+        "flow": 1,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-10-1-2",
+      "page": 10,
+      "type": "paragraph",
+      "content": "Adaptive Personal Assistants: In the context of virtual assistants and chatbots, the ability to\ncontinuously refine user interaction patterns is crucial for delivering personalized and\ncontextually aware experiences. The Retention Layer plays a pivotal role in this process by\nenabling the system to dynamically capture and store unique user preferences, newly\nencountered vernacular, or emerging tasks. This mechanism allows the assistant to evolve with\neach interaction, progressively tailoring its responses and enhancing its predictive capabilities\nover time. As a result, the system not only adapts to individual user behaviors but also remains\nresponsive to changes in user needs or linguistic patterns, providing a more engaging and\neffective interaction experience.",
+      "bbox": [
+        72.0,
+        554.208,
+        527.856,
+        678.132
+      ],
+      "locator": {
+        "page": 10,
+        "flow": 1,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-10-1-3",
+      "page": 10,
+      "type": "paragraph",
+      "content": "Real-Time Fraud Detection: In the domain of financial institutions and payment processors, the\nability to rapidly adapt to emerging forms of fraudulent activity is paramount. The Retention\nLayer facilitates this adaptability by enabling the system to identify and record suspicious\npatterns indicative of novel scams in a persistent memory structure. This capability allows the\nsystem to quickly detect and respond to similar, evolving fraudulent tactics in real time,\nsignificantly enhancing its effectiveness. By retaining these patterns, the system avoids the need\nfor comprehensive retraining cycles, thereby improving operational efficiency and\nresponsiveness to threats in dynamic, high-stakes environments.",
+      "bbox": [
+        72.0,
+        429.648,
+        533.199,
+        539.892
+      ],
+      "locator": {
+        "page": 10,
+        "flow": 1,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-10-1-4",
+      "page": 10,
+      "type": "paragraph",
+      "content": "Autonomous Robotics and Drones: In the context of self-driving vehicles, industrial robotics, and\ndrone systems, operating under continuously changing environmental conditions necessitates\nadaptability and learning beyond static programming. The Retention Layer addresses this\nrequirement by enabling these systems to store behavioral adaptations encountered in previously\nunseen circumstances, such as navigating unfamiliar terrains or responding to novel obstacles.\nBy retaining this information, the machines can reuse these learned adaptations in future\nscenarios, fostering incremental learning. This approach reduces reliance on static, pre-trained\nmodels, allowing for more dynamic and responsive operations in real-world, unpredictable\nenvironments.",
+      "bbox": [
+        72.0,
+        291.648,
+        539.906,
+        415.572
+      ],
+      "locator": {
+        "page": 10,
+        "flow": 1,
+        "block": 4
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-10-1-5",
+      "page": 10,
+      "type": "paragraph",
+      "content": "Content Moderation and Policy Enforcement: For social media platforms and online forums, the\nability to dynamically adapt to emerging forms of policy violations or abusive behavior is critical\nto maintaining a safe and compliant environment. The Retention Layer enables such systems by\ncontinuously aggregating exemplars of newly observed misconduct into a persistent memory\nstructure. This process allows the system to evolve its moderation rules in near-real time,\nequipping it to swiftly identify and mitigate emerging variations of harmful content. By retaining\nand leveraging this knowledge, the system ensures that moderation efforts remain effective and\nresponsive in the face of ever-changing online behaviors.",
+      "bbox": [
+        72.0,
+        167.088,
+        539.198,
+        277.332
+      ],
+      "locator": {
+        "page": 10,
+        "flow": 1,
+        "block": 5
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-10-1-6",
+      "page": 10,
+      "type": "paragraph",
+      "content": "Healthcare and Diagnostics: In the field of clinical decision support, leveraging a continuous\ninflux of patient data is essential for accurate diagnoses and effective treatment suggestions. The\nRetention Layer plays a critical role by enabling the system to \"retain\" each new patient case,\nincluding symptoms, laboratory results, and imaging data. This retention allows the system to\nrefine and update diagnostic algorithms incrementally, ensuring that it remains responsive to",
+      "bbox": [
+        72.0,
+        84.528,
+        535.15,
+        153.012
+      ],
+      "locator": {
+        "page": 10,
+        "flow": 1,
+        "block": 6
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-11-1-1",
+      "page": 11,
+      "type": "paragraph",
+      "content": "emerging patterns and medical advancements. By incorporating this evolving knowledge, the\nsystem can provide more nuanced and up-to-date insights, even for rare conditions or atypical\npresentations, thereby enhancing both diagnostic precision and patient care outcomes.",
+      "bbox": [
+        72.0,
+        678.528,
+        522.515,
+        719.652
+      ],
+      "locator": {
+        "page": 11,
+        "flow": 1,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-11-1-2",
+      "page": 11,
+      "type": "paragraph",
+      "content": "Personal AI Assistants: Personal AI assistants are designed to help users manage tasks,\nschedules, communication, and personalized information needs, requiring continuous adaptation\nto individual preferences and evolving demands. The Retention Layer enhances these systems\nby enabling the dynamic retention of personalized user data, such as habitual behaviors,\npreferences, and commonly requested actions. For instance, an assistant can remember preferred\nmeeting times, specific phrasing used for tasks, or changing areas of interest, allowing it to refine\nits responses and behaviors over time. This capability ensures a more seamless, intuitive, and\nuser-centric experience. Additionally, the Retention Layer allows the assistant to track long-term\ngoals or behavioral patterns, enabling proactive suggestions, such as reminders based on prior\nbehavior or recommendations for tools or content aligned with the user’s evolving interests. By\nsupporting incremental learning, the Retention Layer eliminates the redundancy of repetitive\ninputs and transforms the assistant into an adaptive, intelligent, and personalized companion.",
+      "bbox": [
+        72.0,
+        499.008,
+        539.196,
+        664.212
+      ],
+      "locator": {
+        "page": 11,
+        "flow": 1,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-11-1-3",
+      "page": 11,
+      "type": "paragraph",
+      "content": "From a technical perspective, the retention mechanism extends Transformer-based attention by\nintroducing a specialized memory module (𝑀) and separating reading from writing operations.\nBy doing so, a model can explicitly decide which patterns to store, which ones to disregard, and\nwhen to recall these retained patterns in future analyses. This capability enables a more fluid and\nresponsive form of learning—reminiscent of continuous adaptation in social or biological\nsystems—allowing the model to remain current and effective in rapidly changing environments.",
+      "bbox": [
+        72.0,
+        401.808,
+        536.477,
+        484.692
+      ],
+      "locator": {
+        "page": 11,
+        "flow": 1,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-12-1-1",
+      "page": 12,
+      "type": "paragraph",
+      "content": "References",
+      "bbox": [
+        72.0,
+        706.128,
+        125.292,
+        719.412
+      ],
+      "locator": {
+        "page": 12,
+        "flow": 1,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-12-1-2",
+      "page": 12,
+      "type": "paragraph",
+      "content": "1. Bandura, A. (1977). Social learning theory. Englewood Cliffs, NJ: Prentice Hall.\n2. Bandura, A. (1986). Social foundations of thought and action: A social cognitive theory.\nEnglewood Cliffs, NJ: Prentice Hall.\n3. Meltzoff, A. N., & Moore, M. K. (1977). Imitation of facial and manual gestures by\nhuman neonates. Science, 198(4312), 75–78. https://doi.org/10.1126/science.198.4312.75\n4. Tomasello, M. (1999). The cultural origins of human cognition. Cambridge, MA:\nHarvard University Press.\n5. Schunk, D. H. (2012). Learning theories: An educational perspective (6th ed.). Boston,\nMA: Pearson.\n6. Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., ... & Amodei, D.\n(2020). Language models are few-shot learners. Advances in Neural Information\nProcessing Systems, 33, 1877–1901. https://doi.org/10.48550/arXiv.2005.14165\n7. Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., ... &\nPolosukhin, I. (2017). Attention is all you need. Advances in Neural Information\nProcessing Systems, 30, 5998–6008. https://doi.org/10.48550/arXiv.1706.03762\n8. OpenAI. (2023). GPT-4 technical report. Retrieved from https://openai.com/research/gpt-\n4\n9. Radford, A., Wu, J., Child, R., Luan, D., Amodei, D., & Sutskever, I. (2019). Language\nmodels are unsupervised multitask learners. OpenAI Blog, 1(8), 9. Retrieved from\nhttps://cdn.openai.com/better-language-\nmodels/language_models_are_unsupervised_multitask_learners.pdf\n10. Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., ... &\nPolosukhin, I. (2017). Attention is all you need. Advances in Neural Information\nProcessing Systems, 30, 5998–6008. https://doi.org/10.48550/arXiv.1706.03762\n11. Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., ... & Amodei, D.\n(2020). Language models are few-shot learners. Advances in Neural Information\nProcessing Systems, 33, 1877–1901. https://doi.org/10.48550/arXiv.2005.14165\n12. Graves, A., Wayne, G., & Danihelka, I. (2014). Neural Turing Machines. arXiv preprint\narXiv:1410.5401. https://doi.org/10.48550/arXiv.1410.5401\n13. Graves, A., Wayne, G., Reynolds, M., Harley, T., Danihelka, I., Grabska-Barwinska, A.,\n... & Hassabis, D. (2016). Hybrid computing using a neural network with dynamic\nexternal memory. Nature, 538(7626), 471–476. https://doi.org/10.1038/nature20101\n14. Moscovitch, M., Nadel, L., Winocur, G., Gilboa, A., & Rosenbaum, R. S. (2006). The\ncognitive neuroscience of remote episodic, semantic and spatial memory. Current\nOpinion in Neurobiology, 16(2), 179–190. https://doi.org/10.1016/J.CONB.2006.03.013\n15. Baddeley, A. (2000). The episodic buffer: A new component of working memory?\nTrends in Cognitive Sciences, 4(11), 417–423. https://doi.org/10.1016/S1364-\n6613(00)01538-2\n16. Baddeley, A. (2000). The episodic buffer: A new component of working memory?\nTrends in Cognitive Sciences, 4(11), 417–423. https://doi.org/10.1016/S1364-\n6613(00)01538-2\n17. Moscovitch, M., Nadel, L., Winocur, G., Gilboa, A., & Rosenbaum, R. S. (2006). The\ncognitive neuroscience of remote episodic, semantic and spatial memory. Current\nOpinion in Neurobiology, 16(2), 179–190. https://doi.org/10.1016/J.CONB.2006.03.013",
+      "bbox": [
+        90.0,
+        83.088,
+        538.195,
+        689.652
+      ],
+      "locator": {
+        "page": 12,
+        "flow": 1,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    },
+    {
+      "id": "local-13-1-1",
+      "page": 13,
+      "type": "paragraph",
+      "content": "18. Graves, A., Wayne, G., Reynolds, M., Harley, T., Danihelka, I., Grabska-Barwinska, A.,\n... & Hassabis, D. (2016). Hybrid computing using a neural network with dynamic\nexternal memory. Nature, 538(7626), 471–476. https://doi.org/10.1038/nature20101\n19. Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., ... &\nPolosukhin, I. (2017). Attention is all you need. Advances in Neural Information\nProcessing Systems, 30, 5998–6008. https://doi.org/10.48550/arXiv.1706.03762",
+      "bbox": [
+        90.0,
+        637.248,
+        533.554,
+        719.652
+      ],
+      "locator": {
+        "page": 13,
+        "flow": 1,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+      "published_version": "aa7524b70f22e115"
+    }
+  ],
+  "source_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "figures": {},
+  "unresolved": [
+    {
+      "kind": "extraction",
+      "reason": "offline_visual_layout_unverified"
+    }
+  ],
+  "document_status": "PARTIAL",
+  "extraction_provenance": "poppler_pdftotext_bbox_layout"
+}

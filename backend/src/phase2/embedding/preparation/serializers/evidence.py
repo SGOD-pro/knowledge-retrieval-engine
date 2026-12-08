@@ -6,8 +6,9 @@ import re
 FIGURES = {"figure", "image", "picture"}
 FORMULAS = {"formula", "equation"}
 CODE = {"code", "code block", "algorithm"}
-DATASETS = {"csv", "xls", "xlsx"}
-_REFERENCE = re.compile(r"\b(table|fig(?:ure)?\.?|eq(?:uation)?\.?)\s*\(?\s*(\d+(?:\.\d+)*[a-z]?)\b", re.I)
+DATASETS = {"csv", "xls", "xlsx", "xlsm"}
+_NUMBER = r"(?:[a-z]\.?)?\d+(?:\.\d+)*[a-z]?"
+_REFERENCE = re.compile(rf"\b(table|fig(?:ure)?\.?|eq(?:uation)?\.?)\s*\(?\s*({_NUMBER})\b", re.I)
 
 
 def references(text):
@@ -23,9 +24,9 @@ def reference_labels(block, caption):
     if expected == "equation" and not label:
         match = re.search(r"\\tag\{([^}]+)\}", block.get("content") or "")
         label = match[1] if match else None
-    if isinstance(label, str) and re.fullmatch(r"\(?\d+(?:\.\d+)*[a-z]?\)?", label, re.I):
+    if isinstance(label, str) and re.fullmatch(rf"\(?{_NUMBER}\)?", label, re.I):
         yield expected, label.strip("()").lower()
-    first = _REFERENCE.match(caption.lstrip()) if caption else None
+    first = _REFERENCE.match(caption.lstrip()) if isinstance(caption, str) else None
     if first:
         yield from (ref for ref in references(first[0]) if ref[0] == expected)
 
@@ -82,7 +83,7 @@ def typed_content(block, filename, caption):
     if kind in FIGURES:
         labels = block.get("source_labels") if block.get("figure_provenance") == "source_layout" else None
         units = []
-        if block.get("description"):
+        if block.get("description") and block.get("description_provenance") == "source_transcription":
             units.append(f"Visual description: {block['description']}")
         if block.get("alt_text"):
             units.append(f"Source alt text: {block['alt_text']}")
@@ -90,9 +91,12 @@ def typed_content(block, filename, caption):
             units.append(f"Verified source labels: {compact(labels)}")
         if not units:
             return "figure", [], [], "figure_description_or_verified_labels_missing"
-        return "figure", [caption] if caption else [], units, None
+        return "figure", [caption] if isinstance(caption, str) and caption else [], units, None
     if kind in FORMULAS:
-        return "formula", [caption] if caption else [], [content] if content else [], None
+        context = [caption] if caption else []
+        if block.get("formula_provenance") == "source_positioned_glyphs":
+            context.append(f"Equation ({block['label']}), positioned PDF glyphs")
+        return "formula", context, [content] if content else [], None
     if kind in CODE:
         code = block.get("pseudocode") if kind == "algorithm" else content
         return "code", [content] if kind == "algorithm" and content else [], code.splitlines(keepends=True) if code else [], None

@@ -36,6 +36,9 @@ class FigureDescriptionRecord(TypedDict):
     caption: NotRequired[str]
     caption_id: NotRequired[int | str]
     fragment_ids: NotRequired[list[str]]
+    generation_origin: NotRequired[Literal["source_crop", "source_asset", "published_markdown"]]
+    source_asset: NotRequired[str]
+    crop_sha256: NotRequired[str]
 
 
 class RepairTarget(TypedDict):

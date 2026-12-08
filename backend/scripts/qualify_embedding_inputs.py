@@ -10,7 +10,7 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from phase1.extraction.service import _extract_csv, _extract_xlsx
+from phase1.extraction.service import _extract_csv, _extract_xls, _extract_xlsx
 from phase1.publication import publication_version
 from phase2.chunking.service import ContextAwareChunker
 from phase2.embedding.preparation.builder import (
@@ -31,7 +31,9 @@ def committed(path):
 
 def dataset(path):
     raw = path.read_bytes()
-    extract = _extract_csv if path.suffix == ".csv" else _extract_xlsx
+    extract = {".csv": _extract_csv, ".xls": _extract_xls, ".xlsx": _extract_xlsx, ".xlsm": _extract_xlsx}[
+        path.suffix.lower()
+    ]
     markdown, native, blocks = extract(raw)
     version = sha256(raw).hexdigest()
     return ContextAwareChunker().chunk(markdown, {

@@ -1,165 +1,255 @@
 {
-  "artifact_origin": "tracked publication recovered from bae15a2295899c350ad920f4eacdf4dad3f141f4",
+  "artifact_origin": "versioned native extraction replayed against the original PDF",
   "automated_failures": [],
   "automated_flags": {
-    "embed-086def4f5ab54587a35dda53aa9f35a13b7f366e631ba4d2f8c04f988e9eedb5": [
+    "embed-011e10b95eb77f2c5def42fcf2690301f8e12e254e0907ef55dd499bc404061c": [
       "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-1ca4fa949b22a9c63742bc62d09f7447662312b7b6282729ab725e9d1c6551c7": [
+    "embed-0141dc03dc3d81c38180602d64a578d61ef02f6d220ea26e4c1898426ca0e9d3": [
+      "source_paragraph_ends_without_sentence_punctuation",
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
+    ],
+    "embed-0ba80b2d5e739bb9c5e4a875cb1e140556bf4fd6e00ff3aa15e1c6ff1e7a4396": [
       "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-1dd8c907b245c6d91f0a0be8120de8969d3075c331c2dd33196a74b0e5fd6b7a": [
-      "source_paragraph_ends_without_sentence_punctuation",
-      "tiny_body_under_120_bytes",
-      "less_than_100_new_narrative_bytes"
-    ],
-    "embed-1e8d236f2a2d9ecfd5a9a6415c739d9229136d9808322872de178a275445ec4e": [
-      "source_paragraph_ends_without_sentence_punctuation",
-      "tiny_body_under_120_bytes",
-      "less_than_100_new_narrative_bytes",
-      "duplicate_normalized_narrative_body"
-    ],
-    "embed-1ec8db9ded7364832ca1c791387b25c5451a8d447faf2d40b2bd7c6cabc6f726": [
-      "source_paragraph_ends_without_sentence_punctuation",
-      "tiny_body_under_120_bytes",
-      "less_than_100_new_narrative_bytes"
-    ],
-    "embed-35086cae4de53d63da90570742cb40a29e6b01f7a078a587edacf025808c0739": [
+    "embed-14b94d9d57782e83c87eafe74d4237eec77964872644df8cad656835e8cbe68f": [
       "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-3b38c4c2058b8d7893fc56ce55b70bb66a18aa8b9386e4d28f725425bbcb7cb8": [
-      "starts_inside_sentence_boundary_candidate"
+    "embed-18eeb127612c6423bc5f0c1102d72c891fadec91cbe21be5311c25694a484721": [
+      "source_paragraph_ends_without_sentence_punctuation",
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
     ],
-    "embed-3baff6c15f186afa23add46cc9c57011954f126208109375e9501c1a5af7d4eb": [
+    "embed-32bc457214e8e27e92aef4f21da9363a98de2c489306db0872ad7d35f30500d0": [
+      "source_paragraph_ends_without_sentence_punctuation",
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
+    ],
+    "embed-37add4db0819162dd23275b5cd24aa7e2a8609e0fc13761c546debcb0e9c61b1": [
+      "source_paragraph_ends_without_sentence_punctuation",
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
+    ],
+    "embed-3a1cdf5b8cddcd76787c89f2aa890d51538a6ea70c881c682845535300dc932a": [
       "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-3f0b0ab078f5ef8a64d205a0086e38f563ff02f5d4ca089199197845513b0386": [
-      "starts_inside_sentence_boundary_candidate"
+    "embed-4ad2c776104efd00be870a4e82a1bc2eb84b21b7ccd41694b009421c47a3477f": [
+      "source_paragraph_ends_without_sentence_punctuation",
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
     ],
-    "embed-431891109a3713ff511ba3665711c9c033e3664f6481c1a6d1ba919f5ccaf480": [
+    "embed-4e4e96da2c0c94604ad95e20288a64418f776349aed9ca9f975e3d44b034fef6": [
       "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-5d12aa154f9dc2db347c6ddc66e6e7b08a5a6247b23e912259f3b3455386d9c4": [
+    "embed-4fc3f25364a9244737d464c1a401e35f1efcf5dafe8202cd985f06e3873ae2c1": [
       "source_paragraph_ends_without_sentence_punctuation",
       "tiny_body_under_120_bytes",
       "less_than_100_new_narrative_bytes"
     ],
-    "embed-60762a5dd2850957f52b44706bb2d1e2bafd0def900d9403c94015798089747c": [
-      "starts_inside_sentence_boundary_candidate"
-    ],
-    "embed-6e92ffba1a58f3db8e634eb82be2c087d32bd9736193bb048f682ea1a31ca642": [
-      "figure_has_no_asset_locator"
-    ],
-    "embed-73afb59948a9cec30bababe77b066a8ebc7ef886622b5d6c06445f1064d16893": [
-      "source_paragraph_ends_without_sentence_punctuation",
-      "tiny_body_under_120_bytes",
-      "less_than_100_new_narrative_bytes"
-    ],
-    "embed-74dbad8867fba024d6da70c777d521fa2fdb3b8c2f67ba9ad8de9b843f760428": [
-      "source_paragraph_ends_without_sentence_punctuation",
-      "tiny_body_under_120_bytes",
-      "less_than_100_new_narrative_bytes"
-    ],
-    "embed-84971eca4f3b15c8800ec85410377ddb70e61d28597259a87c2bd0e97b55bb54": [
-      "source_paragraph_ends_without_sentence_punctuation",
-      "tiny_body_under_120_bytes",
-      "less_than_100_new_narrative_bytes"
-    ],
-    "embed-85529322102266aa964f8e50107f639c30caef9d6950135d2a1578e4f493d3fd": [
+    "embed-53a56c528385f9fbb0b4892323abd813ec122f937723e3554d01e2eaaa4c3fd0": [
       "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-8ceed42cf4e00ab81d2734fae142b4ce8a9f672da2b61cce5a782bf836f0b44a": [
+    "embed-67b76c2b6f0a0bb23ac53f7a2d9c814937abf1b325dfbb7c20002a97db485017": [
       "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-a5bf2bbe0d0c8228e5fa454037f2e5add73d318e0b1c5fedebc382bcac8b4a6d": [
+    "embed-87c36f959f37f7535b2f80679668efa42361e1f2819b3a81060d44e1e262cb6a": [
       "source_paragraph_ends_without_sentence_punctuation",
       "tiny_body_under_120_bytes",
       "less_than_100_new_narrative_bytes"
     ],
-    "embed-a685e845c2de8a4f3035e2b4cfb7e0933993ed873c174efb07c4be445cc3d931": [
-      "starts_inside_sentence_boundary_candidate"
-    ],
-    "embed-a7dcf6c5fb47f7b74dbd299c93c92a49f8521710973ee33211497d1a8d460261": [
-      "source_paragraph_ends_without_sentence_punctuation",
-      "tiny_body_under_120_bytes",
-      "less_than_100_new_narrative_bytes",
-      "duplicate_normalized_narrative_body"
-    ],
-    "embed-ad28be1db628ad9176879da7e8644455e6b3c556ad976b55f5670827989ef765": [
-      "starts_inside_sentence_boundary_candidate"
-    ],
-    "embed-b8ca31d3ecf81871141eab0bbf96c86869ce328dcddb720e459b02eee4b8078a": [
-      "source_paragraph_ends_without_sentence_punctuation",
-      "tiny_body_under_120_bytes",
-      "less_than_100_new_narrative_bytes",
-      "duplicate_normalized_narrative_body"
-    ],
-    "embed-bac29863eb86bc69cb583290f6bd752f5b3746e9b82a42b6da7af7be82b71ee6": [
-      "source_paragraph_ends_without_sentence_punctuation",
-      "tiny_body_under_120_bytes",
-      "less_than_100_new_narrative_bytes"
-    ],
-    "embed-c39c17b828d0ad8c5b6586466271adf28c7e28f1e7263c62f672e9bc2852bc31": [
+    "embed-8f7467ed4c017ba0e17e46a50188d0fb9fff6e9fd7303a4dee616063c51f8bd1": [
       "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-c4a321ea11d1f57d9e27ffaea8a622edf473aee179230c72dc785c4d2519190d": [
+    "embed-911454b2402dfaa751c280afa0ce0042327c4ed76348c3f6dfa42af0bc37f0c4": [
       "source_paragraph_ends_without_sentence_punctuation",
       "tiny_body_under_120_bytes",
       "less_than_100_new_narrative_bytes"
     ],
-    "embed-c6c0b7d4a5b6a99a86c4cb1cf3c712eb2acd562218e7336770bf8cb49e88064d": [
-      "starts_inside_sentence_boundary_candidate"
+    "embed-918754e6b6bef3ae4d73159c56fcc58e5a29bf70e6143f881d80a91f3eacfca6": [
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
     ],
-    "embed-c8d2d608100e74363e5fd5adfedca1a5cfd59a3e8cbc3d9bb98bdb6c6da36122": [
-      "starts_inside_sentence_boundary_candidate"
-    ],
-    "embed-cd949c9482c4e384b8dd0e84edda4c34963c526b3652adb76856cc27d65b2bb1": [
+    "embed-921b0ba5950eb32105d7d0a9220f8d6d5df9864445ba9f54761c753f156e8aa6": [
       "source_paragraph_ends_without_sentence_punctuation",
       "tiny_body_under_120_bytes",
       "less_than_100_new_narrative_bytes"
     ],
-    "embed-d1610dd4cf841d568fa50a4d005f33252446df64a3135891153767b73411c202": [
-      "source_paragraph_ends_without_sentence_punctuation",
-      "tiny_body_under_120_bytes",
-      "less_than_100_new_narrative_bytes"
-    ],
-    "embed-d5c04b7ef8091e82c8960c0eeae505ebc0b6b4d4cfecadeebbc3c13552a7e14e": [
-      "figure_has_no_canonical_caption"
-    ],
-    "embed-d5e6ba8e830e1c4c2d2836fc5485b0b9d8072f440941acf191812f5583830d44": [
-      "starts_inside_sentence_boundary_candidate",
+    "embed-94c67b00358459dca608974a12b6faca45a224cd32ecd097a668cecbff8d7454": [
       "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-e2b2b4fae0397ccae53db992aab633ecd03bc0e180864713adc37696a0e13eec": [
-      "starts_inside_sentence_boundary_candidate"
-    ],
-    "embed-e3eb28952e658756994a7fe8230efe1c53883688a5c9d300342d3154a33edb3d": [
-      "source_paragraph_ends_without_sentence_punctuation",
-      "tiny_body_under_120_bytes",
-      "less_than_100_new_narrative_bytes"
-    ],
-    "embed-ece551b752a8599aa833ae4d4e53d28e1fa0359d7fb8c12e50071c83b70f8a30": [
+    "embed-aac5d22388da524e6b8944d6bda7e6df9adb1973f551f3d2cdfe9de9b8948120": [
       "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-eeae122a59e1cdd6aded3ec7ed044dd8484fc9b475120a82fee4707755d46042": [
-      "starts_inside_sentence_boundary_candidate"
-    ],
-    "embed-f5c8ec086980b53194f4a61bd10d62f26cd27c492625c52a5936193a324a32a4": [
+    "embed-ab08e776ee90eefe449bb9678d49ff8f6ab55ec8e396beea693a8a53325710c8": [
       "source_paragraph_ends_without_sentence_punctuation",
       "tiny_body_under_120_bytes",
       "less_than_100_new_narrative_bytes"
     ],
-    "embed-fed516f2b6241e4c77da5dc0e48d5edbf4a432fda596bb9d567f3aa8c82f844b": [
+    "embed-af02b5a386a76a0108e8b0409c98b0d79b0628eace832112c5eda76382d4674e": [
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-b113811e043c5457d91a18876f313c1c4e06eccec17bc2bff7a265471478384f": [
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-bd369226060b0320f7f5517cf869bdc3fbc9e931f34c44807ee1162b6e38724f": [
+      "source_paragraph_ends_without_sentence_punctuation",
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
+    ],
+    "embed-c09afbe68efddc3653cc1fc58d84cff36e1b7bac76cf1361bed7c840dd221e4f": [
+      "source_paragraph_ends_without_sentence_punctuation",
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
+    ],
+    "embed-d91921b14936e7d1f158f4c89be2fbb1975d3569d9eb015c527001cdc7833ca3": [
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-e680b2eed9545bf3a44f622bb928eba86dc6494f13458312cf2c7f20ae710d7f": [
+      "source_paragraph_ends_without_sentence_punctuation",
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
+    ],
+    "embed-f99b69cc8f7168806a46249302dcd104d7eb3083a82ee58f21ffeb1511ba1f84": [
       "source_paragraph_ends_without_sentence_punctuation"
     ]
   },
-  "binding_notes": {
-    "figure_descriptions_without_provenance_field": 2
+  "before": {
+    "build_ms_traced": 100.3,
+    "by_type": {
+      "caption": {
+        "excluded": 18,
+        "max_input_bytes": 0,
+        "utf8_bytes": 0
+      },
+      "code": {
+        "eligible": 1,
+        "max_input_bytes": 523,
+        "utf8_bytes": 523
+      },
+      "figure": {
+        "eligible": 5,
+        "max_input_bytes": 624,
+        "utf8_bytes": 1996
+      },
+      "heading": {
+        "excluded": 1,
+        "max_input_bytes": 0,
+        "utf8_bytes": 0
+      },
+      "image": {
+        "excluded": 5,
+        "max_input_bytes": 0,
+        "utf8_bytes": 0
+      },
+      "list": {
+        "excluded": 21,
+        "max_input_bytes": 0,
+        "utf8_bytes": 0
+      },
+      "list item": {
+        "excluded": 2,
+        "max_input_bytes": 0,
+        "utf8_bytes": 0
+      },
+      "narrative": {
+        "eligible": 58,
+        "max_input_bytes": 2188,
+        "utf8_bytes": 52038
+      },
+      "paragraph": {
+        "excluded": 10,
+        "max_input_bytes": 0,
+        "utf8_bytes": 0
+      },
+      "table": {
+        "eligible": 16,
+        "excluded": 7,
+        "max_input_bytes": 3963,
+        "utf8_bytes": 17312
+      },
+      "text block": {
+        "excluded": 1,
+        "max_input_bytes": 0,
+        "utf8_bytes": 0
+      }
+    },
+    "canonical_issues": [
+      {
+        "kind": "image",
+        "line": 343,
+        "page": 8,
+        "reason": "axis_tick_glyphs_need_visual_verification",
+        "target_id": "axis-1285"
+      },
+      {
+        "kind": "image",
+        "line": 362,
+        "page": 9,
+        "reason": "axis_tick_glyphs_need_visual_verification",
+        "target_id": "axis-1305"
+      },
+      {
+        "kind": "table",
+        "page": 7,
+        "reason": "table_cells_empty",
+        "target_id": 1259
+      },
+      {
+        "kind": "table",
+        "page": 7,
+        "reason": "table_cells_empty",
+        "target_id": 1265
+      },
+      {
+        "kind": "heading",
+        "page": 10,
+        "reason": "heading_alignment_missing",
+        "target_id": 1345
+      }
+    ],
+    "canonical_status": "PARTIAL",
+    "coverage": {
+      "canonical_narrative_bytes": 44372,
+      "duplicated_bytes": 1874,
+      "duplication_ratio": 0.04052242356095662,
+      "eligible_unique_bytes": 44372,
+      "missing_narrative_bytes": 0
+    },
+    "eligible_inputs": 80,
+    "excluded_inputs": 65,
+    "exclusion_reasons": {
+      "canonical_container": 21,
+      "grouped_source_fragment": 1,
+      "source_figure_component": 24,
+      "standalone_caption": 16,
+      "unresolved_canonical_evidence": 3
+    },
+    "flag_counts": {
+      "duplicate_normalized_narrative_body": 3,
+      "figure_has_no_asset_locator": 1,
+      "figure_has_no_canonical_caption": 1,
+      "less_than_100_new_narrative_bytes": 16,
+      "source_paragraph_ends_without_sentence_punctuation": 27,
+      "starts_inside_sentence_boundary_candidate": 10,
+      "tiny_body_under_120_bytes": 16
+    },
+    "missing_pages": [],
+    "relationship_counts": {
+      "caption_id": 3,
+      "explicit_reference": 5,
+      "next_chunk_id": 57,
+      "parent_id": 31,
+      "previous_chunk_id": 57,
+      "section": 209
+    },
+    "status": "reviewed"
   },
-  "build_ms": 21.61,
+  "binding_notes": {},
+  "build_ms_traced": 89.6,
   "by_type": {
     "caption": {
-      "excluded": 18,
+      "excluded": 19,
       "max_input_bytes": 0,
       "utf8_bytes": 0
     },
@@ -169,9 +259,10 @@
       "utf8_bytes": 523
     },
     "figure": {
-      "eligible": 5,
-      "max_input_bytes": 624,
-      "utf8_bytes": 1996
+      "eligible": 1,
+      "excluded": 7,
+      "max_input_bytes": 332,
+      "utf8_bytes": 332
     },
     "heading": {
       "excluded": 1,
@@ -179,7 +270,7 @@
       "utf8_bytes": 0
     },
     "image": {
-      "excluded": 5,
+      "excluded": 6,
       "max_input_bytes": 0,
       "utf8_bytes": 0
     },
@@ -195,19 +286,19 @@
     },
     "narrative": {
       "eligible": 58,
-      "max_input_bytes": 2188,
-      "utf8_bytes": 52038
+      "max_input_bytes": 2137,
+      "utf8_bytes": 50986
     },
     "paragraph": {
-      "excluded": 10,
+      "excluded": 43,
       "max_input_bytes": 0,
       "utf8_bytes": 0
     },
     "table": {
-      "eligible": 16,
-      "excluded": 7,
-      "max_input_bytes": 3963,
-      "utf8_bytes": 17312
+      "eligible": 10,
+      "excluded": 13,
+      "max_input_bytes": 3980,
+      "utf8_bytes": 15493
     },
     "text block": {
       "excluded": 1,
@@ -215,114 +306,68 @@
       "utf8_bytes": 0
     }
   },
-  "canonical_artifact": {
-    "integrity": "upstream_digests_verified",
-    "sha256": "a50a6a9d0ff05e581d938e3ff8fb2a892ed50681f8ed3b0d113a039e54ebbba1"
+  "canonical_issue_counts": {
+    "axis_tick_glyphs_need_visual_verification": 4,
+    "figure_description_missing_or_unbound": 4,
+    "heading_alignment_missing": 1,
+    "table_cells_empty": 2,
+    "visual_description_unverified": 1
   },
-  "canonical_issues": [
-    {
-      "kind": "image",
-      "line": 343,
-      "page": 8,
-      "reason": "axis_tick_glyphs_need_visual_verification",
-      "target_id": "axis-1285"
-    },
-    {
-      "kind": "image",
-      "line": 362,
-      "page": 9,
-      "reason": "axis_tick_glyphs_need_visual_verification",
-      "target_id": "axis-1305"
-    },
-    {
-      "kind": "table",
-      "page": 7,
-      "reason": "table_cells_empty",
-      "target_id": 1259
-    },
-    {
-      "kind": "table",
-      "page": 7,
-      "reason": "table_cells_empty",
-      "target_id": 1265
-    },
-    {
-      "kind": "heading",
-      "page": 10,
-      "reason": "heading_alignment_missing",
-      "target_id": 1345
-    }
-  ],
+  "canonical_issues": 12,
   "canonical_status": "PARTIAL",
   "coverage": {
-    "canonical_narrative_bytes": 44372,
-    "duplicated_bytes": 1874,
-    "duplication_ratio": 0.04052242356095662,
-    "eligible_unique_bytes": 44372,
+    "canonical_narrative_bytes": 44105,
+    "duplicated_bytes": 836,
+    "duplication_ratio": 0.018602167285997197,
+    "eligible_unique_bytes": 44105,
     "missing_narrative_bytes": 0
   },
   "document": "2212.14776v3.pdf",
-  "eligible_inputs": 80,
-  "excluded_inputs": 65,
+  "eligible_inputs": 70,
+  "excluded_inputs": 113,
   "exclusion_reasons": {
     "canonical_container": 21,
     "grouped_source_fragment": 1,
-    "source_figure_component": 24,
-    "standalone_caption": 16,
-    "unresolved_canonical_evidence": 3
+    "source_figure_axis": 36,
+    "source_figure_component": 31,
+    "standalone_caption": 14,
+    "unresolved_canonical_evidence": 10
   },
+  "exclusions": {
+    "canonical_container": 21,
+    "grouped_source_fragment": 1,
+    "source_figure_axis": 36,
+    "source_figure_component": 31,
+    "standalone_caption": 14,
+    "unresolved_canonical_evidence": 10
+  },
+  "file": "2212.14776v3.pdf",
   "flag_counts": {
-    "duplicate_normalized_narrative_body": 3,
-    "figure_has_no_asset_locator": 1,
-    "figure_has_no_canonical_caption": 1,
-    "less_than_100_new_narrative_bytes": 16,
+    "less_than_100_new_narrative_bytes": 14,
     "source_paragraph_ends_without_sentence_punctuation": 27,
-    "starts_inside_sentence_boundary_candidate": 10,
-    "tiny_body_under_120_bytes": 16
+    "tiny_body_under_120_bytes": 14
   },
-  "manifest_sha256": "6e4f1f76f67a401126e265b79fb12f447f602f5f9b533a34834eab1952fd05d4",
-  "max_input_bytes": 3963,
+  "integrity": "upstream_digests_verified",
+  "manifest_sha256": "81a00a4fdeb47ee6971b5766905d193774e79669cf9a980fa6abe65baa2a620a",
+  "max_input_bytes": 3980,
   "missing_pages": [],
   "model_calls": 0,
-  "neighbor_section_transitions": 20,
+  "neighbor_section_transitions": 0,
+  "offline_stub_requests": 0,
+  "peak_traced_bytes": 4035554,
+  "provider_tokens": null,
+  "recovery_ms": 519.73,
   "relationship_counts": {
-    "caption_id": 3,
-    "explicit_reference": 5,
-    "next_chunk_id": 57,
-    "parent_id": 31,
-    "previous_chunk_id": 57,
-    "section": 209
+    "caption_id": 1,
+    "next_chunk_id": 34,
+    "parent_id": 29,
+    "previous_chunk_id": 34,
+    "section": 180
   },
   "reproducible": true,
-  "semantic_judgments": [
-    "**Confirmed title defect.** The source title is On the Interpretability of Attention Networks. The selected document title is the arXiv side note.",
-    "**Confirmed figure contamination.** The source page 3 values 0–200 are heatmap axes. They appear as three identical eligible narrative bodies. Block 1166 treats part of the same graphic as a mostly empty table containing dog.",
-    "**Confirmed wrong figure links.** The main text and appendix repeat figure numbers. Chunk chunk-8a53e2433911069d7bb18ab8 describes the first error mode on page 7 but points to appendix Figure 2 on page 18 (1484). Chunks chunk-c25b5f3573c13b6216a05bfa and chunk-e300808d676969061ce10ac2 describe appendix synthetic data but point to main text Figure 3 on page 8 (1285). The page 8 Figure 3 link and the explicitly named appendix Figure 2 link match their context.",
-    "**Code and context.** Algorithm block 1223 retains indentation of Independent-Draw. The body beginning ‘indeed more interpretable’ depends on the previous chunk for its subject."
-  ],
-  "status": "reviewed",
+  "source_sha256": "bce22600474513c61b8c47701d19275bb465dae909f1ede1598521dcf0ba57da",
+  "status": "pending_manual_review",
   "table_checks": [
-    {
-      "block_id": "1166",
-      "canonical_rows": 12,
-      "header_entries": 0,
-      "merged_cell_attributes_checked": 0,
-      "rows": 12
-    },
-    {
-      "block_id": "1177",
-      "canonical_rows": 12,
-      "header_entries": 0,
-      "merged_cell_attributes_checked": 0,
-      "rows": 12
-    },
-    {
-      "block_id": "1188",
-      "canonical_rows": 12,
-      "header_entries": 0,
-      "merged_cell_attributes_checked": 0,
-      "rows": 12
-    },
     {
       "block_id": "1208",
       "canonical_rows": 2,
@@ -331,32 +376,11 @@
       "rows": 2
     },
     {
-      "block_id": "1252",
-      "canonical_rows": 4,
-      "header_entries": 0,
-      "merged_cell_attributes_checked": 0,
-      "rows": 4
-    },
-    {
       "block_id": "table-474",
       "canonical_rows": 10,
       "header_entries": 8,
       "merged_cell_attributes_checked": 0,
       "rows": 10
-    },
-    {
-      "block_id": "114",
-      "canonical_rows": 2,
-      "header_entries": 0,
-      "merged_cell_attributes_checked": 0,
-      "rows": 2
-    },
-    {
-      "block_id": "1535",
-      "canonical_rows": 4,
-      "header_entries": 0,
-      "merged_cell_attributes_checked": 0,
-      "rows": 4
     },
     {
       "block_id": "59",
@@ -407,14 +431,5 @@
       "merged_cell_attributes_checked": 0,
       "rows": 24
     }
-  ],
-  "token_budget": {
-    "bound_applies_to": "byte_covering_tokenizers",
-    "max_input_tokens": 4096,
-    "method": "utf8_byte_count",
-    "model_id": "amazon.titan-embed-text-v2:0",
-    "model_max_characters": 50000,
-    "model_max_tokens": 8192,
-    "provider_tokenizer_verified": false
-  }
+  ]
 }

@@ -22,3 +22,20 @@ def markdown_headings(markdown, source_version, version):
         for index, line in active_lines(markdown.splitlines())
         if (match := HEADING.fullmatch(line))
     ]
+
+
+def canonical_headings(markdown, blocks, source_version, version):
+    headings = markdown_headings(markdown, source_version, version)
+    titles = {(row["text"], row["level"]) for row in headings}
+    for block in blocks:
+        if block.get("heading_provenance") == "source_positioned_text":
+            title = (block["content"], block["level"])
+            if title in titles:
+                continue
+            headings.append({
+                "id": block["id"], "text": title[0], "level": title[1], "line": block.get("markdown_line"),
+                "page": block["page"], "bbox": block["bbox"], "source_version": source_version,
+                "published_version": version,
+            })
+            titles.add(title)
+    return headings

@@ -1,7 +1,7 @@
 {
   "canonical_artifact": {
-    "integrity": "in_memory",
-    "sha256": "17d201161064477f890789eaa550b1106f96433dabc8e1f299e6dfad5be852b0"
+    "integrity": "chunked_artifact_only",
+    "sha256": "450c36e590cc0d33c2e95831e8bba4c816148825e68166cd0afa0a7851c286b0"
   },
   "canonical_issues": [],
   "coverage": {

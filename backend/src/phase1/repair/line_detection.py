@@ -147,6 +147,7 @@ def detect_headings_and_figures(
                     changes.figure_descriptions[fig_id] = {
                         "figure_id": fig_id, "page": page, "description": previous_description,
                         "source_version": active_version,
+                        "generation_origin": "published_markdown",
                     }
                 figures_to_repair.image_skips[fig_id] = "existing_description"
                 continue

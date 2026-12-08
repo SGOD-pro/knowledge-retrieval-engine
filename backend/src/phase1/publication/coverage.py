@@ -1,5 +1,7 @@
 """Shared publication states for structured source evidence."""
 
+import re
+
 from phase1.publication import DESCRIPTION_LABEL, FIGURE_TYPES
 from phase1.repair.vision.eligibility import unreadable
 
@@ -27,7 +29,19 @@ def _has_meaningful_table_content(block):
     return False
 
 
-def classify_block(block, figures, source_version, *, attach_description=False):
+def verified_visual_description(record, block, source_version, source_sha256):
+    verification = record.get("verification")
+    return (source_sha256 is not None and isinstance(verification, dict)
+            and verification.get("kind") == "source_transcription"
+            and all(isinstance(verification.get(key), str) and re.fullmatch(r"[0-9a-f]{64}", verification[key])
+                    for key in ("pdf_sha256", "crop_sha256"))
+            and verification["pdf_sha256"] == source_sha256
+            and record.get("source_version") == source_version
+            and record.get("crop_sha256") == verification["crop_sha256"]
+            and bool(block.get("bbox")) and list(block["bbox"]) == verification.get("bbox"))
+
+
+def classify_block(block, figures, source_version, *, attach_description=False, source_sha256=None):
     kind = block.get("type")
     content = block.get("content")
     has_text = isinstance(content, str) and bool(content.strip())
@@ -42,6 +56,10 @@ def classify_block(block, figures, source_version, *, attach_description=False):
     if kind == "list":
         return ("container", None) if block.get("child_ids") else ("unresolved", "list_children_unavailable")
     if kind in FIGURE_TYPES:
+        if attach_description:
+            block.pop("description", None)
+            if has_text and content.startswith(DESCRIPTION_LABEL):
+                block.pop("content")
         if block.get("unverified_tick_glyphs"):
             return "unresolved", "axis_tick_glyphs_need_visual_verification"
         if (
@@ -53,6 +71,7 @@ def classify_block(block, figures, source_version, *, attach_description=False):
             return "evidence", None
         figure_id = str(block.get("figure_id", block["id"]))
         accepted = figures.get(figure_id)
+        unverified_description = False
         if accepted:
             description = accepted.get("description")
             if (
@@ -62,18 +81,18 @@ def classify_block(block, figures, source_version, *, attach_description=False):
                 and isinstance(description, str) and description.strip() and not unreadable(description)
             ):
                 if attach_description:
-                    block["description"] = description
-                    if has_text and content.startswith(DESCRIPTION_LABEL):
-                        block.pop("content")
-                    if "caption" not in block and accepted.get("caption"):
-                        block["caption"] = accepted["caption"]
-                    for field in ("fragment_ids", "caption_id"):
-                        if field in accepted:
-                            block[field] = accepted[field]
-                return "evidence", None
+                    if verified_visual_description(accepted, block, source_version, source_sha256):
+                        block["description"] = description
+                        block["description_provenance"] = "source_transcription"
+                        block["description_verification"] = accepted["verification"]
+                        return "evidence", None
+                    block["description_provenance"] = "generated_unverified"
+                    unverified_description = True
+                else:
+                    return "evidence", None
         if isinstance(block.get("alt_text"), str) and block["alt_text"].strip() and not unreadable(block["alt_text"]):
             return "evidence", None
-        return "unresolved", "figure_description_missing_or_unbound"
+        return "unresolved", "visual_description_unverified" if unverified_description else "figure_description_missing_or_unbound"
     if kind == "table":
         if not block.get("rows") and not (block.get("headers") and block.get("row_count") == 0):
             return "unresolved", "table_grid_missing"

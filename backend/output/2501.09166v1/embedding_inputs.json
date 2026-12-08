@@ -1,0 +1,6183 @@
+{
+  "canonical_artifact": {
+    "integrity": "upstream_digests_verified",
+    "sha256": "4817ef5d4a66aa71ed25b7719a15c1299ea4283344ab05b5ed261fc605f9e78c"
+  },
+  "canonical_issues": [
+    {
+      "kind": "extraction",
+      "reason": "offline_visual_layout_unverified"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-1-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-1-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-1-3"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-1-4"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-1-5"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-1-9"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-1-10"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-2-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-2-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-2-3"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-3-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-4-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-2-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-2-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-2-3"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-2-5"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-2-6"
+    },
+    {
+      "kind": "paragraph",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-3-1-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-3-2-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-3-2-3"
+    },
+    {
+      "kind": "paragraph",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-3-2-4"
+    },
+    {
+      "kind": "paragraph",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-3-2-5"
+    },
+    {
+      "kind": "paragraph",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-4-1-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-4-1-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-4-2-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-4-3-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-4-3-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-4-3-3"
+    },
+    {
+      "kind": "paragraph",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-4-4-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-4-5-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-5-1-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-5-3-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-5-3-3"
+    },
+    {
+      "kind": "paragraph",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-5-3-4"
+    },
+    {
+      "kind": "paragraph",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-5-3-5"
+    },
+    {
+      "kind": "paragraph",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-5-3-6"
+    },
+    {
+      "kind": "paragraph",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-5-3-7"
+    },
+    {
+      "kind": "paragraph",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-6-1-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-6-1-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-6-1-3"
+    },
+    {
+      "kind": "paragraph",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-6-2-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-6-2-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-6-3-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-6-4-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-6-5-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-6-5-3"
+    },
+    {
+      "kind": "paragraph",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-6-5-4"
+    },
+    {
+      "kind": "paragraph",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-6-5-5"
+    },
+    {
+      "kind": "paragraph",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-6-5-7"
+    },
+    {
+      "kind": "paragraph",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-6-5-8"
+    },
+    {
+      "kind": "paragraph",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-6-5-9"
+    },
+    {
+      "kind": "paragraph",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-6-5-11"
+    },
+    {
+      "kind": "paragraph",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-6-5-12"
+    },
+    {
+      "kind": "paragraph",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-6-5-13"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-1-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-1-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-1-3"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-1-4"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-1-5"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-3-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-3-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-3-3"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-3-5"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-3-6"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-3-7"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-3-8"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-5-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-5-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-5-3"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-5-4"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-5-5"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-5-6"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-6-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-6-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-7-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-9-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-1-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-1-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-1-3"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-1-5"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-1-6"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-2-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-3-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-4-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-4-3"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-4-4"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-5-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-6-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-7-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-8-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-8-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-9-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-10-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-11-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-12-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-12-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-14-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-14-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-14-3"
+    },
+    {
+      "kind": "paragraph",
+      "page": 9,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-9-1-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 9,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-9-1-4"
+    },
+    {
+      "kind": "paragraph",
+      "page": 9,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-9-1-6"
+    },
+    {
+      "kind": "paragraph",
+      "page": 9,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-9-2-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 9,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-9-2-3"
+    },
+    {
+      "kind": "paragraph",
+      "page": 10,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-10-1-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 10,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-10-1-6"
+    },
+    {
+      "kind": "paragraph",
+      "page": 12,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-12-1-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 12,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-12-1-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 13,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-13-1-1"
+    }
+  ],
+  "coverage": {
+    "canonical_narrative_bytes": 15518,
+    "duplicated_bytes": 0,
+    "duplication_ratio": 0.0,
+    "eligible_unique_bytes": 15518,
+    "missing_narrative_bytes": 0
+  },
+  "document": {
+    "document_id": "pdf-d5a727f2d0b04269389630b6",
+    "filename": "2501.09166v1.pdf",
+    "published_version": "aa7524b70f22e115",
+    "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283"
+  },
+  "document_status": "PARTIAL",
+  "inputs": [
+    {
+      "content_sha256": "05e999e2e1b534fcf05a9d68069b113969f327e6c7d059134733da2422092714",
+      "id": "embed-5e1eaa0c364a8b7b141456c6f8ad45e7e83f8c7508ccf2d0c2494b7a41908964",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-3e859ed04b482236b3825b98"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-355fc800d394d6d352ab55e2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-1-6",
+          "local-1-1-7",
+          "local-1-1-8"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-1-1-6",
+          "local-1-1-7",
+          "local-1-1-8"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-1-1-6",
+            "end": 754,
+            "start": 0
+          },
+          {
+            "block_id": "local-1-1-7",
+            "end": 599,
+            "start": 0
+          },
+          {
+            "block_id": "local-1-1-8",
+            "end": 280,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\nThis work introduces a novel Retention Layer mechanism for Transformer-based architectures,\naddressing their inherent lack of intrinsic retention capabilities. Unlike human cognition, which\ncan encode and dynamically recall symbolic templates, Generative Pre-trained Transformers\n(GPTs) rely solely on fixed pretrained weights and ephemeral context windows, limiting their\nadaptability. The proposed Retention Layer incorporates a persistent memory module capable of\nreal-time data population, dynamic recall, and guided output generation. This enhancement\nallows models to store, update, and reuse observed patterns across sessions, enabling incremental\nlearning and bridging the gap between static pretraining and dynamic, context-sensitive\nadaptation.\n\nThe Retention Layer’s design parallels social learning processes, encompassing attention,\nretention, reproduction, and motivation stages. Technically, it integrates a memory-attention\nmechanism and episodic buffers to manage memory scalability, mitigate overfitting, and ensure\nefficient recall. Applications span adaptive personal assistants, real-time fraud detection,\nautonomous robotics, content moderation, and healthcare diagnostics. In each domain, the\nretention mechanism enables systems to learn incrementally, personalize outputs, and respond to\nevolving real-world challenges effectively.\n\nBy emulating key aspects of human learning, this retention-enhanced architecture fosters a more\nfluid and responsive AI paradigm, paving the way for dynamic, session-aware models that\nextend the capabilities of traditional Transformers into domains requiring continual adaptation.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 1657
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "7a19cebf6bff676edbd73f47f0acafb4b17cecc250e239ec649e48d68be2f53d",
+      "id": "embed-6100e9ce6ee94ccbfc167f46ed701b07d4be92dbf0901c43fa26b4efd8498335",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-1950765f24654b9d0a135ac5"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-355fc800d394d6d352ab55e2"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-3e859ed04b482236b3825b98",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-1-1",
+          "local-2-1-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-2-1-1",
+          "local-2-1-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-2-1-1",
+            "end": 418,
+            "start": 0
+          },
+          {
+            "block_id": "local-2-1-2",
+            "end": 764,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\ntransient observations become reliably stored for future recall. Third, Reproduction refers to the\nindividual’s subsequent reenactment or replication of the observed behavior, drawing upon the\npreviously formed symbolic templates. Finally, Motivation highlights the presence of\nreinforcements or incentives—whether intrinsic or extrinsic—that stimulate individuals to\nperform or persist in the observed behavior [1-3].\n\nThe retention phase is particularly pivotal within this framework. Observation alone, as\nencapsulated in the attention stage, is insufficient for learning to occur unless the behavior is\nencoded into a form that facilitates recall and later reproduction. In human cognition, this\nencoding process frequently involves organizing the observed behavior into symbolic or\nconceptual schemas, often referred to as \"templates.\" These templates allow for efficient memory\nstorage and retrieval, enabling the learner to reconstruct the observed behavior in different\ncontexts.This theoretical perspective underscores the interplay between cognitive processes and\nbehavioral modeling, emphasizing the importance of retention as a bridge between observation\nand action [2-5].",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 1208
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "08a68683f5cffb1016689bd77bcd388299d7e5897a4bf5bc6086f2af69ed28fa",
+      "id": "embed-9155013dcc2015a92670db6663670fd876a6aefdda55defb1d55b048896bab8b",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-671e6cd68114b479af7144e1"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-3e859ed04b482236b3825b98"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-1950765f24654b9d0a135ac5",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-2-4"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-2-2-4"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-2-2-4",
+            "end": 894,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\nGPT models operate within the confines of a fixed-size context window—often spanning 2,000\nto 4,000 tokens, and potentially more in advanced systems such as GPT-4. This window\nfunctions as the core mechanism for short-term information retention during inference. However,\nonce the model processes a given context, there is no trainable internal state that carries these\nrepresentations forward across sessions. Instead, GPT relies exclusively on two components: (1)\nthe immediate input prompt, which delineates the present context for computation, and (2) the\npre-trained weights, which embody extensive knowledge amassed through large-scale training.\nConsequently, in contrast to human cognition—where past observations can be preserved as\nsymbolic templates to inform future behaviors—GPT models lack a means to store and\ndynamically incorporate representations from prior interactions [6-8].",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 918
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "78c8b8f1e828a613649d9c82456d3066bce97e2fd8bcd6a635c68f9563627f9a",
+      "id": "embed-6f9c6714046989acf257830696ac95050b53c9967221cd0c76dd4ff3fa958283",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-27a5a2c175233b7209c4f635"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-1950765f24654b9d0a135ac5"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-671e6cd68114b479af7144e1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-3-2-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-3-2-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-3-2-2",
+            "end": 793,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\nTo emulate a notion of “retention” comparable to human memory, a GPT-like model requires a\npersistent memory or symbolic store capable of three key functionalities. First, it must allow\nreal-time population, meaning that newly “observed behaviors” or patterns can be recorded\nimmediately during or immediately after inference. Second, it should provide dynamic recall,\nwhereby these stored patterns remain accessible for future inferences, thus allowing the model to\nrefine its outputs based on previously learned information. Finally, the model must incorporate a\nmechanism for guided output generation, ensuring that the recalled content is selectively and\npurposefully integrated into its processing pipeline, thereby enhancing the precision, consistency,\nand adaptability of its responses.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 819
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "2de1de4a29807fe125f1387b35460030a8568f26f8b7d7f3bc492099ac4d0b05",
+      "id": "embed-f05b944ba2d33170b495d6c5e1c44fc5f4643ecaf3de341af4a018c56c04be67",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-64e5b86cc436ea17d4d75c1b"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-671e6cd68114b479af7144e1"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-27a5a2c175233b7209c4f635",
+        "asset_refs": [],
+        "block_ids": [
+          "local-5-1-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-5-1-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-5-1-1",
+            "end": 264,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\nRelevance-Based Compression: Templates with high utility are preserved, while\nless useful ones are consolidated or discarded.\no Temporal Optimization: Retention policies mirror human forgetting mechanisms,\nenabling efficient prioritization of relevant information.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 282
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "ff2fdef82137b4b014b949f1200d2ee6ae749867e64d302786ab90d9d811a5ce",
+      "id": "embed-24bbf58600fba8d86527f7084f943186484f59acc58cceaec9ea1093079f257f",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-ef535ceb3c1859d4220806d4"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-27a5a2c175233b7209c4f635"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-64e5b86cc436ea17d4d75c1b",
+        "asset_refs": [],
+        "block_ids": [
+          "local-5-2-1",
+          "local-5-2-2",
+          "local-5-2-3"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-5-2-1",
+          "local-5-2-2",
+          "local-5-2-3"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-5-2-1",
+            "end": 802,
+            "start": 0
+          },
+          {
+            "block_id": "local-5-2-2",
+            "end": 657,
+            "start": 0
+          },
+          {
+            "block_id": "local-5-2-3",
+            "end": 475,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\nBy integrating such retention mechanisms, GPT models could achieve a form of adaptive,\nsession-aware memory, bridging the gap between static, pretrained systems and dynamic,\ncontext-sensitive learning frameworks. This advancement would not only enhance the model’s\nperformance across diverse tasks but also move AI systems closer to emulating human-like\ncognitive capabilities. Such an architecture could partially emulate aspects of human social\nlearning, particularly the retention and recall of observed behaviors. However, fully replicating\nhuman social learning extends beyond memory systems. It would require incorporating elements\nsuch as motivation, contextual understanding, theory of mind, and more sophisticated\nimitation strategies—all integral to broader social learning framework [16-18].\n\nWhile technically challenging, implementing a retention mechanism in GPT models is not an\ninsurmountable task. By introducing a \"memory\" or \"retention\" layer, capable of systematically\nstoring and reusing newly observed patterns (e.g., textual behaviors), such models could\napproximate social learning concept of retention. This adaptation would move AI systems closer\nto dynamic, real-time learning, transcending the static nature of pretraining. However, achieving\nthis requires meticulous architectural design to ensure that the system remains computationally\nefficient, ethically sound (especially regarding privacy), and genuinely improves performance.\n\nIncorporating a persistent memory module and aligning it with social learning concept\nnecessitates deeper exploration of its integration with GPT architectures. The following section\nwill focus on the design and implementation of retention layers, exploring how these layers can\ntransform the conventional self-attention mechanism into a more socially aware and memory-\naugmented framework. This will provide the foundation for realizing dynamic, imitation-driven\nAI systems.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 1960
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "f3e82a9ea410cfa25787e01f50f5f5aae53a935e6e459aa4e281c23bf9e4c923",
+      "id": "embed-12aeb9bf5c56aaab069c52ea2caceec6d093ee0ab10c12a0e64cd59d79267232",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-0ba565552bbfa163e32c6091"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-64e5b86cc436ea17d4d75c1b"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-ef535ceb3c1859d4220806d4",
+        "asset_refs": [],
+        "block_ids": [
+          "local-5-3-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-5-3-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-5-3-2",
+            "end": 186,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\nThis section extends the “Attention Is All You Need” framework by adding a Retention Layer\nthat stores and recalls patterns across time—akin to social learning concept of retention [19].",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 210
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "39eeea20d5464f0c23fc27bb252ef2879427e4411063ba5addc1f8dc2ebb7760",
+      "id": "embed-ffd16d2cebe41537c4bfdd6fa9d1fa3d64d6980f4d76659bd7c67dcb4cfcae43",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-0bca74de340c9c2ff99d9b6f"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-ef535ceb3c1859d4220806d4"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-0ba565552bbfa163e32c6091",
+        "asset_refs": [],
+        "block_ids": [
+          "local-5-4-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-5-4-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-5-4-1",
+            "end": 80,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\n𝑛 is the sequence length (number of tokens),\n𝑑 model is the embedding dimension.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 104
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "fbf30521c89f850d483e6c0352133721b4f0f03e591b14d2e97a665ad64321b0",
+      "id": "embed-48afcc8f458cfddb7a096f1200d37ac6ed86ca359742f4666fcc1b17d40bb616",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-eea50595fe0ed099ff488b99"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-0ba565552bbfa163e32c6091"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-0bca74de340c9c2ff99d9b6f",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-5-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-6-5-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-6-5-2",
+            "end": 109,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\nand 𝑑 ( is the dimensionality of the query/key projections; 𝐖 ) , 𝐖 * , 𝐖 + are learnable\nparameter matrices.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 139
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "7460f4627bf60fcc86ce42bdf107cfc1cde81423e4a18635c595ff6cf0ae5806",
+      "id": "embed-3eb00e5dd71ae812ca46e4060cd91f751e84f9a6fbe7c5da8c866298e0b3f0d3",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-5123013793265d8c6b04700b"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-0bca74de340c9c2ff99d9b6f"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-eea50595fe0ed099ff488b99",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-5-6"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-6-5-6"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-6-5-6",
+            "end": 112,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\nThen we have residual connections and layer normalization around both the attention and\nfeed-forward sub-layers.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 130
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "3fa19b4bac1b28ecaace1f99585d29bd153dcca468f23a6797125cafbdb8329c",
+      "id": "embed-843c857f2645ed909f4c2fc35f7a3e8c89efd1ad9218e69ecfd8d178faae64df",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-dbd87b33b2a2391941f32d13"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-eea50595fe0ed099ff488b99"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-5123013793265d8c6b04700b",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-5-10"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-6-5-10"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-6-5-10",
+            "end": 156,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\nThis retention concept goes beyond standard self-attention: it isn’t just a function of the current\nsequence 𝐗, but of previously observed or stored states.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 179
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "ef6a44b171473b38f8c14dd1be36c657a4f47dd739335348bd2b72075a9b54d0",
+      "id": "embed-a4b723c908eff80264bd31a4140d46b18a6d781c11bb07ad011bdbb3c898de1b",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-a902bd6db7f9490aba62d154"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-5123013793265d8c6b04700b"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-dbd87b33b2a2391941f32d13",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-2-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-2-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-7-2-1",
+            "end": 108,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\n𝐑 (\") is the read/attention output from memory, integrated with 𝐗 (\") .\n𝐌 (\".,) is the updated memory state.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 135
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "41ba2484d661812c2ac8b182730db30f09d7cc149a5e2a65aeedf58c7dd6c383",
+      "id": "embed-80e86ae35e0845a9d3ba176ddf9846862ed65e519d07c58c027b98c4d21e6392",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-20fb1fa459e41861635fb549"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-dbd87b33b2a2391941f32d13"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-a902bd6db7f9490aba62d154",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-3-4"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-3-4"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-7-3-4",
+            "end": 186,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\nHere, 𝐌 (\") is the memory carried over from the previous layer (or from the previous inference\nstep). If this is the first layer, you can initialize 𝐌 (,) to some default or empty state.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 210
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "d966677831527781248a32c23e389bc7d4e88afd7e5b9fc9e329d8d66a646593",
+      "id": "embed-87de06c1623f06bfff60bf5651421f27195f4518a39f5781bb2248843387cbca",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-38d9b8fb462c76d0fab679d7"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-a902bd6db7f9490aba62d154"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-20fb1fa459e41861635fb549",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-4-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-4-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-7-4-1",
+            "end": 118,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\n𝑚 is the number of stored templates or episodes.\nEach memory slot has the same dimension 𝑑 model as a token embedding.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 142
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "e914a4f540679746691787f90110101042671ad8c41d28a19cbbf4e16a2854e8",
+      "id": "embed-146535146e174f0eca4283fb1d3d6532e72e0a69ade1343e671081caa330611c",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-40a17e09555783aa14430532"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-20fb1fa459e41861635fb549"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-38d9b8fb462c76d0fab679d7",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-8-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-8-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-7-8-1",
+            "end": 117,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\n𝐑 (\") ∈ ℝ $×& model becomes a memory-derived representation that each token uses based on\nrelevant “slots” in 𝐌 (\") .",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 150
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "0973831c9a18ba10502fc83931a57852596017980f6db15e6dbe644c767eae81",
+      "id": "embed-924b386a34f977163b7bfaab77e175e3814f4db1ecea5d5a004ae03c926cac6c",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-d10133e7848c295285e1aad4"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-38d9b8fb462c76d0fab679d7"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-40a17e09555783aa14430532",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-1-4"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-1-4"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-8-1-4",
+            "end": 65,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\nOr a learned function that compresses the new information into 𝐮.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 86
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "19b36e623a16fcdac2eed77ed3af7bd2b6381b7c225de54926c61b8161e65951",
+      "id": "embed-d8f47efcf307170908cc916053719f072d11556d6f041451fd44caeffb1fe4b1",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-d353314f32268ad8a288ec15"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-40a17e09555783aa14430532"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-d10133e7848c295285e1aad4",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-4-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-4-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-8-4-1",
+            "end": 115,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\nThe write operation may happen conditionally (e.g., only when user feedback indicates\nsomething valuable to store).",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 133
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "d9d6b3e023b563ff477a50b99bf50162d032a01f33d1e5d43670aaa7b10858ba",
+      "id": "embed-a581f5fea370c322672fe83c58a040cd0fd942904325dd7c54dc5dbbe4470377",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-7ab3e4fbba84756118f88f88"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-d10133e7848c295285e1aad4"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-d353314f32268ad8a288ec15",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-13-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-13-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-8-13-1",
+            "end": 122,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\n𝐗 (\".,) is the output to the next layer.\n𝐌 (\".,) is the new memory state the next layer (or next inference step) will see.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 146
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "d9026012c3fadfebf0976a501a9f95453744ed138a3190f864d3746e1d1d555e",
+      "id": "embed-e14bf6ff2a218c9348f90ba0eb198a2536dc37f5e649d6d883d39cc8bd699230",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-368fb5b74f9cd917ed78364f"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-d353314f32268ad8a288ec15"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-7ab3e4fbba84756118f88f88",
+        "asset_refs": [],
+        "block_ids": [
+          "local-9-1-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          9
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-9-1-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-9-1-1",
+            "end": 106,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\ntasks, the model retains and accumulates information that may guide subsequent inferences and\npredictions.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 124
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "c785f74f4268c447263b160614a812fe200bb3ca311de7b841fcf971d65775f7",
+      "id": "embed-0fa5566873f0684e3bd79d2b9553a59499109f474b64244158b908b86e835fbb",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-4a193bace15d89d19306e56a"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-7ab3e4fbba84756118f88f88"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-368fb5b74f9cd917ed78364f",
+        "asset_refs": [],
+        "block_ids": [
+          "local-9-1-3"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          9
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-9-1-3"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-9-1-3",
+            "end": 395,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\nAs 𝑀 grows larger with repeated updates, reading from a high-capacity memory can become\ncomputationally expensive. In such cases, strategies like sparse attention mechanisms or learned\nindexing methods may be essential to manage growth in memory usage. These techniques allow\nthe model to focus on the most relevant segments of memory, thereby preserving efficiency\nwithout sacrificing accuracy.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 416
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "076c44257961e256bc3e0d7062b41d6226f3ad31ce87c9d0c53e8bdc63496b8e",
+      "id": "embed-7f0e82e4df202ea326cb371adae4fa5630fdaf79c32c40d17e3089772b32f3b5",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-e398acc335611ea265f8f7d1"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-368fb5b74f9cd917ed78364f"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-4a193bace15d89d19306e56a",
+        "asset_refs": [],
+        "block_ids": [
+          "local-9-1-5"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          9
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-9-1-5"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-9-1-5",
+            "end": 448,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\nAn inherent challenge in continuously writing to memory is the potential accumulation of noisy\nor irrelevant patterns. If not managed, this could lead to overfitting or model drift, where the\nretained information begins to distort the model’s internal representations. To mitigate these\neffects, gating mechanisms or user-generated feedback loops might be incorporated, ensuring\nthat updates to memory are both meaningful and reflect valid signals.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 468
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "62b10c82a257c346709c51a27c17199a8df500b9faa3063b388d35abd3fe1d04",
+      "id": "embed-dd8b1b8b0c0b6f56c21b1456054c06c8c319f291244c4a15bf065996f6746939",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-41d3f7688edf3df8bd972866"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-4a193bace15d89d19306e56a"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-e398acc335611ea265f8f7d1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-9-1-7"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          9
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-9-1-7"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-9-1-7",
+            "end": 923,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\nIn an analogy to social learning theory, the model’s behaviors can be conceptualized through\nfour parallel phases. First, Attention refers to the process by which the model “observes” or\nattends to incoming data, pinpointing salient features and patterns. Second, Retention occurs as\nnewly observed behaviors or templates are stored in the memory 𝑀, thereby augmenting the\nmodel’s accessible knowledge base. Third, Reproduction takes place during subsequent tasks or\ninteractions, when the model retrieves pertinent stored patterns from 𝑀 and incorporates them\ninto its current outputs. Finally, Motivation encompasses the role of reward or feedback signals,\nwhich determine whether certain observations merit long-term retention. This iterative cycle\nparallels the motivational dynamics found in social and biological learning systems, wherein\nboth intrinsic and extrinsic cues guide the ongoing accumulation of knowledge.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 955
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "f755de0d82b8f3feba22be4723b8b6f0deb226309171a2d9f18c362ee47c28c0",
+      "id": "embed-955ccfc46c5bed940729de6210c5ebbe5ac35a6e859b0c4201792a14468097fe",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-49222b185a7f14312ff6034f"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-e398acc335611ea265f8f7d1"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-41d3f7688edf3df8bd972866",
+        "asset_refs": [],
+        "block_ids": [
+          "local-9-2-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          9
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-9-2-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-9-2-2",
+            "end": 416,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\nBy adding a Retention Layer with its own read and write operations, here introduced a\nmechanism for stateful, incremental learning—reminiscent of retention in social learning.\nMathematically, this layer takes inspiration from the Transformer’s attention mechanism but\npoints it to a persistent memory structure M, allowing the system to store newly observed\nbehaviors or templates and recall them for subsequent use.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 438
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "c0fb5ce37ae26eb28c2862319d58b60afb39ec6741f91290c07d1b3d0d15f3ce",
+      "id": "embed-e134354bedb4e84d69210862c51a5923563942ee6be1808cded9f586a1129576",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-594be2275d6b0115dd02cc54"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-41d3f7688edf3df8bd972866"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-49222b185a7f14312ff6034f",
+        "asset_refs": [],
+        "block_ids": [
+          "local-10-1-2",
+          "local-10-1-3"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          10
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-10-1-2",
+          "local-10-1-3"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-10-1-2",
+            "end": 773,
+            "start": 0
+          },
+          {
+            "block_id": "local-10-1-3",
+            "end": 713,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\nAdaptive Personal Assistants: In the context of virtual assistants and chatbots, the ability to\ncontinuously refine user interaction patterns is crucial for delivering personalized and\ncontextually aware experiences. The Retention Layer plays a pivotal role in this process by\nenabling the system to dynamically capture and store unique user preferences, newly\nencountered vernacular, or emerging tasks. This mechanism allows the assistant to evolve with\neach interaction, progressively tailoring its responses and enhancing its predictive capabilities\nover time. As a result, the system not only adapts to individual user behaviors but also remains\nresponsive to changes in user needs or linguistic patterns, providing a more engaging and\neffective interaction experience.\n\nReal-Time Fraud Detection: In the domain of financial institutions and payment processors, the\nability to rapidly adapt to emerging forms of fraudulent activity is paramount. The Retention\nLayer facilitates this adaptability by enabling the system to identify and record suspicious\npatterns indicative of novel scams in a persistent memory structure. This capability allows the\nsystem to quickly detect and respond to similar, evolving fraudulent tactics in real time,\nsignificantly enhancing its effectiveness. By retaining these patterns, the system avoids the need\nfor comprehensive retraining cycles, thereby improving operational efficiency and\nresponsiveness to threats in dynamic, high-stakes environments.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 1506
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "771bcbe6e1a5b50903874bb61c52f6f1e2df75e0f11b703180f9585ded108fe7",
+      "id": "embed-4b6f3e428149b3f077568b8fff1b7ac84a0eaecb9eef919ff77c826cd217fcda",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-47233b00d63800cc79a87008"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-49222b185a7f14312ff6034f"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-594be2275d6b0115dd02cc54",
+        "asset_refs": [],
+        "block_ids": [
+          "local-10-1-4",
+          "local-10-1-5"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          10
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-10-1-4",
+          "local-10-1-5"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-10-1-4",
+            "end": 757,
+            "start": 0
+          },
+          {
+            "block_id": "local-10-1-5",
+            "end": 718,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\nAutonomous Robotics and Drones: In the context of self-driving vehicles, industrial robotics, and\ndrone systems, operating under continuously changing environmental conditions necessitates\nadaptability and learning beyond static programming. The Retention Layer addresses this\nrequirement by enabling these systems to store behavioral adaptations encountered in previously\nunseen circumstances, such as navigating unfamiliar terrains or responding to novel obstacles.\nBy retaining this information, the machines can reuse these learned adaptations in future\nscenarios, fostering incremental learning. This approach reduces reliance on static, pre-trained\nmodels, allowing for more dynamic and responsive operations in real-world, unpredictable\nenvironments.\n\nContent Moderation and Policy Enforcement: For social media platforms and online forums, the\nability to dynamically adapt to emerging forms of policy violations or abusive behavior is critical\nto maintaining a safe and compliant environment. The Retention Layer enables such systems by\ncontinuously aggregating exemplars of newly observed misconduct into a persistent memory\nstructure. This process allows the system to evolve its moderation rules in near-real time,\nequipping it to swiftly identify and mitigate emerging variations of harmful content. By retaining\nand leveraging this knowledge, the system ensures that moderation efforts remain effective and\nresponsive in the face of ever-changing online behaviors.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 1495
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "9e11e4edde80b0dd3a038d41d307d1b80ab65f111d8f20ef7c4c0706da65a30d",
+      "id": "embed-edde0f45a30555a19cf2fc7ba4520f08915c493be3ec4f6c0ae8a5ec0fd0c215",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-594be2275d6b0115dd02cc54"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-47233b00d63800cc79a87008",
+        "asset_refs": [],
+        "block_ids": [
+          "local-11-1-1",
+          "local-11-1-2",
+          "local-11-1-3"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          11
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-11-1-1",
+          "local-11-1-2",
+          "local-11-1-3"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [
+          {
+            "block_id": "local-11-1-1",
+            "end": 269,
+            "start": 0
+          },
+          {
+            "block_id": "local-11-1-2",
+            "end": 1131,
+            "start": 0
+          },
+          {
+            "block_id": "local-11-1-3",
+            "end": 563,
+            "start": 0
+          }
+        ],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "eligible",
+      "text": "2501.09166v1.pdf\n\nemerging patterns and medical advancements. By incorporating this evolving knowledge, the\nsystem can provide more nuanced and up-to-date insights, even for rare conditions or atypical\npresentations, thereby enhancing both diagnostic precision and patient care outcomes.\n\nPersonal AI Assistants: Personal AI assistants are designed to help users manage tasks,\nschedules, communication, and personalized information needs, requiring continuous adaptation\nto individual preferences and evolving demands. The Retention Layer enhances these systems\nby enabling the dynamic retention of personalized user data, such as habitual behaviors,\npreferences, and commonly requested actions. For instance, an assistant can remember preferred\nmeeting times, specific phrasing used for tasks, or changing areas of interest, allowing it to refine\nits responses and behaviors over time. This capability ensures a more seamless, intuitive, and\nuser-centric experience. Additionally, the Retention Layer allows the assistant to track long-term\ngoals or behavioral patterns, enabling proactive suggestions, such as reminders based on prior\nbehavior or recommendations for tools or content aligned with the user’s evolving interests. By\nsupporting incremental learning, the Retention Layer eliminates the redundancy of repetitive\ninputs and transforms the assistant into an adaptive, intelligent, and personalized companion.\n\nFrom a technical perspective, the retention mechanism extends Transformer-based attention by\nintroducing a specialized memory module (𝑀) and separating reading from writing operations.\nBy doing so, a model can explicitly decide which patterns to store, which ones to disregard, and\nwhen to recall these retained patterns in future analyses. This capability enables a more fluid and\nresponsive form of learning—reminiscent of continuous adaptation in social or biological\nsystems—allowing the model to remain current and effective in rapidly changing environments.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 1994
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-6108e2890db4ab793f2d4c828e56e7ebbf15cee96bc8f65bc911eb977e00d136",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-1-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-1-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-1-1-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-67c5195a70c59fc54078b6231308ffff469f53ac7660eb8d65d6818eba453dcb",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-1-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-1-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-1-1-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-b8bba19fd13d97fd79ed857f8401685a4e74bce4870030be030b865742e72e94",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-1-3",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-1-3"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-1-1-3"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-7afcbbd88b569471a31ba79c6cc9bd8aef9855b4873c13d67711d3f4b29da19f",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-1-4",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-1-4"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-1-1-4"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-f30c20be405d33f3fb373de70b94ae10665e700f405dd3e8fa5209d603c33645",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-1-5",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-1-5"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-1-1-5"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-1c46fc5ad582e7797701dfe843864cdb3b1b94aaf5df90bcf069b62c1664415d",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-1-9",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-1-9"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-1-1-9"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-bfd93cffc62e896ae2e7cf76570adbcbc658411be0b8a97a8213f5ce5d8a3f27",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-1-10",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-1-10"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-1-1-10"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-d69178f95535fa018c3257c40d1dda90a48e00a73fc509a6933d75ebeb02f677",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-2-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-2-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-1-2-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-95f15f4e7e0bc6750bb898b806079666addaf741bf39e9c65be1333b7a919443",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-2-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-2-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-1-2-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-a6b4203fd58f9ae9cdf3a8a7a2eb7b3eff94f8f51c8f7e4dc4d64234632f6fb6",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-2-3",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-2-3"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-1-2-3"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-34f8ab43f0d6dd55863e69f98f2f1ce9ad30f6ce0f2319ce5b68e405537a4fe3",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-3-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-3-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-1-3-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-10b6bab183202f17bdf97c61cb594ccae348dcf61efd7b4770c0e991edd307ab",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-4-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-4-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-1-4-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-b2f7ddd71c2b6adde2695141088782ab3630c88707f1109aeefbe553d91bf449",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-2-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-2-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-2-2-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-470691807b52f67c246e9276330bb412e24b3c5159eb2751b2bea1c29894837b",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-2-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-2-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-2-2-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-5a791904bef69eb2fbe2b307ae1c0f20cd8a5132ef7a9bc4aa417d87ecf2241d",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-2-3",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-2-3"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-2-2-3"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-8c7fb2c3ed8b003b17bfe5f30354ea811da2e5cd5f44cc4bb56f849052942a5e",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-2-5",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-2-5"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-2-2-5"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-4a2abaa47f69eb1b9fc20bccb26f0cf0f960dad1aa7ce205a09bc364191fc980",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-2-6",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-2-6"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-2-2-6"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-0744526329162d9c1720f9983a8e6e665db473b67a64c74f262f06cb79d9fe03",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-3-1-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-3-1-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-3-1-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-338607e5fa571ae270cdc9ea0a1f9fa45a1656109e442d74ff03b3ac9a1cd317",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-3-2-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-3-2-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-3-2-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-cf42f161caf31b0f877ae685121267d458889ab6d2d22f233c536e5067bc303e",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-3-2-3",
+        "asset_refs": [],
+        "block_ids": [
+          "local-3-2-3"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-3-2-3"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-3508da819785d6c73f18ea695fe09b64d6f9421edc1858c655ae929c0e2aa8cd",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-3-2-4",
+        "asset_refs": [],
+        "block_ids": [
+          "local-3-2-4"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-3-2-4"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-5cec06ce1993720c5a2fd0d2be3346477baf8aade9c98caa1716bd9c188b9670",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-3-2-5",
+        "asset_refs": [],
+        "block_ids": [
+          "local-3-2-5"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-3-2-5"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-bdbb29ac6bf031193f623b7e5c256d80ab743394c6f778a0fd8a899c242d6a14",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-4-1-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-4-1-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-4-1-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-1f2b11193af82455cf768c211b435029ea618fbdcf7110f0ef6d48b25be1c1f7",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-4-1-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-4-1-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-4-1-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-5af01e47b4eb5359791e330619ffa06e7345d880fd548db940567a8b0fee9163",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-4-2-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-4-2-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-4-2-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-d555da3fe1d90d66c80a23ec2a78d12e5a9469a44572e7b14e59ad6ad16539b9",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-4-3-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-4-3-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-4-3-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-b1829a2799aa666514d385b368dd2fe1b7eea69fbd7a80508b11a73157b6fe82",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-4-3-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-4-3-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-4-3-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-62ae26c4d2c44e4944eac0affd44a825198b7616bf404c51983c3719d57a0e65",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-4-3-3",
+        "asset_refs": [],
+        "block_ids": [
+          "local-4-3-3"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-4-3-3"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-ad5bda607557d98275a0b2ff2b897fdd8e12d483f97120d0c7535406ab61fba0",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-4-4-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-4-4-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-4-4-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-24d8116afa0ddba4cd1b883ad86273f70c5a0432caf069e9cbcf6fab64e460af",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-4-5-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-4-5-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-4-5-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-848f249864f0e42882676926ab289834121744b905096db091aef6b95c52b4a7",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-5-1-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-5-1-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-5-1-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-4c8800c9b37fb1e42bf4de430709ec3a8249c6f6d85b2838930005cb89f509ff",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-5-3-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-5-3-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-5-3-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-a9e98598a2e6e6bf77fdf9f1af9b90dfa8ecc08898112ddbb8afc42ed55611b0",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-5-3-3",
+        "asset_refs": [],
+        "block_ids": [
+          "local-5-3-3"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-5-3-3"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-c914f8f88100359c98c3cb1b1dbbed1966c94722e8360f97abc5dedcb3f91383",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-5-3-4",
+        "asset_refs": [],
+        "block_ids": [
+          "local-5-3-4"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-5-3-4"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-9a5d0152a2661059f968dd4ef0a11eed9420947a48ac796eccbb03687beb62e6",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-5-3-5",
+        "asset_refs": [],
+        "block_ids": [
+          "local-5-3-5"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-5-3-5"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-d4502a40fbf4f7284331816332ce1ae200861b7cef7fb791c7f24c564f08266d",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-5-3-6",
+        "asset_refs": [],
+        "block_ids": [
+          "local-5-3-6"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-5-3-6"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-787fe4ecf793fce79573eae6749629c7c070a5fcdf5a8285d8227fa8a302f31a",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-5-3-7",
+        "asset_refs": [],
+        "block_ids": [
+          "local-5-3-7"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-5-3-7"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-6bdf9a63d35977cd7c8b0ee119c4c4267f97120dbbc8c7dc68627c50432ee2cc",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-6-1-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-1-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-6-1-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-5f56350a2dd372876992b900b8dca88422835e55d5b7f63d248b4b7b51123a30",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-6-1-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-1-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-6-1-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-c4fd4c646d0cb87326e3cc099563df5f3bc3c42507ada8bfc55d1f122b906a14",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-6-1-3",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-1-3"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-6-1-3"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-da9fb88432c0388339395c5860cbb6da62b10d8e8ee1a76f2c3ecdd1fc42bfb9",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-6-2-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-2-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-6-2-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-e24e4f3b5495b14e0020e5cc73bc4ea4b6d2d4f08d8dd15c5252777c49020615",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-6-2-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-2-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-6-2-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-8165f0e929ae048ee2a76282f272f8786ab63da43b2530bc390f07e7ef17d318",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-6-3-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-3-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-6-3-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-b673914bc5982a3f9cc46ce07856cca8a61c593cf0f53faa8818262cdfe0f744",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-6-4-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-4-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-6-4-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-e0a25439da6609f28d303b4b46a7ed8b99a72a6810065aa943d02b2bc260ad60",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-6-5-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-5-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-6-5-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-cb3c28066eb490b71935e74682e20eeb7d6aa5e762797d2179826a4d73db8c31",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-6-5-3",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-5-3"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-6-5-3"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-980d9b55568ad4d4e139c96b67f69d772186a17794836ce987b2594067ef83d3",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-6-5-4",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-5-4"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-6-5-4"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-d87414dc38b0407916ae9487c5eeb0629a74e1b0d8d3f9c99be26570da10fc45",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-6-5-5",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-5-5"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-6-5-5"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-5aee19bee2729be5ad46b9e33b3140a1b219379a48ab9cf3d02f043d5047ee11",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-6-5-7",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-5-7"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-6-5-7"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-25080027878f2258ec14927159b19ea786950b013d7a97e4a04c8923dfb37091",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-6-5-8",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-5-8"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-6-5-8"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-ae61e0f249653dd686ad4ced0e52f82e512431721d049914575694913c8437da",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-6-5-9",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-5-9"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-6-5-9"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-cb1392ec66a9e7566634936244330dca728d1d3b544592366b00bcfb272994eb",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-6-5-11",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-5-11"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-6-5-11"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-1847019b6ed3fd53f7550a0ae7e5fd7275ad665086d4f7774e5ab0835b7d0243",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-6-5-12",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-5-12"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-6-5-12"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-cf7475f5b9c7f81264e2eb231e6119d3736d513bfff756b6c9ab1a86f6aa8678",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-6-5-13",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-5-13"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-6-5-13"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-3edd111567490a1efe2b7402554503ac2ba89fc2461a5810968db7d4a55cd078",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-1-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-1-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-1-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-f79d14d7d1944d4e7ffb3ddb42100b91aef0136ac614d7df178eb18a227a19e1",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-1-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-1-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-1-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-f893b1e7c3f1e84d433a6cde189c79acf3fc512d1fccf4b73f20b1e862e35234",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-1-3",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-1-3"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-1-3"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-9bf0dfcad53447d05a9e0426a431446a955b34999846eb8010b11791ee9bdbc5",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-1-4",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-1-4"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-1-4"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-61e5c826d6928817416c6814c60537e130abb208715564bb30a59e5c3194c1b0",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-1-5",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-1-5"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-1-5"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-d7930ac91e6851b538d92e37acb22f2b21ed13da6bacf58cb9df17f489f3b94f",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-3-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-3-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-3-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-7072de7cddf7e28458dddc3ad1ddd6237acf3f10472e6b7b85f94c0490693f53",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-3-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-3-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-3-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-c3d12b87eee35436e882f74cc552e0d599f498f1d39cae7a3f9ff541f18e2b70",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-3-3",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-3-3"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-3-3"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-68b26fe8e41cd815bce433951e23f2d2a887a2da535498c24a6321a8bfa94514",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-3-5",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-3-5"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-3-5"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-b48a0e4672bbd32868f808518e942ad9dc473e7120ad23cb20a51dae998caf19",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-3-6",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-3-6"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-3-6"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-1f22425e177b5ecf683703bef17af3fa8d68d26ecea1c1d57473499c9094a7c6",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-3-7",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-3-7"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-3-7"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-486676f7c48f1046b226bd855b09d93d74b00a587c0ef9a8d794a237fff3f6f6",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-3-8",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-3-8"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-3-8"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-2fd404af2124d73e41ae98f3cf14cd23afae2937d4e4ad1d2e5106a5e12b03e8",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-5-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-5-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-5-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-cbbdc63d8ef814c0838d4bcaae81df52be93e546b208003f4f461bd005df7fbc",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-5-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-5-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-5-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-756f98acb0d009d6e66491e432b48c26bf72b0a88a80b5f09ee8c9ef1ca2d090",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-5-3",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-5-3"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-5-3"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-55023fdf65ec302b7e2fdf8c3e9ebd7ed0bafcda2afaa5aa5f762ac0f0f07d32",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-5-4",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-5-4"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-5-4"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-26c97ff1117a54f8dfbb07d4ffdf35baabce58fcc8ef3850d3b3476b53539a1e",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-5-5",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-5-5"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-5-5"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-3c9398684805698a001abebd3397fae5e2e85e2f5f8be11738a3a2aae31f1409",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-5-6",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-5-6"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-5-6"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-a1d47b6362bd5242833d9219164fef4dda87d4cbbcf4d4c5c7cd322ee0233bd9",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-6-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-6-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-6-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-b1f49a5da541cf81e0294700308df48d5fdca211be61cbe453c729ef24eb3d6f",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-6-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-6-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-6-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-8924bdae6f991f773fb74389e67f917b30a14960577678831749c35908845a30",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-7-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-7-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-7-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-9b7a046af25e0f40f42f82f649388ea0fb7ec015de4a2efdcd22f72732452780",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-9-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-9-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-7-9-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-b9fe668a22619336f902cf7cf0464e6b0b59634ec484ede0f8842c30b2255dc2",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-1-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-1-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-1-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-c25848dcf99b8eb2d0f6917144db49cbcc53f68fbb1a4eca2e6acbbe30bd1f2e",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-1-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-1-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-1-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-9e5f4d1df2ec47d584205ba223befa753580147ae085ce61116fbd7100db76d6",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-1-3",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-1-3"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-1-3"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-38a65f32d88305f4cc61483bb059393914c5cc25f28b2066072ddbba2f7cd202",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-1-5",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-1-5"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-1-5"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-2e90e1c0c1b23a239e13f2615ceb2d5b6870b33e7564da3f79268df9c45e39cd",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-1-6",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-1-6"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-1-6"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-8bc49aff74bf3f9d1fe1a50568d4f645daecf5edf6318095cd2834028238a2b7",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-2-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-2-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-2-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-e09425acfdace33c5a4e85c477679dd8644365c8317980b1ffc0eed7085f3fa4",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-3-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-3-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-3-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-aade359d66ea2e54b24479319123c017a4d13b3f2b362e9f62012dcacd63bf41",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-4-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-4-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-4-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-f2d869b15e9af959660e850bb04d8af77d90d2720bc615b1507009dc206c8a0b",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-4-3",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-4-3"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-4-3"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-6de2bcbf3f7fb2ee3927676fb109df61025711d8192592e8c68388732d92c56c",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-4-4",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-4-4"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-4-4"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-33a178d447303a1989e61dc995c417eaada2e3a075bbb43e369273956b6b3519",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-5-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-5-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-5-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-23b2472b89e1781883dbf744c5409ba44c8da5e508d976aa1e0c05f24d2a67c1",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-6-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-6-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-6-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-931b9653a16cfd14478cf74d29ffe926906371e5325ef09bae036c88d9b7dc2a",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-7-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-7-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-7-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-c0aa209750ffc649162b9144062461e0f524447a245b859b943346c62871a764",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-8-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-8-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-8-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-2d2c0dcee0d2c76761d03f1f7a17b7b26de6db8f3452802ba1050a5e01e8324b",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-8-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-8-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-8-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-59abdde23eac06f62a40142a7cd3350d8135b7c34df9ca318da6bdec3e840c35",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-9-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-9-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-9-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-25af11a7ccae453bd3716020949df967c964f29751622c6c14c40c6b896b0c3c",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-10-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-10-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-10-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-ab775c834d7b5fa0b4aec294499f6bee2c3028a0b243fa8d7840d34acabd4eda",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-11-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-11-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-11-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-e6a98ffb3c3ff4fded81d7bd7e826ace615f7684e47ea0aa4959e87259b61b79",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-12-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-12-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-12-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-ca8e813a6caf841f1fa51546bddd8c6f9dcbc914ce6e9f4dfe38cf670587a93e",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-12-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-12-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-12-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-7ac565da8750e86dd46d496c47a67fb758f948d719305f34337a3fba79c6ccb8",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-14-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-14-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-14-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-8a7581b10be8f14fce3c1ddffcf7ed13bb72b94ff710f70e56c29a151f70efbc",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-14-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-14-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-14-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-da1de7ac6b16673f80b72e22e8f3661ffa539435411993ef4a6967591c882674",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-14-3",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-14-3"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-8-14-3"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-74927d3cf97c43326b802f254742e709418394d28c3789fbd1ddbce705ca1cab",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-9-1-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-9-1-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          9
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-9-1-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-79be82dc54b9eac00f57733e1820ab58b0c8deefb8bbaa75ba804510ec668fd3",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-9-1-4",
+        "asset_refs": [],
+        "block_ids": [
+          "local-9-1-4"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          9
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-9-1-4"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-488f7896b74dd187410a0e59355cb40379e0684e70d4f5e879a5b2908a0e299a",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-9-1-6",
+        "asset_refs": [],
+        "block_ids": [
+          "local-9-1-6"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          9
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-9-1-6"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-65b65fe7dbda3bbc888b4e2c3cb89a7082113eea891d510e579397629f4acf7c",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-9-2-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-9-2-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          9
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-9-2-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-e364a62b534e00c91c3ce71609a7c0ff3f6239d83832d5d44d047e43ffbf6273",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-9-2-3",
+        "asset_refs": [],
+        "block_ids": [
+          "local-9-2-3"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          9
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-9-2-3"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-c0cc199b4ecfd66a46e7a5550403346a0f1a604ae0e51c74f4038bd76f39046b",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-10-1-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-10-1-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          10
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-10-1-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-07f1996ae1aa764514d0ef014d7f8f0932f15c2dedf86dbe3affdafeb4a743c4",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-10-1-6",
+        "asset_refs": [],
+        "block_ids": [
+          "local-10-1-6"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          10
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-10-1-6"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-2260c0690cb23bfbd8488de8cace3223b6ae5b54081c46d18e9f977cda38106e",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-12-1-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-12-1-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          12
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-12-1-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-00b3abe32ede5b2b98f033628588b0d8741a5213d431d302a93f8f07fabf94ae",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-12-1-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-12-1-2"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          12
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-12-1-2"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-62a4cee13c2aff2cd043ebe44affc3c37efd37c776206796ee833917383202f9",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-13-1-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-13-1-1"
+        ],
+        "document_id": "pdf-d5a727f2d0b04269389630b6",
+        "filename": "2501.09166v1.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          13
+        ],
+        "part": 1,
+        "published_version": "aa7524b70f22e115",
+        "source_lineage_ids": [
+          "local-13-1-1"
+        ],
+        "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+        "spans": [],
+        "title": "2501.09166v1.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    }
+  ],
+  "missing_pages": [],
+  "schema_version": "1.0",
+  "token_budget": {
+    "bound_applies_to": "byte_covering_tokenizers",
+    "max_input_tokens": 4096,
+    "method": "utf8_byte_count",
+    "model_id": "amazon.titan-embed-text-v2:0",
+    "model_max_characters": 50000,
+    "model_max_tokens": 8192,
+    "provider_tokenizer_verified": false
+  }
+}

@@ -1,21 +1,44 @@
 {
-  "artifact_origin": "local CSV/Excel adapter and Phase 2 chunker",
+  "artifact_origin": "native worksheet or CSV extraction",
   "automated_failures": [],
   "automated_flags": {},
+  "before": {
+    "build_ms_traced": 1.8,
+    "by_type": {
+      "dataset_schema": {
+        "eligible": 10,
+        "max_input_bytes": 76,
+        "utf8_bytes": 735
+      }
+    },
+    "canonical_issues": [],
+    "canonical_status": "COMPLETE",
+    "coverage": {
+      "canonical_narrative_bytes": 0,
+      "duplicated_bytes": 0,
+      "duplication_ratio": 0,
+      "eligible_unique_bytes": 0,
+      "missing_narrative_bytes": 0
+    },
+    "eligible_inputs": 10,
+    "excluded_inputs": 0,
+    "exclusion_reasons": {},
+    "flag_counts": {},
+    "missing_pages": [],
+    "relationship_counts": {},
+    "status": "reviewed"
+  },
   "binding_notes": {},
-  "build_ms": 0.29,
+  "build_ms_traced": 1.9,
   "by_type": {
     "dataset_schema": {
       "eligible": 10,
-      "max_input_bytes": 76,
-      "utf8_bytes": 735
+      "max_input_bytes": 82,
+      "utf8_bytes": 811
     }
   },
-  "canonical_artifact": {
-    "integrity": "in_memory",
-    "sha256": "63b5d6b7b405421a109c216e8eb87ee637f470053a3951630b485d26d8aa9691"
-  },
-  "canonical_issues": [],
+  "canonical_issue_counts": {},
+  "canonical_issues": 0,
   "canonical_status": "COMPLETE",
   "coverage": {
     "canonical_narrative_bytes": 0,
@@ -24,82 +47,26 @@
     "eligible_unique_bytes": 0,
     "missing_narrative_bytes": 0
   },
-  "dataset_schema_checks": [
-    [
-      "Sheet1",
-      2,
-      0
-    ],
-    [
-      "Sheet2",
-      2,
-      0
-    ],
-    [
-      "Sheet3",
-      2,
-      0
-    ],
-    [
-      "Sheet4",
-      2,
-      0
-    ],
-    [
-      "Sheet5",
-      2,
-      0
-    ],
-    [
-      "Sheet6",
-      2,
-      0
-    ],
-    [
-      "Sheet7",
-      2,
-      0
-    ],
-    [
-      "Sheet8",
-      2,
-      0
-    ],
-    [
-      "Sheet9",
-      2,
-      0
-    ],
-    [
-      "Sheet10",
-      2,
-      0
-    ]
-  ],
   "document": "sample.xlsx",
   "eligible_inputs": 10,
   "excluded_inputs": 0,
   "exclusion_reasons": {},
+  "exclusions": {},
+  "file": "sample.xlsx",
   "flag_counts": {},
-  "manifest_sha256": "8d486140562d6c944d245372c30b29bb564a7bef2ced669bbca3e9f2da6cf2d9",
-  "max_input_bytes": 76,
+  "integrity": "chunked_artifact_only",
+  "manifest_sha256": "b4e13def48a1615eb7908e88b77b17aac46c2a34e4329677ebc58a4da47025d0",
+  "max_input_bytes": 82,
   "missing_pages": [],
   "model_calls": 0,
   "neighbor_section_transitions": 0,
+  "offline_stub_requests": 0,
+  "peak_traced_bytes": 32929,
+  "provider_tokens": null,
+  "recovery_ms": 87.02,
   "relationship_counts": {},
   "reproducible": true,
-  "semantic_judgments": [
-    "**Confirmed schema risk.** Sheet1 has one row with Revenue and numeric 100. The adapter treats the whole row as headings, making 100 the second column name with zero data rows. Sheet2 and Sheet3 show the same pattern with 20 and 30. These are unreliable schema labels for retrieval."
-  ],
-  "status": "reviewed",
-  "table_checks": [],
-  "token_budget": {
-    "bound_applies_to": "byte_covering_tokenizers",
-    "max_input_tokens": 4096,
-    "method": "utf8_byte_count",
-    "model_id": "amazon.titan-embed-text-v2:0",
-    "model_max_characters": 50000,
-    "model_max_tokens": 8192,
-    "provider_tokenizer_verified": false
-  }
+  "source_sha256": "79a4b6793d16c89fb18e1d56a67cf7e9d9cee15533892cdfcc6b8dc30217e2ec",
+  "status": "pending_manual_review",
+  "table_checks": []
 }

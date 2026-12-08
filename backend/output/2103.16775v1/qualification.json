@@ -1,7 +1,70 @@
 {
-  "artifact_origin": "PDF only",
+  "artifact_origin": "local positioned PDF text recovery with partial layout coverage",
+  "automated_failures": [],
+  "automated_flags": {
+    "embed-34774ebc601e85398c64a39e939ed0a8b337689b6ba0a833129d820e43ccf811": [
+      "tiny_body_under_120_bytes"
+    ]
+  },
+  "before": {
+    "status": "missing_canonical_fixture"
+  },
+  "binding_notes": {},
+  "build_ms_traced": 309.4,
+  "by_type": {
+    "narrative": {
+      "eligible": 148,
+      "max_input_bytes": 2058,
+      "utf8_bytes": 190904
+    },
+    "paragraph": {
+      "excluded": 1498,
+      "max_input_bytes": 0,
+      "utf8_bytes": 0
+    }
+  },
+  "canonical_issue_counts": {
+    "offline_text_requires_layout_review": 1498,
+    "offline_visual_layout_unverified": 1
+  },
+  "canonical_issues": 1499,
+  "canonical_status": "PARTIAL",
+  "coverage": {
+    "canonical_narrative_bytes": 181130,
+    "duplicated_bytes": 6468,
+    "duplication_ratio": 0.034477979509376436,
+    "eligible_unique_bytes": 181130,
+    "missing_narrative_bytes": 0
+  },
   "document": "2103.16775v1.pdf",
-  "embedding_inputs_generated": false,
+  "eligible_inputs": 148,
+  "excluded_inputs": 1498,
+  "exclusion_reasons": {
+    "unresolved_canonical_evidence": 1498
+  },
+  "exclusions": {
+    "unresolved_canonical_evidence": 1498
+  },
+  "file": "2103.16775v1.pdf",
+  "flag_counts": {
+    "tiny_body_under_120_bytes": 1
+  },
+  "integrity": "upstream_digests_verified",
+  "manifest_sha256": "dc44c5e9c608a097a2a43f2d202b0909575b5f46f5e9e0fe0a8b6f1e4cc37323",
+  "max_input_bytes": 2058,
+  "missing_pages": [],
   "model_calls": 0,
-  "status": "missing_canonical_fixture"
+  "neighbor_section_transitions": 0,
+  "offline_stub_requests": 0,
+  "peak_traced_bytes": 15678230,
+  "provider_tokens": null,
+  "recovery_ms": 459.47,
+  "relationship_counts": {
+    "next_chunk_id": 147,
+    "previous_chunk_id": 147
+  },
+  "reproducible": true,
+  "source_sha256": "f3bd7654730f0a4a9be9e00cb52686241655151fbafdc75c93661f34f30ea4b7",
+  "status": "pending_manual_review",
+  "table_checks": []
 }

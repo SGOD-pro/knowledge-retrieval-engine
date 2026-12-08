@@ -116,7 +116,10 @@ class ContextAwareChunker:
             page = block.get("page")
             block["page"] = page if type(page) is int and page > 0 else None
             block["sequence"] = sequence
-            status, reason = classify_block(block, data.get("figures") or {}, identity[1], attach_description=True)
+            status, reason = classify_block(
+                block, data.get("figures") or {}, identity[1], attach_description=True,
+                source_sha256=data.get("source_sha256"),
+            )
             block["status"] = status
             if reason:
                 block["reason"] = reason

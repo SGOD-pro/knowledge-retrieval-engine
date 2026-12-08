@@ -21,10 +21,10 @@ from phase2.contracts import (
     SourceSpan,
 )
 from phase2.embedding.preparation.budget import _narrative_parts, _typed_parts
+from phase2.embedding.preparation.formula_context import adjacent_definition
+from phase2.embedding.preparation.references import EvidenceReferences
 from phase2.embedding.preparation.serializers.evidence import (
     compact,
-    reference_labels,
-    references,
     typed_content,
 )
 from phase2.embedding.preparation.validation import NARRATIVE, validate_document
@@ -91,8 +91,8 @@ def _assemble(doc, *, max_input_tokens, artifact_sha256, integrity) -> Embedding
                   if b["status"] == "evidence" and b["type"] == "heading" and b.get("level") == 1
                   and str(b["id"]) not in unsafe | invalid), doc["filename"])
     ordered = sorted(blocks.values(), key=lambda block: (block.get("sequence", 0), str(block["id"])))
+    order = {str(block["id"]): index for index, block in enumerate(ordered)}
     issued: list[EmbeddingInput] = []
-    labels = defaultdict(set)
 
     def caption_for(block):
         caption_id = str(block.get("caption_id"))
@@ -100,14 +100,15 @@ def _assemble(doc, *, max_input_tokens, artifact_sha256, integrity) -> Embedding
             return None
         linked = blocks.get(caption_id)
         if linked is not None:
-            return linked.get("content") if linked["status"] == "evidence" else None
+            if linked["status"] != "evidence":
+                return None
+            if block.get("caption_provenance") == "source_caption_geometry":
+                return block.get("caption")
+            return linked.get("content")
         return block.get("caption")
 
-    for block in ordered:
-        key = str(block["id"])
-        if block["status"] == "evidence" and key not in invalid | unsafe:
-            for ref in reference_labels(block, caption_for(block)):
-                labels[ref].add(key)
+    reference_index = EvidenceReferences(blocks, memberships, caption_for, unsafe | invalid)
+    chunks_by_id = {chunk["id"]: chunk for chunk in doc["chunks"]}
 
     def record(
         kind: str, anchor: SourceId, part: int, heading_ids: list[SourceId], refs: Sequence[SourceId],
@@ -138,13 +139,9 @@ def _assemble(doc, *, max_input_tokens, artifact_sha256, integrity) -> Embedding
         names = [title, *(blocks[str(ref)]["content"] for ref in heading_ids), *extras]
         return "\n".join(dict.fromkeys(name.strip() for name in names if name and name.strip())) + "\n\n"
 
-    def explicit_links(text: str, anchor: SourceId) -> Iterable[RelationshipLink]:
-        for ref in set(references(text)):
-            candidates = labels.get(ref, ())
-            if len(candidates) == 1:
-                target = next(iter(candidates))
-                if target != str(anchor):
-                    yield RelationshipKind.EXPLICIT_REFERENCE, target, "explicit"
+    def explicit_links(text: str, anchor: SourceId, heading_ids) -> Iterable[RelationshipLink]:
+        for target in sorted(reference_index.resolve(text, anchor, heading_ids)):
+            yield RelationshipKind.EXPLICIT_REFERENCE, target, "explicit"
 
     def section_links(heading_ids: list[SourceId]) -> list[RelationshipLink]:
         return [(RelationshipKind.SECTION, str(ref), "explicit") for ref in heading_ids]
@@ -154,9 +151,9 @@ def _assemble(doc, *, max_input_tokens, artifact_sha256, integrity) -> Embedding
         if row["status"] != "evidence" or row["type"] not in NARRATIVE or str(row["id"]) in invalid | unsafe:
             continue
         for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z])|\n\n", row["content"]):
-            for _, target, _ in explicit_links(sentence, row["id"]):
+            for _, target, _ in explicit_links(sentence, row["id"], memberships.get(str(row["id"]), [])):
                 if blocks[target]["type"] in {"formula", "equation"} and byte_count(sentence.strip()) <= 256:
-                    formula_context[target].append((row["id"], sentence.strip()))
+                    formula_context[target].append((row["id"], sentence.strip(), "explicit"))
 
     seen = defaultdict(int)
     eligible_seen = defaultdict(int)
@@ -168,7 +165,8 @@ def _assemble(doc, *, max_input_tokens, artifact_sha256, integrity) -> Embedding
         core_links = section_links(heading_ids)
         core_links.extend((field, str(chunk[field.value]), "proximity")
                           for field in (RelationshipKind.PREVIOUS_CHUNK, RelationshipKind.NEXT_CHUNK)
-                          if chunk.get(field.value) is not None)
+                          if chunk.get(field.value) is not None
+                          and chunks_by_id[chunk[field.value]]["heading_ids"] == heading_ids)
         prefix = context(heading_ids)
         reason = None
         if doc["status"] == "FAILED":
@@ -199,7 +197,7 @@ def _assemble(doc, *, max_input_tokens, artifact_sha256, integrity) -> Embedding
                 and blocks[str(s["block_id"])].get("parent_id") is not None
             ]
             record(EvidenceType.NARRATIVE.value, anchor, index, heading_ids, [s["block_id"] for s in part_spans], pages,
-                   [*core_links, *parent_links, *explicit_links(body or "", anchor)],
+                   [*core_links, *parent_links, *explicit_links(body or "", anchor, heading_ids)],
                    text=prefix + body if body is not None else None, reason=reason, spans=part_spans)
 
     typed_ids = set(map(str, doc["typed_evidence_ids"]))
@@ -219,6 +217,7 @@ def _assemble(doc, *, max_input_tokens, artifact_sha256, integrity) -> Embedding
         refs = [block["id"], *block.get("source_block_ids", ())]
         assets = [source for source in [block.get("source"), *(item.get("source") for item in block.get("source_fragments", ()))]
                   if isinstance(source, str) and source]
+        assets = [source.partition("?")[0] if source.startswith(("http://", "https://")) else source for source in assets]
         if doc["status"] == "FAILED" or block["status"] != "evidence" or key in invalid | unsafe:
             reason = ("invalid_structural_reference" if key in invalid else "unresolved_canonical_evidence" if key in unsafe
                       else block.get("reason") or f"canonical_{block['status']}")
@@ -229,13 +228,15 @@ def _assemble(doc, *, max_input_tokens, artifact_sha256, integrity) -> Embedding
         if not reason and not any(unit.strip() for unit in units):
             reason = "embedding_text_missing"
         prefix = context(heading_ids, extras)
-        if kind == "formula" and formula_context[key]:
-            ref, sentence = formula_context[key][0]
+        definition = (adjacent_definition(block, ordered[order[key] + 1:order[key] + 5], memberships, unsafe | invalid)
+                      if kind == "formula" and not formula_context[key] else None)
+        if kind == "formula" and (formula_context[key] or definition):
+            ref, sentence, strength = formula_context[key][0] if formula_context[key] else (*definition, "proximity")
             enriched = context(heading_ids, [*extras, sentence])
             if byte_count(enriched) + sum(map(byte_count, units)) <= max_input_tokens:
                 prefix = enriched
                 refs.append(ref)
-                links.append((RelationshipKind.REFERRED_TO_BY, str(ref), "explicit"))
+                links.append((RelationshipKind.REFERRED_TO_BY, str(ref), strength))
         parts = [(None, reason)] if reason else _typed_parts(units, max_input_tokens - byte_count(prefix),
                                                             "" if kind == "code" else "\n")
         for index, (body, reason) in enumerate(parts, 1):

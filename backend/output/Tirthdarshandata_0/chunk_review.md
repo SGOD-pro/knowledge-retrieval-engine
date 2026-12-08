@@ -1,51 +1,22 @@
 # Chunk review for Tirthdarshandata_0.csv
 
-Selected title: Tirthdarshandata_0.csv
+Source SHA-256: `543b750900687d69d6eba6ebd913a61c7486596c50578e73d5204919190afa6f`
 
-Artifact: local CSV/Excel adapter and Phase 2 chunker. Canonical status: COMPLETE.
+Recovery: native worksheet or CSV extraction. Canonical status: **COMPLETE**.
 
-Flags are heuristics unless a human spot check confirms the defect. The exact payload and terminal newline are available in embedding_inputs.json.
+Eligible inputs: 1. Excluded inputs: 0.
+Narrative bytes covered: 0 of 0. Overlap: 0.00%.
+Missing text-layer pages: none.
 
-## Semantic spot checks
+| Eligible type | Inputs |
+|---|---:|
+| dataset_schema | 1 |
 
-- Schema preserves Taluka, District, and the application outcome columns in order.
-
-## Automated summary
-
-Eligible: 1. Excluded: 0. Maximum input: 277 UTF-8 bytes. Narrative overlap: 0.00%.
-
-
-## Section and evidence review
-
-### Document root
-
-#### dataset_schema
-
-##### csv-table-1 · part 1 · eligible
-
-- Input ID: `embed-a7e6ea8c3b36a125711138142bb88ac4619247608830ed06bf92ca51fc7b23e5`
-- Source pages: none recorded
-- Canonical block IDs: csv-table-1
-- Source lineage IDs: csv-table-1
-- Previous / next: `None` / `None`
-- Related evidence: none
-- Asset references: none
-- UTF-8 bytes: 277 / 4096
-- Exclusion reason: none
-- Review flags: none
-
-```text
-Tirthdarshandata_0.csv
-Dataset schema
-Data rows: 36
-
-Column 1: "Taluka"
-Column 2: "District"
-Column 3: "Application Received"
-Column 4: "Application Approved"
-Column 5: "Application Rejected"
-Column 6: "Application Under Scrutiny"
-Column 7: "Application Tirth Yojana Completed"
-```
+## Unresolved evidence
 
 
+## Review flags
+
+
+Open [canonical chunks](chunked.json), [prepared inputs](embedding_inputs.json), and [qualification details](qualification.json) for exact offsets, payloads, and before/after counts.
+The review requires manual chunk approval before embedding generation.

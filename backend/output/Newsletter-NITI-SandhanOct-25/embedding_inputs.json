@@ -1,0 +1,5765 @@
+{
+  "canonical_artifact": {
+    "integrity": "upstream_digests_verified",
+    "sha256": "f7e39e35c49ca873397e76e33313f780f6d96155c0f3fb6abc04db1e5dc0eaf7"
+  },
+  "canonical_issues": [
+    {
+      "kind": "extraction",
+      "reason": "offline_visual_layout_unverified"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-1-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-2-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-3-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-4-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-4-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-4-4"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-5-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-6-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-7-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-8-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-8-3"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-9-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-10-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-11-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-11-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-12-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-13-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-14-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-15-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-16-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-17-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-18-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-19-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-20-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-21-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-22-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-23-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-1-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-1-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-2-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-3-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-4-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-4-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-4-3"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-5-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-6-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-6-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-7-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-7-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-8-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-8-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-9-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-10-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-12-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-13-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-15-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-15-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-3-1-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-3-2-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-3-2-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-3-3-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-3-4-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-3-5-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-3-6-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-3-6-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-3-6-3"
+    },
+    {
+      "kind": "paragraph",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-3-7-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-3-8-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-3-8-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 3,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-3-10-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-4-1-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-4-2-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-4-2-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-4-3-4"
+    },
+    {
+      "kind": "paragraph",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-4-3-5"
+    },
+    {
+      "kind": "paragraph",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-4-4-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-4-4-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-4-5-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-4-5-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-4-6-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-4-8-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-4-9-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 4,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-4-10-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-5-1-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-5-2-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-5-2-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-5-3-5"
+    },
+    {
+      "kind": "paragraph",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-5-4-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-5-5-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-5-5-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-5-6-3"
+    },
+    {
+      "kind": "paragraph",
+      "page": 5,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-5-6-4"
+    },
+    {
+      "kind": "paragraph",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-6-1-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-6-2-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-6-2-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 6,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-6-4-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-1-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-2-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-2-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-3-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-4-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-5-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-6-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-6-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-7-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-8-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-9-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-10-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 7,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-7-11-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-1-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-2-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-2-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-3-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-4-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-4-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-5-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-7-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-7-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 8,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-8-8-4"
+    }
+  ],
+  "coverage": {
+    "canonical_narrative_bytes": 12743,
+    "duplicated_bytes": 189,
+    "duplication_ratio": 0.01461490875347974,
+    "eligible_unique_bytes": 12743,
+    "missing_narrative_bytes": 0
+  },
+  "document": {
+    "document_id": "pdf-cc6990e2e356ac3668cfe353",
+    "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+    "published_version": "88a5a8da99530b88",
+    "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9"
+  },
+  "document_status": "PARTIAL",
+  "inputs": [
+    {
+      "content_sha256": "63c6cc676f0836d487be924868ab7c027cab7b38a0f4bc8c9117c36c337b1961",
+      "id": "embed-64453a4fb5d405296ed3c1bb90f3efe4ad95effbbc141a20f596636d7c56e7ea",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-83116a3e7a264d56267dfebb"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-d946b1c5cd786482c8591948",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-4-3"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-4-3"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [
+          {
+            "block_id": "local-1-4-3",
+            "end": 468,
+            "start": 0
+          }
+        ],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "eligible",
+      "text": "Newsletter-NITI-SandhanOct-25.pdf\n\nThe report on India’s chemical industry outlines interventions critical to\nstrengthening competitiveness in global value chains, while the North\nEastern Region District SDG Index offers a pioneering framework for\nmonitoring progress in a region of profound strategic importance. The\nroadmap for strengthening State Science and Technology Councils\nunderscores the imperative of empowering regional innovation\necosystems through structural reforms and capacity building.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 505
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "4082f250bbd6d122098bd1eed6e96df0b3767a22f77c40c284770a93f5814afe",
+      "id": "embed-29dde7b8080b2a6795b43f21fbd18664b175d0ba8d0ae2579a995ff3b2bad779",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-43adad251346466235cef95c"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-d946b1c5cd786482c8591948"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-83116a3e7a264d56267dfebb",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-5-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-5-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [
+          {
+            "block_id": "local-1-5-2",
+            "end": 831,
+            "start": 0
+          }
+        ],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "eligible",
+      "text": "Newsletter-NITI-SandhanOct-25.pdf\n\nIn 2024, NITI Aayog established a dedicated Research & Networking\n(R&N) Division to strengthen and streamline its policy research efforts\nby developing a robust pipeline of high-impact research studies. It also\nfosters partnerships with premier think tanks and relevant subject divisions\nto build a resource network and enhance collaboration across the policy\necosystem. The Division further plays a key role in evolving a multi-pronged\ndissemination strategy—ensuring that findings are shared widely through\nnewsletters, reports, and policy briefs—so that knowledge becomes\naccessible, actionable, and aligned with national priorities. Through this\nmechanism, the Research & Networking Division positions NITI Aayog as\nboth a facilitator of research excellence and an enabler of meaningful\nnational and international partnerships.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 870
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "e21831084a19f3d1baa0fccf344477a87f38d1d5d6e57f8bb1cfe7edf232d28a",
+      "id": "embed-9b338382dd41de8a897153b4f0b5c657f6026f9c4f99fe1c80dbb49c2d93fa17",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-e1c7fe61986ad88027d10e75"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-83116a3e7a264d56267dfebb"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-43adad251346466235cef95c",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-8-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-8-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [
+          {
+            "block_id": "local-1-8-2",
+            "end": 426,
+            "start": 0
+          }
+        ],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "eligible",
+      "text": "Newsletter-NITI-SandhanOct-25.pdf\n\nIn pursuit of this critical agenda, it gives me great satisfaction to\nannounce the establishment of a dedicated Division of E-Mobility within\nNITI Aayog. This Division shall function as the institutional anchor for inter-\nministerial coordination, industry collaboration, and evidence-based\npolicy formulation, thereby accelerating the adoption of sustainable\ntransport solutions and fostering innovation across the ecosystem.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 461
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "37af89c4e1dadec181e4474d2b555931fe8ae21dcce41f3ec5b6ee9c5a4a433a",
+      "id": "embed-6ce5798244189f615080e6415316353f361488c0883b037b8e29ede55dfbbf91",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-9305f69667e27afe34bd9e8b"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-43adad251346466235cef95c"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-e1c7fe61986ad88027d10e75",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-10-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-10-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [
+          {
+            "block_id": "local-1-10-2",
+            "end": 427,
+            "start": 0
+          }
+        ],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "eligible",
+      "text": "Newsletter-NITI-SandhanOct-25.pdf\n\nThe Women Entrepreneurship Platform (WEP), established by NITI\nAayog in 2018, serves as a comprehensive ecosystem designed to\npromote and facilitate women-led enterprises. It provides access\nto mentorship, financial linkages, capacity-building initiatives, and\nknowledge-sharing networks, thereby fostering innovation, enterprise\ngrowth, and inclusive economic development through enhanced\nparticipation of women entrepreneurs.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 462
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "c22f35e1ccd261c5121942280d0f8fd9701456248f33e48a5651060cc28ed8f7",
+      "id": "embed-6341685f135ce6dfb5fcb7ee2256dc46a23e2d814cbd999e4dad0bf217c5304c",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-9ab5eb9db4d3e064b2d6dc80"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-e1c7fe61986ad88027d10e75"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-9305f69667e27afe34bd9e8b",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-5-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-2-5-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [
+          {
+            "block_id": "local-2-5-2",
+            "end": 83,
+            "start": 0
+          }
+        ],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "eligible",
+      "text": "Newsletter-NITI-SandhanOct-25.pdf\n\nset an ambitious target of achieving a 30% EV share in total vehicle sales by 2030.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 118
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "d5d6c06f2e528e8413cab1754873e874ca7d1386669d8aaed5c02e60ceffaaa5",
+      "id": "embed-16ee78bbd8107e94a74be63db43115c264ff920f147f3564273af74562c6cd26",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-d285ebbad03098998b5a73c1"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-9305f69667e27afe34bd9e8b"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-9ab5eb9db4d3e064b2d6dc80",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-11-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-2-11-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [
+          {
+            "block_id": "local-2-11-1",
+            "end": 519,
+            "start": 0
+          }
+        ],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "eligible",
+      "text": "Newsletter-NITI-SandhanOct-25.pdf\n\nIndia’s EV penetration rose from one-fifth of the global average in 2020 to over two-fifths in 2024, yet at ~7.7% of sales, the country remains\nfar behind its 30% goal. Growth has largely been concentrated in e-2W and e-3W, with some progress in e-buses. However, passenger\ne-car adoption has been sluggish, and the electrification of trucks is still at a nascent stage. Achieving the target will require India to\nincrease EV penetration by 22% within just the next five years, calling for urgent and decisive measures.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 556
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "66997bcec381f900f07ba623288bfbb92f9eed7a2e4a5747d8f74a887736e5b8",
+      "id": "embed-3b2ef61889433ecee4ee48da802d23d0ab0d72d0eddb4341d3096432b7806808",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-1647c16dc8bf5514f1afe66c"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-9ab5eb9db4d3e064b2d6dc80"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-d285ebbad03098998b5a73c1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-14-1",
+          "local-2-14-2",
+          "local-2-14-3"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-2-14-1",
+          "local-2-14-2",
+          "local-2-14-3"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [
+          {
+            "block_id": "local-2-14-1",
+            "end": 512,
+            "start": 0
+          },
+          {
+            "block_id": "local-2-14-2",
+            "end": 514,
+            "start": 0
+          },
+          {
+            "block_id": "local-2-14-3",
+            "end": 392,
+            "start": 0
+          }
+        ],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "eligible",
+      "text": "Newsletter-NITI-SandhanOct-25.pdf\n\nensuring public value derives from utilisation rather than underused infrastructure. Sixth, shifting capital costs to operating costs.\nSeventh, Research & Development (R&D) must be scaled on new battery chemistries to reduce costs, improve performance, and lower\ndependence on imported minerals. Eighth, charging infrastructure should be strategically deployed after viability assessments, avoiding\nunderutilization. Finally, awareness and data systems must be strengthened to enable evidence-based policymaking.\n\nTo kickstart the effort, four immediate priorities are identified. First, develop a clear national EV policy with specific targets and timelines.\nSecond, design a program of progressively stringent regulations mandating EV adoption within defined timeframes.\nThird, launch a new initiative to saturate 5 cities with 100% e-buses, e-paratransit, and e-freight vehicles in urban\ntransport. Fourth, establish and operationalize a blended financing mechanism to bring down the cost of capital for\ne-trucks and e-buses.\n\nThis report thus serves as a blueprint for accelerating India’s EV transition. By identifying barriers, proposing strategic\nunlocks, and recommending actionable steps, it highlights a pathway for India to achieve its EV targets. Through\ndata-driven decisions, financing innovation, and cross-sector collaboration, the country can deliver a unified national\npush toward zero-emission mobility.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 1459
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "f09591dc50deae3b147071925cc3b741cfad8eb2d832c8e6fece6abdcba0392a",
+      "id": "embed-958f4a58f3e235dd775c5ca8baac018d74458c03777ce9e5ba512105c717269f",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-c17b413b510ed32b839ff503"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-d285ebbad03098998b5a73c1"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-1647c16dc8bf5514f1afe66c",
+        "asset_refs": [],
+        "block_ids": [
+          "local-3-9-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-3-9-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [
+          {
+            "block_id": "local-3-9-1",
+            "end": 515,
+            "start": 0
+          }
+        ],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "eligible",
+      "text": "Newsletter-NITI-SandhanOct-25.pdf\n\nWage growth continues to lag. Average wages rose by 5.6% in FY24, marginally ahead of inflation (5.2%), limiting real income\ngains. At the state level, Tamil Nadu retained the highest share of factories (15.4%) and employees (15%), while Gujarat (17.2%)\nand Maharashtra (14.5%) led in output. While India’s industrial sector demonstrates robust expansion, the policy priority lies in\ntranslating scale into productivity gains by strengthening efficiency, fostering innovation, and investing in workforce upskilling.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 552
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "6586afc16785f135d65bc1acff795ab94baca1f68441a2d21666b984afef0cf4",
+      "id": "embed-883091e16ef617813a2f736a81a27953ed4a8e633e855eead83c995f6940dfad",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-f7a7a99d5c1efae4957f1e9f"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-1647c16dc8bf5514f1afe66c"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-c17b413b510ed32b839ff503",
+        "asset_refs": [],
+        "block_ids": [
+          "local-4-3-1",
+          "local-4-3-2",
+          "local-4-3-3"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-4-3-1",
+          "local-4-3-2",
+          "local-4-3-3"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [
+          {
+            "block_id": "local-4-3-1",
+            "end": 404,
+            "start": 0
+          },
+          {
+            "block_id": "local-4-3-2",
+            "end": 499,
+            "start": 0
+          },
+          {
+            "block_id": "local-4-3-3",
+            "end": 299,
+            "start": 0
+          }
+        ],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "eligible",
+      "text": "Newsletter-NITI-SandhanOct-25.pdf\n\nPost-pandemic, India’s tourism sector is recovering strongly, led by booming domestic travel and demand for experiential journeys.\nHomestays present a significant opportunity, offering localised cultural experiences while expanding accommodation capacity. By scaling\nsuccessful models from states like Goa and Kerala, India can unlock growth, support micro-entrepreneurs, and strengthen tourism’s future.\n\nFor tourism to truly be a driver in achieving the Government’s vision for a Viksit Bharat by 2047, an enabling regulatory framework for\nhomestays is an essential step. Following the introduction of the Incredible India Bed & Breakfast by the centre, 18 states in India have\nformulated their guidelines/schemes for homestays, offering various fiscal, non-fiscal, tax, marketing, and capacity-building incentives and\nfocusing on diverse purposes from livelihood promotion to rural tourism development.\n\nThe homestay sector in India is constrained by regulatory ambiguities, onerous registration processes, and stakeholder divergences,\nimpeding its growth potential. Nevertheless, it offers significant opportunities to enhance livelihoods, expand tourism-linked services, and\npromote cultural exchange.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 1247
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "91d312b0f8c8edde77883965782df1974dff1862599c9ea8b8e09f85836d298a",
+      "id": "embed-de1d72c5bf650825017f64ccc5241151bc9dc0d334e867ac32cc9ae51db84415",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-3b9c34c378aac2aef3ff776a"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-c17b413b510ed32b839ff503"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-f7a7a99d5c1efae4957f1e9f",
+        "asset_refs": [],
+        "block_ids": [
+          "local-4-7-1",
+          "local-4-7-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-4-7-1",
+          "local-4-7-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [
+          {
+            "block_id": "local-4-7-1",
+            "end": 345,
+            "start": 0
+          },
+          {
+            "block_id": "local-4-7-2",
+            "end": 207,
+            "start": 0
+          }
+        ],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "eligible",
+      "text": "Newsletter-NITI-SandhanOct-25.pdf\n\nWith a market size of $220 billion in 2023, the chemical industry is a\npillar of India’s economy. India is the world’s sixth-largest and Asia’s\nthird-largest producer, supplying raw materials to pharmaceuticals,\ntextiles, automotive, agriculture, and construction. The sector\ncontributes 7% to GDP and is key to India’s $5-trillion economy goal.\n\nDespite its strengths, India accounts for only 3–3.5% of global\nconsumption. Heavy import reliance, especially in petrochemical\nintermediates and specialty chemicals, has created a $31-billion\ntrade deficit.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 599
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "dd2c13cd0517ae446209eb562f5327fc0d1ed98695cfde8206ac8ccff9790c03",
+      "id": "embed-7b1daff5e00e6684f0478c5452d062d99a2070bc90798be75ba5ae78d0cd348d",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-43f6ceaae6a64135457ff4a4"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-f7a7a99d5c1efae4957f1e9f"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-3b9c34c378aac2aef3ff776a",
+        "asset_refs": [],
+        "block_ids": [
+          "local-5-3-1",
+          "local-5-3-2",
+          "local-5-3-3"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-5-3-1",
+          "local-5-3-2",
+          "local-5-3-3"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [
+          {
+            "block_id": "local-5-3-1",
+            "end": 316,
+            "start": 0
+          },
+          {
+            "block_id": "local-5-3-2",
+            "end": 407,
+            "start": 0
+          },
+          {
+            "block_id": "local-5-3-3",
+            "end": 857,
+            "start": 0
+          }
+        ],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "eligible",
+      "text": "Newsletter-NITI-SandhanOct-25.pdf\n\nAre you a student struggling to find reliable secondary data for your dissertation? A market analyst juggling economic indicators across\nsectors? A journalist racing against deadlines? Or maybe a policymaker, NGO leader, or bureaucrat who needs socio-economic metrics but\nhas no time to dig through multiple reports?\n\nYour data struggles end here. Meet the National Data Analytics Platform (NDAP), launched by NITI Aayog in 2022. It’s not just another portal—it’s\nan open-access platform democratising government data with an intuitive, NLP-powered interface that feels like magic. Imagine exploring\nover 6,000 standardized datasets from 52 ministries across 31 sectors, all interoperable and ready for analysis with a click.\n\nNDAP’s ‘use-case-based approach’ suits all users. Want to link a state’s per-capita GDP, literacy, and infant mortality rates? Traditionally,\nyou’d gather GSDP from MoSPI, literacy from NSSO, and mortality from NFHS—a tedious task. NDAP consolidates these into one platform,\nstandardising data (e.g., state names, year formats) for instant merging and comparison across themes without manual cleaning. As a market\nresearcher exploring the textile or processed-food trade without knowing HS codes, you’d once hunt through Ministry of Textiles and APEDA\nreports, extracting tables manually. NDAP’s NLP search finds the right datasets\nwith keywords like ‘textile exports.’ Need FDI inflows? Forget downloading and\nmerging quarterly Excel files—NDAP filters data by state, year, or variables\ninstantly, using only official sources to avoid verification hassles.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 1647
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "e99b60cf2f7974986ffed65b843d9d5dcbf624713e3386e7b1cc687583a2e6d7",
+      "id": "embed-27bc8ff18c24964b3b3f5039164ae5a2212550ec66844e743e9652171f89f9fa",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-a19432e23bc1ab478a875d18"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-3b9c34c378aac2aef3ff776a"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-43f6ceaae6a64135457ff4a4",
+        "asset_refs": [],
+        "block_ids": [
+          "local-5-3-3",
+          "local-5-3-4"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-5-3-3",
+          "local-5-3-4"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [
+          {
+            "block_id": "local-5-3-3",
+            "end": 857,
+            "start": 670
+          },
+          {
+            "block_id": "local-5-3-4",
+            "end": 432,
+            "start": 0
+          }
+        ],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "eligible",
+      "text": "Newsletter-NITI-SandhanOct-25.pdf\n\nNeed FDI inflows? Forget downloading and\nmerging quarterly Excel files—NDAP filters data by state, year, or variables\ninstantly, using only official sources to avoid verification hassles.\n\nBeyond finding data, NDAP offers built-in analytics. A few\nclicks create line graphs, bar charts, bubble plots, or scatter\nplots to export or share. Its pivot-table feature lets you drag\n‘state’ into rows, ‘year’ into columns, and indicators like\nliteracy rate into values for instant averages or sums. In short,\nNDAP transforms raw numbers into clear insights — fast. Next\ntime you need numbers, skip the chaos — just head to NDAP.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 670
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "3bfb7456c29cae60665ffd68adffb9bbd73fbfd1ba3efefea5a493c5680b17da",
+      "id": "embed-1b96ee7efb2380d0db28d1c63ad7cf005e6625ce1911ef4164de8cfdf4a6f610",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-b0ba29fb05239b8046a7ab54"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-43f6ceaae6a64135457ff4a4"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-a19432e23bc1ab478a875d18",
+        "asset_refs": [],
+        "block_ids": [
+          "local-5-6-1",
+          "local-5-6-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-5-6-1",
+          "local-5-6-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [
+          {
+            "block_id": "local-5-6-1",
+            "end": 596,
+            "start": 0
+          },
+          {
+            "block_id": "local-5-6-2",
+            "end": 434,
+            "start": 0
+          }
+        ],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "eligible",
+      "text": "Newsletter-NITI-SandhanOct-25.pdf\n\nPulses, nutrient-dense legumes, play a critical role in\nensuring food security, promoting human and animal\nhealth, and advancing sustainable agriculture. Their\nnitrogen-fixing properties enhance soil fertility, reduce\ndependence on synthetic fertilizers, conserve water, and\nlower the carbon footprint. By contributing to SDGs on\nhunger, health, climate action, land, and responsible\nconsumption, pulses are integral to nutrition, environmental\nsustainability, and resilient agricultural systems. India\nrecognises their strategic importance as the world’s largest\nproducer and consumer of pulses.\n\nPulses are a vital, affordable source of plant-based protein\nin India. Following a production shortfall in 2015–16, the\nGovernment introduced various farmer-focused initiatives,\nincluding irrigation, crop insurance, organic farming,\nsoil health management, and digital market platforms,\nsupported by price stabilization mechanisms and the\ne-Samridhi portal, to ensure procurement, price support,\nand market access for pulse producers.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 1071
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "40c92eb0c36587b5867b127172e6d6e2966d696bd1e41287d226b3e570841d0b",
+      "id": "embed-79d5673b6fd4b9de6cff71cf1a5ff118e13c069abc78fc19be2b76a816d0138f",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-60d7532ae89bb5cae4cd46f7"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-a19432e23bc1ab478a875d18"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-b0ba29fb05239b8046a7ab54",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-3-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-6-3-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [
+          {
+            "block_id": "local-6-3-1",
+            "end": 658,
+            "start": 0
+          }
+        ],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "eligible",
+      "text": "Newsletter-NITI-SandhanOct-25.pdf\n\nThe North Eastern Region (NER) District SDG Index, a collaborative effort by the Ministry of Development of\nNorth Eastern Region (MDoNER) and NITI Aayog – with technical support from United Nations Development\nProgramme (UNDP), is the first of its kind progress tracking tool for the NER, which is of critical significance to the\ncountry’s development trajectory. The Index measures the performance of the NER districts on the Sustainable\nDevelopment Goals (SDGs). It is based on the methodology adopted by the NITI Aayog’s SDG India Index, the\nprincipal and official tool for monitoring progress on the SDGs at the national and State/Union Territory levels.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 699
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "5bc0e6f968dace1f5b306014cb3552819938b75110c8dc4df4353cd55f459bbe",
+      "id": "embed-97fa8992f58670d54b99fb3c83053aa4362222aab7dea376317935cd6b247bef",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-4bd52a8a3e613cdd06aaed76"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-b0ba29fb05239b8046a7ab54"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-60d7532ae89bb5cae4cd46f7",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-3-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-7-3-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [
+          {
+            "block_id": "local-7-3-1",
+            "end": 409,
+            "start": 0
+          }
+        ],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "eligible",
+      "text": "Newsletter-NITI-SandhanOct-25.pdf\n\nIndia’s Third Voluntary National Review 2025,\nprepared by NITI Aayog, showcases the country’s\nprogress towards the UN Sustainable Development\nGoals (SDGs). Highlighting poverty reduction, clean\nenergy transition, digital inclusion, and localised\nimplementation, the report emphasises India’s\ndata-driven, inclusive, and participatory approach\nto achieving SDGs, aligned with the vision of Viksit\nBharat @2047.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 450
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "6712b1d8e83e33ff7b3dfc060b5e983225d3427128073b7672cf7e099b00c3e5",
+      "id": "embed-06c5456ab450bdf717f5a3ca58b854d5f22b2fc4b0f4f427f4c19cb968a74a3b",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-75b99ebc8e7d643c3b2e6077"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-60d7532ae89bb5cae4cd46f7"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-4bd52a8a3e613cdd06aaed76",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-3-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-8-3-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [
+          {
+            "block_id": "local-8-3-1",
+            "end": 571,
+            "start": 0
+          }
+        ],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "eligible",
+      "text": "Newsletter-NITI-SandhanOct-25.pdf\n\nThe Roadmap for Strengthening State Science & Technology\n(S&T) Councils outlines a strategic vision to transform these\nbodies into dynamic enablers of regional innovation and\nsustainable development. Despite limited resources, councils\nhave made notable contributions in patent facilitation, remote\nsensing, grassroots innovation, science popularisation, and\nstate-specific initiatives such as digital heritage, healthcare\nequipment, farm-to-food products, and lab-to-market\nprojects. However, councils face wide heterogeneity in\ngovernance, funding, manpower, and focus.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 606
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "f26c2d2a8b7352628630ce7d1b4472d4166faff48b2aa26ce21c2ec3a87a41ec",
+      "id": "embed-c2be016ecd7d8b36af31d396ecab7ea5c7c5cdc7782881c678bb8eb853db2bf7",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-fc928e2cfa0b3e77c9225a57"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-4bd52a8a3e613cdd06aaed76"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-75b99ebc8e7d643c3b2e6077",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-6-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-8-6-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [
+          {
+            "block_id": "local-8-6-1",
+            "end": 345,
+            "start": 0
+          }
+        ],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "eligible",
+      "text": "Newsletter-NITI-SandhanOct-25.pdf\n\nThe report highlights innovation from India’s most\nunderdeveloped districts/blocks under the Aspirational\nDistricts Programme (ADP) and the Aspirational Blocks\nProgramme (ABP). It showcases how data-driven\ngovernance, inter-departmental convergence, community\nparticipation, and adaptive local solutions have improved\noutcomes in key indicators.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 382
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "eb0504578278c5752c75787fd004d2d5eec0375d5310d8f34462d51f06e28666",
+      "id": "embed-efeaea5740a20be2a0030cb3ae23a5e10b1228c733de95659435a99625795473",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-75b99ebc8e7d643c3b2e6077"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-fc928e2cfa0b3e77c9225a57",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-8-1",
+          "local-8-8-2",
+          "local-8-8-3"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-8-8-1",
+          "local-8-8-2",
+          "local-8-8-3"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [
+          {
+            "block_id": "local-8-8-1",
+            "end": 381,
+            "start": 0
+          },
+          {
+            "block_id": "local-8-8-2",
+            "end": 412,
+            "start": 0
+          },
+          {
+            "block_id": "local-8-8-3",
+            "end": 382,
+            "start": 0
+          }
+        ],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "eligible",
+      "text": "Newsletter-NITI-SandhanOct-25.pdf\n\nOver the next decade, the adoption of Artificial Intelligence (AI) across sectors is expected to add $17–26 trillion (T) to the global economy.\nIndia’s combination of a large STEM workforce, expanding R&D ecosystem, and growing digital and technology capabilities positions the\ncountry to participate in this transformation, with the potential to capture 10–15% of global AI value.\n\nPlaced against India’s economic outlook, this potential becomes more significant. At its current growth rate of 5.7% (as of writing of\nthe roadmap), India’s GDP is projected to reach $6.6T by 2035. However, under the aspirational 8% growth trajectory outlined in the\ngovernment’s vision for the nation, India’s GDP could increase to $8.3T, representing an incremental $1.7T compared with the current\ngrowth path.\n\nThe roadmap underscores AI as a pivotal driver of\neconomic growth, capable of enhancing productivity\nand fostering innovation across sectors. Key insights\ninclude AI’s transformative potential in industries such\nas banking and manufacturing, its role in advancing\nresearch and frontier technologies, and the necessity\nof coordinated efforts among government, industry,\nand academia.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 1230
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-3e3836860c422bf2422d97b6d212a6186d2cf189433d6fd7ef6d25d0126aba41",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-1-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-1-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-1-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-34df22f71fcf27805af4a6ead5a1dc98afbc2472f5e146d524a3abb3e17b3ff6",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-2-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-2-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-2-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-1901da472afa544373aafc0cec08f1ff910cb3b3cc94eddbda34c0606d67c697",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-3-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-3-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-3-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-b51a3487d680e8d47f0dc249daaa7f0bb46135c363426076088f73b0ef77011d",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-4-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-4-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-4-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-3e907cc5b2aaf497a8bef70c6b06cc1c23320d26bcd60cfe0f35daf33595393c",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-4-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-4-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-4-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-6618d3dd86f93e2f76a92e6db822e80a422789b00bbb02d7e9c4979ec552dc68",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-4-4",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-4-4"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-4-4"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-320726af42ae5ab3c3b9660785956eb6217cf168859843084778ebba9c934b72",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-5-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-5-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-5-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-422ed9b250051fd2cc787aa35b390588a6eefa4fe93842ecc7f6dd5db6b5d976",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-6-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-6-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-6-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-1f754e2551701688def1bf478789b3aae2ebac2567f3882862bd576157cc2406",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-7-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-7-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-7-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-91bb7c76cfa69dce6062c8494b470be38f2247471a44c505778f2f80e788da88",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-8-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-8-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-8-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-5f226b45bffc8353c2acbdd598e265613c8e24d793a22d5374c170c25cc5023a",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-8-3",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-8-3"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-8-3"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-56c1faf99c5a5d13d4fca39251f1b202946014f4a5af0023c84422e3a73b045c",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-9-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-9-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-9-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-a39851ac4296dcaabbdab2be423d688b3f4705b8f7dfbd523aa5a7545a4475c6",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-10-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-10-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-10-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-de09c72a8e407b64c01c133de03ddd2691670cb4421d68377289ee7d25c0a233",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-11-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-11-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-11-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-bcf70087d9f67e98a3822c18c1303ec8357610ffd626b5db3a4fd4acf0ee2f59",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-11-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-11-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-11-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-e4dca9d337cc170774d522315686445f9638c6b856dad999ca1655cb981f9062",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-12-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-12-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-12-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-80270c016921026dec8abe2865174fb01717a07b43bc0121e7db891e48a45cc9",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-13-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-13-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-13-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-b0df3447803ffe415fcccf9c73816f0bc9bb353a0b3172e0e80b75244d851d68",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-14-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-14-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-14-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-1579808d1c4d2b96316dcf82858f75912400298576f695b69e630ef858879542",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-15-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-15-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-15-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-9ae53335d8e3a500f376c703025a82afb4c54ccda330f6a38c7a75768092e52d",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-16-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-16-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-16-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-f4a04c9d84ed260f8217292cbda99f67f6eddd98ba391113f3367c9575fa8b82",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-17-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-17-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-17-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-966a0b57a1a7bc1d636c0df47277ea86e26225bb43f1108f4514d2ab0534350a",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-18-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-18-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-18-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-efc6716af5d91333d4c4bb829154dbbf445019a37c4040b8c94755c23f75b897",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-19-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-19-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-19-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-5f4e33c00a715d5197cc63af06330b17b4689ad63a4dc1cbaabc00a909afb89b",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-20-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-20-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-20-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-f90dbb25a7816378cb039af70e4f52657d79255ea3506eeec4b6472c523e38f4",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-21-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-21-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-21-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-017dffdfe1b9620d88a3cbad1cbd95d92129e13a35fb3c49788c4805e8f88e3a",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-22-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-22-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-22-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-3ae348de6969e021f66d042b210b85a91e57c49826ea2b57516788f0e1bb778b",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-1-23-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-23-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-1-23-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-b3664627ae485c8b14909d74b919e16f53fff680c7fdcc7f0a3ab615f0690e9d",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-1-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-1-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-2-1-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-c4401c201e64b5ad7ea328d76b74c50d49f13ad39d6bcdd9fb03a20b93419f16",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-1-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-1-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-2-1-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-4808c87a0e5886cfaedd8d97fd240181ee3bb82fb3ef79306102d042d94c4cb0",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-2-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-2-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-2-2-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-37c63fd198eb766af3bca655fc42458cd0c0ef95e4ebabf0f16b2b2c33ff22af",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-3-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-3-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-2-3-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-7807b949731e08011b8e3d876a3e46b611a9242b39c4017afbd6865afdca6f43",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-4-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-4-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-2-4-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-44f974529c1a4ca266daf4dbf387102161963f6f547dab7c31e1f70c5859c8cc",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-4-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-4-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-2-4-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-125564b60258bdd0de0550bfb0800a51736fa00db0ac09f1350ef42f709b9c99",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-4-3",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-4-3"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-2-4-3"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-e721d43318e42d26ce6fc7b7727fa2c070dec7f2038f6633504d53da906c2e5a",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-5-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-5-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-2-5-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-dbe02b5e9c0a5e4a34fa0f50a1ae46d337050611869614d3ff8ca4727d62a86a",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-6-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-6-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-2-6-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-2fc7dbe9da873616d442d68a6118f6f7126b5b92df573e10ca49881aece07d7d",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-6-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-6-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-2-6-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-d469b1c4481163789f3d152cd4302375573b0ca0fad2f4967cf9027c514a75e0",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-7-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-7-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-2-7-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-a98a4a9c8c987978c0487613832166825a96ce8695290fcc610c5bffee95dad4",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-7-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-7-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-2-7-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-05055147d2ad31431481cf137a105209572c85752cd17b971f8de225a24a31db",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-8-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-8-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-2-8-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-6e3bdb447fcec098f309f6a8f221fecbd08e99f56c9b965611c6890fd54e25aa",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-8-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-8-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-2-8-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-efcf753e12c754b416b64497542917ae973bba1d490e27a63b240c2250f525fb",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-9-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-9-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-2-9-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-79de5404685c73ba56e14049cda9c591fa315e45d2894d8b93816aab2e993fdd",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-10-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-10-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-2-10-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-c467070445e623de809720539a02020e6d422a061f28fe034b1fc93f6fbeb10f",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-12-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-12-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-2-12-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-e3975b71eb130d486dbe2eb6984765571b390eb5aea1959d718897d8f232cf63",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-13-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-13-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-2-13-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-11f499da5bda63d61c0f1a9593a0d8989524cc7865e9f3c3d86edd1db04879e7",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-15-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-15-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-2-15-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-93e4a2e1063a64a24d37afebfdc210f59f836f8f5401f598434ded13cf50dbd7",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-2-15-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-15-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-2-15-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-461644a15780a4337f1832aabd2c5b6e87bdb92b0f5484030505571dbaa00f4e",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-3-1-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-3-1-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-3-1-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-4201a7a7b5b3a1276f00b0b5b5230f482b19a6e824702e9bc431f4afc8f47973",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-3-2-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-3-2-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-3-2-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-98939d6db401c95ff351891e8eb2f4162e0c34f7cf5bab62f51bbbb75ef39252",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-3-2-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-3-2-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-3-2-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-027455634f81eea92142f51fd71bba1da3441ecc7646f902b76c96d15251ce4f",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-3-3-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-3-3-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-3-3-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-e951c96158b12d39c646d253daeccfeb48a98f99480865cd5e98d73fd57c12e0",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-3-4-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-3-4-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-3-4-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-7b262729f10e4e1f7dea5a514e84e46551a57f18b14ff1958b0349401e65fa54",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-3-5-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-3-5-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-3-5-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-fe030afabf20cf8634533720e8db258174e126d35b3c15df43b35563b97cd307",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-3-6-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-3-6-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-3-6-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-45450ab413dca5b929c46f6787de29f92d4cca50c3d1d9bab5e4e1c575d2e543",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-3-6-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-3-6-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-3-6-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-634bcdeeba3701b3b3e9eca36a507e9d69796e6a76d087808aada6bce6629224",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-3-6-3",
+        "asset_refs": [],
+        "block_ids": [
+          "local-3-6-3"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-3-6-3"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-45cde174893ffb855b9599d5c9da3d16ec20c403c8fe7cb70d023b38472f697d",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-3-7-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-3-7-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-3-7-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-41d911411766cb49ee795b5ae3b61f03a56dc33da6d00ac3a7a36d3444fe1524",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-3-8-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-3-8-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-3-8-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-3cac1c7dd9f560edff523f58c0f50a4210aa9b25fefa4c107ef70b9e55a56ea0",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-3-8-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-3-8-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-3-8-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-6f56fd7ee3f648a4546ada2ecef6b23d15524dc07aad1b489aa2840dc0507775",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-3-10-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-3-10-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-3-10-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-fda44e8c3876014b3fb7ce1f1785d15fa22b3c59f0fafe28a86e85d3fd256cad",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-4-1-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-4-1-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-4-1-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-63d9a4f1c1369d7cdc0a744244dbe7521d1198179053ae704ac037150c0f5760",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-4-2-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-4-2-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-4-2-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-78fcba889283f75208fbd374cac81d6b23375234b0f178023d899395dac1eb16",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-4-2-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-4-2-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-4-2-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-61c38385649f1c692cb8aecb4d21ae0cdf0f1871c1689e096472a316d308ed0f",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-4-3-4",
+        "asset_refs": [],
+        "block_ids": [
+          "local-4-3-4"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-4-3-4"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-10817a2b7b940d1bc367dadbaaac61e7fbcc1236c89d71308245970a98430916",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-4-3-5",
+        "asset_refs": [],
+        "block_ids": [
+          "local-4-3-5"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-4-3-5"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-8aeeeb07313ca0fa4c4293a57ba2d3275f2ddb59f6958c5a27a7a1fb942790e9",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-4-4-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-4-4-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-4-4-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-70e6bdc6dd4fba245ffe00ce126a924279a556c77f0c2617b0073c865b318c9f",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-4-4-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-4-4-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-4-4-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-1f9fcc4fea0b2b3482823f8c0c97c3fb515480748be56dd698b4215460e47e12",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-4-5-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-4-5-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-4-5-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-fae789d89e038637cdb3031ae02a0935f1a534fbdca40fbe002813b1962c524a",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-4-5-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-4-5-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-4-5-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-6638c433575e34f61cd000b07ba32f44f3ee15d4ee545ee28b7ad9978fae2fee",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-4-6-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-4-6-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-4-6-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-8466812af7b1dea841bf003aa517918bb0faaad2d5a9d9f1c1a0cf228269c34f",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-4-8-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-4-8-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-4-8-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-b796b05afad80855286a9151b64997cabc20db59a04461b7c6e8a55c024f6b2a",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-4-9-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-4-9-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-4-9-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-584e2b6ff77350230658d1cea77e053e959e484ca7a035e903b805057e15164b",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-4-10-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-4-10-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-4-10-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-3309017d61fd98e907f2d9801110004ac2ae2363f1e98c533c4b7251752e6865",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-5-1-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-5-1-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-5-1-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-d020155cd6a963c815b20a797879e0b6b586f69adb1b0ffb42d5b751e6cf8079",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-5-2-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-5-2-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-5-2-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-b871afcf73c6d7da723a6acca0103ca86b1352c79ff4c3e3f69f550690010f4b",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-5-2-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-5-2-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-5-2-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-1e7941e042dc766646eb1a7b2cf030921d07bb52bf87fa87957c66cf482f1b3a",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-5-3-5",
+        "asset_refs": [],
+        "block_ids": [
+          "local-5-3-5"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-5-3-5"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-3bd9af58c5c63a9310ad2a72defa1f40d4f5f7030f842770b20f979b7ff24c99",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-5-4-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-5-4-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-5-4-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-5cc559bb73ab780778ae0134e491dc172089181444fcd7df363b717bcc17552b",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-5-5-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-5-5-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-5-5-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-34e289f9966d2c57525b1bed1b97413ca871973bd4f2044bf514dbb29ccc3da2",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-5-5-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-5-5-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-5-5-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-736a64f0d933a370e8eb26d2dbe4a0e3f5d4bbb95e6521dfb04bbe669f2a784f",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-5-6-3",
+        "asset_refs": [],
+        "block_ids": [
+          "local-5-6-3"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-5-6-3"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-65326ffdfcbe4d224df4678ca85d683bb8fa2403cbfa8e3b40cc4cd9418d9acf",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-5-6-4",
+        "asset_refs": [],
+        "block_ids": [
+          "local-5-6-4"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-5-6-4"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-a1ccb6d49dba1f1339b63aceea75245e2fdccff4e1293b904cf88d093b5ce20d",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-6-1-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-1-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-6-1-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-b3833b8332f73d64f99d85770c50f7b6cafc805dc626e28e79023b85757ac724",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-6-2-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-2-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-6-2-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-0bc38b660bb494df9285ca6ded6b9a6663defdc371da9c22765ea583d78e64db",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-6-2-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-2-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-6-2-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-ff6884ad5ed65571227e481dbe8beb8bc03b56b90d1a8b08005cf50d46d6da47",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-6-4-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-6-4-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-6-4-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-f7746427e52a345e740af9be93b5d6c2d67ea5cfb1906df3e0d35fc7fc0b9204",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-1-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-1-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-7-1-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-48b3c3370c6b165d11733c7c240f169762d54d5828907c8226d2dd17de5f154e",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-2-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-2-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-7-2-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-d03d33c72b76e06200783141ab6106318397fd6f24cf0c565e221d30f6e731c6",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-2-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-2-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-7-2-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-c19ec1868c6c543ccf68b9e07f327b2ba6694811f726698b322c17ac8d77e7d1",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-3-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-3-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-7-3-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-cd4dd265175dc49a9b002e29c4fe1003bf684ad4acd10562061b78978bc085e0",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-4-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-4-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-7-4-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-e6efceba6c3cdaf0ab9cdea9631009288a7542e8c025e455502ff0463c320e6f",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-5-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-5-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-7-5-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-03c3d0d00951d690fd223884d1c6e84d3b13a344a6ea9f17cbe1ba77fc7ccebc",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-6-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-6-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-7-6-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-90d012b8c8c4170aea0af310edccf087589f759024c87d135deae77ff90b2ba1",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-6-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-6-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-7-6-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-55c29f405206c7bff29b7bce570d2181690ae5cc2911070de11e6b8acbc42b49",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-7-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-7-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-7-7-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-1249e58c4120fcaebc9de8e98dfb61e815b5ca7afd294b209ee07200cc7f76f9",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-8-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-8-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-7-8-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-3c5e18d75406d2177acc6af96379af91624013b2747e6bd9626998370967ff1a",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-9-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-9-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-7-9-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-291b279b58b63ccb2cfaa9c3e0b423abb44b53ee51dc9bbb551b237874f6d640",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-10-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-10-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-7-10-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-d78f5c656e62faf1398b90ee179881d56b452d000c6bd4e7ec6feb3b2f5a346a",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-7-11-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-7-11-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-7-11-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-a8618030da192df3f78881c818d7304c8e34563b852cebfc005a52cc48075741",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-1-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-1-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-8-1-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-abb40b3ff136d39083a2436f1f723211ab34714cbfbfd780ae575925d5e919fc",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-2-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-2-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-8-2-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-3e92df908b2790e8e70b22abd36d07dc9a1bd6e3f53902d947c6f4072358863d",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-2-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-2-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-8-2-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-8ff0726e483082a24facc4741c4aaa834f78a7fc53b35b368695fe6a26349ffe",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-3-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-3-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-8-3-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-f8c50dde5dd188ca9fc8c4d89ac500b8efbc342c2c954a3ffe059b0e9d8d4d2a",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-4-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-4-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-8-4-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-a592e63eb606ea0e16c5975b1cdc5eb41d3314440070cedcb04f90271c6d1826",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-4-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-4-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-8-4-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-185d508643d6dcb83ed20252939ed4b07987676d3ea4415670500049bb56f643",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-5-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-5-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-8-5-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-2a838849fdebb807c26a2b3bfa876ebb3b46e749711369724b244dd5f7b282b6",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-7-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-7-1"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-8-7-1"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-708966758077fb208d4da2a576027b17e22ae8e5fc596af2fd623c3fbe3e203b",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-7-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-7-2"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-8-7-2"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-d1b443550a2bd70b068ae7772e9792065eec8129522efb0c70c51c1af9c55f12",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-8-8-4",
+        "asset_refs": [],
+        "block_ids": [
+          "local-8-8-4"
+        ],
+        "document_id": "pdf-cc6990e2e356ac3668cfe353",
+        "filename": "Newsletter-NITI-SandhanOct-25.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "88a5a8da99530b88",
+        "source_lineage_ids": [
+          "local-8-8-4"
+        ],
+        "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
+        "spans": [],
+        "title": "Newsletter-NITI-SandhanOct-25.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    }
+  ],
+  "missing_pages": [],
+  "schema_version": "1.0",
+  "token_budget": {
+    "bound_applies_to": "byte_covering_tokenizers",
+    "max_input_tokens": 4096,
+    "method": "utf8_byte_count",
+    "model_id": "amazon.titan-embed-text-v2:0",
+    "model_max_characters": 50000,
+    "model_max_tokens": 8192,
+    "provider_tokenizer_verified": false
+  }
+}

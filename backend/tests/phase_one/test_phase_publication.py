@@ -32,6 +32,70 @@ def no_cloud():
     pytest.fail("Offline repair or replay attempted a cloud call")
 
 
+@pytest.fixture(scope="module")
+def semantic_baseline(tmp_path_factory):
+    root = tmp_path_factory.mktemp("semantic-baseline")
+    repository = Path(__file__).resolve().parents[3]
+    for name in ("2212.14776v3", "2304.10557v6"):
+        folder = root / name
+        folder.mkdir()
+        for filename in ("repaired.md", "blocks.json", "chunked.json"):
+            (folder / filename).write_bytes(subprocess.check_output(
+                ["git", "show", f"7518614:backend/output/{name}/{filename}"], cwd=repository,
+            ))
+    return root
+
+
+def test_source_replay_retires_heatmap_tables_and_axis_ticks(tmp_path, semantic_baseline):
+    from main import replay_document
+
+    pdf = Path(__file__).resolve().parents[3] / "data/academic_research/set_aside/2212.14776v3.pdf"
+    destination = tmp_path / "heatmap"
+    replay_document(semantic_baseline / pdf.stem, destination, source_pdf=pdf)
+    artifact = json.loads((destination / "chunked.json").read_bytes())
+    axes = {str(i) for lo, hi in [(1168, 1176), (1179, 1187), (1190, 1198)] for i in range(lo, hi + 1)}
+    assert all(artifact["blocks"][key]["status"] == "excluded" for key in axes)
+    assert not {"1166", "1177", "1188"} & set(map(str, artifact["typed_evidence_ids"]))
+    assert all(axes.isdisjoint(map(str, row["source_block_ids"])) for row in artifact["chunks"])
+    figure = next(row for row in artifact["blocks"].values()
+                  if row["type"] == "figure" and row.get("caption_id") == "blk-66")
+    assert {1165, 1166, 1177, 1188} <= set(figure["source_block_ids"])
+
+
+def test_source_replay_binds_caption_and_recovers_numbered_displays(tmp_path, semantic_baseline):
+    from main import replay_document
+
+    pdf = Path(__file__).resolve().parents[3] / "data/academic_research/2304.10557v6.pdf"
+    destination = tmp_path / "transformers"
+    replay_document(semantic_baseline / pdf.stem, destination, source_pdf=pdf)
+    artifact = json.loads((destination / "chunked.json").read_bytes())
+    assert artifact["blocks"]["90"]["caption_id"] == 91
+    assert {art: artifact["blocks"][art]["caption_id"] for art in ("141", "161")} == {"141": 142, "161": 162}
+    assert artifact["blocks"]["90"].get("description") is None
+    formulas = [row for row in artifact["blocks"].values() if row["type"] == "formula" and row["page"] == 3]
+    assert {row["label"] for row in formulas if row["status"] == "evidence"} >= {"1", "2"}
+    assert all(row["bbox"] and row["source_fragments"] for row in formulas)
+    again = tmp_path / "replayed"
+    replay_document(destination, again, source_pdf=pdf)
+    assert (again / "blocks.json").read_bytes() == (destination / "blocks.json").read_bytes()
+
+
+def test_only_positioned_caption_text_receives_source_provenance():
+    from phase1.publication.source_visuals import bind_source_figures
+    from phase1.repair.structure.layout import PageLayout, SourceText
+
+    layout = PageLayout(200, ((SourceText("Figure 1: Observed changes", 20, 110, 91, 10),),))
+    blocks = [
+        {"id": "image", "type": "image", "page": 1, "bbox": [20, 103, 120, 169]},
+        {"id": "caption", "type": "caption", "page": 1, "bbox": [18, 78, 114, 92],
+         "content": "Figure 1: Fabricated conclusions"},
+    ]
+    resolved = bind_source_figures(blocks, lambda page: layout)
+    assert resolved[0]["caption"] == "Figure 1: Observed changes"
+    assert resolved[1]["content"] == "Figure 1: Observed changes"
+    assert resolved[1]["native_caption"] == "Figure 1: Fabricated conclusions"
+
+
 def repair(markdown, elements, **kwargs):
     return PDFRepair(kwargs.pop("factory", no_cloud), **kwargs).repair(
         ODLExtractionResult("fixture", markdown, elements, [], {}, {})

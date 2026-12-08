@@ -5,12 +5,13 @@ from dataclasses import asdict, dataclass
 from typing import Any
 
 from phase1.publication import (
-    markdown_headings,
     publication_version,
     reconcile_markdown,
     repair_projection,
 )
 from phase1.publication.coverage import annotate_blocks
+from phase1.publication.grounding import ground_source_blocks
+from phase1.publication.identity import canonical_headings
 from phase1.repair.contracts import FigureDescriptionRecord, RepairIssue, _DamagedRegion
 from phase1.repair.deterministic.service import DeterministicRepairReport
 from phase1.repair.markdown_patterns import _HEADING, _IMAGE
@@ -165,6 +166,8 @@ def project_repair(
         final_markdown, repair_projection(structured, block_updates, retired_blocks, insertions),
         page_layout=page_layout,
     )
+    if page_layout is not None:
+        blocks = ground_source_blocks(blocks, page_layout)
     annotate_blocks(blocks, figure_descriptions, active_version)
     published_version = publication_version(
         document_id, active_version, final_markdown, blocks, figure_descriptions,
@@ -172,7 +175,7 @@ def project_repair(
     versioned_blocks = tuple(
         {**block, "source_version": active_version, "published_version": published_version} for block in blocks
     )
-    versioned_headings = tuple(markdown_headings(final_markdown, active_version, published_version))
+    versioned_headings = tuple(canonical_headings(final_markdown, blocks, active_version, published_version))
     for block in blocks:
         if block.get("unverified_tick_glyphs"):
             issues.append(RepairIssue(

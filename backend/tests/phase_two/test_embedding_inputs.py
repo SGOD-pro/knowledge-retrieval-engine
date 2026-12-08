@@ -15,7 +15,7 @@ def canonical(*blocks, filename="sample.pdf"):
 
 
 def test_narrative_coverage_overlap_and_stability():
-    prose = "The measured change was −5 µg. " * 40
+    prose = "The change was −5 µg. " * 40
     doc = canonical({"id": "title", "type": "heading", "level": 1, "content": "Experiment"},
                     {"id": "body", "type": "paragraph", "content": prose})
     manifest = build_embedding_inputs(doc, max_input_tokens=140)

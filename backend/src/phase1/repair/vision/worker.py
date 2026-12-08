@@ -187,6 +187,7 @@ def run_model_repairs(
             verify_ms = (time.perf_counter() - t_ver0) * 1000.0
             apply_descriptions(
                 source, figures_to_repair, changes, resolved, adapter, image_jobs, source_fig_jobs, run.active_version,
+                rendered_crops,
             )
 
     # Release rendered crops immediately

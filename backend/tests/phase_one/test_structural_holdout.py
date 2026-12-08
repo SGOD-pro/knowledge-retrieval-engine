@@ -34,6 +34,17 @@ def test_frozen_holdout_repair_and_chunking(tmp_path, monkeypatch):
     assert all(set(map(str, group["source_block_ids"])).isdisjoint(call.target_ids)
                for call in result.telemetry.call_records)
     assert group["id"] not in chunks["typed_evidence_ids"]
+    appendix = chunks["blocks"]["353"]
+    assert (appendix["type"], appendix["level"], appendix["content"]) == ("heading", 2, "A APPENDIX")
+    heading = chunks["blocks"]["blk-263"]
+    assert (heading["type"], heading["level"], heading["content"]) == ("heading", 3, "A.1 MODEL SPECS")
+    prose = next(row for row in chunks["blocks"].values()
+                 if row.get("content") == "We choose four different transformer-based architectures:")
+    assert prose["source_block_ids"] == ["blk-263"]
+    assert any(prose["id"] in row["source_block_ids"]
+               and row["heading_ids"][-2:] == [353, "blk-263"] for row in chunks["chunks"])
+    assert {row["content"].partition(" ")[0] for row in chunks["blocks"].values()
+            if row["type"] == "heading" and row["content"].startswith("A.")} == {f"A.{n}" for n in range(1, 14)}
 
 
 def test_unverified_table_fragments_stay_out_of_narrative(tmp_path):

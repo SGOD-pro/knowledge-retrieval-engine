@@ -1,9 +1,35 @@
 {
-  "artifact_origin": "local CSV/Excel adapter and Phase 2 chunker",
+  "artifact_origin": "native worksheet or CSV extraction",
   "automated_failures": [],
   "automated_flags": {},
+  "before": {
+    "build_ms_traced": 5.5,
+    "by_type": {
+      "dataset_schema": {
+        "eligible": 1,
+        "max_input_bytes": 398,
+        "utf8_bytes": 398
+      }
+    },
+    "canonical_issues": [],
+    "canonical_status": "COMPLETE",
+    "coverage": {
+      "canonical_narrative_bytes": 0,
+      "duplicated_bytes": 0,
+      "duplication_ratio": 0,
+      "eligible_unique_bytes": 0,
+      "missing_narrative_bytes": 0
+    },
+    "eligible_inputs": 1,
+    "excluded_inputs": 0,
+    "exclusion_reasons": {},
+    "flag_counts": {},
+    "missing_pages": [],
+    "relationship_counts": {},
+    "status": "reviewed"
+  },
   "binding_notes": {},
-  "build_ms": 0.83,
+  "build_ms_traced": 5.6,
   "by_type": {
     "dataset_schema": {
       "eligible": 1,
@@ -11,11 +37,8 @@
       "utf8_bytes": 398
     }
   },
-  "canonical_artifact": {
-    "integrity": "in_memory",
-    "sha256": "17d201161064477f890789eaa550b1106f96433dabc8e1f299e6dfad5be852b0"
-  },
-  "canonical_issues": [],
+  "canonical_issue_counts": {},
+  "canonical_issues": 0,
   "canonical_status": "COMPLETE",
   "coverage": {
     "canonical_narrative_bytes": 0,
@@ -24,37 +47,26 @@
     "eligible_unique_bytes": 0,
     "missing_narrative_bytes": 0
   },
-  "dataset_schema_checks": [
-    [
-      null,
-      10,
-      727
-    ]
-  ],
   "document": "rs_status_bill_passed_assent-1952-2016.csv",
   "eligible_inputs": 1,
   "excluded_inputs": 0,
   "exclusion_reasons": {},
+  "exclusions": {},
+  "file": "rs_status_bill_passed_assent-1952-2016.csv",
   "flag_counts": {},
-  "manifest_sha256": "c333a05d9d13a6b78db3ac32c85f97e0f760a0aef2e6db4f5e1d9ecafdda2c87",
+  "integrity": "chunked_artifact_only",
+  "manifest_sha256": "51d236fa38a429a70995d08289332e220da0f7d09b9bb4f84c13e9d9163caeb8",
   "max_input_bytes": 398,
   "missing_pages": [],
   "model_calls": 0,
   "neighbor_section_transitions": 0,
+  "offline_stub_requests": 0,
+  "peak_traced_bytes": 805577,
+  "provider_tokens": null,
+  "recovery_ms": 3.57,
   "relationship_counts": {},
   "reproducible": true,
-  "semantic_judgments": [
-    "Schema preserves the separate lower and upper house debate fields and the assent notification column."
-  ],
-  "status": "reviewed",
-  "table_checks": [],
-  "token_budget": {
-    "bound_applies_to": "byte_covering_tokenizers",
-    "max_input_tokens": 4096,
-    "method": "utf8_byte_count",
-    "model_id": "amazon.titan-embed-text-v2:0",
-    "model_max_characters": 50000,
-    "model_max_tokens": 8192,
-    "provider_tokenizer_verified": false
-  }
+  "source_sha256": "a9b8fd3a378e6b8c18775dca8fd1753f437f7fc7379cbf8c93cb9aaee855dc8e",
+  "status": "pending_manual_review",
+  "table_checks": []
 }

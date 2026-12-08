@@ -1,73 +1,122 @@
 {
-  "artifact_origin": "tracked publication recovered from bae15a2295899c350ad920f4eacdf4dad3f141f4",
+  "artifact_origin": "versioned native extraction replayed against the original PDF",
   "automated_failures": [],
   "automated_flags": {
-    "embed-056203a35037f2d853683d323adb14c12b497744b5e84b984daf5ccdf82e935e": [
-      "figure_has_no_canonical_caption"
-    ],
-    "embed-0e33109a4be0fd3d6897a6d89ae21dfa0ba68eb26c66343accc2b8de24f612e6": [
+    "embed-15c5c99fa09a212a31904af33edece04caefccd397e09f9f9c902bbfa521487a": [
       "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-1270e5773bf8a93ff9ed2911d42eaec8f89334c56e8e0be6786ee1a648ddd442": [
-      "starts_inside_sentence_boundary_candidate"
+    "embed-1ecea639b58e66df96fb871fb880bb7ca4815a9ab73b42c3e8101cd3b75104e9": [
+      "formula_has_no_explicit_surrounding_prose"
     ],
-    "embed-12740e30514d37d13f66553eb164e6fbbde55d0e54fde194624446e4e30f224a": [
-      "figure_has_no_canonical_caption"
+    "embed-438c23f4fc417e70a373ab578f27d7b05a4beac231e18fc9028412df040eb2a9": [
+      "formula_has_no_explicit_surrounding_prose"
     ],
-    "embed-3b532e0aafb568cfb08ca59fff59c99b2f8d9602aeedfe72ebf236c62207e12b": [
-      "figure_has_no_canonical_caption"
-    ],
-    "embed-429c0081e16b6f9966dd5a607d549f36ecb7ab6fc1214c1136dd3b5dce5dce31": [
-      "starts_inside_sentence_boundary_candidate"
-    ],
-    "embed-4fd687bd7fc38009c19783ddfdad5de6a16ef78bad60e94e2a4cd860443f3557": [
-      "figure_has_no_canonical_caption"
-    ],
-    "embed-52f9b92a8592d0f0ee6188dcdeda22483515ba91cef0769418d0aba38c6391a7": [
-      "starts_inside_sentence_boundary_candidate"
-    ],
-    "embed-960de2445215f620579f6a7297824ae3cd122dec8c5ee358dd6a47044493adb5": [
+    "embed-5488c8d598ac813be91027cd1b450fc9956c0999ce44fa9b3db7e53ea271b79f": [
       "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-9902011846256864ace36dd1d57b71efd6b545405e4c85fdaa3f4605cfd7d5f9": [
-      "starts_inside_sentence_boundary_candidate"
-    ],
-    "embed-a3e74a8537b97cec653731a402a79722b82cc9f79ade713ae9922432befbc050": [
-      "figure_has_no_canonical_caption"
-    ],
-    "embed-aec5c11f39e8bb96b719ef70aa5fbf2ab762fd04cdb15df8a1b12b489eeace63": [
-      "figure_has_no_canonical_caption"
-    ],
-    "embed-b798545481987b58c0704d3cf80215a08c1df926d22641752160634647d55012": [
+    "embed-68ff07483505798a05a8c093885c81b8e9c782652c40c0c2b48f397847647320": [
       "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-c0e1edec7a402e4b95d1cecc864aa64afdfad4fc6c0e194256cccdca01396876": [
+    "embed-694c74f74cda0edc2d2249615a38b10698c0c9c787655541ba4061800f6dbc10": [
+      "formula_has_no_explicit_surrounding_prose"
+    ],
+    "embed-a1c5416648835a658db8cc1434c89bf6a328c7bc1057597a40133985e2cf2990": [
+      "formula_has_no_explicit_surrounding_prose"
+    ],
+    "embed-bc8ada2fffd402175a7e924f82a1b68b5c785010ccc10e6b292e6cfb2b7dd730": [
       "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-c3709a62418c265659a4b229a235de8ab576eb956ec0355ad4ad2ae2ecbebcfb": [
-      "starts_inside_sentence_boundary_candidate"
+    "embed-d4540ba128cdda4478f85b1a4ba73f6babce55f8395f82c12e09541097fd7480": [
+      "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-efff0503e70deebdf0584ce16198085f2790abefa20f056a03e11e86d2a1794e": [
-      "starts_inside_sentence_boundary_candidate"
+    "embed-e0637949c89e81a969df233cfec10aa62914215eea1d174926be2f0589ae656b": [
+      "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-f3baf5e858cfcd7c13db9ca95f4288463f0fdf8146cf9153a8f7665d3fd138c1": [
-      "figure_has_no_canonical_caption"
+    "embed-e381e3db0d280e3d9c46e2ecb4c6d0a3f9912764be86d534ec9bc23f76c42bcc": [
+      "formula_has_no_explicit_surrounding_prose"
+    ],
+    "embed-f947fd4a1ff14428ca82115aa874ac8e6a5224c473099b363d562bcf5c8ac478": [
+      "source_paragraph_ends_without_sentence_punctuation"
     ]
   },
-  "binding_notes": {
-    "figure_descriptions_without_provenance_field": 7
+  "before": {
+    "build_ms_traced": 59.0,
+    "by_type": {
+      "caption": {
+        "excluded": 5,
+        "max_input_bytes": 0,
+        "utf8_bytes": 0
+      },
+      "figure": {
+        "eligible": 7,
+        "max_input_bytes": 754,
+        "utf8_bytes": 3590
+      },
+      "list": {
+        "excluded": 11,
+        "max_input_bytes": 0,
+        "utf8_bytes": 0
+      },
+      "narrative": {
+        "eligible": 28,
+        "max_input_bytes": 2203,
+        "utf8_bytes": 36741
+      }
+    },
+    "canonical_issues": [
+      {
+        "kind": "heading",
+        "line": 47,
+        "page": 2,
+        "reason": "patch_rejected",
+        "target_id": "h-47"
+      }
+    ],
+    "canonical_status": "PARTIAL",
+    "coverage": {
+      "canonical_narrative_bytes": 31145,
+      "duplicated_bytes": 1478,
+      "duplication_ratio": 0.04530545933850351,
+      "eligible_unique_bytes": 31145,
+      "missing_narrative_bytes": 0
+    },
+    "eligible_inputs": 35,
+    "excluded_inputs": 16,
+    "exclusion_reasons": {
+      "canonical_container": 11,
+      "standalone_caption": 5
+    },
+    "flag_counts": {
+      "figure_has_no_canonical_caption": 7,
+      "source_paragraph_ends_without_sentence_punctuation": 4,
+      "starts_inside_sentence_boundary_candidate": 6
+    },
+    "missing_pages": [],
+    "relationship_counts": {
+      "next_chunk_id": 27,
+      "parent_id": 28,
+      "previous_chunk_id": 27,
+      "section": 94
+    },
+    "status": "reviewed"
   },
-  "build_ms": 9.55,
+  "binding_notes": {},
+  "build_ms_traced": 45.5,
   "by_type": {
     "caption": {
-      "excluded": 5,
+      "excluded": 8,
       "max_input_bytes": 0,
       "utf8_bytes": 0
     },
-    "figure": {
-      "eligible": 7,
-      "max_input_bytes": 754,
-      "utf8_bytes": 3590
+    "formula": {
+      "eligible": 6,
+      "max_input_bytes": 653,
+      "utf8_bytes": 2717
+    },
+    "image": {
+      "excluded": 7,
+      "max_input_bytes": 0,
+      "utf8_bytes": 0
     },
     "list": {
       "excluded": 11,
@@ -76,69 +125,68 @@
     },
     "narrative": {
       "eligible": 28,
-      "max_input_bytes": 2203,
-      "utf8_bytes": 36741
+      "max_input_bytes": 2198,
+      "utf8_bytes": 34210
+    },
+    "paragraph": {
+      "excluded": 23,
+      "max_input_bytes": 0,
+      "utf8_bytes": 0
     }
   },
-  "canonical_artifact": {
-    "integrity": "upstream_digests_verified",
-    "sha256": "219f1f4c4c12b567b18ec437a4638d8c7d39c3fc2348b444eeb4e3dd025a4bf5"
+  "canonical_issue_counts": {
+    "patch_rejected": 1,
+    "visual_description_unverified": 7
   },
-  "canonical_issues": [
-    {
-      "kind": "heading",
-      "line": 47,
-      "page": 2,
-      "reason": "patch_rejected",
-      "target_id": "h-47"
-    }
-  ],
+  "canonical_issues": 8,
   "canonical_status": "PARTIAL",
   "coverage": {
-    "canonical_narrative_bytes": 31145,
-    "duplicated_bytes": 1478,
-    "duplication_ratio": 0.04530545933850351,
-    "eligible_unique_bytes": 31145,
+    "canonical_narrative_bytes": 29646,
+    "duplicated_bytes": 510,
+    "duplication_ratio": 0.016912057302029448,
+    "eligible_unique_bytes": 29646,
     "missing_narrative_bytes": 0
   },
   "document": "2304.10557v6.pdf",
-  "eligible_inputs": 35,
-  "excluded_inputs": 16,
+  "eligible_inputs": 34,
+  "excluded_inputs": 49,
   "exclusion_reasons": {
     "canonical_container": 11,
-    "standalone_caption": 5
+    "source_display_component": 23,
+    "standalone_caption": 8,
+    "unresolved_canonical_evidence": 7
   },
+  "exclusions": {
+    "canonical_container": 11,
+    "source_display_component": 23,
+    "standalone_caption": 8,
+    "unresolved_canonical_evidence": 7
+  },
+  "file": "2304.10557v6.pdf",
   "flag_counts": {
-    "figure_has_no_canonical_caption": 7,
-    "source_paragraph_ends_without_sentence_punctuation": 4,
-    "starts_inside_sentence_boundary_candidate": 6
+    "formula_has_no_explicit_surrounding_prose": 5,
+    "source_paragraph_ends_without_sentence_punctuation": 7
   },
-  "manifest_sha256": "9af6641f897f9dd958c4dadfaf6d3370cc0a39390fa15838f0c9e004acba8ad9",
-  "max_input_bytes": 2203,
+  "integrity": "upstream_digests_verified",
+  "manifest_sha256": "2f5d41741bce57b8e5ee0c9c40284f053a6925cbf29875be0bac510fda5a192c",
+  "max_input_bytes": 2198,
   "missing_pages": [],
   "model_calls": 0,
-  "neighbor_section_transitions": 12,
+  "neighbor_section_transitions": 0,
+  "offline_stub_requests": 0,
+  "peak_traced_bytes": 1787557,
+  "provider_tokens": null,
+  "recovery_ms": 166.62,
   "relationship_counts": {
-    "next_chunk_id": 27,
-    "parent_id": 28,
-    "previous_chunk_id": 27,
-    "section": 94
+    "explicit_reference": 1,
+    "next_chunk_id": 15,
+    "parent_id": 23,
+    "previous_chunk_id": 15,
+    "referred_to_by": 1,
+    "section": 93
   },
   "reproducible": true,
-  "semantic_judgments": [
-    "**Confirmed title defect.** The source is titled An Introduction to Transformers. The builder selects the arXiv side note.",
-    "**Confirmed figure description defect.** Page 3 Figure 3 illustrates a dot product between an input row and an attention column. Block 90 describes scalar multiplication and matrix addition. All seven eligible figures lack a canonical caption.",
-    "**Formula and continuation risks.** Page 3 has numbered equations, yet the manifest has zero typed formulas. Chunk chunk-3d8d2af4a05e72ba1aada405 starts ‘affecting the representation at earlier tokens’. Its section and neighbor links are present, but the standalone sentence is incomplete."
-  ],
-  "status": "reviewed",
-  "table_checks": [],
-  "token_budget": {
-    "bound_applies_to": "byte_covering_tokenizers",
-    "max_input_tokens": 4096,
-    "method": "utf8_byte_count",
-    "model_id": "amazon.titan-embed-text-v2:0",
-    "model_max_characters": 50000,
-    "model_max_tokens": 8192,
-    "provider_tokenizer_verified": false
-  }
+  "source_sha256": "ad6e0372551b5050e1dda8b30af5b5d9b5ee1e98b61e67f550eeea9e03a0fe6b",
+  "status": "pending_manual_review",
+  "table_checks": []
 }

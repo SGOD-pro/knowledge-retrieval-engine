@@ -1,7 +1,122 @@
 {
-  "artifact_origin": "PDF only",
+  "artifact_origin": "local positioned PDF text recovery with partial layout coverage",
+  "automated_failures": [],
+  "automated_flags": {
+    "embed-1b7b0e44ddfb816b27c3e170e4d1a9461be8019758e103936e63cbae161cb4d4": [
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
+    ],
+    "embed-239e4d4c204c4023ef0fe00c9eaead7d60900f8b353460d78909ce1ac802f2bc": [
+      "tiny_body_under_120_bytes"
+    ],
+    "embed-47291e5dde7821de952a1c2850ee7dd4d977e5984cf8d2dd2a22bfdea6f10523": [
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
+    ],
+    "embed-554f336104659b978fbfe09b6b2103b3bd47b5a05bb93a4ab23bb725dfb6e075": [
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
+    ],
+    "embed-5923276f321dcd487dbcf78fc34e0fc4957ac69b8e39d90a11f510b3be5457c9": [
+      "tiny_body_under_120_bytes"
+    ],
+    "embed-659648f0317666d3b5e936f3f391926464a4f9c9ba2d7b9bc2e2a28e8257351d": [
+      "tiny_body_under_120_bytes"
+    ],
+    "embed-730561d0e1bf6d0b6056b19206729d00e168464a9a83f55c1d3be733bc620cf1": [
+      "tiny_body_under_120_bytes"
+    ],
+    "embed-76ff24581306af57edadbb2f92c035b758665c6fd83c1bccb5547cf4df5b31c5": [
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
+    ],
+    "embed-77d214982d5d6695b66ecc3d22f3920a111709d852fae9d96dd5d56863dda2ed": [
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
+    ],
+    "embed-894601b4b937e225ff8ce5d746e92bfed3eb8b8e702949d19a2a61b4e8054474": [
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
+    ],
+    "embed-8c5821f08b5bca6db16bf4ba0520bac235da8f41de1e7c673b01c62a8589d59e": [
+      "tiny_body_under_120_bytes"
+    ],
+    "embed-a68376d1f4307ffe36b38f488c0ea142b75a2cfd6aac76c68771c86469d52056": [
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
+    ],
+    "embed-f829e772c8e07b9bfa36dde61a7275f41f7bf799dc2fa82704c081c925258933": [
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
+    ]
+  },
+  "before": {
+    "status": "missing_canonical_fixture"
+  },
+  "binding_notes": {},
+  "build_ms_traced": 263.5,
+  "by_type": {
+    "narrative": {
+      "eligible": 228,
+      "max_input_bytes": 2091,
+      "utf8_bytes": 207633
+    },
+    "paragraph": {
+      "excluded": 1111,
+      "max_input_bytes": 0,
+      "utf8_bytes": 0
+    }
+  },
+  "canonical_issue_counts": {
+    "offline_pdf_text_layer_missing": 5,
+    "offline_text_requires_layout_review": 1111,
+    "offline_visual_layout_unverified": 1
+  },
+  "canonical_issues": 1117,
+  "canonical_status": "PARTIAL",
+  "coverage": {
+    "canonical_narrative_bytes": 193625,
+    "duplicated_bytes": 1884,
+    "duplication_ratio": 0.009636385025753291,
+    "eligible_unique_bytes": 193625,
+    "missing_narrative_bytes": 0
+  },
   "document": "National-Strategy-for-Artificial-Intelligence.pdf",
-  "embedding_inputs_generated": false,
+  "eligible_inputs": 228,
+  "excluded_inputs": 1111,
+  "exclusion_reasons": {
+    "unresolved_canonical_evidence": 1111
+  },
+  "exclusions": {
+    "unresolved_canonical_evidence": 1111
+  },
+  "file": "National-Strategy-for-Artificial-Intelligence.pdf",
+  "flag_counts": {
+    "less_than_100_new_narrative_bytes": 8,
+    "tiny_body_under_120_bytes": 13
+  },
+  "integrity": "upstream_digests_verified",
+  "manifest_sha256": "56cefb2681bd947d2b7a32221a39578214aface39e220188300c4fb7e493aee4",
+  "max_input_bytes": 2091,
+  "missing_pages": [
+    1,
+    11,
+    23,
+    47,
+    90
+  ],
   "model_calls": 0,
-  "status": "missing_canonical_fixture"
+  "neighbor_section_transitions": 0,
+  "offline_stub_requests": 0,
+  "peak_traced_bytes": 11633382,
+  "provider_tokens": null,
+  "recovery_ms": 339.29,
+  "relationship_counts": {
+    "next_chunk_id": 227,
+    "previous_chunk_id": 227
+  },
+  "reproducible": true,
+  "source_sha256": "da5404dbb584c8956aae707dfcfe324dc1df11a179bc8288af0e898f4e37dcc5",
+  "status": "pending_manual_review",
+  "table_checks": []
 }

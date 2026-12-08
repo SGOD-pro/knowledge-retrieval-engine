@@ -1,0 +1,75 @@
+"""Restore section hierarchy where native text agrees with positioned headings."""
+
+import re
+
+from phase1.repair.structure.layout import text_rows_in_box
+
+_APPENDIX = re.compile(r"^(?:[A-Z]\s+APPENDIX(?:\s|$)|APPENDIX(?:\s+[A-Z][.:]|ES\b|$))", re.I)
+_NUMBERED = re.compile(r"^(\d+(?:\.\d+)*|[A-Z](?:\.\d+)+)\.?\s+(.+)$")
+_REFERENCE_SECTION = re.compile(r"^(?:references|bibliography)$", re.I)
+
+
+def _glyphs(text):
+    return re.sub(r"\s+", "", text).casefold()
+
+
+def _is_heading_row(row):
+    letters = [char for span in row for char in span.text if char.isalpha()]
+    return bool(letters) and sum(char.isupper() for char in letters) >= .85 * len(letters)
+
+
+def _prefix_length(text, source):
+    count = 0
+    for offset, char in enumerate(text, 1):
+        if not char.isspace():
+            count += len(char.casefold())
+        if count == len(source):
+            return offset if _glyphs(text[:offset]) == source and (offset == len(text) or text[offset].isspace()) else None
+    return None
+
+
+def restore_source_sections(blocks, page_layout):
+    result = []
+    for block in blocks:
+        result.append(block)
+        if (block["type"] not in {"paragraph", "text block", "list item"} or not block.get("bbox")
+                or not (content := block.get("content")) or block.get("exclusion_reason")):
+            continue
+        text = content.strip()
+        appendix = _APPENDIX.match(text) or _REFERENCE_SECTION.fullmatch(text)
+        numbered = _NUMBERED.fullmatch(" ".join(text.split()))
+        if not appendix and not numbered:
+            continue
+        layout = page_layout(block.get("page"))
+        rows = text_rows_in_box(layout, block["bbox"])
+        if not rows or layout is None:
+            continue
+        if numbered and not appendix and not _is_heading_row(rows[0]):
+            continue
+        selected = [rows[0]]
+        for row in rows[1:]:
+            if not _is_heading_row(row):
+                break
+            selected.append(row)
+        glyphs = _glyphs("".join(span.text for row in selected for span in row))
+        limit = _prefix_length(text, glyphs)
+        if limit is None:
+            continue
+        title, body = text[:limit], text[limit:].strip()
+        remainder = rows[len(selected):]
+        if body and _glyphs(body) != _glyphs("".join(span.text for row in remainder for span in row)):
+            continue
+        level = 2 if appendix else min(6, 2 + numbered[1].count("."))
+        result[-1] = {
+            **block, "type": "heading", "level": level, "content": title,
+            "heading_provenance": "source_positioned_text",
+        }
+        if body:
+            spans = [span for row in remainder for span in row]
+            result.append({
+                **block, "id": f"section-body-{block['id']}", "type": "paragraph", "content": body,
+                "bbox": [min(span.x for span in spans), layout.height - max(span.y + span.height for span in spans),
+                         max(span.right for span in spans), layout.height - min(span.y for span in spans)],
+                "source_block_ids": [block["id"]],
+            })
+    return result

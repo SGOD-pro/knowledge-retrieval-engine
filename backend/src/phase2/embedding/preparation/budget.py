@@ -1,12 +1,9 @@
 """Partition payloads at bounded narrative and typed boundaries."""
-import re
 from collections.abc import Iterator
 
+from phase2.chunking.boundaries import narrative_windows
 from phase2.contracts import SourceSpan
 from token_count import proven_token_upper_bound as byte_count
-
-_WORD_BOUNDARY = re.compile(r"\s+")
-_SENTENCE_BOUNDARY = re.compile(r"\n\n|(?<=[.!?])\s+")
 
 
 def _narrative_parts(
@@ -19,32 +16,17 @@ def _narrative_parts(
     for span, value in zip(spans, texts, strict=True):
         positions.append((start, start + len(value), span))
         start += len(value) + 2
-    start = 0
-    while start < len(text):
-        end = start
-        size = 0
-        for index in range(start, len(text)):
-            size += byte_count(text[index])
-            if size > available:
-                break
-            end = index + 1
-        if end == start:
-            raise ValueError("Narrative context leaves insufficient room for one Unicode character")
-        if end < len(text):
-            sample = text[start:end]
-            for pattern in (_SENTENCE_BOUNDARY, _WORD_BOUNDARY):
-                last = max((match.end() for match in pattern.finditer(sample)), default=0)
-                if last >= max(1, len(sample) // 2):
-                    end = start + last
-                    break
+    for start, end, _, _ in narrative_windows(text, available):
         part_spans: list[SourceSpan] = [
             {**span, "start": span["start"] + max(start - left, 0),
              "end": span["start"] + min(end, right) - left}
             for left, right, span in positions if left < end and start < right
         ]
         if part_spans:
-            yield text[start:end], part_spans
-        start = end
+            body = "\n\n".join(
+                blocks[str(span["block_id"])]["content"][span["start"]:span["end"]] for span in part_spans
+            )
+            yield body, part_spans
 
 
 def _typed_parts(units, available, separator):

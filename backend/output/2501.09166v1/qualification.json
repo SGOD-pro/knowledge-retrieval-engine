@@ -1,7 +1,88 @@
 {
-  "artifact_origin": "Markdown and telemetry only",
+  "artifact_origin": "local positioned PDF text recovery with partial layout coverage",
+  "automated_failures": [],
+  "automated_flags": {
+    "embed-3eb00e5dd71ae812ca46e4060cd91f751e84f9a6fbe7c5da8c866298e0b3f0d3": [
+      "tiny_body_under_120_bytes"
+    ],
+    "embed-924b386a34f977163b7bfaab77e175e3814f4db1ecea5d5a004ae03c926cac6c": [
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
+    ],
+    "embed-a4b723c908eff80264bd31a4140d46b18a6d781c11bb07ad011bdbb3c898de1b": [
+      "tiny_body_under_120_bytes"
+    ],
+    "embed-d8f47efcf307170908cc916053719f072d11556d6f041451fd44caeffb1fe4b1": [
+      "tiny_body_under_120_bytes"
+    ],
+    "embed-e14bf6ff2a218c9348f90ba0eb198a2536dc37f5e649d6d883d39cc8bd699230": [
+      "tiny_body_under_120_bytes"
+    ],
+    "embed-ffd16d2cebe41537c4bfdd6fa9d1fa3d64d6980f4d76659bd7c67dcb4cfcae43": [
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
+    ]
+  },
+  "before": {
+    "status": "missing_canonical_fixture"
+  },
+  "binding_notes": {},
+  "build_ms_traced": 21.7,
+  "by_type": {
+    "narrative": {
+      "eligible": 26,
+      "max_input_bytes": 1994,
+      "utf8_bytes": 16004
+    },
+    "paragraph": {
+      "excluded": 109,
+      "max_input_bytes": 0,
+      "utf8_bytes": 0
+    }
+  },
+  "canonical_issue_counts": {
+    "offline_text_requires_layout_review": 109,
+    "offline_visual_layout_unverified": 1
+  },
+  "canonical_issues": 110,
+  "canonical_status": "PARTIAL",
+  "coverage": {
+    "canonical_narrative_bytes": 15518,
+    "duplicated_bytes": 0,
+    "duplication_ratio": 0.0,
+    "eligible_unique_bytes": 15518,
+    "missing_narrative_bytes": 0
+  },
   "document": "2501.09166v1.pdf",
-  "embedding_inputs_generated": false,
+  "eligible_inputs": 26,
+  "excluded_inputs": 109,
+  "exclusion_reasons": {
+    "unresolved_canonical_evidence": 109
+  },
+  "exclusions": {
+    "unresolved_canonical_evidence": 109
+  },
+  "file": "2501.09166v1.pdf",
+  "flag_counts": {
+    "less_than_100_new_narrative_bytes": 2,
+    "tiny_body_under_120_bytes": 6
+  },
+  "integrity": "upstream_digests_verified",
+  "manifest_sha256": "35548d202a23603b0d6cec045e32a1233a53792bac3c52cfe9b2bd27c40c2e06",
+  "max_input_bytes": 1994,
+  "missing_pages": [],
   "model_calls": 0,
-  "status": "missing_canonical_fixture"
+  "neighbor_section_transitions": 0,
+  "offline_stub_requests": 0,
+  "peak_traced_bytes": 1298914,
+  "provider_tokens": null,
+  "recovery_ms": 53.34,
+  "relationship_counts": {
+    "next_chunk_id": 25,
+    "previous_chunk_id": 25
+  },
+  "reproducible": true,
+  "source_sha256": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
+  "status": "pending_manual_review",
+  "table_checks": []
 }
