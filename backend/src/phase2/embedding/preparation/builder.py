@@ -1,15 +1,25 @@
 """Build versioned Titan embedding inputs from schema 2.0 without model calls."""
 
-import argparse
 import json
 import re
 from collections import defaultdict
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
-from tempfile import NamedTemporaryFile
+from typing import Literal
 
-from phase2.contracts import CanonicalArtifact, EmbeddingInput, EmbeddingManifest
+from phase2.contracts import (
+    CanonicalArtifact,
+    EmbeddingDocument,
+    EmbeddingInput,
+    EmbeddingManifest,
+    EmbeddingSource,
+    EvidenceType,
+    RelationshipKind,
+    SourceId,
+    SourceSpan,
+)
 from phase2.embedding.preparation.budget import _narrative_parts, _typed_parts
 from phase2.embedding.preparation.serializers.evidence import (
     compact,
@@ -18,13 +28,15 @@ from phase2.embedding.preparation.serializers.evidence import (
     typed_content,
 )
 from phase2.embedding.preparation.validation import NARRATIVE, validate_document
-from pydantic import TypeAdapter
 from token_count import proven_token_upper_bound as byte_count
 
 MODEL_ID = "amazon.titan-embed-text-v2:0"
 MAX_MODEL_TOKENS = 8192
 MAX_MODEL_CHARACTERS = 50_000
 DEFAULT_BUDGET = 4096
+RelationshipLink = tuple[RelationshipKind, str, Literal["explicit", "proximity"]]
+
+
 def encode_manifest(value):
     return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
 
@@ -56,12 +68,12 @@ class EmbeddingInputBuilder:
     def __init__(self, config: EmbeddingPreparationConfig = EmbeddingPreparationConfig()) -> None:
         self.config = config
 
-    def build(self, document, *, artifact_sha256: str | None = None, integrity: str = "in_memory"):
+    def build(self, document, *, artifact_sha256: str | None = None, integrity: str = "in_memory") -> EmbeddingManifest:
         return _assemble(document, max_input_tokens=self.config.max_input_tokens,
                          artifact_sha256=artifact_sha256, integrity=integrity)
 
 
-def build_embedding_inputs(doc, *, max_input_tokens=DEFAULT_BUDGET, artifact_sha256=None, integrity="in_memory"):
+def build_embedding_inputs(doc, *, max_input_tokens=DEFAULT_BUDGET, artifact_sha256=None, integrity="in_memory") -> EmbeddingManifest:
     return EmbeddingInputBuilder(EmbeddingPreparationConfig(max_input_tokens)).build(
         doc, artifact_sha256=artifact_sha256, integrity=integrity,
     )
@@ -71,7 +83,10 @@ def _assemble(doc, *, max_input_tokens, artifact_sha256, integrity) -> Embedding
     """Return a manifest. UTF-8 bytes budget payloads; Titan token counts are unmeasured."""
     memberships, invalid, unsafe = validate_document(doc)
     blocks = doc["blocks"]
-    identity = {key: doc[key] for key in ("document_id", "source_version", "published_version", "filename")}
+    identity: EmbeddingDocument = {
+        "document_id": doc["document_id"], "source_version": doc["source_version"],
+        "published_version": doc["published_version"], "filename": doc["filename"],
+    }
     title = next((b["content"] for b in blocks.values()
                   if b["status"] == "evidence" and b["type"] == "heading" and b.get("level") == 1
                   and str(b["id"]) not in unsafe | invalid), doc["filename"])
@@ -94,11 +109,15 @@ def _assemble(doc, *, max_input_tokens, artifact_sha256, integrity) -> Embedding
             for ref in reference_labels(block, caption_for(block)):
                 labels[ref].add(key)
 
-    def record(kind, anchor, part, heading_ids, refs, pages, links, text=None, reason=None, spans=(), assets=()):
+    def record(
+        kind: str, anchor: SourceId, part: int, heading_ids: list[SourceId], refs: Sequence[SourceId],
+        pages: Iterable[int], links: Iterable[RelationshipLink], text: str | None = None,
+        reason: str | None = None, spans: Iterable[SourceSpan] = (), assets: Iterable[str] = (),
+    ) -> None:
         if text is not None and (byte_count(text) > max_input_tokens or len(text) > MAX_MODEL_CHARACTERS):
             raise ValueError(f"Enriched input exceeds budget: {anchor}")
         content_hash = digest(text.encode()) if text is not None else None
-        source = {
+        source: EmbeddingSource = {
             **identity, "title": title, "anchor_id": anchor, "part": part, "heading_ids": heading_ids,
             "heading_path": [blocks[str(ref)]["content"] for ref in heading_ids],
             "page_refs": sorted(pages), "block_ids": list(dict.fromkeys(ref for ref in refs if str(ref) in blocks)),
@@ -109,7 +128,7 @@ def _assemble(doc, *, max_input_tokens, artifact_sha256, integrity) -> Embedding
             "id": "embed-" + digest(compact(["1.0", MODEL_ID, source, kind, content_hash, reason]).encode()),
             "type": kind, "status": "eligible" if reason is None else "excluded", "reason": reason,
             "text": text, "content_sha256": content_hash, "source": source,
-            "relationships": [{"kind": k, "target_id": ref, "strength": strength}
+            "relationships": [{"kind": k.value, "target_id": ref, "strength": strength}
                               for k, ref, strength in sorted(set(links))],
             "token_budget": {"utf8_bytes": byte_count(text or ""), "estimated_tokens": None,
                              "provider_tokens": None, "limit": max_input_tokens},
@@ -119,16 +138,16 @@ def _assemble(doc, *, max_input_tokens, artifact_sha256, integrity) -> Embedding
         names = [title, *(blocks[str(ref)]["content"] for ref in heading_ids), *extras]
         return "\n".join(dict.fromkeys(name.strip() for name in names if name and name.strip())) + "\n\n"
 
-    def explicit_links(text, anchor):
+    def explicit_links(text: str, anchor: SourceId) -> Iterable[RelationshipLink]:
         for ref in set(references(text)):
             candidates = labels.get(ref, ())
             if len(candidates) == 1:
                 target = next(iter(candidates))
                 if target != str(anchor):
-                    yield "explicit_reference", target, "explicit"
+                    yield RelationshipKind.EXPLICIT_REFERENCE, target, "explicit"
 
-    def section_links(heading_ids):
-        return [("section", str(ref), "explicit") for ref in heading_ids]
+    def section_links(heading_ids: list[SourceId]) -> list[RelationshipLink]:
+        return [(RelationshipKind.SECTION, str(ref), "explicit") for ref in heading_ids]
 
     formula_context = defaultdict(list)
     for row in ordered:
@@ -147,8 +166,9 @@ def _assemble(doc, *, max_input_tokens, artifact_sha256, integrity) -> Embedding
         spans = chunk["spans"]
         heading_ids = chunk["heading_ids"]
         core_links = section_links(heading_ids)
-        core_links.extend((field, str(chunk[field]), "proximity") for field in ("previous_chunk_id", "next_chunk_id")
-                          if chunk.get(field) is not None)
+        core_links.extend((field, str(chunk[field.value]), "proximity")
+                          for field in (RelationshipKind.PREVIOUS_CHUNK, RelationshipKind.NEXT_CHUNK)
+                          if chunk.get(field.value) is not None)
         prefix = context(heading_ids)
         reason = None
         if doc["status"] == "FAILED":
@@ -173,12 +193,12 @@ def _assemble(doc, *, max_input_tokens, artifact_sha256, integrity) -> Embedding
                     eligible_unique_bytes += byte_count(content[max(left, eligible_seen[key]):right])
                     eligible_seen[key] = max(eligible_seen[key], right)
                 seen[key] = max(seen[key], right)
-            parent_links = [
-                ("parent_id", str(blocks[str(s["block_id"])]["parent_id"]), "explicit")
+            parent_links: list[RelationshipLink] = [
+                (RelationshipKind.PARENT, str(blocks[str(s["block_id"])]["parent_id"]), "explicit")
                 for s in part_spans if str(s["block_id"]) not in invalid
                 and blocks[str(s["block_id"])].get("parent_id") is not None
             ]
-            record("narrative", anchor, index, heading_ids, [s["block_id"] for s in part_spans], pages,
+            record(EvidenceType.NARRATIVE.value, anchor, index, heading_ids, [s["block_id"] for s in part_spans], pages,
                    [*core_links, *parent_links, *explicit_links(body or "", anchor)],
                    text=prefix + body if body is not None else None, reason=reason, spans=part_spans)
 
@@ -189,12 +209,12 @@ def _assemble(doc, *, max_input_tokens, artifact_sha256, integrity) -> Embedding
             continue
         heading_ids = memberships.get(key, [])
         links = section_links(heading_ids)
-        for field in ("caption_id", "parent_id", "continues_block_id"):
-            target = str(block.get(field))
+        for field in (RelationshipKind.CAPTION, RelationshipKind.PARENT, RelationshipKind.CONTINUATION):
+            target = str(block.get(field.value))
             if target in blocks and target != key and key not in invalid:
                 links.append((field, target, "explicit"))
         if key not in invalid:
-            links.extend(("child", str(ref), "explicit") for ref in block.get("child_ids", ()))
+            links.extend((RelationshipKind.CHILD, str(ref), "explicit") for ref in block.get("child_ids", ()))
         pages = {block["page"]} if block.get("page") else set()
         refs = [block["id"], *block.get("source_block_ids", ())]
         assets = [source for source in [block.get("source"), *(item.get("source") for item in block.get("source_fragments", ()))]
@@ -215,7 +235,7 @@ def _assemble(doc, *, max_input_tokens, artifact_sha256, integrity) -> Embedding
             if byte_count(enriched) + sum(map(byte_count, units)) <= max_input_tokens:
                 prefix = enriched
                 refs.append(ref)
-                links.append(("referred_to_by", str(ref), "explicit"))
+                links.append((RelationshipKind.REFERRED_TO_BY, str(ref), "explicit"))
         parts = [(None, reason)] if reason else _typed_parts(units, max_input_tokens - byte_count(prefix),
                                                             "" if kind == "code" else "\n")
         for index, (body, reason) in enumerate(parts, 1):
@@ -248,7 +268,7 @@ def _unique_object(pairs):
     return result
 
 
-def load_embedding_inputs(path, *, max_input_tokens=DEFAULT_BUDGET):
+def load_embedding_inputs(path: Path, *, max_input_tokens: int = DEFAULT_BUDGET) -> EmbeddingManifest:
     raw = path.read_bytes()
     artifact = json.loads(raw, object_pairs_hook=_unique_object)
     CanonicalArtifact.model_validate(artifact)
@@ -268,23 +288,7 @@ def load_embedding_inputs(path, *, max_input_tokens=DEFAULT_BUDGET):
                                   artifact_sha256=digest(raw), integrity=integrity)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("chunked_json", type=Path)
-    parser.add_argument("--max-input-tokens", type=int, default=DEFAULT_BUDGET)
-    args = parser.parse_args()
-    manifest = load_embedding_inputs(args.chunked_json, max_input_tokens=args.max_input_tokens)
-    TypeAdapter(EmbeddingManifest).validate_python(manifest, strict=True)
-    destination = args.chunked_json.with_name("embedding_inputs.json")
-    with NamedTemporaryFile(dir=destination.parent, delete=False) as output:
-        temporary = Path(output.name)
-        try:
-            output.write(encode_manifest(manifest))
-            output.close()
-            temporary.replace(destination)
-        finally:
-            temporary.unlink(missing_ok=True)
-
-
 if __name__ == "__main__":
+    from phase2.embedding.preparation.cli import main
+
     main()

@@ -1,10 +1,6 @@
-"""Compatibility entry point for phase1.repair.service."""
+"""Preserve the documented phase1.pdf_repair command."""
 
-import sys
-
-from phase1.repair import service as _implementation
+from phase1.repair.cli import main
 
 if __name__ == "__main__":
-    _implementation.main()
-else:
-    sys.modules[__name__] = _implementation
+    main()

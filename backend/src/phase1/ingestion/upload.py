@@ -14,6 +14,7 @@ from phase1.ingestion.validation import (
     ALLOWED_UPLOAD_EXTENSIONS,
     sanitize_filename,
     validate_file_bytes,
+    validate_pdf_bytes,
     validate_s3_upload_binding,
 )
 
@@ -21,19 +22,6 @@ logger = logging.getLogger(__name__)
 
 _ALLOWED_PDF_MIME_TYPES = ALLOWED_PDF_MIME_TYPES
 _ALLOWED_UPLOAD_EXTENSIONS = ALLOWED_UPLOAD_EXTENSIONS
-
-
-def validate_pdf_bytes(
-    data: bytes,
-    filename: str,
-    content_type: str = "application/pdf",
-) -> tuple[str, int]:
-    """Validate raw PDF bytes and return (sha256_hex, page_count)."""
-    if Path(filename).suffix.lower() != ".pdf":
-        raise ValueError(f"Only PDF uploads are supported: {filename}")
-    validated = validate_file_bytes(data, filename, content_type=content_type)
-    assert validated.page_count is not None
-    return validated.sha256, validated.page_count
 
 
 class DocumentUploadService:

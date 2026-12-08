@@ -10,8 +10,8 @@ import time
 import pytest
 import requests
 
-from phase1.extractor import DocumentExtractor, ExtractedDocument
-from phase1.upload import DocumentUploadService
+from phase1.extraction.service import DocumentExtractor, ExtractedDocument
+from phase1.ingestion.upload import DocumentUploadService
 
 CACHE_FILE = Path(__file__).parent / "uploaded_test_docs.json"
 OUTPUT_DIR = Path(__file__).parent / "output"

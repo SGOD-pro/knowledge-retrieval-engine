@@ -96,6 +96,10 @@ cd frontend && npm run test
 
 Stored in docs/specs/ and foundational design in docs/PROJECT.md and KRE_ARCHITECTURE_BIBLE_REFACTOR_READY_2026-10-06.md
 
+## Development history
+
+After each meaningful architectural or functional change, add a concise dated entry to [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md). Record the phase, what changed, the prior limitation, why the new approach was selected, the verified outcome and remaining limitations, and a supporting commit or verification report. Skip trivial formatting changes.
+
 ## Context files
 
 * [backend/AGENTS.md](backend/AGENTS.md) (FastAPI service, ingestion pipelines, retrieval orchestration, deterministic execution)

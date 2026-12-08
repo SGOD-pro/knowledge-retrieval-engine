@@ -5,14 +5,14 @@ from unittest.mock import MagicMock
 
 from pypdf import PdfWriter
 
-from phase1.coverage import classify_block
-from phase1.deterministic_repair import resolve_proposals, run_deterministic_repair
-from phase1.deterministic_rules import RuleProposal
-from phase1.pdf_extractor import ODLExtractionResult
-from phase1.pdf_repair import PDFRepair
+from phase1.publication.coverage import classify_block
+from phase1.repair.deterministic.service import resolve_proposals, run_deterministic_repair
+from phase1.repair.deterministic.rules import RuleProposal
+from phase1.extraction.odl import ODLExtractionResult
+from phase1.repair.service import PDFRepair
 from phase1.publication import align_lines, reconcile_markdown
-from phase1.repair_models import RepairPatch
-from phase1.repair_verifier import verify_source_patch
+from phase1.repair.contracts import RepairPatch
+from phase1.repair.verification import verify_source_patch
 
 
 def test_r01_broken_numbered_list_headings_converted_and_real_headings_preserved():
@@ -44,7 +44,7 @@ def test_r02_and_r05_caption_demotion_and_false_bullet_removal():
 
 
 def test_r04_cross_page_merge_preserves_source_locators_and_r06_footnote():
-    from phase1.source_layout import PageLayout, SourceText
+    from phase1.repair.structure.layout import PageLayout, SourceText
 
     blocks = [
         {"id": "p1", "type": "paragraph", "page": 1, "bbox": [72, 82, 300, 98], "content": "The model attends to"},
@@ -61,7 +61,7 @@ def test_r04_cross_page_merge_preserves_source_locators_and_r06_footnote():
     assert [span["id"] for span in report.block_updates["p1"]["source_spans"]] == ["p1", "p2"]
     assert report.block_updates["p1"]["source_pages"] == [1, 2]
 
-    from phase2.narrative import build_narrative_chunks
+    from phase2.chunking.narrative import build_narrative_chunks
 
     merged = {**blocks[0], **report.block_updates["p1"]}
     chunks = list(build_narrative_chunks(
@@ -177,7 +177,7 @@ def test_deterministic_only_mode_makes_zero_bedrock_calls():
 
 
 def test_deterministic_publication_merges_source_paragraphs_and_updates_glyphs(tmp_path, monkeypatch):
-    from phase1.source_layout import PageLayout, SourceText
+    from phase1.repair.structure.layout import PageLayout, SourceText
 
     blocks = [
         {"id": "first", "type": "paragraph", "page number": 1, "bounding box": [72, 650, 300, 666],
@@ -189,7 +189,7 @@ def test_deterministic_publication_merges_source_paragraphs_and_updates_glyphs(t
     writer = PdfWriter()
     writer.add_blank_page(612, 792)
     writer.write(source)
-    monkeypatch.setattr("phase1.pdf_repair.read_page_layout", lambda *_: PageLayout(792, (
+    monkeypatch.setattr("phase1.repair.source.read_page_layout", lambda *_: PageLayout(792, (
         (SourceText("The efficient model attends to", 72, 126, 228, 16),),
         (SourceText("all tokens in parallel.", 72, 143, 120, 16),),
     )))
@@ -234,7 +234,8 @@ def test_table_verifier_requires_cell_positions_and_preserves_blanks():
 
 def test_source_tables_above_caption_restore_actual_page_11_and_23_cells():
     from pathlib import Path
-    from phase1.source_layout import read_page_layout, table_above_caption
+    from phase1.repair.structure.caption_tables import table_above_caption
+    from phase1.repair.structure.layout import read_page_layout
 
     pdf = Path(__file__).resolve().parents[3] / "data/academic_research/set_aside/2212.14776v3.pdf"
     for page, caption, row_count, first, last in (
@@ -253,7 +254,7 @@ def test_source_tables_above_caption_restore_actual_page_11_and_23_cells():
 
 
 def test_pseudocode_restores_source_line_breaks_and_indent():
-    from phase1.source_layout import PageLayout, SourceText
+    from phase1.repair.structure.layout import PageLayout, SourceText
 
     title = "Algorithm 1: Attention"
     lines = [title + "\n", "\n", "Input: x For each x: Draw(x) Return x\n", "\n", "Following prose.\n"]
@@ -275,7 +276,7 @@ def test_pseudocode_restores_source_line_breaks_and_indent():
 
 
 def test_figure_grid_and_axis_labels_publish_once_without_rendering(tmp_path, monkeypatch):
-    from phase1.source_layout import PageLayout, SourceText
+    from phase1.repair.structure.layout import PageLayout, SourceText
 
     source = tmp_path / "source.pdf"
     writer = PdfWriter()
@@ -289,10 +290,10 @@ def test_figure_grid_and_axis_labels_publish_once_without_rendering(tmp_path, mo
         (SourceText("An observation about the experiment", 70, 94, 238, 12),),
         (SourceText(caption, 70, 178, 340, 12),),
     ))
-    monkeypatch.setattr("phase1.pdf_repair.read_page_layout", lambda *_: layout)
-    monkeypatch.setattr("phase1.pdf_repair.read_positioned_words", lambda *_: layout.rows[1])
+    monkeypatch.setattr("phase1.repair.source.read_page_layout", lambda *_: layout)
+    monkeypatch.setattr("phase1.repair.reconcile.read_positioned_words", lambda *_: layout.rows[1])
     render = MagicMock(side_effect=AssertionError("Source-confirmed figure must bypass rendering"))
-    monkeypatch.setattr("phase1.pdf_repair.render_page_crops", render)
+    monkeypatch.setattr("phase1.repair.service.render_page_crops", render)
     prose = "An observation about the experiment"
     elements = [
         {"id": "prose", "type": "paragraph", "page number": 1, "bounding box": [70, 686, 308, 698],
@@ -342,8 +343,8 @@ def test_conflicted_structural_proposal_leaves_source_blocks_and_retirements_unt
 
 
 def test_source_figures_reconstructs_plot_without_wide_image_anchor():
-    from phase1.source_figures import figure_proposals
-    from phase1.source_layout import PageLayout, SourceText
+    from phase1.repair.structure.figures import figure_proposals
+    from phase1.repair.structure.layout import PageLayout, SourceText
 
     lines = [
         "| Method | Result |",
@@ -399,7 +400,7 @@ def test_coverage_rejects_figure_with_unverified_tick_glyphs():
 
 
 def test_source_repairs_merges_across_intervening_figure_and_separates_numbered_footnote():
-    from phase1.source_layout import PageLayout, SourceText
+    from phase1.repair.structure.layout import PageLayout, SourceText
 
     lines = [
         "This sentence continues",
@@ -440,7 +441,7 @@ def test_source_repairs_merges_across_intervening_figure_and_separates_numbered_
 
 
 def test_numbered_list_note_does_not_dispatch_as_a_heading(tmp_path, monkeypatch):
-    from phase1.source_layout import PageLayout, SourceText
+    from phase1.repair.structure.layout import PageLayout, SourceText
 
     source = tmp_path / "source.pdf"
     writer = PdfWriter()
@@ -450,7 +451,7 @@ def test_numbered_list_note_does_not_dispatch_as_a_heading(tmp_path, monkeypatch
         SourceText("2", 72, 607, 5, 6),
         SourceText("Note that the terminology is specific to this example.", 80, 610, 220, 9),
     ),))
-    monkeypatch.setattr("phase1.pdf_repair.read_page_layout", lambda *_: layout)
+    monkeypatch.setattr("phase1.repair.source.read_page_layout", lambda *_: layout)
     note = "2 Note that the terminology is specific to this example."
     extraction = ODLExtractionResult(
         "paper", f"# Title\n\n### 2.1 Example\n\n- {note}\n",
@@ -470,7 +471,7 @@ def test_numbered_list_note_does_not_dispatch_as_a_heading(tmp_path, monkeypatch
 
 def test_source_typography_splits_unnumbered_merged_heading_without_bedrock(tmp_path, monkeypatch):
     import pytest
-    from phase1.source_layout import PageLayout, SourceText
+    from phase1.repair.structure.layout import PageLayout, SourceText
 
     source = tmp_path / "source.pdf"
     writer = PdfWriter()
@@ -480,7 +481,7 @@ def test_source_typography_splits_unnumbered_merged_heading_without_bedrock(tmp_
         (SourceText("Methods", 72, 80, 54, 16),),
         (SourceText("We ran the experiment twice.", 72, 100, 150, 10),),
     ))
-    monkeypatch.setattr("phase1.pdf_repair.read_page_layout", lambda *_: layout)
+    monkeypatch.setattr("phase1.repair.source.read_page_layout", lambda *_: layout)
     text = "Methods We ran the experiment twice."
     extraction = ODLExtractionResult("paper", f"# Paper\n\n## {text}\n", [
         {"id": "title", "type": "heading", "content": "Paper", "page number": 1},
@@ -498,7 +499,7 @@ def test_source_typography_splits_unnumbered_merged_heading_without_bedrock(tmp_
 def test_image_eligibility_filters_decorative_background_repeated_and_blank_without_dropping_evidence():
     import io
     from PIL import Image
-    from phase1.image_eligibility import (
+    from phase1.repair.vision.eligibility import (
         exclusion_reason,
         is_blank_or_uniform_image,
     )
@@ -528,7 +529,7 @@ def test_bedrock_retries_on_throttling_and_single_flight_dedup(monkeypatch):
     from botocore.exceptions import ClientError
     from PIL import Image
     from aws.bedrock import BedrockClient, BedrockModelName
-    from phase1.pdf_repair import PDFRepair
+    from phase1.repair.vision.description import FigureDescription
 
     monkeypatch.setattr("aws.bedrock.time.sleep", lambda *_: None)
     calls = {"n": 0}
@@ -575,7 +576,7 @@ def test_bedrock_retries_on_throttling_and_single_flight_dedup(monkeypatch):
     lock = Lock()
     with ThreadPoolExecutor(max_workers=4) as pool:
         results = list(pool.map(
-            lambda _: PDFRepair._describe_image_bytes(
+            lambda _: FigureDescription._describe_image_bytes(
                 FakeAdapter(), raw, ("f1",),
                 image_cache=cache, image_inflight=inflight, image_cache_lock=lock,
             ),
@@ -586,7 +587,8 @@ def test_bedrock_retries_on_throttling_and_single_flight_dedup(monkeypatch):
 
 
 def test_table_below_caption_numeric_missing_header_and_interrupted_body():
-    from phase1.source_layout import PageLayout, SourceText, table_below_caption
+    from phase1.repair.structure.caption_tables import table_below_caption
+    from phase1.repair.structure.layout import PageLayout, SourceText
 
     layout = PageLayout(
         height=792.0,
@@ -606,7 +608,7 @@ def test_table_below_caption_numeric_missing_header_and_interrupted_body():
 
 
 def test_geometric_figure_fragment_grouping_and_narrative_isolation():
-    from phase1.figure_fragments import group_geometric_image_fragments
+    from phase1.repair.structure.fragments import group_geometric_image_fragments
 
     blocks = [
         {"id": "img1", "type": "image", "page": 4, "bbox": [100, 400, 250, 500]},
@@ -625,8 +627,8 @@ def test_geometric_figure_fragment_grouping_and_narrative_isolation():
 
 
 def test_geometric_panels_publish_as_one_figure_through_chunking(tmp_path, monkeypatch):
-    from phase1.source_layout import PageLayout, SourceText
-    from phase2.doc_chunking import ContextAwareChunker
+    from phase1.repair.structure.layout import PageLayout, SourceText
+    from phase2.chunking.service import ContextAwareChunker
 
     source = tmp_path / "panels.pdf"
     writer = PdfWriter()
@@ -638,7 +640,7 @@ def test_geometric_panels_publish_as_one_figure_through_chunking(tmp_path, monke
         (SourceText("Input", 128, 305, 20, 10), SourceText("Output", 329, 305, 30, 10)),
         (SourceText(caption, 100, 411, 100, 10),),
     ))
-    monkeypatch.setattr("phase1.pdf_repair.read_page_layout", lambda *_: layout)
+    monkeypatch.setattr("phase1.repair.source.read_page_layout", lambda *_: layout)
     elements = [
         {"id": ident, "type": kind, "page number": 1, "bounding box": bbox, **fields}
         for ident, kind, bbox, fields in [
@@ -670,8 +672,9 @@ def test_geometric_panels_publish_as_one_figure_through_chunking(tmp_path, monke
 
 
 def test_positioned_numeric_body_is_preserved_when_caption_box_overlaps_header():
-    from phase1.positioned_tables import table_from_caption
-    from phase1.source_layout import PageLayout, SourceText, table_below_caption
+    from phase1.repair.structure.positioned_tables import table_from_caption
+    from phase1.repair.structure.caption_tables import table_below_caption
+    from phase1.repair.structure.layout import PageLayout, SourceText
 
     def row(y, *values):
         return tuple(SourceText(value, [80, 205, 305][i], y, 20, 9) for i, value in enumerate(values))

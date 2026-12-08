@@ -7,8 +7,9 @@ import subprocess
 
 import pytest
 
-from phase1.pdf_extractor import ODLExtractionResult
-from phase1.pdf_repair import PDFRepair
+from phase1.extraction.odl import ODLExtractionResult
+from phase1.repair.service import PDFRepair
+from phase1.repair.vision.description import FigureDescription
 
 BASELINE = "3bb85ca0c78ea58202b5485370da0f04bd541afa"
 
@@ -38,7 +39,7 @@ def repair(markdown, elements, **kwargs):
 
 
 def test_markdown_only_chunking_explains_partial_status():
-    from phase2.doc_chunking import ContextAwareChunker
+    from phase2.chunking.service import ContextAwareChunker
 
     result = ContextAwareChunker().chunk("# Title\n\nBody text.\n")
     assert result["status"] == "PARTIAL"
@@ -47,8 +48,8 @@ def test_markdown_only_chunking_explains_partial_status():
 
 @pytest.mark.parametrize("page_count, status", [(1, "COMPLETE"), (2, "PARTIAL")])
 def test_repair_cli_publishes_canonical_blocks_for_chunking(tmp_path, monkeypatch, page_count, status):
-    from phase1 import pdf_repair
-    from phase2.doc_chunking import chunk_document_dir
+    from phase1.repair import cli as pdf_repair
+    from phase2.chunking.service import chunk_document_dir
 
     extraction = ODLExtractionResult(
         "fixture", "# Title\n\nBody text.\n", [
@@ -131,11 +132,11 @@ def test_vision_sentinel_is_not_a_description(reply):
 
     data = io.BytesIO()
     Image.new("RGB", (20, 20), "red").save(data, format="PNG")
-    assert PDFRepair._describe_image_bytes(Adapter(), data.getvalue(), ("1",)) is None
+    assert FigureDescription._describe_image_bytes(Adapter(), data.getvalue(), ("1",)) is None
 
 
 def test_repeated_headings_nested_lists_and_oversized_text():
-    from phase2.doc_chunking import ContextAwareChunker
+    from phase2.chunking.service import ContextAwareChunker
 
     content = "π" * 180 + " " + "repeat " * 80
     data = {"document_id": "fixture", "source_version": "v3", "blocks": [
@@ -259,7 +260,7 @@ def test_orchestrator_fresh_output_reaches_chunking_with_missing_page(tmp_path, 
 
 
 def test_absent_structured_content_cannot_be_ready_from_markdown():
-    from phase2.doc_chunking import ContextAwareChunker
+    from phase2.chunking.service import ContextAwareChunker
 
     result = ContextAwareChunker().chunk("Some valid Markdown.", {"blocks": [], "document_status": "COMPLETE"})
     assert result["status"] == "FAILED"
@@ -361,7 +362,7 @@ def test_replay_restores_consecutive_contributions_as_list_items(tmp_path, commi
 
 def test_boxed_node_uses_architecture_crop_instead_of_downloading_tile():
     from aws.bedrock import BedrockClient
-    from phase1.image_eligibility import FIGURE_4_CAPTION
+    from phase1.repair.vision.eligibility import FIGURE_4_CAPTION
     from pypdf import PdfReader
     from tests.phase_one.test_pdf_repair import _ASSET_URI, _ASSET_URL, _response
 
@@ -421,7 +422,7 @@ def test_replay_versions_changed_publication_and_rejects_mixed_bundle(tmp_path, 
 
 
 def test_table_replacement_keeps_its_consumed_native_list_locator():
-    from phase1.coverage import classify_block
+    from phase1.publication.coverage import classify_block
     from phase1.publication import repair_projection
 
     blocks = [

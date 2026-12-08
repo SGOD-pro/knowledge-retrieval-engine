@@ -16,12 +16,12 @@ from aws.bedrock import BedrockClient, BedrockError, BedrockImage, BedrockModelN
 from aws.infra import AWSClient
 from aws.payroll import Scope, Usage, UsageLedger
 from aws.s3 import S3Client, S3ObjectTooLargeError
-from phase1.extractor import DocumentExtractor
-from phase1.pdf_extractor import ODLExtractionResult, PDFExtractor
-from phase1.pdf_repair import PDFRepair
-from phase1.pdf_renderer import CropRequest, inspect_pdf_pages, normalize_odl_bbox, render_page_crops
-from phase1.pricing import RATE_CARD_DATE, calculate_token_cost_usd, lookup_rate
-from phase1.upload import DocumentUploadService
+from phase1.extraction.service import DocumentExtractor
+from phase1.extraction.odl import ODLExtractionResult, PDFExtractor
+from phase1.repair.service import PDFRepair
+from phase1.repair.vision.rendering import CropRequest, inspect_pdf_pages, normalize_odl_bbox, render_page_crops
+from phase1.audit.pricing import RATE_CARD_DATE, calculate_token_cost_usd, lookup_rate
+from phase1.ingestion.upload import DocumentUploadService
 
 
 def _make_pdf_from_quadrant_image(path: Path, *, rotation: int = 0, pages: int = 1) -> Path:

@@ -134,7 +134,8 @@ def parse_repair_json(
     if not trimmed:
         return None, "empty_response"
 
-    for candidate, mode in ((trimmed, "plain"), (None, "fence")):
+    for mode in ("plain", "fence"):
+        candidate = trimmed
         if mode == "fence":
             match = _FULL_FENCE.fullmatch(trimmed)
             if not match:

@@ -4,6 +4,7 @@ import re
 import subprocess
 from collections import Counter
 from pathlib import Path
+from typing import Any
 from xml.etree import ElementTree
 
 from phase1.publication import FIGURE_TYPES, IMAGE_LINK, normalized
@@ -228,7 +229,7 @@ def figure_proposals(lines, active, blocks, anchors, page_layout, page_texts, *,
         # including artifacts ODL emitted as grids or ordinary text.
         ident = str(first["id"])
         ids = [member["id"] for member in members]
-        updates = {
+        updates: dict[str, dict[str, Any]] = {
             str(member["id"]): {"exclusion_reason": "source_figure_component", "figure_id": ident}
             for member in members
         }
@@ -261,7 +262,7 @@ def figure_proposals(lines, active, blocks, anchors, page_layout, page_texts, *,
         # A hanging caption continuation may have been extracted as a separate paragraph.
         next_line = next((i for i in range(end, min(end + 4, len(lines))) if lines[i].strip()), None)
         continuation = anchors.get(next_line)
-        if continuation and continuation.get("page") == page and continuation["type"] == "paragraph":
+        if next_line is not None and continuation and continuation.get("page") == page and continuation["type"] == "paragraph":
             following = continuation.get("bbox")
             if (following and 0 <= box[1] - following[3] <= 5 and following[0] > box[0] + 10
                 and not re.search(r"[.!?]$", text) and normalized(lines[next_line])[:1].islower()
@@ -292,73 +293,3 @@ def figure_proposals(lines, active, blocks, anchors, page_layout, page_texts, *,
             rule, ident, "figure", start, end, text + "\n\n> Figure labels: " + "; ".join(labels) + "\n",
             page, "source_figure_components_attached", 92, updates,
         )
-
-
-def geometric_figure_proposals(lines, blocks, anchors, page_layout, page_texts):
-    """Bind raster panels and positioned labels to one physical figure."""
-    from phase1.figure_fragments import group_geometric_image_fragments
-
-    groups = group_geometric_image_fragments(blocks)
-    for stop, caption in sorted(anchors.items()):
-        group = groups.get(str(caption["id"]))
-        if group is None:
-            continue
-        page, box = caption["page"], caption["bbox"]
-        layout = page_layout(page)
-        text = _caption_matches(normalized(lines[stop]), text_rows_in_box(layout, box), page_texts.get(page, ""))
-        if text is None:
-            continue
-        left, _, right, top = box
-        members = []
-        for index in range(stop - 1, -1, -1):
-            if not lines[index].strip():
-                continue
-            block = anchors.get(index)
-            if block is None or block["page"] != page or len(bounds := block.get("bbox") or ()) != 4:
-                break
-            image = str(block["id"]) in group["member_ids"]
-            label = (
-                block["type"] in {"paragraph", "list item", "heading", "caption"}
-                and top <= bounds[1] and bounds[3] <= min(group["ceiling"], group["union_bbox"][3] + 50)
-                and left - 24 <= bounds[0] <= bounds[2] <= right + 24
-                and _fragment_matches(lines[index], block, layout, allow_terminal_period=True)
-            )
-            if not (image or label):
-                break
-            members.append((index, block))
-
-        members.reverse()
-        ids = [block["id"] for _, block in members]
-        raster = [block for _, block in members if str(block["id"]) in group["member_ids"]]
-        if len(raster) < 2:
-            continue
-        labels = [normalized(lines[index]) for index, block in members if block not in raster]
-        needs_description = not any(re.match(r"^[A-Za-z]", label) for label in labels)
-        start = members[0][0]
-        ident = f"figure-{caption['id']}"
-        updates = {
-            str(block["id"]): {"exclusion_reason": "source_figure_component", "figure_id": ident}
-            for _, block in members
-        }
-        for block in reversed(blocks):
-            children = block.get("child_ids", ())
-            if children and not block.get("content") and all(child in ids for child in children):
-                ids.append(block["id"])
-                updates[str(block["id"])] = {"exclusion_reason": "source_figure_component", "figure_id": ident}
-        updates[str(caption["id"])] = {"type": "caption", "content": text, "_repair_origin": start}
-        updates[ident] = {
-            "id": ident, "type": "figure", "page": page, "bbox": _bounds([block for _, block in members]),
-            "caption": text, "caption_id": caption["id"], "content": text,
-            "source_block_ids": ids, "source_labels": labels, "figure_provenance": "source_layout",
-            "source_fragments": [
-                {key: block.get(key) for key in ("id", "bbox", "source", "content", "locator")}
-                for _, block in members
-            ],
-            "repair_rule": "R07", "_repair_origin": start,
-            **({"figure_description_required": True} if needs_description else {}),
-        }
-        replacement = text + "\n"
-        if labels:
-            replacement += "\n> Figure labels: " + "; ".join(labels) + "\n"
-        yield RuleProposal("R07", ident, "figure", start, stop + 1, replacement, page,
-                           "source_geometric_figure_components_attached", 93, updates)

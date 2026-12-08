@@ -173,3 +173,16 @@ def validate_file_bytes(
             raise ValueError(f"Invalid UTF-8 text in '{safe_name}'")
         data.decode("latin-1")
     return ValidatedFile(ext, sha256, len(data), detected_format=ext.lstrip("."))
+
+
+def validate_pdf_bytes(
+    data: bytes,
+    filename: str,
+    content_type: str = "application/pdf",
+) -> tuple[str, int]:
+    """Validate raw PDF bytes and return (sha256_hex, page_count)."""
+    if Path(filename).suffix.lower() != ".pdf":
+        raise ValueError(f"Only PDF uploads are supported: {filename}")
+    validated = validate_file_bytes(data, filename, content_type=content_type)
+    assert validated.page_count is not None
+    return validated.sha256, validated.page_count

@@ -413,5 +413,7 @@ This document is a proposed simplification, not evidence that the new architectu
 
 The package layout for the existing pipeline is documented under
 [Phase 1](src/phase1/README.md) and [Phase 2](src/phase2/README.md). See the
-[package parity report](../docs/reviews/2026-12-09-phase-package-refactor.md)
-for the module mapping, frozen evidence, and remaining refactor work.
+[initial package parity report](../docs/reviews/2026-12-09-phase-package-refactor.md)
+for the original module mapping and the
+[cleanup verification](../docs/reviews/2026-12-09-phase-package-cleanup.md)
+for the current compatibility commands and frozen output comparison.

@@ -1,16 +1,20 @@
 """Partition payloads at bounded narrative and typed boundaries."""
 import re
+from collections.abc import Iterator
 
+from phase2.contracts import SourceSpan
 from token_count import proven_token_upper_bound as byte_count
 
 _WORD_BOUNDARY = re.compile(r"\s+")
 _SENTENCE_BOUNDARY = re.compile(r"\n\n|(?<=[.!?])\s+")
 
 
-def _narrative_parts(spans, blocks, available):
+def _narrative_parts(
+    spans: list[SourceSpan], blocks, available: int,
+) -> Iterator[tuple[str, list[SourceSpan]]]:
     texts = [blocks[str(span["block_id"])]["content"][span["start"]:span["end"]] for span in spans]
     text = "\n\n".join(texts)
-    positions = []
+    positions: list[tuple[int, int, SourceSpan]] = []
     start = 0
     for span, value in zip(spans, texts, strict=True):
         positions.append((start, start + len(value), span))
@@ -33,7 +37,7 @@ def _narrative_parts(spans, blocks, available):
                 if last >= max(1, len(sample) // 2):
                     end = start + last
                     break
-        part_spans = [
+        part_spans: list[SourceSpan] = [
             {**span, "start": span["start"] + max(start - left, 0),
              "end": span["start"] + min(end, right) - left}
             for left, right, span in positions if left < end and start < right

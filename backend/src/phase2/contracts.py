@@ -1,7 +1,8 @@
 """Stable contracts shared by canonical chunking and embedding preparation."""
 
+from collections.abc import Sequence
 from enum import StrEnum
-from typing import Literal
+from typing import Literal, NotRequired
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import TypedDict
@@ -41,6 +42,13 @@ class SourceSpan(TypedDict):
     block_id: SourceId
     start: int
     end: int
+
+
+class CanonicalIssue(TypedDict):
+    kind: str | None
+    reason: str | None
+    target_id: NotRequired[SourceId | None]
+    page: NotRequired[int | None]
 
 
 class DocumentIdentity(BaseModel):
@@ -106,6 +114,26 @@ class InputTokenBudget(TypedDict):
     limit: int
 
 
+class EmbeddingDocument(TypedDict):
+    document_id: SourceId
+    source_version: SourceId
+    published_version: SourceId
+    filename: SourceId
+
+
+class EmbeddingSource(EmbeddingDocument):
+    title: SourceId | None
+    anchor_id: SourceId
+    part: int
+    heading_ids: list[SourceId]
+    heading_path: list[str | None]
+    page_refs: Sequence[object]
+    block_ids: list[SourceId]
+    source_lineage_ids: list[object]
+    spans: list[SourceSpan]
+    asset_refs: list[str]
+
+
 class EmbeddingInput(TypedDict):
     id: str
     type: str
@@ -113,14 +141,14 @@ class EmbeddingInput(TypedDict):
     reason: str | None
     text: str | None
     content_sha256: str | None
-    source: dict[str, object]
+    source: EmbeddingSource
     relationships: list[Relationship]
     token_budget: InputTokenBudget
 
 
 class EmbeddingManifest(TypedDict):
     schema_version: Literal["1.0"]
-    document: dict[str, SourceId]
+    document: EmbeddingDocument
     document_status: str
     canonical_artifact: dict[str, str]
     token_budget: dict[str, object]

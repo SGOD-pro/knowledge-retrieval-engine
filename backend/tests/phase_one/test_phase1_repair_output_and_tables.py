@@ -12,8 +12,9 @@ from pypdf import PdfReader
 import pytest
 
 from aws.bedrock import BedrockClient
-from phase1.pdf_extractor import ODLExtractionResult, _pages
-from phase1.pdf_repair import PDFRepair, parse_repair_json
+from phase1.extraction.odl import ODLExtractionResult, _pages
+from phase1.repair.provider_responses import parse_repair_json
+from phase1.repair.service import PDFRepair
 
 
 def _tool_response(name: str, payload: dict, *, in_tok: int = 100, out_tok: int = 30) -> dict:
@@ -65,8 +66,8 @@ def test_prose_mention_of_table_does_not_trigger_repair():
 
 
 def test_forged_evidence_text_is_rejected_by_source_only_verification(tmp_path):
-    from phase1.repair_verifier import verify_source_patch
-    from phase1.repair_models import RepairPatch
+    from phase1.repair.verification import verify_source_patch
+    from phase1.repair.contracts import RepairPatch
 
     patch = RepairPatch(
         target_id="table-1",
@@ -229,8 +230,8 @@ def test_paper_rejects_mathematically_wrong_equation_proposals(old, new):
     valid = "$$" + r",\quad ".join(EXPECTED_EQUATIONS) + "$$"
     proposal = valid.replace(old, new, 1)
     assert proposal != valid
-    from phase1.repair_models import RepairPatch
-    from phase1.repair_verifier import verify_source_patch
+    from phase1.repair.contracts import RepairPatch
+    from phase1.repair.verification import verify_source_patch
 
     raw = load_paper_extraction().markdown.splitlines()[182:191]
     assert not verify_source_patch(
@@ -324,7 +325,7 @@ def test_paper_keeps_complete_tables_and_page_batches(paper_replay):
 
 
 def test_cli_budget_blocks_over_budget_request_before_bedrock(tmp_path, monkeypatch):
-    from phase1 import pdf_repair
+    from phase1.repair import cli as pdf_repair
 
     called = []
 
@@ -358,8 +359,8 @@ def test_cli_budget_blocks_over_budget_request_before_bedrock(tmp_path, monkeypa
 
 
 def test_formula_order_mismatch_is_rejected():
-    from phase1.repair_models import RepairPatch
-    from phase1.repair_verifier import verify_source_patch
+    from phase1.repair.contracts import RepairPatch
+    from phase1.repair.verification import verify_source_patch
 
     patch = RepairPatch(
         target_id="formula-1",

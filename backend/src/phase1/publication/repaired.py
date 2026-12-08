@@ -11,7 +11,7 @@ from phase1.publication import (
     repair_projection,
 )
 from phase1.publication.coverage import annotate_blocks
-from phase1.repair.contracts import RepairIssue, _DamagedRegion
+from phase1.repair.contracts import FigureDescriptionRecord, RepairIssue, _DamagedRegion
 from phase1.repair.deterministic.service import DeterministicRepairReport
 from phase1.repair.markdown_patterns import _HEADING, _IMAGE
 from phase1.repair.structure.fragments import FragmentFigure
@@ -38,7 +38,7 @@ def project_repair(
     geometric_figures: dict[str, dict[str, Any]], figure_groups: dict[str, tuple[str, str]],
     figure_blocks: dict[str, dict[str, Any]], active: list[tuple[int, str]],
     page_layout: Callable[[int | None], PageLayout | None] | None,
-    figure_descriptions: dict[str, dict[str, Any]], document_id: str, active_version: str,
+    figure_descriptions: dict[str, FigureDescriptionRecord], document_id: str, active_version: str,
     issues: list[RepairIssue],
 ) -> RepairProjection:
     # Project the verified replacements without dropping source structure and identity.
@@ -96,6 +96,7 @@ def project_repair(
             continue
         figure = fragment_figures.get(reg.target_id)
         table = local_tables.get(reg.target_id)
+        block: dict[str, Any]
         if table is not None:
             block = {
                 "type": "table", "content": table.markdown(), "headers": table.headers,
@@ -118,6 +119,7 @@ def project_repair(
         block.update(id=reg.target_id, page=reg.page, bbox=reg.bbox,
                      markdown_line=region_origins.get(origin))
         if reg.target_id in positioned_tables:
+            assert table is not None
             caption_ordinal, body_ordinals = positioned_tables[reg.target_id]
             caption = structured[caption_ordinal]
             block.update(caption=table.caption, caption_id=caption["id"],

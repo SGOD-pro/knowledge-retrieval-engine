@@ -11,6 +11,7 @@ from aws.bedrock import (
 )
 from aws.payroll import BudgetExceeded
 from phase1.repair.contracts import (
+    HeadingProposal,
     RepairPatch,
     _DamagedRegion,
     _Heading,
@@ -74,7 +75,7 @@ of one to three complete sentences. Return {"patches":[...]} in text mode."""
 
 _HEADING_BATCH_SIZE = 12
 
-def _repair_headings(adapter: _LedgerAdapter, headings: list[_Heading]) -> dict[str, object]:
+def _repair_headings(adapter: _LedgerAdapter, headings: list[_Heading]) -> dict[str, HeadingProposal | None]:
     repairs: dict[str, object] = {}
     for batch in batched(headings, _HEADING_BATCH_SIZE):
         target_ids = tuple(heading.target_id for heading in batch)
@@ -117,7 +118,7 @@ def _repair_headings(adapter: _LedgerAdapter, headings: list[_Heading]) -> dict[
         except (BedrockError, BudgetExceeded, ValueError) as error:
             adapter.record_reason(target_ids, _request_failure(error, "heading_request_failed"))
             logger.warning("pdf_repair.heading_batch_failed count=%d", len(batch))
-    return repairs
+    return {line: HeadingProposal.from_provider(payload) for line, payload in repairs.items()}
 
 def _repair_region(
     adapter: _LedgerAdapter,

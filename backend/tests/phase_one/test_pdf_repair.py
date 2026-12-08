@@ -4,7 +4,7 @@ from threading import Barrier
 import pytest
 from aws.bedrock import BedrockClient, BedrockModelName
 from botocore.exceptions import ClientError
-from phase1.pdf_extractor import ODLExtractionResult
+from phase1.extraction.odl import ODLExtractionResult
 
 _ASSET_URL = "https://figures.s3.ap-south-1.amazonaws.com/images/plot.png"
 _ASSET_URI = "s3://figures/images/plot.png"
@@ -22,7 +22,7 @@ def _response(text):
 
 
 def test_repairs_only_selected_headings_and_describes_duplicate_images_in_parallel(tmp_path):
-    from phase1.pdf_repair import PDFRepair
+    from phase1.repair.service import PDFRepair
 
     rendezvous = Barrier(2)
     calls = []
@@ -69,7 +69,7 @@ def test_repairs_only_selected_headings_and_describes_duplicate_images_in_parall
 
 
 def test_clean_content_alt_text_and_example_fences_make_no_calls():
-    from phase1.pdf_repair import PDFRepair
+    from phase1.repair.service import PDFRepair
 
     original = (
         f"# Title\n\n## 1 Introduction\n\n![A blue line rises.]({_ASSET_URL})\n"
@@ -82,7 +82,7 @@ def test_clean_content_alt_text_and_example_fences_make_no_calls():
 
 
 def test_bad_heading_proposal_and_failed_vision_preserve_original_markdown():
-    from phase1.pdf_repair import PDFRepair
+    from phase1.repair.service import PDFRepair
 
     class Runtime:
         def converse(self, **args):
@@ -99,7 +99,7 @@ def test_bad_heading_proposal_and_failed_vision_preserve_original_markdown():
 
 
 def test_unlisted_image_cannot_trigger_download_or_bedrock():
-    from phase1.pdf_repair import PDFRepair
+    from phase1.repair.service import PDFRepair
 
     original = "![](http://169.254.169.254/latest/meta-data)"
     repair = PDFRepair(lambda: pytest.fail("Bedrock initialized for an unlisted image"),
@@ -111,7 +111,7 @@ def test_unlisted_image_cannot_trigger_download_or_bedrock():
 
 @pytest.mark.parametrize("render_available", [True, False])
 def test_repairs_figure_in_table_without_rewriting_table(tmp_path, monkeypatch, render_available):
-    from phase1.pdf_repair import PDFRepair
+    from phase1.repair.service import PDFRepair
     from tests.phase_one.test_phase1_comprehensive import _make_pdf_from_quadrant_image
 
     path = _make_pdf_from_quadrant_image(tmp_path / "figure.pdf", pages=1)
@@ -129,7 +129,7 @@ def test_repairs_figure_in_table_without_rewriting_table(tmp_path, monkeypatch, 
         def unavailable(*args, **kwargs):
             raise FileNotFoundError("pdftoppm")
 
-        monkeypatch.setattr("phase1.pdf_repair.render_page_crops", unavailable)
+        monkeypatch.setattr("phase1.repair.service.render_page_crops", unavailable)
 
     downloads = []
 
@@ -148,7 +148,7 @@ def test_repairs_figure_in_table_without_rewriting_table(tmp_path, monkeypatch, 
 
 @pytest.mark.parametrize("workers", [1, 4])
 def test_identical_unreadable_images_make_one_request_and_report_both(workers):
-    from phase1.pdf_repair import PDFRepair
+    from phase1.repair.service import PDFRepair
 
     other_url = _ASSET_URL.replace("plot.png", "other.png")
     other_uri = _ASSET_URI.replace("plot.png", "other.png")
@@ -169,7 +169,7 @@ def test_identical_unreadable_images_make_one_request_and_report_both(workers):
 
 
 def test_signed_and_stable_references_share_description_and_keep_original_line_endings():
-    from phase1.pdf_repair import PDFRepair
+    from phase1.repair.service import PDFRepair
 
     signed_url = _ASSET_URL + "?X-Amz-Signature=example"
     original = f"![]({_ASSET_URL})\r\n![]({_ASSET_URI})\r\n![]({signed_url})"
@@ -199,7 +199,7 @@ def test_signed_and_stable_references_share_description_and_keep_original_line_e
 
 
 def test_repairs_a_section_misclassified_as_a_list_when_a_numbered_child_corroborates_it():
-    from phase1.pdf_repair import PDFRepair
+    from phase1.repair.service import PDFRepair
 
     class Runtime:
         def converse(self, **args):
@@ -221,7 +221,7 @@ def test_repairs_a_section_misclassified_as_a_list_when_a_numbered_child_corrobo
 
 
 def test_pending_limit_is_shared_by_headings_and_asset_images():
-    from phase1.pdf_repair import PDFRepair
+    from phase1.repair.service import PDFRepair
 
     original = f"###### Ambiguous\n\n{_IMAGE_LINE}\n"
     extraction = _extraction(original, assets=[{"url": _ASSET_URL, "s3_uri": _ASSET_URI}])
@@ -241,7 +241,7 @@ def test_pending_limit_is_shared_by_headings_and_asset_images():
 
 def test_page_sized_and_repeated_images_keep_unresolved_evidence(tmp_path, monkeypatch):
     from PIL import Image
-    from phase1.pdf_repair import PDFRepair
+    from phase1.repair.service import PDFRepair
 
     source = tmp_path / "figures.pdf"
     pages = [Image.new("RGB", (100, 100), "white") for _ in range(3)]
@@ -264,7 +264,7 @@ def test_page_sized_and_repeated_images_keep_unresolved_evidence(tmp_path, monke
 
 
 def test_transport_retry_shares_dispatch_limit(monkeypatch):
-    from phase1.pdf_repair import PDFRepair
+    from phase1.repair.service import PDFRepair
 
     monkeypatch.setattr("aws.bedrock.time.sleep", lambda _: None)
     requests = []

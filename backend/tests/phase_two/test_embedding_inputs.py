@@ -2,8 +2,8 @@ from copy import deepcopy
 
 import pytest
 
-from phase2.doc_chunking import ContextAwareChunker
-from phase2.embedding_inputs import build_embedding_inputs, encode_manifest
+from phase2.chunking.service import ContextAwareChunker
+from phase2.embedding.preparation.builder import build_embedding_inputs, encode_manifest
 
 
 def canonical(*blocks, filename="sample.pdf"):
@@ -79,7 +79,7 @@ def test_quarantines_invalid_relationship_and_checks_cross_version():
 def test_validates_upstream_digests(tmp_path):
     import json
     from hashlib import sha256
-    from phase2.embedding_inputs import load_embedding_inputs
+    from phase2.embedding.preparation.builder import load_embedding_inputs
 
     doc = canonical({"id": "body", "type": "paragraph", "content": "Evidence."})
     doc["inputs"] = {}

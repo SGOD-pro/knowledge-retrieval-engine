@@ -5,7 +5,8 @@ import unicodedata
 from collections import Counter
 from html import unescape
 
-from phase1.repair.structure.layout import _cells, text_rows_in_box
+from phase1.repair.structure.caption_tables import _cells
+from phase1.repair.structure.layout import text_rows_in_box
 
 
 def _glyphs(text):

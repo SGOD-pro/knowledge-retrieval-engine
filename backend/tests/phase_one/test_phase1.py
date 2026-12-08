@@ -5,8 +5,8 @@ from dataclasses import replace
 from pathlib import Path
 
 from aws.bedrock import BedrockClient
-from phase1.pdf_extractor import ODLExtractionResult
-from phase1.pdf_repair import PDFRepair
+from phase1.extraction.odl import ODLExtractionResult
+from phase1.repair.service import PDFRepair
 
 # Re-export existing offline test suites so `pytest tests/test_phase1.py` runs all checks.
 from tests.phase_one.test_pdf_repair import *  # noqa: F401, F403
@@ -70,7 +70,7 @@ def test_missing_first_page_and_damaged_middle_page_produce_page_report(tmp_path
 
 
 def test_short_line_trigger_boundary_10_vs_11_and_page_reset():
-    from phase1.page_audit import detect_short_line_runs
+    from phase1.audit.pages import detect_short_line_runs
 
     # 10 nonblank short lines + blank lines -> should NOT trigger
     ten_lines = [(i, tok) for i, tok in enumerate(["a", "", "b", "<EOS>", "<pad>", "c", "d", "e", "f", "g", "h"])]
@@ -132,7 +132,7 @@ def test_fragmented_diagram_run_triggers_full_page_render_and_records_outcome(tm
 
 
 def test_cli_without_budget_dispatches_without_ledger(tmp_path, monkeypatch):
-    from phase1 import pdf_repair
+    from phase1.repair import cli as pdf_repair
 
     called = []
 
@@ -208,8 +208,8 @@ def test_multiple_fragments_on_one_page_batch_into_single_image_call(tmp_path):
 
 
 def test_formula_accepts_equivalent_notation_and_rejects_different_equation():
-    from phase1.repair_models import RepairPatch
-    from phase1.repair_verifier import verify_source_patch
+    from phase1.repair.contracts import RepairPatch
+    from phase1.repair.verification import verify_source_patch
 
     orig = "###### PE(pos,2i) = sin(pos/100002i/d\nmodel\n###### ) PE(pos,2i+1) = cos(pos/100002i/d\nmodel\n###### )"
     equiv = RepairPatch(
@@ -341,7 +341,7 @@ def test_run_bundle_includes_output_and_actual_provider_use(tmp_path):
 
 
 def test_short_line_trigger_requires_words_and_records_punctuation_break():
-    from phase1.page_audit import detect_short_line_runs
+    from phase1.audit.pages import detect_short_line_runs
 
     lines = list(enumerate(["<EOS>"] * 10 + ["---"] + ["<pad>"] * 11))
     runs = detect_short_line_runs(lines, dict.fromkeys(range(len(lines)), 2))
@@ -349,7 +349,8 @@ def test_short_line_trigger_requires_words_and_records_punctuation_break():
 
 
 def test_paper_table_source_grid_retains_training_cost_columns_and_spans():
-    from phase1.source_layout import read_page_layout, table_below_caption
+    from phase1.repair.structure.caption_tables import table_below_caption
+    from phase1.repair.structure.layout import read_page_layout
 
     pdf = Path(__file__).resolve().parents[3] / "data/academic_research/1706.03762v7.pdf"
     first = table_below_caption(read_page_layout(pdf, 6), (107.691, 688.628, 504.004, 722.450))

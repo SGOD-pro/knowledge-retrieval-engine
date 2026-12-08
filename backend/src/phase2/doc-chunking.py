@@ -6,7 +6,7 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from phase2.doc_chunking import (
+from phase2.chunking.service import (
     ContextAwareChunker,
     chunk_document_dir,
     chunk_output_directory,

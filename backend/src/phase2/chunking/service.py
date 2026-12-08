@@ -17,11 +17,12 @@ from phase1.publication import HEADING, active_lines, reconcile_markdown
 from phase1.publication.coverage import classify_block
 from phase1.publication.replay import recover_legacy
 from phase2.chunking.narrative import build_narrative_chunks
+from phase2.contracts import BlockStatus, CanonicalIssue
 
 DEFAULT_OUTPUT_DIR = Path(__file__).resolve().parents[3] / "output"
 logger = logging.getLogger(__name__)
 _NARRATIVE = {"paragraph", "text block", "text", "list item"}
-_STATUSES = {"evidence", "container", "unresolved", "excluded"}
+_STATUSES = {status.value for status in BlockStatus}
 
 
 def _markdown_only(markdown):
@@ -85,7 +86,7 @@ class ContextAwareChunker:
         run = []
         identity = [data.get(field) for field in ("document_id", "source_version", "published_version")]
         coverage = Counter(dict.fromkeys(sorted(_STATUSES), 0))
-        issues = list(data.get("unresolved") or ())
+        issues: list[CanonicalIssue] = list(data.get("unresolved") or ())
         if supplied is None:
             issues.append({"kind": "extraction", "reason": "canonical_blocks_missing"})
 
@@ -162,7 +163,7 @@ class ContextAwareChunker:
 
         missing_pages = sorted(
             set(data.get("source_pages") or ()) - pages.keys()
-            | {issue["page"] for issue in issues if issue.get("kind") == "missing_page" and issue.get("page")}
+            | {page for issue in issues if issue.get("kind") == "missing_page" and (page := issue.get("page"))}
         )
         for block in blocks.values():
             key = str(block["id"])

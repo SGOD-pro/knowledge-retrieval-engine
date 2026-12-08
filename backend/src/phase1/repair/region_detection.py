@@ -1,0 +1,295 @@
+"""Identify formula, table, fragment, and missing page repair targets."""
+
+import re
+from typing import Literal
+
+from phase1.audit.pages import (
+    detect_short_line_runs,
+)
+from phase1.publication import (
+    align_lines,
+)
+from phase1.repair.contracts import (
+    BoundingBox,
+    RepairIssue,
+    _DamagedRegion,
+)
+from phase1.repair.markdown_patterns import (
+    _FIGURE_CAPTION,
+    _FORMULA_HINT,
+    _HEADING,
+    _IMAGE,
+    _TABLE_CAPTION,
+)
+from phase1.repair.plan import RepairChanges, RepairPlan
+from phase1.repair.source import RepairSource
+from phase1.repair.structure.caption_tables import (
+    table_above_caption,
+    table_below_caption,
+)
+from phase1.repair.structure.formulas import (
+    extracted_equations,
+    source_equations,
+)
+from phase1.repair.structure.fragments import group_figure_fragments
+from phase1.repair.structure.layout import (
+    table_extraction_glyphs,
+)
+from phase1.repair.structure.positioned_tables import (
+    extraction_table_end,
+    table_from_caption,
+)
+from phase1.repair.vision.rendering import (
+    normalize_odl_bbox,
+)
+
+
+def detect_regions(
+    source: RepairSource, plan: RepairPlan, changes: RepairChanges,
+) -> None:
+    # Detect damaged formula blocks (e.g. split positional encoding equation) separately from headings.
+    for pos, (index, raw) in enumerate(source.active):
+        if index in plan.consumed_lines:
+            continue
+        heading = _HEADING.fullmatch(raw)
+        if heading and _FORMULA_HINT.search(heading[2]):
+            end_pos = pos + 1
+            while end_pos < len(source.active) and source.active[end_pos][0] <= source.active[end_pos - 1][0] + 2:
+                _, nxt_raw = source.active[end_pos]
+                if not nxt_raw.strip():
+                    end_pos += 1
+                elif (continuation := _HEADING.fullmatch(nxt_raw)) and (
+                    _FORMULA_HINT.search(continuation[2]) or continuation[2].strip() in {")", "(", "model", "k", "d"}
+                ):
+                    end_pos += 1
+                elif nxt_raw.strip() in ("model", "k", ")", "d"):
+                    end_pos += 1
+                else:
+                    break
+            end_line_idx = source.active[end_pos - 1][0] + 1
+            while end_line_idx > index + 1 and not source.lines[end_line_idx - 1].strip():
+                end_line_idx -= 1
+            suspect = "".join(source.lines[index:end_line_idx]).strip()
+            plan.consumed_lines.update(range(index, end_line_idx))
+            # Try matching page from ODL blocks
+            norm_txt = " ".join(heading[2].split())
+            ev = source.headings_by_text.get(norm_txt, [])
+            blk, pg = ev[0] if len(ev) == 1 else ({}, None)
+            target_id = f"formula-{index + 1}"
+            bbox = blk.get("bounding box")
+            if extracted_equations(suspect):
+                boxes: list[BoundingBox | None] = [
+                    source.source_blocks[source.matched_blocks[line]][0].get("bounding box")
+                    for line in range(index, end_line_idx) if line in source.matched_blocks
+                    and source.source_blocks[source.matched_blocks[line]][1] == pg
+                ]
+                if pg is not None and pg in source.physical_pages:
+                    valid_boxes = [box for box in boxes if box is not None and normalize_odl_bbox(box, source.physical_pages[pg])]
+                    if valid_boxes:
+                        left, bottom, right, top = zip(*valid_boxes)
+                        bbox = (min(left), min(bottom), max(right), max(top))
+                    layout = source.page_layout(pg)
+                    if source.independent_page_texts.get(pg, "").strip() or (layout and layout.rows):
+                        plan.formula_source[target_id] = source_equations(layout, bbox)
+            plan.damaged_regions.append(_DamagedRegion(
+                target_id=target_id, kind="formula", start_line=index, end_line=end_line_idx,
+                suspect_text=suspect, page=pg, bbox=bbox,
+            ))
+
+    if source.source_pdf:
+        table_anchors = {line: ordinal for ordinal, line in align_lines(source.structured, source.lines, dict(source.active)).items()}
+        table_anchors.update(source.matched_blocks)
+        for index, raw in source.active:
+            if index in plan.consumed_lines or not _TABLE_CAPTION.match(raw) or index not in table_anchors:
+                continue
+            ordinal = table_anchors[index]
+            caption = source.structured[ordinal]
+            pg = caption["page"]
+            layout = source.page_layout(pg)
+            if layout is None or len(caption.get("bbox") or ()) != 4:
+                continue
+            grid = table_from_caption(layout, caption["bbox"])
+            if grid is None:
+                continue
+            tid = f"table-{index + 1}"
+            end = extraction_table_end(source.lines, index, grid)
+            assert grid.bbox is not None
+            left, bottom, right, top = grid.bbox
+            body_ordinals = {
+                i for i, block in enumerate(source.structured) if block["page"] == pg and i != ordinal
+                and (box := block.get("bbox")) and len(box) == 4 and block.get("content")
+                and left - 2 <= box[0] <= box[2] <= right + 2
+                and bottom - 2 <= box[1] <= box[3] <= top + 2
+            }
+            if end is None:
+                if caption["content"] != grid.caption:
+                    body_ordinals.add(ordinal)
+                plan.unresolved_table_fragments.update(dict.fromkeys(body_ordinals, tid))
+                plan.consumed_lines.add(index)
+                plan.consumed_lines.update(line for line, i in table_anchors.items() if i in body_ordinals)
+                changes.issues.append(RepairIssue("table", index + 1, pg, tid, "table_source_span_unverified"))
+                continue
+            ordinals = body_ordinals | {i for line, i in table_anchors.items() if index < line < end}
+            plan.positioned_tables[tid] = ordinal, sorted(ordinals)
+            changes.local_tables[tid] = grid
+            plan.consumed_lines.update(range(index, end))
+            plan.damaged_regions.append(_DamagedRegion(
+                tid, "table", index, end, "".join(source.lines[index:end]), pg, grid.bbox,
+            ))
+
+    # Captions can follow the source grid. Require an exact extraction
+    # match ending at the caption before replacing the preceding lines.
+    above_captions = set()
+    for index, raw in source.active:
+        if index in plan.consumed_lines or not _TABLE_CAPTION.match(raw) or index not in source.matched_blocks:
+            continue
+        ordinal = source.matched_blocks[index]
+        block = source.structured[ordinal]
+        pg, bbox = block["page"], block["bbox"]
+        grid = table_above_caption(source.page_layout(pg), bbox)
+        if grid is None:
+            continue
+        expected = table_extraction_glyphs(grid.extraction_text or "")
+        body = ""
+        for start in range(index - 1, max(-1, index - 250), -1):
+            body = table_extraction_glyphs(source.lines[start]) + body
+            if not expected.endswith(body) or start in plan.consumed_lines:
+                break
+            if body == expected:
+                tid = f"table-{index + 1}"
+                changes.local_tables[tid] = grid
+                plan.damaged_regions.append(_DamagedRegion(tid, "table", start, index, "".join(source.lines[start:index]), pg, bbox))
+                plan.consumed_lines.update(range(start, index))
+                above_captions.add(index)
+                break
+
+    # Detect flattened tables: generic "Table N:" caption followed by non-Markdown tabular rows.
+    for pos, (index, raw) in enumerate(source.active):
+        if index in plan.consumed_lines or index in above_captions or not _TABLE_CAPTION.match(raw):
+            continue
+        body_indices: list[int] = []
+        for nxt_idx, nxt_raw in source.active[pos + 1:]:
+            if nxt_idx in plan.consumed_lines:
+                break
+            stripped = nxt_raw.strip()
+            if not stripped:
+                if body_indices and nxt_idx > body_indices[-1] + 2:
+                    break
+                continue
+            if stripped.startswith("|") and stripped.endswith("|"):
+                body_indices.clear()
+                break
+            if _HEADING.fullmatch(nxt_raw) or _TABLE_CAPTION.match(nxt_raw) or _IMAGE.fullmatch(nxt_raw) or _FIGURE_CAPTION.fullmatch(nxt_raw):
+                break
+            # Stop at normal narrative prose after we already collected tabular body lines.
+            if body_indices and len(stripped.split()) > 12 and stripped.endswith(".") and not re.search(r"\d", stripped):
+                break
+            body_indices.append(nxt_idx)
+            if len(body_indices) >= 12:
+                break
+        if body_indices:
+            end_line_idx = body_indices[-1] + 1
+            plan.consumed_lines.update(range(body_indices[0], end_line_idx))
+            suspect = "".join(source.lines[index:end_line_idx]).strip()
+            cap_norm = " ".join(re.sub(r"^[-*]\s+", "", raw).split())
+            ev = source.headings_by_text.get(cap_norm, [])
+            blk, pg = ev[0] if len(ev) == 1 else ({}, None)
+            if pg is None:
+                # Try matching page from any ODL element containing the caption prefix
+                prefix = cap_norm[:30]
+                matches = [
+                    (block, page) for block, page in source.source_blocks
+                    if isinstance(block.get("content"), str) and block["content"].lstrip().startswith(prefix)
+                ]
+                if len(matches) == 1:
+                    blk, pg = matches[0]
+            table_id = f"table-{index + 1}"
+            bbox = blk.get("bounding box")
+            if source.source_pdf is not None and pg is not None and pg in source.physical_pages:
+                grid = table_below_caption(source.page_layout(pg), bbox)
+                if grid is not None:
+                    plan.local_table_candidates[table_id] = grid
+                    for last_line in body_indices:
+                        if grid.matches_extraction("".join(source.lines[body_indices[0]:last_line + 1])):
+                            changes.local_tables[table_id] = grid
+                            end_line_idx = last_line + 1
+                            break
+            plan.damaged_regions.append(_DamagedRegion(
+                target_id=table_id,
+                kind="table",
+                start_line=body_indices[0],
+                end_line=end_line_idx,
+                suspect_text=suspect,
+                page=pg,
+                bbox=bbox,
+            ))
+
+    # One description per source-confirmed caption, while batching by physical page.
+    runs = [
+        run for run in detect_short_line_runs(source.active, source.line_pages)
+        if not any(ln in plan.consumed_lines for ln in range(run.start_line, run.end_line))
+    ]
+    grouped_figures = group_figure_fragments(runs, source.figure_captions, source.independent_page_texts, source.lines)
+    additional_panels = {run.start_line for fig in grouped_figures.values() for run in fig.runs[1:]}
+    for run in runs:
+        if run.start_line in additional_panels:
+            continue
+        if run.page is None or (source.physical_pages and run.page not in source.physical_pages):
+            changes.issues.append(RepairIssue("extraction", line=run.start_line + 1, page=run.page, reason="ambiguous_fragmented_run"))
+            continue
+        target_id = f"fragment-{run.start_line + 1}"
+        figure = grouped_figures.get(run.start_line)
+        panels = figure.runs if figure else (run,)
+        if figure:
+            plan.fragment_figures[target_id] = figure
+            plan.consumed_lines.update(figure.labels)
+        for panel in panels:
+            plan.consumed_lines.update(range(panel.start_line, panel.end_line))
+        suspect = "\n".join("".join(source.lines[panel.start_line:panel.end_line]).strip() for panel in panels)
+        plan.damaged_regions.append(_DamagedRegion(
+            target_id=target_id, kind="key_value", start_line=run.start_line, end_line=panels[-1].end_line,
+            suspect_text=suspect, page=run.page,
+        ))
+
+
+def add_missing_pages(source: RepairSource, plan: RepairPlan) -> None:
+    if source.physical_pages:
+        for p_num in sorted(source.physical_pages):
+            if p_num not in source.pages_in_odl:
+                insert_at = next(
+                    (source.page_first_line[p] for p in sorted(source.page_first_line) if p > p_num),
+                    len(source.lines),
+                )
+                plan.damaged_regions.append(_DamagedRegion(
+                    target_id=f"missing-page-{p_num}",
+                    kind="missing_page",
+                    start_line=insert_at,
+                    end_line=insert_at,
+                    suspect_text="",
+                    page=p_num,
+                    bbox=None,
+                ))
+
+
+def add_damaged_blocks(
+    source: RepairSource, plan: RepairPlan, changes: RepairChanges,
+) -> None:
+    for blk_idx, (blk, pg) in enumerate(source.damaged_odl_blocks):
+        btype = blk.get("type")
+        kind: Literal["table", "formula", "key_value"] = (
+            "table" if btype == "table" else "key_value" if btype in ("key_value", "form") else "formula"
+        )
+        tid = str(blk.get("id") or f"{kind}-{blk_idx}")
+        suspect = str(blk.get("content") or "")
+        if pg is None or (source.physical_pages and pg not in source.physical_pages):
+            changes.issues.append(RepairIssue(kind, page=pg, target_id=tid, reason="invalid_or_missing_page"))
+            continue
+        plan.damaged_regions.append(_DamagedRegion(
+            target_id=tid,
+            kind=kind,
+            start_line=len(source.lines),
+            end_line=len(source.lines),
+            suspect_text=suspect,
+            page=pg,
+            bbox=blk.get("bounding box"),
+        ))

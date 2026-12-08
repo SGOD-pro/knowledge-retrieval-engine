@@ -5,12 +5,11 @@ from collections import Counter
 from itertools import pairwise
 from statistics import median
 
+from phase1.repair.structure.caption_tables import _cells, _row_y
 from phase1.repair.structure.layout import (
     _TABLE_LIGATURES,
     SourceTable,
     TableCell,
-    _cells,
-    _row_y,
 )
 
 

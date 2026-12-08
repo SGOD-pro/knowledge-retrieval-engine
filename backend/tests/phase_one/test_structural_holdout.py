@@ -39,9 +39,9 @@ def test_frozen_holdout_repair_and_chunking(tmp_path, monkeypatch):
 def test_unverified_table_fragments_stay_out_of_narrative(tmp_path):
     import json
 
-    from phase1.pdf_extractor import ODLExtractionResult, iter_blocks
-    from phase1.pdf_repair import PDFRepair
-    from phase2.doc_chunking import ContextAwareChunker
+    from phase1.extraction.odl import ODLExtractionResult, iter_blocks
+    from phase1.repair.service import PDFRepair
+    from phase2.chunking.service import ContextAwareChunker
 
     backend = Path(__file__).resolve().parents[2]
     fixture = json.loads((backend / "tests/fixtures/structural_repair/2412.20875v1.json").read_text())

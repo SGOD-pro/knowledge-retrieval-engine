@@ -6,7 +6,7 @@ from dataclasses import asdict, dataclass, field
 from hashlib import sha256
 from pathlib import Path
 from tempfile import NamedTemporaryFile, TemporaryDirectory
-from typing import Any, Literal
+from typing import Any, Literal, NotRequired, TypedDict
 from urllib.parse import unquote, urlsplit
 
 from phase1.audit.pages import PageAuditRecord
@@ -23,14 +23,56 @@ __all__ = [
 
 _S3_HOST = r"s3(?:[.-][a-z0-9-]+)*\.amazonaws\.com"
 
+RepairKind = Literal["heading", "image", "extraction", "table", "formula", "key_value", "missing_page"]
+DocumentStatus = Literal["COMPLETE", "PARTIAL", "FAILED"]
+BoundingBox = list[float] | tuple[float, float, float, float]
+
+
+class FigureDescriptionRecord(TypedDict):
+    figure_id: str
+    page: int | None
+    description: str
+    source_version: str
+    caption: NotRequired[str]
+    caption_id: NotRequired[int | str]
+    fragment_ids: NotRequired[list[str]]
+
+
+class RepairTarget(TypedDict):
+    kind: RepairKind | Literal["deterministic"]
+    page: int | None
+    line: NotRequired[int | None]
+    end_line: NotRequired[int]
+    bbox: NotRequired[BoundingBox | None]
+    path: NotRequired[str | None]
+    skip_reason: NotRequired[str]
+    rule_id: NotRequired[str]
+
+
+class RepairTargetOutcome(RepairTarget):
+    target_id: str
+    queued: bool
+    sent: bool
+    accepted: bool
+    unresolved: bool
+    outcome: Literal["accepted", "rejected", "skipped"]
+    reason: str | None
+
 
 @dataclass(frozen=True, slots=True)
 class RepairIssue:
-    kind: Literal["heading", "image", "extraction", "table", "formula", "key_value", "missing_page"]
+    kind: RepairKind
     line: int | None = None
     page: int | None = None
     target_id: str | None = None
     reason: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class SourceFigureTarget:
+    page: int | None
+    bbox: BoundingBox | None
+    issues: list[RepairIssue]
 
 
 @dataclass(frozen=True, slots=True)
@@ -51,12 +93,12 @@ class PDFRepairResult:
     published_version: str | None = None
     blocks: tuple[dict[str, Any], ...] = ()
     headings: tuple[dict[str, Any], ...] = ()
-    figure_descriptions: dict[str, dict[str, Any]] = field(default_factory=dict, compare=False)
+    figure_descriptions: dict[str, FigureDescriptionRecord] = field(default_factory=dict, compare=False)
     telemetry: JobTelemetry | None = field(default=None, compare=False)
     page_report: tuple[PageAuditRecord, ...] = field(default=(), compare=False)
     source_sha256: str | None = field(default=None, compare=False)
-    document_status: Literal["COMPLETE", "PARTIAL", "FAILED"] = field(default="COMPLETE", compare=False)
-    target_outcomes: tuple[dict[str, Any], ...] = field(default=(), compare=False)
+    document_status: DocumentStatus = field(default="COMPLETE", compare=False)
+    target_outcomes: tuple[RepairTargetOutcome, ...] = field(default=(), compare=False)
 
     image_counts: dict[str, int] = field(default_factory=dict, compare=False)
     image_requests_avoided: int = field(default=0, compare=False)
@@ -150,6 +192,21 @@ class PDFRepairResult:
 
 
 @dataclass(frozen=True, slots=True)
+class HeadingProposal:
+    level: int
+    title: str
+
+    @classmethod
+    def from_provider(cls, payload: object) -> "HeadingProposal | None":
+        if not isinstance(payload, dict):
+            return None
+        level, title = payload.get("level"), payload.get("title")
+        if type(level) is not int or not 0 <= level <= 6 or not isinstance(title, str):
+            return None
+        return cls(level, title)
+
+
+@dataclass(frozen=True, slots=True)
 class _Heading:
     line: int
     level: int
@@ -157,18 +214,16 @@ class _Heading:
     page: int | None
     odl_level: int | None
     target_id: str = ""
-    bbox: tuple[float, float, float, float] | list[float] | None = None
+    bbox: BoundingBox | None = None
 
     @property
     def markdown(self) -> str:
         return f"{'#' * self.level} {self.text}" if self.level else self.text
 
-    def repair_with(self, proposal: object) -> str | None:
-        if not isinstance(proposal, dict):
+    def repair_with(self, proposal: HeadingProposal | None) -> str | None:
+        if proposal is None:
             return None
-        level, title = proposal.get("level"), proposal.get("title")
-        if type(level) is not int or not 0 <= level <= 6 or not isinstance(title, str):
-            return None
+        level, title = proposal.level, proposal.title
         if title == self.text:
             return f"{'#' * level} {title}" if level else title
         rest = self.text.removeprefix(title)
@@ -185,7 +240,7 @@ class _DamagedRegion:
     end_line: int    # 0-based exclusive
     suspect_text: str
     page: int | None
-    bbox: list[float] | tuple[float, float, float, float] | None = None
+    bbox: BoundingBox | None = None
 
 
 @dataclass(frozen=True, slots=True)

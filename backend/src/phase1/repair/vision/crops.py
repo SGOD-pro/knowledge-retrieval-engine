@@ -7,9 +7,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from subprocess import SubprocessError
-from typing import Any
 
-from phase1.repair.contracts import RepairIssue, _DamagedRegion
+from phase1.repair.contracts import SourceFigureTarget, _DamagedRegion
 from phase1.repair.vision.rendering import (
     CropRequest,
     PdfPageInfo,
@@ -33,7 +32,7 @@ class CropBatch:
 def render_repair_crops(
     source_pdf: Path | None, physical_pages: dict[int, PdfPageInfo],
     pending_regions: list[_DamagedRegion], pending_source_figures: list[str],
-    source_figures: dict[str, tuple[int, Any, list[RepairIssue]]], deterministic_ids: set[str],
+    source_figures: dict[str, SourceFigureTarget], deterministic_ids: set[str],
     *, deterministic_only: bool, deadline: float, max_decoded_pixels: int,
     max_buffered_bytes: int, max_temp_disk_bytes: int,
     render: Callable[..., tuple[dict[str, RenderedCrop], RenderStats]],
@@ -56,7 +55,9 @@ def render_repair_crops(
             assert reg.page is not None
             by_page[reg.page].append(CropRequest(reg.target_id, crop_bbox))
         for fig_id in pending_source_figures:
-            pg, bbox, _ = source_figures[fig_id]
+            figure = source_figures[fig_id]
+            pg, bbox = figure.page, figure.bbox
+            assert pg is not None
             by_page[pg].append(CropRequest(fig_id, bbox))
 
         for pg, reqs in sorted(by_page.items()):

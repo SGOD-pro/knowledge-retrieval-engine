@@ -1,10 +1,6 @@
-"""Compatibility entry point for phase2.embedding.preparation.builder."""
+"""Preserve the documented phase2.embedding_inputs command."""
 
-import sys
-
-from phase2.embedding.preparation import builder as _implementation
+from phase2.embedding.preparation.cli import main
 
 if __name__ == "__main__":
-    _implementation.main()
-else:
-    sys.modules[__name__] = _implementation
+    main()
