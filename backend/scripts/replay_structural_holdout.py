@@ -9,11 +9,15 @@ from hashlib import sha256
 from pathlib import Path
 
 from aws.bedrock import BedrockClient, BedrockImage
-from phase1.pdf_extractor import ODLExtractionResult
-from phase1.pdf_renderer import CropRequest, inspect_pdf_pages, render_page_crops
-from phase1.pdf_repair import PDFRepair
+from phase1.extraction.odl import ODLExtractionResult
 from phase1.publication import FIGURE_TYPES, native_blocks
-from phase2.doc_chunking import ContextAwareChunker
+from phase1.repair.service import PDFRepair
+from phase1.repair.vision.rendering import (
+    CropRequest,
+    inspect_pdf_pages,
+    render_page_crops,
+)
+from phase2.chunking.service import ContextAwareChunker
 
 BACKEND = Path(__file__).resolve().parents[1]
 NAME = "2412.20875v1"

@@ -408,3 +408,10 @@ Open decisions before coding:
 - Numerical acceptance thresholds and benchmark corpus.
 
 This document is a proposed simplification, not evidence that the new architecture is implemented or faster. It does not replace the current authoritative architecture documents until reviewed and approved. No repository changes, deployment or tests are performed by creating this file.
+
+## Implementation navigation
+
+The package layout for the existing pipeline is documented under
+[Phase 1](src/phase1/README.md) and [Phase 2](src/phase2/README.md). See the
+[package parity report](../docs/reviews/2026-12-09-phase-package-refactor.md)
+for the module mapping, frozen evidence, and remaining refactor work.

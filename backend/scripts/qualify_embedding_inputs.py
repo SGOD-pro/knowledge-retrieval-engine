@@ -1,20 +1,23 @@
 """Measure the builder against committed canonical PDFs and local data fixtures."""
 
 import argparse
-from collections import Counter, defaultdict
 import gzip
-from hashlib import sha256
-import json
-from pathlib import Path
 import subprocess
-from tempfile import TemporaryDirectory
 import time
 import tracemalloc
+from collections import Counter, defaultdict
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
-from phase1.extractor import _extract_csv, _extract_xlsx
+from phase1.extraction.service import _extract_csv, _extract_xlsx
 from phase1.publication import publication_version
-from phase2.doc_chunking import ContextAwareChunker
-from phase2.embedding_inputs import build_embedding_inputs, encode_manifest, load_embedding_inputs
+from phase2.chunking.service import ContextAwareChunker
+from phase2.embedding.preparation.builder import (
+    build_embedding_inputs,
+    encode_manifest,
+    load_embedding_inputs,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 BASELINE = "480153c1f9ed0a1c0cce56edabfa080708d79d06"

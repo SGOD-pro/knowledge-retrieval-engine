@@ -1,19 +1,19 @@
 """Command-line orchestration for extraction, repair and context-aware chunking."""
 
 import argparse
-from dataclasses import asdict
-from hashlib import sha256
 import fcntl
 import json
 import logging
 import mimetypes
 import os
 import sys
-from tempfile import TemporaryDirectory
 import time
 from collections.abc import Callable
+from dataclasses import asdict
 from decimal import Decimal
+from hashlib import sha256
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any
 
 import requests
@@ -26,12 +26,12 @@ if str(_SRC_DIR) not in sys.path:
 from aws.bedrock import BedrockClient
 from aws.infra import AWSClient
 from aws.payroll import Usage, UsageLedger
-from phase1.extractor import DocumentExtractor
-from phase1.pdf_repair import PDFRepair
+from phase1.extraction.service import DocumentExtractor
+from phase1.ingestion.upload import DocumentUploadService
 from phase1.publication import publication_version
-from phase1.replay import recover_legacy
-from phase1.upload import DocumentUploadService
-from phase2.doc_chunking import ContextAwareChunker
+from phase1.publication.replay import recover_legacy
+from phase1.repair.service import PDFRepair
+from phase2.chunking.service import ContextAwareChunker
 
 __all__ = [
     "DEFAULT_DATA_DIR",

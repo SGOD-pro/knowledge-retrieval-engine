@@ -1,21 +1,24 @@
 """Replay frozen PDF repair inputs and score the published Markdown and Phase 2 chunks."""
 import argparse
-from collections import Counter
-from hashlib import sha256
 import json
-from pathlib import Path
 import re
 import subprocess
 import time
+from collections import Counter
+from hashlib import sha256
+from pathlib import Path
 
 from aws.bedrock import BedrockClient
-from phase1.pdf_extractor import ODLExtractionResult
-from phase1.pdf_repair import PDFRepair
+from phase1.extraction.odl import ODLExtractionResult
 from phase1.publication import native_blocks
-from phase2.doc_chunking import ContextAwareChunker
-from phase2.narrative import chunk_text
+from phase1.repair.service import PDFRepair
+from phase2.chunking.narrative import chunk_text
+from phase2.chunking.service import ContextAwareChunker
 from tests.phase_one.test_phase1_repair_output_and_tables import (
-    EXPECTED_EQUATIONS, EXPECTED_HEADINGS, TABLE_ROWS, _tool_response,
+    EXPECTED_EQUATIONS,
+    EXPECTED_HEADINGS,
+    TABLE_ROWS,
+    _tool_response,
 )
 
 PAPERS = ("1706.03762v7", "2212.14776v3", "2304.10557v6")
