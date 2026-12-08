@@ -1,0 +1,7 @@
+{
+  "artifact_origin": "PDF only",
+  "document": "National-Strategy-for-Artificial-Intelligence.pdf",
+  "embedding_inputs_generated": false,
+  "model_calls": 0,
+  "status": "missing_canonical_fixture"
+}

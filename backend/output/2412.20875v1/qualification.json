@@ -1,0 +1,464 @@
+{
+  "artifact_origin": "frozen holdout; compressed hash verified",
+  "automated_failures": [],
+  "automated_flags": {
+    "embed-171b6201e001f21a02bd77f6015fe7daabebc48a3c4cf07428cd823d5bfe3e90": [
+      "starts_inside_sentence_boundary_candidate"
+    ],
+    "embed-19dca7ec520b6453c6d9f6d0aa9df8acf775da407b409c388b07bff31cda0c7d": [
+      "starts_inside_sentence_boundary_candidate"
+    ],
+    "embed-25863ed87d130ddfe2b81a52acac17179157a8348c5128a178e5fd429946eda1": [
+      "figure_has_no_canonical_caption"
+    ],
+    "embed-2d0b9cb882169b3dbb9f0768e412d1490f9991296eae123e25b4b43a1557a4f0": [
+      "starts_inside_sentence_boundary_candidate"
+    ],
+    "embed-3391fb8ff4d7bf95caca4ad55bbeaf3e2fcbda6a3fed20b0186b630a56483cb1": [
+      "starts_inside_sentence_boundary_candidate",
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-39afdd08b19fd1734d4656f05d745045fcbf26a48c1b1473654968c4ae72ca8a": [
+      "figure_has_no_canonical_caption"
+    ],
+    "embed-4ca2fd229f8807175eb68ff6fe23161aa324a21ac03dab89d5af6fda258d0334": [
+      "starts_inside_sentence_boundary_candidate"
+    ],
+    "embed-6604dad5d71ca0d0908f7068faf0f6163a04a8d0704e31cedb7225e81251d25f": [
+      "starts_inside_sentence_boundary_candidate",
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-6a47a13c981b6b9b47114e89ae079404cf0525e19e156f2d2ae6d765fd72c118": [
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-76f07af8be4262b95f512558e066f12ffe907e2ac1c5b428611f4ffd6dbd58d1": [
+      "figure_has_no_canonical_caption"
+    ],
+    "embed-7ad630dfae695e01d8a846b9735c07856690abfd68302a6eb53a4fe27a7659c6": [
+      "starts_inside_sentence_boundary_candidate"
+    ],
+    "embed-82a22d437940e5942c87c36ce6a2ccc85cbdf2776f4e88e2dfbb9fbd0afe90ed": [
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-92b2423c892cf237e6f500ae92202eeccf8b7bb5dd0ce2b70fdf3d35b84ca793": [
+      "starts_inside_sentence_boundary_candidate"
+    ],
+    "embed-93f079360508c3384473b1ea6307f046272e35097bd26d6e0aed16828fdcc928": [
+      "starts_inside_sentence_boundary_candidate"
+    ],
+    "embed-babd9b36a7999e5e3ff59765f162c350dc2d18b2521a9e0edd08f0da417f2b51": [
+      "starts_inside_sentence_boundary_candidate"
+    ],
+    "embed-bf2d4f95f86e36e767f5e317c11c8f72f2c8f8b424209ff7cc1c0475cdbccd73": [
+      "starts_inside_sentence_boundary_candidate"
+    ],
+    "embed-d502d9f5423f12613c87531641f06b6f1e723bb963f59b2fb5fdb350ddfc0653": [
+      "starts_inside_sentence_boundary_candidate"
+    ],
+    "embed-e1bc08a6721f68abf12abac1cfa84d963ae8bb81f757cee7ca820238acb91b44": [
+      "starts_inside_sentence_boundary_candidate"
+    ],
+    "embed-ed01d104306ccdccf4482cdee7a87098197b698d2199da0629fe9edb1996850b": [
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-f3f06e966f9898778ed0ce42aa4b0aa13867428842f19c28908b3e1153957a59": [
+      "starts_inside_sentence_boundary_candidate"
+    ],
+    "embed-f48b0f11351f4cba77874ca7476f30eaa29e90abcec3a89478454539c7a2fc6f": [
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
+    ],
+    "embed-f9f34eb88df9c7e0faa186f4bc8e4bc8d8886e9863f40ef7083884d6d695061a": [
+      "starts_inside_sentence_boundary_candidate"
+    ],
+    "embed-fe4f8bedf110c38eb63d48c9c14ded0c0a19b9546a9a4fe221a5c0863e36c1c7": [
+      "starts_inside_sentence_boundary_candidate"
+    ]
+  },
+  "binding_notes": {
+    "figure_descriptions_without_provenance_field": 3
+  },
+  "build_ms": 14.69,
+  "by_type": {
+    "caption": {
+      "excluded": 33,
+      "max_input_bytes": 0,
+      "utf8_bytes": 0
+    },
+    "figure": {
+      "eligible": 4,
+      "excluded": 13,
+      "max_input_bytes": 464,
+      "utf8_bytes": 946
+    },
+    "image": {
+      "excluded": 67,
+      "max_input_bytes": 0,
+      "utf8_bytes": 0
+    },
+    "list": {
+      "excluded": 43,
+      "max_input_bytes": 0,
+      "utf8_bytes": 0
+    },
+    "list item": {
+      "excluded": 2,
+      "max_input_bytes": 0,
+      "utf8_bytes": 0
+    },
+    "narrative": {
+      "eligible": 33,
+      "max_input_bytes": 2102,
+      "utf8_bytes": 49175
+    },
+    "paragraph": {
+      "excluded": 26,
+      "max_input_bytes": 0,
+      "utf8_bytes": 0
+    },
+    "sidenote": {
+      "excluded": 1,
+      "max_input_bytes": 0,
+      "utf8_bytes": 0
+    },
+    "table": {
+      "eligible": 9,
+      "max_input_bytes": 3282,
+      "utf8_bytes": 14730
+    }
+  },
+  "canonical_artifact": {
+    "integrity": "chunked_artifact_only",
+    "sha256": "6d5b369ea64aa3bc63a3e25399a33a5b8ce284a0f36206ec42970a5c738f8a59"
+  },
+  "canonical_issues": [
+    {
+      "kind": "image",
+      "line": null,
+      "page": 7,
+      "reason": "model_reported_unreadable",
+      "target_id": "figure-blk-147"
+    },
+    {
+      "kind": "image",
+      "line": null,
+      "page": 8,
+      "reason": "model_reported_unreadable",
+      "target_id": "figure-blk-163"
+    },
+    {
+      "kind": "image",
+      "line": null,
+      "page": 8,
+      "reason": "model_reported_unreadable",
+      "target_id": "figure-blk-168"
+    },
+    {
+      "kind": "image",
+      "line": null,
+      "page": 9,
+      "reason": "model_reported_unreadable",
+      "target_id": "figure-blk-180"
+    },
+    {
+      "kind": "image",
+      "line": null,
+      "page": 9,
+      "reason": "model_reported_unreadable",
+      "target_id": "figure-blk-186"
+    },
+    {
+      "kind": "image",
+      "line": null,
+      "page": 10,
+      "reason": "model_reported_unreadable",
+      "target_id": "figure-blk-199"
+    },
+    {
+      "kind": "image",
+      "line": null,
+      "page": 14,
+      "reason": "model_reported_unreadable",
+      "target_id": "figure-blk-260"
+    },
+    {
+      "kind": "image",
+      "line": null,
+      "page": 16,
+      "reason": "model_reported_unreadable",
+      "target_id": "figure-blk-327"
+    },
+    {
+      "kind": "image",
+      "line": null,
+      "page": 17,
+      "reason": "model_reported_unreadable",
+      "target_id": "figure-blk-335"
+    },
+    {
+      "kind": "image",
+      "line": null,
+      "page": 17,
+      "reason": "model_reported_unreadable",
+      "target_id": "figure-415"
+    },
+    {
+      "kind": "image",
+      "line": null,
+      "page": 18,
+      "reason": "model_reported_unreadable",
+      "target_id": "figure-blk-351"
+    },
+    {
+      "kind": "image",
+      "line": null,
+      "page": 18,
+      "reason": "model_reported_unreadable",
+      "target_id": "figure-blk-356"
+    },
+    {
+      "kind": "image",
+      "line": null,
+      "page": 19,
+      "reason": "model_reported_unreadable",
+      "target_id": "figure-blk-365"
+    },
+    {
+      "kind": "image",
+      "line": 640,
+      "page": 17,
+      "reason": "model_reported_unreadable",
+      "target_id": "416"
+    },
+    {
+      "kind": "image",
+      "line": 676,
+      "page": 19,
+      "reason": "model_reported_unreadable",
+      "target_id": "431"
+    },
+    {
+      "kind": "image",
+      "line": 716,
+      "page": 20,
+      "reason": "model_reported_unreadable",
+      "target_id": "452"
+    },
+    {
+      "kind": "figure",
+      "page": 7,
+      "reason": "figure_description_missing_or_unbound",
+      "target_id": "figure-blk-147"
+    },
+    {
+      "kind": "figure",
+      "page": 8,
+      "reason": "figure_description_missing_or_unbound",
+      "target_id": "figure-blk-163"
+    },
+    {
+      "kind": "figure",
+      "page": 8,
+      "reason": "figure_description_missing_or_unbound",
+      "target_id": "figure-blk-168"
+    },
+    {
+      "kind": "figure",
+      "page": 9,
+      "reason": "figure_description_missing_or_unbound",
+      "target_id": "figure-blk-180"
+    },
+    {
+      "kind": "figure",
+      "page": 9,
+      "reason": "figure_description_missing_or_unbound",
+      "target_id": "figure-blk-186"
+    },
+    {
+      "kind": "figure",
+      "page": 10,
+      "reason": "figure_description_missing_or_unbound",
+      "target_id": "figure-blk-199"
+    },
+    {
+      "kind": "figure",
+      "page": 14,
+      "reason": "figure_description_missing_or_unbound",
+      "target_id": "figure-blk-260"
+    },
+    {
+      "kind": "figure",
+      "page": 16,
+      "reason": "figure_description_missing_or_unbound",
+      "target_id": "figure-blk-327"
+    },
+    {
+      "kind": "figure",
+      "page": 17,
+      "reason": "figure_description_missing_or_unbound",
+      "target_id": "figure-blk-335"
+    },
+    {
+      "kind": "figure",
+      "page": 17,
+      "reason": "figure_description_missing_or_unbound",
+      "target_id": "figure-415"
+    },
+    {
+      "kind": "image",
+      "page": 17,
+      "reason": "figure_description_missing_or_unbound",
+      "target_id": 416
+    },
+    {
+      "kind": "figure",
+      "page": 18,
+      "reason": "figure_description_missing_or_unbound",
+      "target_id": "figure-blk-351"
+    },
+    {
+      "kind": "figure",
+      "page": 18,
+      "reason": "figure_description_missing_or_unbound",
+      "target_id": "figure-blk-356"
+    },
+    {
+      "kind": "image",
+      "page": 19,
+      "reason": "figure_description_missing_or_unbound",
+      "target_id": 431
+    },
+    {
+      "kind": "figure",
+      "page": 19,
+      "reason": "figure_description_missing_or_unbound",
+      "target_id": "figure-blk-365"
+    },
+    {
+      "kind": "image",
+      "page": 20,
+      "reason": "figure_description_missing_or_unbound",
+      "target_id": 452
+    }
+  ],
+  "canonical_status": "PARTIAL",
+  "coverage": {
+    "canonical_narrative_bytes": 43788,
+    "duplicated_bytes": 3165,
+    "duplication_ratio": 0.06740783336528017,
+    "eligible_unique_bytes": 43788,
+    "missing_narrative_bytes": 0
+  },
+  "document": "2412.20875v1.pdf",
+  "eligible_inputs": 46,
+  "excluded_inputs": 185,
+  "exclusion_reasons": {
+    "canonical_container": 40,
+    "source_figure_component": 98,
+    "source_list_consumed_by_repair": 2,
+    "standalone_caption": 28,
+    "unresolved_canonical_evidence": 16,
+    "unsupported_evidence_type": 1
+  },
+  "flag_counts": {
+    "figure_has_no_canonical_caption": 3,
+    "less_than_100_new_narrative_bytes": 1,
+    "source_paragraph_ends_without_sentence_punctuation": 5,
+    "starts_inside_sentence_boundary_candidate": 16,
+    "tiny_body_under_120_bytes": 1
+  },
+  "manifest_sha256": "83a32b82908b442b8ed2a56411da232be796597965e015d073539becaefbacb2",
+  "max_input_bytes": 3282,
+  "missing_pages": [],
+  "model_calls": 0,
+  "neighbor_section_transitions": 0,
+  "relationship_counts": {
+    "caption_id": 10,
+    "explicit_reference": 13,
+    "next_chunk_id": 32,
+    "parent_id": 43,
+    "previous_chunk_id": 32,
+    "section": 46
+  },
+  "reproducible": true,
+  "semantic_judgments": [
+    "**Title and hierarchy.** The title matches page 1 after accounting for small caps and line wrapping. Appendix and Model Specs headings on page 14 are flattened into tiny chunk chunk-b57e788b5f7f05a8bcfc960c under the document title.",
+    "**Table and figure spot checks.** Page 6 Table 1 retains the DeiT-Tiny A-MoD values 0.71, 69.76, 0.92 and 71.8 with the model row span. Page 2 Figure 2 has caption block 162, positioned routing labels, and asset locators. The page 3 Fig. 2 reference resolves correctly. The grouped figure repeats asset locator strings from canonical fragments.",
+    "**Source limitation.** The frozen holdout contains three source-inspected visual transcriptions. It keeps unresolved figures out of eligible inputs. Some accepted figure records lack a caption binding. Chunk chunk-7865061d40d8d60ce8ed3cfb begins mid-sentence in the abstract."
+  ],
+  "status": "reviewed",
+  "table_checks": [
+    {
+      "block_id": "table-229",
+      "canonical_rows": 12,
+      "header_entries": 2,
+      "merged_cell_attributes_checked": 4,
+      "rows": 12
+    },
+    {
+      "block_id": "table-500",
+      "canonical_rows": 4,
+      "header_entries": 3,
+      "merged_cell_attributes_checked": 0,
+      "rows": 4
+    },
+    {
+      "block_id": "table-523",
+      "canonical_rows": 8,
+      "header_entries": 4,
+      "merged_cell_attributes_checked": 4,
+      "rows": 8
+    },
+    {
+      "block_id": "table-533",
+      "canonical_rows": 12,
+      "header_entries": 6,
+      "merged_cell_attributes_checked": 4,
+      "rows": 12
+    },
+    {
+      "block_id": "table-575",
+      "canonical_rows": 12,
+      "header_entries": 6,
+      "merged_cell_attributes_checked": 4,
+      "rows": 12
+    },
+    {
+      "block_id": "table-705",
+      "canonical_rows": 8,
+      "header_entries": 4,
+      "merged_cell_attributes_checked": 2,
+      "rows": 8
+    },
+    {
+      "block_id": "table-730",
+      "canonical_rows": 2,
+      "header_entries": 3,
+      "merged_cell_attributes_checked": 0,
+      "rows": 2
+    },
+    {
+      "block_id": "table-749",
+      "canonical_rows": 4,
+      "header_entries": 4,
+      "merged_cell_attributes_checked": 4,
+      "rows": 4
+    },
+    {
+      "block_id": "table-757",
+      "canonical_rows": 3,
+      "header_entries": 4,
+      "merged_cell_attributes_checked": 0,
+      "rows": 3
+    }
+  ],
+  "token_budget": {
+    "bound_applies_to": "byte_covering_tokenizers",
+    "max_input_tokens": 4096,
+    "method": "utf8_byte_count",
+    "model_id": "amazon.titan-embed-text-v2:0",
+    "model_max_characters": 50000,
+    "model_max_tokens": 8192,
+    "provider_tokenizer_verified": false
+  }
+}

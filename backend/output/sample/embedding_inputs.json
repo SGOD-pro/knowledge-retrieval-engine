@@ -1,0 +1,384 @@
+{
+  "canonical_artifact": {
+    "integrity": "in_memory",
+    "sha256": "63b5d6b7b405421a109c216e8eb87ee637f470053a3951630b485d26d8aa9691"
+  },
+  "canonical_issues": [],
+  "coverage": {
+    "canonical_narrative_bytes": 0,
+    "duplicated_bytes": 0,
+    "duplication_ratio": 0,
+    "eligible_unique_bytes": 0,
+    "missing_narrative_bytes": 0
+  },
+  "document": {
+    "document_id": "sample",
+    "filename": "sample.xlsx",
+    "published_version": "53beb82645b0d15a",
+    "source_version": "79a4b6793d16c89fb18e1d56a67cf7e9d9cee15533892cdfcc6b8dc30217e2ec"
+  },
+  "document_status": "COMPLETE",
+  "inputs": [
+    {
+      "content_sha256": "d3ac288859c0f63357cc0b5c1c22609ebd8e65e8e579d8c73bbcf023e19a8ee0",
+      "id": "embed-4ed71b0feaab0d7b3777ad26daaaa16367d29ffa070aacf2ae827fd92a3be8cc",
+      "reason": null,
+      "relationships": [],
+      "source": {
+        "anchor_id": "sheet-1",
+        "asset_refs": [],
+        "block_ids": [
+          "sheet-1"
+        ],
+        "document_id": "sample",
+        "filename": "sample.xlsx",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [],
+        "part": 1,
+        "published_version": "53beb82645b0d15a",
+        "source_lineage_ids": [
+          "sheet-1"
+        ],
+        "source_version": "79a4b6793d16c89fb18e1d56a67cf7e9d9cee15533892cdfcc6b8dc30217e2ec",
+        "spans": [],
+        "title": "sample.xlsx"
+      },
+      "status": "eligible",
+      "text": "sample.xlsx\nSheet: Sheet1\nData rows: 0\n\nColumn 1: \"Revenue\"\nColumn 2: \"100\"",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 75
+      },
+      "type": "dataset_schema"
+    },
+    {
+      "content_sha256": "9b2adc7e91c87dba70b6764cdc775059af7d34498899ddbc4e5107f97d1841a1",
+      "id": "embed-799453ad057b45af8ee99080fc940a7bb9d7befc39850e9c7832e9b69fad0621",
+      "reason": null,
+      "relationships": [],
+      "source": {
+        "anchor_id": "sheet-2",
+        "asset_refs": [],
+        "block_ids": [
+          "sheet-2"
+        ],
+        "document_id": "sample",
+        "filename": "sample.xlsx",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [],
+        "part": 1,
+        "published_version": "53beb82645b0d15a",
+        "source_lineage_ids": [
+          "sheet-2"
+        ],
+        "source_version": "79a4b6793d16c89fb18e1d56a67cf7e9d9cee15533892cdfcc6b8dc30217e2ec",
+        "spans": [],
+        "title": "sample.xlsx"
+      },
+      "status": "eligible",
+      "text": "sample.xlsx\nSheet: Sheet2\nData rows: 0\n\nColumn 1: \"Data 2\"\nColumn 2: \"20\"",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 73
+      },
+      "type": "dataset_schema"
+    },
+    {
+      "content_sha256": "e32761181a89466b6b64eb3c7d268dd114db5385c54afaf7e9060d952d25757d",
+      "id": "embed-4fa5a77dd702ccc6b912cef4e0b8fa4ce480d2abba3caeb4a703820c87789430",
+      "reason": null,
+      "relationships": [],
+      "source": {
+        "anchor_id": "sheet-3",
+        "asset_refs": [],
+        "block_ids": [
+          "sheet-3"
+        ],
+        "document_id": "sample",
+        "filename": "sample.xlsx",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [],
+        "part": 1,
+        "published_version": "53beb82645b0d15a",
+        "source_lineage_ids": [
+          "sheet-3"
+        ],
+        "source_version": "79a4b6793d16c89fb18e1d56a67cf7e9d9cee15533892cdfcc6b8dc30217e2ec",
+        "spans": [],
+        "title": "sample.xlsx"
+      },
+      "status": "eligible",
+      "text": "sample.xlsx\nSheet: Sheet3\nData rows: 0\n\nColumn 1: \"Data 3\"\nColumn 2: \"30\"",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 73
+      },
+      "type": "dataset_schema"
+    },
+    {
+      "content_sha256": "d3e84baac213a7422d3dcd0983bef1ca924042adf770ec8b9405ddc53bede639",
+      "id": "embed-9970385f8855494ad1203861fba5d84865184189f2f3b96336aff7a4841c5d66",
+      "reason": null,
+      "relationships": [],
+      "source": {
+        "anchor_id": "sheet-4",
+        "asset_refs": [],
+        "block_ids": [
+          "sheet-4"
+        ],
+        "document_id": "sample",
+        "filename": "sample.xlsx",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [],
+        "part": 1,
+        "published_version": "53beb82645b0d15a",
+        "source_lineage_ids": [
+          "sheet-4"
+        ],
+        "source_version": "79a4b6793d16c89fb18e1d56a67cf7e9d9cee15533892cdfcc6b8dc30217e2ec",
+        "spans": [],
+        "title": "sample.xlsx"
+      },
+      "status": "eligible",
+      "text": "sample.xlsx\nSheet: Sheet4\nData rows: 0\n\nColumn 1: \"Data 4\"\nColumn 2: \"40\"",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 73
+      },
+      "type": "dataset_schema"
+    },
+    {
+      "content_sha256": "e6ea6dda04e401b996dfb72beeffff821304ea2c41d2282aea75b009698e0444",
+      "id": "embed-8d286682f607b53a673a034802b47ff981638f872204a01bbe2d13bffb2820ae",
+      "reason": null,
+      "relationships": [],
+      "source": {
+        "anchor_id": "sheet-5",
+        "asset_refs": [],
+        "block_ids": [
+          "sheet-5"
+        ],
+        "document_id": "sample",
+        "filename": "sample.xlsx",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [],
+        "part": 1,
+        "published_version": "53beb82645b0d15a",
+        "source_lineage_ids": [
+          "sheet-5"
+        ],
+        "source_version": "79a4b6793d16c89fb18e1d56a67cf7e9d9cee15533892cdfcc6b8dc30217e2ec",
+        "spans": [],
+        "title": "sample.xlsx"
+      },
+      "status": "eligible",
+      "text": "sample.xlsx\nSheet: Sheet5\nData rows: 0\n\nColumn 1: \"Data 5\"\nColumn 2: \"50\"",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 73
+      },
+      "type": "dataset_schema"
+    },
+    {
+      "content_sha256": "902ba8057a884ebecdf454e667382b452f7db1711f146222009b9060316aa0d2",
+      "id": "embed-2a7b9e752bf4da9e65edf4de5eec784b912b89eb595f9f57ff3de980fa58a93d",
+      "reason": null,
+      "relationships": [],
+      "source": {
+        "anchor_id": "sheet-6",
+        "asset_refs": [],
+        "block_ids": [
+          "sheet-6"
+        ],
+        "document_id": "sample",
+        "filename": "sample.xlsx",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [],
+        "part": 1,
+        "published_version": "53beb82645b0d15a",
+        "source_lineage_ids": [
+          "sheet-6"
+        ],
+        "source_version": "79a4b6793d16c89fb18e1d56a67cf7e9d9cee15533892cdfcc6b8dc30217e2ec",
+        "spans": [],
+        "title": "sample.xlsx"
+      },
+      "status": "eligible",
+      "text": "sample.xlsx\nSheet: Sheet6\nData rows: 0\n\nColumn 1: \"Data 6\"\nColumn 2: \"60\"",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 73
+      },
+      "type": "dataset_schema"
+    },
+    {
+      "content_sha256": "3205d86b53bb526b5b015aa62da359d7209d57563bacb9d91b7b66546a35afa5",
+      "id": "embed-d4f86b415b62f193c5e17f5fc1fdf312de1c11bdcd49cc5358c1cd15e37eda12",
+      "reason": null,
+      "relationships": [],
+      "source": {
+        "anchor_id": "sheet-7",
+        "asset_refs": [],
+        "block_ids": [
+          "sheet-7"
+        ],
+        "document_id": "sample",
+        "filename": "sample.xlsx",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [],
+        "part": 1,
+        "published_version": "53beb82645b0d15a",
+        "source_lineage_ids": [
+          "sheet-7"
+        ],
+        "source_version": "79a4b6793d16c89fb18e1d56a67cf7e9d9cee15533892cdfcc6b8dc30217e2ec",
+        "spans": [],
+        "title": "sample.xlsx"
+      },
+      "status": "eligible",
+      "text": "sample.xlsx\nSheet: Sheet7\nData rows: 0\n\nColumn 1: \"Data 7\"\nColumn 2: \"70\"",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 73
+      },
+      "type": "dataset_schema"
+    },
+    {
+      "content_sha256": "39df766bbe532805644776ccea5024af37d549ee36f5e1b3ff7fc0b819c0ee20",
+      "id": "embed-0d28c094a1f50b8ca39e4733266e0fd2bb051ddb8917c983e85f0e6d6a51f8ae",
+      "reason": null,
+      "relationships": [],
+      "source": {
+        "anchor_id": "sheet-8",
+        "asset_refs": [],
+        "block_ids": [
+          "sheet-8"
+        ],
+        "document_id": "sample",
+        "filename": "sample.xlsx",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [],
+        "part": 1,
+        "published_version": "53beb82645b0d15a",
+        "source_lineage_ids": [
+          "sheet-8"
+        ],
+        "source_version": "79a4b6793d16c89fb18e1d56a67cf7e9d9cee15533892cdfcc6b8dc30217e2ec",
+        "spans": [],
+        "title": "sample.xlsx"
+      },
+      "status": "eligible",
+      "text": "sample.xlsx\nSheet: Sheet8\nData rows: 0\n\nColumn 1: \"Data 8\"\nColumn 2: \"80\"",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 73
+      },
+      "type": "dataset_schema"
+    },
+    {
+      "content_sha256": "44bdeba175a2ed0fae2ab05f474de7e527c667136f119035f450fbbf8a7b8009",
+      "id": "embed-c688f706ea40c051188fcc50326be8f8935de4bfb26e7c172cb01e08015f4643",
+      "reason": null,
+      "relationships": [],
+      "source": {
+        "anchor_id": "sheet-9",
+        "asset_refs": [],
+        "block_ids": [
+          "sheet-9"
+        ],
+        "document_id": "sample",
+        "filename": "sample.xlsx",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [],
+        "part": 1,
+        "published_version": "53beb82645b0d15a",
+        "source_lineage_ids": [
+          "sheet-9"
+        ],
+        "source_version": "79a4b6793d16c89fb18e1d56a67cf7e9d9cee15533892cdfcc6b8dc30217e2ec",
+        "spans": [],
+        "title": "sample.xlsx"
+      },
+      "status": "eligible",
+      "text": "sample.xlsx\nSheet: Sheet9\nData rows: 0\n\nColumn 1: \"Data 9\"\nColumn 2: \"90\"",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 73
+      },
+      "type": "dataset_schema"
+    },
+    {
+      "content_sha256": "d861fe70b104c3c16306d0070d4ae3c8955f1caba36915d6f5d2b69bfff60457",
+      "id": "embed-9cc7e79a8016ec8567b46b32c2b4e9f7391329948e32dabf0f9f747ac13329e7",
+      "reason": null,
+      "relationships": [],
+      "source": {
+        "anchor_id": "sheet-10",
+        "asset_refs": [],
+        "block_ids": [
+          "sheet-10"
+        ],
+        "document_id": "sample",
+        "filename": "sample.xlsx",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [],
+        "part": 1,
+        "published_version": "53beb82645b0d15a",
+        "source_lineage_ids": [
+          "sheet-10"
+        ],
+        "source_version": "79a4b6793d16c89fb18e1d56a67cf7e9d9cee15533892cdfcc6b8dc30217e2ec",
+        "spans": [],
+        "title": "sample.xlsx"
+      },
+      "status": "eligible",
+      "text": "sample.xlsx\nSheet: Sheet10\nData rows: 0\n\nColumn 1: \"Data 10\"\nColumn 2: \"100\"",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 76
+      },
+      "type": "dataset_schema"
+    }
+  ],
+  "missing_pages": [],
+  "schema_version": "1.0",
+  "token_budget": {
+    "bound_applies_to": "byte_covering_tokenizers",
+    "max_input_tokens": 4096,
+    "method": "utf8_byte_count",
+    "model_id": "amazon.titan-embed-text-v2:0",
+    "model_max_characters": 50000,
+    "model_max_tokens": 8192,
+    "provider_tokenizer_verified": false
+  }
+}

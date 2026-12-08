@@ -1,0 +1,192 @@
+{
+  "artifact_origin": "tracked publication recovered from bae15a2295899c350ad920f4eacdf4dad3f141f4",
+  "automated_failures": [],
+  "automated_flags": {
+    "embed-00ebcd37e33f4a637d039454aa11bd672e3510c1fe9bfad8f89d837cad7a841b": [
+      "figure_has_no_asset_locator"
+    ],
+    "embed-094ad13d0141c5e9d5f5a0e6e5d83a0b33365b23d6ff78093e72f71424e11910": [
+      "source_paragraph_ends_without_sentence_punctuation",
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
+    ],
+    "embed-17493865325074d9e343a2297026442de29a20fcb87e79846ca20a7bbcbb9f4e": [
+      "starts_inside_sentence_boundary_candidate"
+    ],
+    "embed-1a438e645ac23c29089726f4df0b88aa54e306f1907d1ddea9039424214165e0": [
+      "figure_has_no_canonical_caption"
+    ],
+    "embed-2431fbd3304c7e3aad37a8c322377d5bebed3be1656653d629c5a32c0b48b3b2": [
+      "formula_has_no_explicit_surrounding_prose"
+    ],
+    "embed-259a4c03412914d881617ec9754770079b101f1d80c2436f43598fddbf3ea631": [
+      "figure_has_no_asset_locator"
+    ],
+    "embed-26be6a1bcbd783d0d48a8ba96f372dafe0fa161ec7cb0ae7e3404f536a43b9ee": [
+      "figure_has_no_canonical_caption"
+    ],
+    "embed-38afdbb1fd6d17ec7ac47c345d5a06699602eabe425d38c22c74fbd660d7ca61": [
+      "starts_inside_sentence_boundary_candidate"
+    ],
+    "embed-4c69b8b7385bd2029358acfc2759729197485b2a520b7b644c0a893e38b4a8ed": [
+      "figure_has_no_asset_locator"
+    ],
+    "embed-511cb80edcd10e72c9cd4992586e349d321394c7d23733aef625347055d6ae26": [
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-71afa8c86cd5434d33b65b78d240e5124cc3b30f9b2df1ea11b21b2e8203d86d": [
+      "starts_inside_sentence_boundary_candidate"
+    ],
+    "embed-762369f1bb6cccd909abb0269d64f882f3a612d705c92abbe95bde3c74531b29": [
+      "starts_inside_sentence_boundary_candidate"
+    ],
+    "embed-9c9722d6b070944a176938d8e46bb4b6f0258772c386b5b74f3c1a7130b750f3": [
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-9ce48d4f1f4e800516261b766e5f3d21f0c54506c8f991b186e0e8c48ed563a3": [
+      "figure_has_no_canonical_caption"
+    ],
+    "embed-a91bec5e6a241b1368d34de89ba67c4b05d8daddb3df139bc76769e6efc62421": [
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-a93987ce0f15d219fe3b2eeee17f49833f95bba1f02ccf613f606b542ffeab99": [
+      "starts_inside_sentence_boundary_candidate"
+    ],
+    "embed-c804919832f6d1679baa1af366f2fba94580ba95b5a3f52810a68879f5c3bdc1": [
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
+    ],
+    "embed-d5ca3091f59efd57855d6c3bcb5e79daeb4b5ded204e8073e9b427455a634fe4": [
+      "starts_inside_sentence_boundary_candidate"
+    ],
+    "embed-e3dea92518fb2a93f7ef5000a5d3e3b833ebb871eff81f9e494ba3fa77376f59": [
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-f2af52b010af98d0f35dece25e1b7c05f9bc9e18c6e84eac4cb4db0d1e3acffd": [
+      "starts_inside_sentence_boundary_candidate"
+    ]
+  },
+  "binding_notes": {
+    "figure_descriptions_without_provenance_field": 6
+  },
+  "build_ms": 12.22,
+  "by_type": {
+    "caption": {
+      "excluded": 10,
+      "max_input_bytes": 0,
+      "utf8_bytes": 0
+    },
+    "figure": {
+      "eligible": 6,
+      "max_input_bytes": 785,
+      "utf8_bytes": 3541
+    },
+    "formula": {
+      "eligible": 1,
+      "max_input_bytes": 192,
+      "utf8_bytes": 192
+    },
+    "list": {
+      "excluded": 16,
+      "max_input_bytes": 0,
+      "utf8_bytes": 0
+    },
+    "narrative": {
+      "eligible": 35,
+      "max_input_bytes": 2098,
+      "utf8_bytes": 37390
+    },
+    "table": {
+      "eligible": 4,
+      "max_input_bytes": 1872,
+      "utf8_bytes": 4463
+    }
+  },
+  "canonical_artifact": {
+    "integrity": "upstream_digests_verified",
+    "sha256": "b807e72cd8dcac28cbf64cb5893002d4cb0345d4b33378c377411adb66040acd"
+  },
+  "canonical_issues": [],
+  "canonical_status": "COMPLETE",
+  "coverage": {
+    "canonical_narrative_bytes": 33373,
+    "duplicated_bytes": 1303,
+    "duplication_ratio": 0.03757642173261045,
+    "eligible_unique_bytes": 33373,
+    "missing_narrative_bytes": 0
+  },
+  "document": "1706.03762v7.pdf",
+  "eligible_inputs": 46,
+  "excluded_inputs": 26,
+  "exclusion_reasons": {
+    "canonical_container": 16,
+    "standalone_caption": 10
+  },
+  "flag_counts": {
+    "figure_has_no_asset_locator": 3,
+    "figure_has_no_canonical_caption": 3,
+    "formula_has_no_explicit_surrounding_prose": 1,
+    "less_than_100_new_narrative_bytes": 2,
+    "source_paragraph_ends_without_sentence_punctuation": 5,
+    "starts_inside_sentence_boundary_candidate": 7,
+    "tiny_body_under_120_bytes": 2
+  },
+  "manifest_sha256": "d13875a76cb85327e21f98e5e2e0ac61677d0c42c729a0c9d9b7e5f9fad2e590",
+  "max_input_bytes": 2098,
+  "missing_pages": [],
+  "model_calls": 0,
+  "neighbor_section_transitions": 21,
+  "relationship_counts": {
+    "next_chunk_id": 34,
+    "parent_id": 13,
+    "previous_chunk_id": 34,
+    "section": 121
+  },
+  "reproducible": true,
+  "semantic_judgments": [
+    "**Confirmed title defect.** Page 1 is titled Attention Is All You Need. Every input is instead prefixed with the arXiv side note, the first level 1 canonical heading.",
+    "**Confirmed figure description defects.** In page 4 Figure 2, the three V/K/Q projections belong to the right multi-head panel. Block 119 calls this the scaled dot-product mechanism and gives the wrong operation order. Block 118 reverses Scale, Mask, and SoftMax in the left panel. Neither input binds to the Figure 2 caption.",
+    "**Formula and table spot checks.** Formula-183 preserves both page 6 sinusoidal LaTeX expressions and the section heading, but lacks the adjacent explanatory prose. The displayed page 4 attention equation has no typed formula input. Page 6 Table 1 retains the Self-Attention row and its complexity values.",
+    "**Boundary spot checks.** Chunk chunk-1499f5dbad2a342b963b02c6 begins mid-sentence at ‘of this work’. Chunk chunk-57397c3d194ae2875f38fc04 ends at a colon introducing regularization details."
+  ],
+  "status": "reviewed",
+  "table_checks": [
+    {
+      "block_id": "table-170",
+      "canonical_rows": 4,
+      "header_entries": 4,
+      "merged_cell_attributes_checked": 0,
+      "rows": 4
+    },
+    {
+      "block_id": "table-234",
+      "canonical_rows": 10,
+      "header_entries": 5,
+      "merged_cell_attributes_checked": 2,
+      "rows": 10
+    },
+    {
+      "block_id": "228",
+      "canonical_rows": 8,
+      "header_entries": 0,
+      "merged_cell_attributes_checked": 0,
+      "rows": 8
+    },
+    {
+      "block_id": "237",
+      "canonical_rows": 6,
+      "header_entries": 0,
+      "merged_cell_attributes_checked": 0,
+      "rows": 6
+    }
+  ],
+  "token_budget": {
+    "bound_applies_to": "byte_covering_tokenizers",
+    "max_input_tokens": 4096,
+    "method": "utf8_byte_count",
+    "model_id": "amazon.titan-embed-text-v2:0",
+    "model_max_characters": 50000,
+    "model_max_tokens": 8192,
+    "provider_tokenizer_verified": false
+  }
+}

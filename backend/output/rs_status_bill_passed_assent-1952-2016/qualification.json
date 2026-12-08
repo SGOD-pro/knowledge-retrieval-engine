@@ -1,0 +1,60 @@
+{
+  "artifact_origin": "local CSV/Excel adapter and Phase 2 chunker",
+  "automated_failures": [],
+  "automated_flags": {},
+  "binding_notes": {},
+  "build_ms": 0.83,
+  "by_type": {
+    "dataset_schema": {
+      "eligible": 1,
+      "max_input_bytes": 398,
+      "utf8_bytes": 398
+    }
+  },
+  "canonical_artifact": {
+    "integrity": "in_memory",
+    "sha256": "17d201161064477f890789eaa550b1106f96433dabc8e1f299e6dfad5be852b0"
+  },
+  "canonical_issues": [],
+  "canonical_status": "COMPLETE",
+  "coverage": {
+    "canonical_narrative_bytes": 0,
+    "duplicated_bytes": 0,
+    "duplication_ratio": 0,
+    "eligible_unique_bytes": 0,
+    "missing_narrative_bytes": 0
+  },
+  "dataset_schema_checks": [
+    [
+      null,
+      10,
+      727
+    ]
+  ],
+  "document": "rs_status_bill_passed_assent-1952-2016.csv",
+  "eligible_inputs": 1,
+  "excluded_inputs": 0,
+  "exclusion_reasons": {},
+  "flag_counts": {},
+  "manifest_sha256": "c333a05d9d13a6b78db3ac32c85f97e0f760a0aef2e6db4f5e1d9ecafdda2c87",
+  "max_input_bytes": 398,
+  "missing_pages": [],
+  "model_calls": 0,
+  "neighbor_section_transitions": 0,
+  "relationship_counts": {},
+  "reproducible": true,
+  "semantic_judgments": [
+    "Schema preserves the separate lower and upper house debate fields and the assent notification column."
+  ],
+  "status": "reviewed",
+  "table_checks": [],
+  "token_budget": {
+    "bound_applies_to": "byte_covering_tokenizers",
+    "max_input_tokens": 4096,
+    "method": "utf8_byte_count",
+    "model_id": "amazon.titan-embed-text-v2:0",
+    "model_max_characters": 50000,
+    "model_max_tokens": 8192,
+    "provider_tokenizer_verified": false
+  }
+}

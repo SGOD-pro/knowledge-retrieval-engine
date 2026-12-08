@@ -1,0 +1,4869 @@
+{
+  "canonical_artifact": {
+    "integrity": "upstream_digests_verified",
+    "sha256": "219f1f4c4c12b567b18ec437a4638d8c7d39c3fc2348b444eeb4e3dd025a4bf5"
+  },
+  "canonical_issues": [
+    {
+      "kind": "heading",
+      "line": 47,
+      "page": 2,
+      "reason": "patch_rejected",
+      "target_id": "h-47"
+    }
+  ],
+  "coverage": {
+    "canonical_narrative_bytes": 31145,
+    "duplicated_bytes": 1478,
+    "duplication_ratio": 0.04530545933850351,
+    "eligible_unique_bytes": 31145,
+    "missing_narrative_bytes": 0
+  },
+  "document": {
+    "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+    "filename": "2304.10557v6.pdf",
+    "published_version": "24f6d067b1aec73a",
+    "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4"
+  },
+  "document_status": "PARTIAL",
+  "inputs": [
+    {
+      "content_sha256": "782f16d94d43299644bc26a1a0f40c1b50c8b4367cfacc901d151d98ea871009",
+      "id": "embed-43cc3803e9f5e770d65a87ad6bcafcdd64a495615e9eb53a95b526269f52aa8c",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-f523d140cf7376dc362d6b99"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-f8ef6047efe8ce8755de9d46",
+        "asset_refs": [],
+        "block_ids": [
+          64,
+          65,
+          66
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63
+        ],
+        "heading_path": [
+          "An Introduction to Transformers"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          64,
+          65,
+          66
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 64,
+            "end": 122,
+            "start": 0
+          },
+          {
+            "block_id": 65,
+            "end": 1024,
+            "start": 0
+          },
+          {
+            "block_id": 66,
+            "end": 55,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n\nRichard E. Turner Department of Engineering, University of Cambridge, UK Microsoft Research, Cambridge, UK ret26@cam.ac.uk\n\nAbstract. The transformer is a neural network component that can be used to learn useful representations of sequences or sets of data-points [Vaswani et al., 2017]. The transformer has driven recent advances in natural language processing [Devlin et al., 2019], computer vision [Dosovitskiy et al., 2021], and spatio-temporal modelling [Bi et al., 2022]. There are many introductions to transformers, but most do not contain precise mathematical descriptions of the architecture and the intuitions behind the design choices are often also missing.1 Moreover, as research takes a winding path, the explanations for the components of the transformer can be idiosyncratic. In this note we aim for a mathematically precise, intuitive, and clean description of the transformer architecture. We will not discuss training as this is rather standard. We assume that the reader is familiar with fundamental topics in machine learning including multi-layer perceptrons, linear transformations, softmax functions and basic probability.\n\n1See Phuong and Hutter [2022] for an exception to this.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 1277
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "a0bc983ee99d1309191f57bbe973c6df4f2370c7230adf42fd47522010eb81f7",
+      "id": "embed-ac42f4d13887316efd4db007f02c1a78f1b3541c0df7b7e87c22b6faff292fcc",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-b8d5052c69a5078772f94b87"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "53"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "72"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "blk-8"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-f8ef6047efe8ce8755de9d46"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "70"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-f523d140cf7376dc362d6b99",
+        "asset_refs": [],
+        "block_ids": [
+          71,
+          "blk-8",
+          52,
+          "blk-11",
+          "blk-12",
+          54,
+          55,
+          "blk-15",
+          73
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          70
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "1 Preliminaries"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          71,
+          "blk-8",
+          52,
+          "blk-11",
+          "blk-12",
+          54,
+          55,
+          "blk-15",
+          73
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 71,
+            "end": 140,
+            "start": 0
+          },
+          {
+            "block_id": "blk-8",
+            "end": 50,
+            "start": 0
+          },
+          {
+            "block_id": 52,
+            "end": 222,
+            "start": 0
+          },
+          {
+            "block_id": "blk-11",
+            "end": 136,
+            "start": 0
+          },
+          {
+            "block_id": "blk-12",
+            "end": 94,
+            "start": 0
+          },
+          {
+            "block_id": 54,
+            "end": 229,
+            "start": 0
+          },
+          {
+            "block_id": 55,
+            "end": 491,
+            "start": 0
+          },
+          {
+            "block_id": "blk-15",
+            "end": 38,
+            "start": 0
+          },
+          {
+            "block_id": 73,
+            "end": 561,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n1 Preliminaries\n\nLet’s start by talking about the form of the data that is input into a transformer, the goal of the transformer, and the form of its output.\n\n1.1 Input data format: sets or sequences of tokens\n\nIn order to apply a transformer, data must be converted into a set or sequence1 of N tokens x(0)n of dimension D (see figure 1). The tokens can be collected into a matrix X(0) which is D × N.2 To give two concrete examples\n\n1. a passage of text can be broken up into a sequence of words or sub-words, with each word being represented by a single unique vector,\n\n2. an image can be broken up into a set of patches and each patch can be mapped into a vector.\n\nThe embeddings can be fixed or they can be learned with the rest of the parameters of the model e.g. the vectors representing words can be optimised or a learned linear transform can be used to embed image patches (see figure 2).\n\nA sequence of tokens is a generic representation to use as an input – many different types of data can be “tokenised” and transformers are then immediately applicable rather than requiring a bespoke architectures for each modality as was previously the case (CNNs for images, RNNs for sequences, deepsets for sets etc.). Moreover, this means that you don’t need bespoke handcrafted architectures for mixing data of different modalities — you can just throw them all into a big set of tokens.\n\n1.2 Goal: representations of sequences\n\nThe transformer will ingest the input data X(0) and return a representation of the sequence in terms of another matrix X(M) which is also of size D × N. The slice xn = X:(,nM) will be a vector of features representing the sequence at the location of token n. These representations can be used for auto-regressive prediction of the next (n+1)th token, global classification of the entire sequence (by pooling across the whole representation), sequence-to-sequence or imageto-image prediction problems, etc. Here M denotes the number of layers in the transformer.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 2079
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "df5578dfcbc17173ab9dbe765366a3dbe79c0bfcf103fcea070c202147dc6bf3",
+      "id": "embed-b798545481987b58c0704d3cf80215a08c1df926d22641752160634647d55012",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-b4deea389a577681b050b947"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-f523d140cf7376dc362d6b99"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-b8d5052c69a5078772f94b87",
+        "asset_refs": [],
+        "block_ids": [
+          75,
+          76,
+          77
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          75,
+          76,
+          77
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 75,
+            "end": 101,
+            "start": 0
+          },
+          {
+            "block_id": 76,
+            "end": 33,
+            "start": 0
+          },
+          {
+            "block_id": 77,
+            "end": 707,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n\nThe representation of the input sequence will be produced by iteratively applying a transformer block\n\nX(m) = transformer-block(X(m−1)).\n\nThe block itself comprises two stages: one operating across the sequence and one operating across the features. The first stage refines each feature independently according to relationships between tokens across the sequence e.g. how much a word in a sequence at position n depends on previous words at position n′, or how much two different patches from an image are related to one another. This stage acts horizontally across rows of X(m−1). The second stage refines the features representing each token. This stage acts vertically across a column of X(m−1). By repeatedly applying the transformer block the representation at token n and feature d can be shaped by information at token n′ and feature d′.3",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 953
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "f3423424b5fa10e7801e4169e3cb13b02cf4a52ed7ff1f70282d86c32407af50",
+      "id": "embed-fb4001afdef2ddd5f0d46498297b8c647f4594500b98f4a1f3d130fe32a8821c",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-ca821bedc79c1179b2ee18ce"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "60"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "blk-23"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-b8d5052c69a5078772f94b87"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-b4deea389a577681b050b947",
+        "asset_refs": [],
+        "block_ids": [
+          59,
+          "blk-26",
+          "blk-27"
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          59,
+          "blk-26",
+          "blk-27"
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 59,
+            "end": 87,
+            "start": 0
+          },
+          {
+            "block_id": "blk-26",
+            "end": 191,
+            "start": 0
+          },
+          {
+            "block_id": "blk-27",
+            "end": 223,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n\nx(0)n which are each D dimensional. These can be collected together into an array X(0).\n\n1 Strictly speaking, the collection of tokens does not need to have an order and the transformer can handle them as a set (where order does not matter), rather than a sequence. See section 3.\n\n2 Note that much of the literature uses the transposed notation whereby the data matrix is N×D, but I want sequences to run across the page and features down it in the schematics (a convention I use in other lecture notes).",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 602
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "b0925aed43d83938aa132e8752a384af71eab7cd0e301c90674f0c7178d7c03c",
+      "id": "embed-d1cdda36311ae89d310c11c988ff5c18bf047c14a36cc1508c5ae6ead93ac4c6",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-302fb48a070cd829ce39dc31"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "69"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "blk-29"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-b4deea389a577681b050b947"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-ca821bedc79c1179b2ee18ce",
+        "asset_refs": [],
+        "block_ids": [
+          62,
+          "blk-31"
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          62,
+          "blk-31"
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 62,
+            "end": 154,
+            "start": 0
+          },
+          {
+            "block_id": "blk-31",
+            "end": 402,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n\nsional vector x(0)n . These vectors are collected together into the input X(0). The matrix W can be learned with the rest of the transformer’s parameters.\n\n3 The idea of interleaving processing across the sequence and across features is a common motif of many machine learning architectures including graph neural networks (interleaves processing across nodes and across features), Fourier neural operators (interleaves processing across space and across features), and bottleneck blocks in ResNets (interleaves processing across pixels and across features).",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 656
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "3a14ae385bebbfa205d0aac3de4da8dececabac88425c78b0e2f606331b4cce2",
+      "id": "embed-c0e1edec7a402e4b95d1cecc864aa64afdfad4fc6c0e194256cccdca01396876",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-f7fed261a5853d24ad1ec557"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-ca821bedc79c1179b2ee18ce"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-302fb48a070cd829ce39dc31",
+        "asset_refs": [],
+        "block_ids": [
+          81,
+          82,
+          83,
+          84,
+          85,
+          87,
+          86,
+          88,
+          89
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          81,
+          82,
+          83,
+          84,
+          85,
+          87,
+          86,
+          88,
+          89
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 81,
+            "end": 223,
+            "start": 0
+          },
+          {
+            "block_id": 82,
+            "end": 152,
+            "start": 0
+          },
+          {
+            "block_id": 83,
+            "end": 34,
+            "start": 0
+          },
+          {
+            "block_id": 84,
+            "end": 7,
+            "start": 0
+          },
+          {
+            "block_id": 85,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "block_id": 87,
+            "end": 23,
+            "start": 0
+          },
+          {
+            "block_id": 86,
+            "end": 4,
+            "start": 0
+          },
+          {
+            "block_id": 88,
+            "end": 513,
+            "start": 0
+          },
+          {
+            "block_id": 89,
+            "end": 64,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\n\nThe output of the first stage of the transformer block is another D × N array, Y (m). The output is produced by aggregating information across the sequence independently for each feature using an operation called attention.\n\nAttention. Specifically, the output vector at location n, denoted yn(m), is produced by a simple weighted average of the input features at location n′ =\n\n1...N, denoted x(nm′ −1), that is4\n\nyn(m) =\n\nN\n\nx(nm′ −1)A(nm′,n) . (1)\n\nn′=1\n\nHere the weighting is given by a so-called attention matrix A(nm′,n) which is of size5 N × N and normalises over its columns Nn′=1 A(nm′,n) = 1. Intuitively speaking A(nm′,n) will take a high value for locations in the sequence n′ which are of high relevance for location n. For irrelevant locations, it will take the value 0. For example, all patches of a visual scene coming from a single object might have high corresponding attention values. We can compactly write the relationship as a matrix multiplication,\n\nY (m) = X(m−1)A(m), (2) and we illustrate it below in figure 3.6",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 1209
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "446147bc5f151e033934bc56819f57f960aa4dad16bc2006e7253a82ff4f73ba",
+      "id": "embed-fc2abf5d85b29ad79f43360f035f3dfc12cfdbbe0f9d7ff72f768716f90193e6",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-3d8d2af4a05e72ba1aada405"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "79"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "blk-52"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-302fb48a070cd829ce39dc31"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-f7fed261a5853d24ad1ec557",
+        "asset_refs": [],
+        "block_ids": [
+          92,
+          93,
+          95,
+          94,
+          99,
+          97,
+          98,
+          "blk-52",
+          51,
+          "blk-54",
+          "blk-55"
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          92,
+          93,
+          95,
+          94,
+          99,
+          97,
+          98,
+          "blk-52",
+          51,
+          "blk-54",
+          "blk-55"
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 92,
+            "end": 234,
+            "start": 0
+          },
+          {
+            "block_id": 93,
+            "end": 248,
+            "start": 0
+          },
+          {
+            "block_id": 95,
+            "end": 12,
+            "start": 0
+          },
+          {
+            "block_id": 94,
+            "end": 7,
+            "start": 0
+          },
+          {
+            "block_id": 99,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "block_id": 97,
+            "end": 14,
+            "start": 0
+          },
+          {
+            "block_id": 98,
+            "end": 7,
+            "start": 0
+          },
+          {
+            "block_id": "blk-52",
+            "end": 185,
+            "start": 0
+          },
+          {
+            "block_id": 51,
+            "end": 485,
+            "start": 0
+          },
+          {
+            "block_id": "blk-54",
+            "end": 164,
+            "start": 0
+          },
+          {
+            "block_id": "blk-55",
+            "end": 586,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\n\nSelf-attention. So far, so simple. But where does the attention matrix come from? The neat idea in the first stage of the transformer is that the attention matrix is generated from the input sequence itself – so-called self-attention.\n\nA simple way of generating the attention matrix from the input would be to measure the similarity between two locations by the dot product between the features at those two locations and then use a softmax function to handle the normalisation i.e.7\n\nexp(x⊤n xn′)\n\nAn,n′ =\n\n.\n\nN n′′=1 exp(x⊤\n\nn′′xn′)\n\n4 Relationship to Convolutional Neural Networks (CNNs). The attention mechanism can recover convolutional filtering as a special case e.g. if x(0)n is a 1D regularly sampled time-series\n\nand A(nm′,n) = A(nm′−)n then the attention mechanism in eq. 1 becomes a convolution. Unlike normal CNNs, these filters have full temporal support. Later we will see that the filters themselves dynamically depend on the input, another difference from standard CNNs. We will also see a similarity: transformers will use multiple attention maps in each layer in the same way that CNNs use multiple filters (though typically transformers have fewer attention maps than CNNs have channels).\n\n5 The need for transformers to store and compute N×N attention arrays can be a major computational bottleneck, which makes processing of long sequences challenging.\n\n6 When training transformers to perform autoregressive prediction, e.g. predicting the next word in a sequence based on the previous ones, a clever modification to the model can be used to accelerate training and inference. This involves applying the transformer to the whole sequence, and using masking in the attention mechanism (A(m) becomes an upper triangular matrix) to prevent future tokens affecting the representation at earlier tokens. Causal predictions can then be made for the entire sequence in one forward pass through the transformer. See section 4 for more information.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 2134
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "4c4ac524c31c2e51e3d89482886eeacb04e7158603d475127e6ffd4a186e3c3e",
+      "id": "embed-1270e5773bf8a93ff9ed2911d42eaec8f89334c56e8e0be6786ee1a648ddd442",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-ee2d1b45ec190ce1c33555d6"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "79"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-f7fed261a5853d24ad1ec557"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-3d8d2af4a05e72ba1aada405",
+        "asset_refs": [],
+        "block_ids": [
+          "blk-55",
+          "blk-56",
+          102,
+          104,
+          103,
+          106,
+          107,
+          108,
+          109,
+          111,
+          116,
+          110,
+          113,
+          114,
+          115,
+          117,
+          118,
+          119
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          3,
+          4
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          "blk-55",
+          "blk-56",
+          102,
+          104,
+          103,
+          106,
+          107,
+          108,
+          109,
+          111,
+          116,
+          110,
+          113,
+          114,
+          115,
+          117,
+          118,
+          119
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": "blk-55",
+            "end": 586,
+            "start": 398
+          },
+          {
+            "block_id": "blk-56",
+            "end": 126,
+            "start": 0
+          },
+          {
+            "block_id": 102,
+            "end": 252,
+            "start": 0
+          },
+          {
+            "block_id": 104,
+            "end": 15,
+            "start": 0
+          },
+          {
+            "block_id": 103,
+            "end": 7,
+            "start": 0
+          },
+          {
+            "block_id": 106,
+            "end": 14,
+            "start": 0
+          },
+          {
+            "block_id": 107,
+            "end": 10,
+            "start": 0
+          },
+          {
+            "block_id": 108,
+            "end": 622,
+            "start": 0
+          },
+          {
+            "block_id": 109,
+            "end": 161,
+            "start": 0
+          },
+          {
+            "block_id": 111,
+            "end": 16,
+            "start": 0
+          },
+          {
+            "block_id": 116,
+            "end": 5,
+            "start": 0
+          },
+          {
+            "block_id": 110,
+            "end": 7,
+            "start": 0
+          },
+          {
+            "block_id": 113,
+            "end": 14,
+            "start": 0
+          },
+          {
+            "block_id": 114,
+            "end": 5,
+            "start": 0
+          },
+          {
+            "block_id": 115,
+            "end": 7,
+            "start": 0
+          },
+          {
+            "block_id": 117,
+            "end": 142,
+            "start": 0
+          },
+          {
+            "block_id": 118,
+            "end": 149,
+            "start": 0
+          },
+          {
+            "block_id": 119,
+            "end": 183,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\n\naffecting the representation at earlier tokens. Causal predictions can then be made for the entire sequence in one forward pass through the transformer. See section 4 for more information.\n\n7 We temporarily suppress the superscripts here to ease the notation so A(n,nm)′ becomes An,n′ and similarly x(nm) becomes xn.\n\nHowever, this naïve approach entangles information about the similarity between locations in the sequence with the content of the sequence itself. An alternative is to perform the same operation on a linear transformation of the sequence, Uxn, so that8\n\nexp(x⊤n U⊤Uxn′)\n\nAn,n′ =\n\nN n′′=1 exp(x⊤\n\nn′′U⊤Uxn′)\n\nTypically, U will project to a lower dimensional space i.e. U is K×D dimensional with K < D. In this way only some of the features in the input sequence need be used to compute the similarity, the others being projected out, thereby decoupling the attention computation from the content. However, the numerator in this construction is symmetric. This could be a disadvantage. For example, we might want the word ‘caulking iron’ to be strongly associated with the word ‘tool’ (as it is a type of tool), but have the word ‘tool’ more weakly associated with the word ‘caulking iron’ (because most of us rarely encounter it).9\n\nFortunately, it is simple to generalise the attention mechanism above to be asymmetric by applying two different linear transformations to the original sequence,\n\nexp x⊤n Uk⊤Uqxn′\n\n. (3)\n\nAn,n′ =\n\nN n′′=1 exp x⊤\n\nn′′U⊤\n\nk Uqxn′\n\nThe two quantities that are dot-producted together here qn = Uqxn and kn = Ukxn are typically known as the queries and the keys, respectively.\n\nTogether equations 2 and 3 define the self-attention mechanism. Notice that the K × D matrices Uq and Uk are the only parameters of this mechanism.10\n\nMulti-head self-attention (MHSA). In the self-attention mechanisms described above, there is one attention matrix which describes the similarity of two locations within the sequence. ",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 2168
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "71ee6f48b9d2c1c6d7c7ca28376b1555f8bbb4006ecc9b5b33338629a2171429",
+      "id": "embed-605832e0fc6d48a3fb0821df7ed9b59ccdee5716481ddc67d0e2a8a733a12dcd",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-245c1a82cc50ea048f4abd42"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "101"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "blk-91"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-3d8d2af4a05e72ba1aada405"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-ee2d1b45ec190ce1c33555d6",
+        "asset_refs": [],
+        "block_ids": [
+          119,
+          120,
+          122,
+          124,
+          121,
+          123,
+          127,
+          126,
+          128,
+          125,
+          133,
+          131,
+          130,
+          132,
+          134,
+          135,
+          136,
+          137,
+          "blk-91",
+          35,
+          36,
+          37,
+          39,
+          41,
+          42,
+          44,
+          45,
+          46,
+          "blk-101",
+          "blk-102"
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          119,
+          120,
+          122,
+          124,
+          121,
+          123,
+          127,
+          126,
+          128,
+          125,
+          133,
+          131,
+          130,
+          132,
+          134,
+          135,
+          136,
+          137,
+          "blk-91",
+          35,
+          36,
+          37,
+          39,
+          41,
+          42,
+          44,
+          45,
+          46,
+          "blk-101",
+          "blk-102"
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 119,
+            "end": 334,
+            "start": 0
+          },
+          {
+            "block_id": 120,
+            "end": 310,
+            "start": 0
+          },
+          {
+            "block_id": 122,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "block_id": 124,
+            "end": 27,
+            "start": 0
+          },
+          {
+            "block_id": 121,
+            "end": 23,
+            "start": 0
+          },
+          {
+            "block_id": 123,
+            "end": 3,
+            "start": 0
+          },
+          {
+            "block_id": 127,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "block_id": 126,
+            "end": 11,
+            "start": 0
+          },
+          {
+            "block_id": 128,
+            "end": 8,
+            "start": 0
+          },
+          {
+            "block_id": 125,
+            "end": 13,
+            "start": 0
+          },
+          {
+            "block_id": 133,
+            "end": 3,
+            "start": 0
+          },
+          {
+            "block_id": 131,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "block_id": 130,
+            "end": 21,
+            "start": 0
+          },
+          {
+            "block_id": 132,
+            "end": 8,
+            "start": 0
+          },
+          {
+            "block_id": 134,
+            "end": 58,
+            "start": 0
+          },
+          {
+            "block_id": 135,
+            "end": 124,
+            "start": 0
+          },
+          {
+            "block_id": 136,
+            "end": 160,
+            "start": 0
+          },
+          {
+            "block_id": 137,
+            "end": 275,
+            "start": 0
+          },
+          {
+            "block_id": "blk-91",
+            "end": 47,
+            "start": 0
+          },
+          {
+            "block_id": 35,
+            "end": 7,
+            "start": 0
+          },
+          {
+            "block_id": 36,
+            "end": 15,
+            "start": 0
+          },
+          {
+            "block_id": 37,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "block_id": 39,
+            "end": 2,
+            "start": 0
+          },
+          {
+            "block_id": 41,
+            "end": 24,
+            "start": 0
+          },
+          {
+            "block_id": 42,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "block_id": 44,
+            "end": 2,
+            "start": 0
+          },
+          {
+            "block_id": 45,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "block_id": 46,
+            "end": 186,
+            "start": 0
+          },
+          {
+            "block_id": "blk-101",
+            "end": 205,
+            "start": 0
+          },
+          {
+            "block_id": "blk-102",
+            "end": 53,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\n\nMulti-head self-attention (MHSA). In the self-attention mechanisms described above, there is one attention matrix which describes the similarity of two locations within the sequence. This can act as a bottleneck in the architecture – it would be useful for pairs of points to be similar in some ‘dimensions’ and different in others.11\n\nIn order to increase capacity of the first self-attention stage, the transformer block applies H sets of self-attention in parallel12 (termed H heads) and then linearly projects the results down to the D × N array required for further processing. This slight generalisation is called multi-head self-attention.\n\nH\n\nVh(m)X(m−1)A(hm), where (4)\n\nY (m) = MHSAθ(X(m−1)) =\n\nh=1\n\n⊤\n\nexp kh,n(m)\n\nqh,n(m)′\n\n[A(hm)]n,n′ =\n\n(5)\n\n⊤\n\nN n′′=1 exp kh,n(m)′′\n\nqh,n(m)′\n\nqh,n(m) = Uq(m,h)x(nm−1) and kh,n(m) = Uk(m,h)x(nm−1). (6)\n\nHere the H matrices Vh(m) which are D ×D project the H self-attention stages down to the required output dimensionality D.13\n\nThe addition of the matrices Vh(m), and the fact that retaining just the diagonal elements of the attention matrix A(m) will interact the signal instantaneously\n\nwith itself, does mean there is some cross-feature processing in multi-head selfattention, as opposed to it containing purely cross-sequence processing. However, the stage has limited capacity for this type of processing and it is the job of the second stage to address this.\n\n8 Often you will see attention parameterised as\n\nAn,n′ =\n\nexp(x⊤n U⊤Uxn′/\n\n√\n\nD)\n\nN n′′=1 exp(x⊤n′′U⊤Uxn′/\n\n√\n\nD)\n\n.\n\nDividing the exponents by the square-root of the dimensionality of the projected vector helps numerical stability, but in this presentation we absorb this term into U to improve clarity.\n\n9 Some of this effect could be handled by the normalisation in the denominator, but asymmetric similarity allows more flexibility. However, I do not know of experimental evidence to support using Uq ̸= Uk.\n\n10 Relationship to Recurrent Neural Networks (RNNs). ",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 2189
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "a2474e3e4ab81c6429348985f873df4687fd826d7e7561af03908dc6312f1b92",
+      "id": "embed-c3709a62418c265659a4b229a235de8ab576eb956ec0355ad4ad2ae2ecbebcfb",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-4fd5de567d218b8a98a5b06f"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "101"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "blk-102"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-ee2d1b45ec190ce1c33555d6"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-245c1a82cc50ea048f4abd42",
+        "asset_refs": [],
+        "block_ids": [
+          "blk-101",
+          "blk-102",
+          47,
+          48,
+          49,
+          50,
+          "blk-107",
+          "blk-108",
+          "blk-109"
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          "blk-101",
+          "blk-102",
+          47,
+          48,
+          49,
+          50,
+          "blk-107",
+          "blk-108",
+          "blk-109"
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": "blk-101",
+            "end": 205,
+            "start": 80
+          },
+          {
+            "block_id": "blk-102",
+            "end": 314,
+            "start": 0
+          },
+          {
+            "block_id": 47,
+            "end": 94,
+            "start": 0
+          },
+          {
+            "block_id": 48,
+            "end": 97,
+            "start": 0
+          },
+          {
+            "block_id": 49,
+            "end": 99,
+            "start": 0
+          },
+          {
+            "block_id": 50,
+            "end": 236,
+            "start": 0
+          },
+          {
+            "block_id": "blk-107",
+            "end": 235,
+            "start": 0
+          },
+          {
+            "block_id": "blk-108",
+            "end": 160,
+            "start": 0
+          },
+          {
+            "block_id": "blk-109",
+            "end": 520,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\n\nbut asymmetric similarity allows more flexibility. However, I do not know of experimental evidence to support using Uq ̸= Uk.\n\n10 Relationship to Recurrent Neural Networks (RNNs). It is illuminating to compare the temporal processing in the transformer to that of RNNs which recursively update a hidden state feature representation (x(1)n ) based on the current observation (x(0)n ) and the previous hidden state x(1)n = f(x(1)n−1; x(0)n ) =\n\nf(f(x(1)n−2; x(0)n−1); x(0)n ). Here we’ve unrolled the RNN one step to show that observations\n\nwhich are nearby to the hidden state (e.g. x(0)n ) are treated differently from observations that\n\nare further away (e.g. x(0)n−1), as information is propagated by recurrent application of the func-\n\ntion f(·). In contrast, in the transformer, selfattention treats all observations at all time-points in an identical manner, no matter how far away they are. This is one reason why they find it simpler to learn long-range relationships.\n\n11 If attention matrices are viewed as a datadriven version of filters in a CNN, then the need for more filters / channels is clear. Typical choices for the number of heads H is 8 or 16, lower than typical numbers of channels in a CNN.\n\n12 The computational cost of multi-head selfattention is usually dominated by the matrix multiplication involving the attention matrix and is therefore O(HDN2).\n\n13 The product of the matrices Vh(m)X(m−1) is related to the so-called values which are normally introduced in descriptions of self-attention along side queries and keys. In the usual presentation, there is a redundancy between the linear transform used to compute the values and the linear projection at the end of the multi-head selfattention, so we have not explicitly introduced them here. The standard presentation can be recovered by setting Vh to be a low-rank matrix Vh = UhUv,h where Uh is DxK and Uv,h is KxD. ",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 2054
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "f845772d6b1446cabe2128bc04e83ade1f0a8b226995de3416141e9433e89f53",
+      "id": "embed-9902011846256864ace36dd1d57b71efd6b545405e4c85fdaa3f4605cfd7d5f9",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-81d2cbe74fc24398557326bb"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "101"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-245c1a82cc50ea048f4abd42"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-4fd5de567d218b8a98a5b06f",
+        "asset_refs": [],
+        "block_ids": [
+          "blk-109"
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          "blk-109"
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": "blk-109",
+            "end": 664,
+            "start": 331
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\n\nselfattention, so we have not explicitly introduced them here. The standard presentation can be recovered by setting Vh to be a low-rank matrix Vh = UhUv,h where Uh is DxK and Uv,h is KxD. Typically K is set to K = D/H so that changing the number of heads leads to models with similar numbers of parameters and computational demands.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 477
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "f1ff02c1f958e99cb0598cd8c3191ec7f4c0850ee5388e7851b1b8dafc739a00",
+      "id": "embed-7215fb54f2110825e656016d05f699cbf0e06bb20d218fea661c881c3519c943",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-c9b97c22e85924402a6c619f"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-4fd5de567d218b8a98a5b06f"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-81d2cbe74fc24398557326bb",
+        "asset_refs": [],
+        "block_ids": [
+          142
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          142
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 142,
+            "end": 223,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\n\nFigure 4: Multi-head self-attention applies H selfattention operations in parallel and then linearly projects the HD × N dimensional output down to D ×N by applying a linear transform, implemented here by the H matrices Vh.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 369
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "4fbb6008ad5e3241591f43c35789256efad57f241161b25c8c2a9bf2e2625515",
+      "id": "embed-960de2445215f620579f6a7297824ae3cd122dec8c5ee358dd6a47044493adb5",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-9fd753903854eed3d37c9ab2"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-81d2cbe74fc24398557326bb"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "143"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-c9b97c22e85924402a6c619f",
+        "asset_refs": [],
+        "block_ids": [
+          144,
+          145,
+          146
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          143
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.2 Stage 2: multi-layer perceptron across features"
+        ],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          144,
+          145,
+          146
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 144,
+            "end": 260,
+            "start": 0
+          },
+          {
+            "block_id": 145,
+            "end": 20,
+            "start": 0
+          },
+          {
+            "block_id": 146,
+            "end": 80,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.2 Stage 2: multi-layer perceptron across features\n\nThe second stage of processing in the transformer block operates across features, refining the representation using a non-linear transform. To do this, we simply apply a multi-layer perceptron (MLP) to the vector of features at each location n in the sequence,\n\nx(nm) = MLPθ(yn(m)).\n\nNotice that the parameters of the MLP, θ, are the same for each location n.14 15",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 514
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "d0760629737790ce6eff23a3f4b2fd1643d23b495d656b2d92344d30b77e9644",
+      "id": "embed-4e930547c7a90b9b8f7f609a46b6c5f65226a21044a25d3a2246ac0ffdc6cdb4",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-e7cbc16a3d4be59a23ec8f87"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "139"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-c9b97c22e85924402a6c619f"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "147"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-9fd753903854eed3d37c9ab2",
+        "asset_refs": [],
+        "block_ids": [
+          148,
+          149,
+          150,
+          151,
+          153,
+          156,
+          152,
+          157,
+          "blk-127"
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          147
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.3 The transformer block: Putting it all together with residual connections and layer normalisation"
+        ],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          148,
+          149,
+          150,
+          151,
+          153,
+          156,
+          152,
+          157,
+          "blk-127"
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 148,
+            "end": 245,
+            "start": 0
+          },
+          {
+            "block_id": 149,
+            "end": 375,
+            "start": 0
+          },
+          {
+            "block_id": 150,
+            "end": 503,
+            "start": 0
+          },
+          {
+            "block_id": 151,
+            "end": 441,
+            "start": 0
+          },
+          {
+            "block_id": 153,
+            "end": 9,
+            "start": 0
+          },
+          {
+            "block_id": 156,
+            "end": 42,
+            "start": 0
+          },
+          {
+            "block_id": 152,
+            "end": 7,
+            "start": 0
+          },
+          {
+            "block_id": 157,
+            "end": 130,
+            "start": 0
+          },
+          {
+            "block_id": "blk-127",
+            "end": 183,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.3 The transformer block: Putting it all together with residual connections and layer normalisation\n\nWe can now stack MHSA and MLP layers to produce the transformer block. Rather than doing this directly, we make use of two ubiquitous transformations to produce a more stable model that trains more easily: residual connections and normalisation.\n\nResidual connections. The use of residual connections is widespread across machine learning as they make initialisation simple, have a sensible inductive bias towards simple functions, and stabilise learning [Szegedy et al., 2017]. Instead of directly specifying a function x(m) = fθ(x(m−1)), the idea is to parameterise it in terms of an identity mapping and a residual term\n\nx(m) = x(m−1) + resθ(x(m−1)). Equivalently, this can be viewed as modelling the differences between the representation x(m) − x(m−1) = resθ(x(m−1)) and will work well when the function that is being modelled is close to identity. This type of parameterisation is used for both the MHSA and MLP stages in the transformer, with the idea that each applies a mild non-linear transformation to the representation. Over many layers, these mild non-linear transformations compose to form large transformations.\n\nToken normalisation. The use of normalisation, such as LayerNorm and BatchNorm, is also widespread across the deep learning community as a means to stabilise learning. There are many potential choices for how to compute normalisation statistics (see figure 5 for a discussion), but the standard approach is to use LayerNorm [Ba et al., 2016] which normalises each token separately, removing the mean and dividing by the standard deviation,16\n\n1 var(xn)\n\n(xd,n − mean(xn))γd + βd = LayerNorm(X)d,n\n\nx¯d,n =\n\nwhere mean(xn) = D1 Dd=1 xd,n and var(xn) = D1 Dd=1(xd,n − mean(xn))2. The two parameters γd and βd are a learned scale and shift.\n\n14 The MLPs used typically have one or two hidden-layers with dimension equal to the number of features D (or larger). The computational cost of this step is therefore roughly N×D×D. ",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 2174
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "87bae83619ea707c86e8a8a73b8d0d51d2bcb4a2763e460a13508397ac2460b9",
+      "id": "embed-89b60936228c14f5ceed8c0d79c377be6c885ddf2a42c7093ab1434c6f31891a",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-70fb662d3f9e1d42158d0e08"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "139"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-9fd753903854eed3d37c9ab2"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "147"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-e7cbc16a3d4be59a23ec8f87",
+        "asset_refs": [],
+        "block_ids": [
+          "blk-127",
+          "blk-128",
+          "blk-129"
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          147
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.3 The transformer block: Putting it all together with residual connections and layer normalisation"
+        ],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          "blk-127",
+          "blk-128",
+          "blk-129"
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": "blk-127",
+            "end": 396,
+            "start": 0
+          },
+          {
+            "block_id": "blk-128",
+            "end": 960,
+            "start": 0
+          },
+          {
+            "block_id": "blk-129",
+            "end": 78,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.3 The transformer block: Putting it all together with residual connections and layer normalisation\n\n14 The MLPs used typically have one or two hidden-layers with dimension equal to the number of features D (or larger). The computational cost of this step is therefore roughly N×D×D. If the feature embedding size approaches the length of the sequence D ≈ N, the MLPs can start to dominate the computational complexity (e.g. this can be the case for vision transformers which embed large patches).\n\n15 Relationship to Graph Neural Networks (GNNs). At a high level, graph neural networks interleave two steps. First, a message passing step where each node receives messages from its neighbours which are then aggregated together. Second, a feature processing step where the incoming aggregated messages are used to update each node’s features. Through this lens, the transformer can be viewed as an unrolled GNN with each token corresponding to an edge of a fully connected graph. MHSA forms the message passing step, and the MLPs forming the feature update step. Each transformer block corresponds to one update of the GNN. Moreover, many methods for scaling transformers introduce sparse forms of attention where each token attends to only a restricted set of other tokens, that is they specify a sparse graph connectivity structure. Arguably, in this way transformers are more general as they can use different graphs at different layers in the transformer.\n\n16 This is also known as z-scoring in some fields and is related to whitening.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 1641
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "bdae60673555069f14d16e697c4fe57f4aa2e902470d33e1b2bd49d8a1ae2972",
+      "id": "embed-0e33109a4be0fd3d6897a6d89ae21dfa0ba68eb26c66343accc2b8de24f612e6",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-c3505ee41801630f72cc27d4"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-e7cbc16a3d4be59a23ec8f87"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "147"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-70fb662d3f9e1d42158d0e08",
+        "asset_refs": [],
+        "block_ids": [
+          162,
+          164,
+          165,
+          166
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          147
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.3 The transformer block: Putting it all together with residual connections and layer normalisation"
+        ],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          162,
+          164,
+          165,
+          166
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 162,
+            "end": 338,
+            "start": 0
+          },
+          {
+            "block_id": 164,
+            "end": 178,
+            "start": 0
+          },
+          {
+            "block_id": 165,
+            "end": 237,
+            "start": 0
+          },
+          {
+            "block_id": 166,
+            "end": 100,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.3 The transformer block: Putting it all together with residual connections and layer normalisation\n\nFigure 5: Transformers perform layer normalisation (left hand schematic) which normalises the mean and standard deviation of each individual token in each sequence in the batch. Batch normalisation (right hand schematic), which normalises over the sequence and batch dimension together, is found to be far less stable [Shen et al., 2020].\n\nAs this transform normalises each token individually and as LayerNorm is sometimes applied differently in CNNs, see figure 6, I would prefer to call this normalisation TokenNorm.\n\nThis transform stops feature representations blowing up in magnitude as nonlinearities are repeatedly applied through neural networks.17 In transformers, LayerNorm is usually applied in the residual terms of both the MHSA and MLP stages.\n\nPutting this all together, we have the standard transformer block shown schematically in figure 7.18",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 1056
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "126c6cac5fb681565150a9db7e57f28046d8b0407ef8359c629d433f7cf94a86",
+      "id": "embed-2585d81c25635474fb73d7cf8ff676d38df2146dfe22a70fdae3ccd9e2de5237",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-c5ca83d98c0881c489319ab0"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "163"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-70fb662d3f9e1d42158d0e08"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "147"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-c3505ee41801630f72cc27d4",
+        "asset_refs": [],
+        "block_ids": [
+          "blk-138"
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          147
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.3 The transformer block: Putting it all together with residual connections and layer normalisation"
+        ],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          "blk-138"
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": "blk-138",
+            "end": 281,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.3 The transformer block: Putting it all together with residual connections and layer normalisation\n\n17 Whilst it is possible to control the nonlinearities and weights in neural networks to prevent explosion of the representation, the constraints this places on the activation functions can adversely affect learning. The LayerNorm approach is arguably simpler and simpler to train.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 478
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "aa6bef27c4b2a112ef28a85be08fc7e940b06b36820a64ecec7cfb5aa64c40dc",
+      "id": "embed-18314ed362dff0b5cbbd49475177c82564c8f64c07a7ce61b80801dc0d87fdaa",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-b3d45776cfb1d1fa0206f0e9"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "163"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "blk-138"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-c3505ee41801630f72cc27d4"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "147"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-c5ca83d98c0881c489319ab0",
+        "asset_refs": [],
+        "block_ids": [
+          31,
+          "blk-141"
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          147
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.3 The transformer block: Putting it all together with residual connections and layer normalisation"
+        ],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          31,
+          "blk-141"
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 31,
+            "end": 604,
+            "start": 0
+          },
+          {
+            "block_id": "blk-141",
+            "end": 135,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.3 The transformer block: Putting it all together with residual connections and layer normalisation\n\nFigure 6: In CNNs LayerNorm is ambiguous applied sometimes referring to normalising across both the features and the feature maps (i.e. across the height and width of the images) and sometimes just across the features (left hand schematic). As the height and width dimension in CNNs corresponds to the sequence dimension, 1 . . . N of transformers, the term ’LayerNorm’ is arguably used inconsistently (compare to figure 5). I would prefer to call the normalisation used in transformers ’token normalisation’ instead to avoid confusion. Batch normalisation (right hand schematic) is consistently defined.\n\n18 The exact configuration of the normalisation and residual layers can differ, but here we show a standard setup [Xiong et al., 2020].",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 946
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "8c202b3d81a2d176c92fa2cad40ca23249be97b5dae8ca63477a2e43bc685b5d",
+      "id": "embed-7e81e6db4cc961cb07b3f177e5db0c47a4616aec0755be17478a63109949a13d",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-619854d2b4ab8215a52dbe95"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-c5ca83d98c0881c489319ab0"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "169"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-b3d45776cfb1d1fa0206f0e9",
+        "asset_refs": [],
+        "block_ids": [
+          170,
+          173,
+          174
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          169
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "3 Position encoding"
+        ],
+        "page_refs": [
+          6,
+          7
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          170,
+          173,
+          174
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 170,
+            "end": 387,
+            "start": 0
+          },
+          {
+            "block_id": 173,
+            "end": 46,
+            "start": 0
+          },
+          {
+            "block_id": 174,
+            "end": 1209,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n3 Position encoding\n\nThe transformer treats the data as a set — if you permute the columns of X(0) (i.e. re-order the tokens in the input sequence) you permute all the representations throughout the network X(m) in the same way. This is key for many applications since there may not be a natural way to order the original data into a sequence of tokens. For example, there is no single ‘correct’ order to map\n\nimage patches into a one dimensional sequence.\n\nHowever, this presents a problem since positional information is key in many problems and the transformer has thrown it out. The sequence ‘herbivores eat plants’ should not have the same representation (up to permutation) as ‘plants eat herbivores’. Nor should an image have the same representation as one comprising the same patches randomly permuted. Thankfully, there is a simple fix for this: the location of each token within the original dataset should be included in the token itself, or through the way it is processed. There are several options how to do this, one is to include this information directly into the embedding X(0). E.g. by simply adding the position embedding (surprisingly this works19) or concatenating. The position information can be fixed e.g. adding a vector of sinusoids of different frequencies and phases to encode position of a word in a sentence [Vaswani et al., 2017], or it can be a free parameter which is learned [Devlin et al., 2019], as it often done in image transformers. There are also approaches to include relative distance information between pairs of tokens by modifying the self-attention mechanism [Wu et al., 2021] which connects to equivariant transformers.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 1752
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "338e5d9f9b9c6694f3b31840ed704836d852e36b755cb3960bd64d7c107f495d",
+      "id": "embed-ff7c7614ddcf524a109b2a01832a2f05156ca49ac0878dc8615f1b2f8c3a1bdb",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-a9037fd6d85be2c1f14725f5"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-b3d45776cfb1d1fa0206f0e9"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "175"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-619854d2b4ab8215a52dbe95",
+        "asset_refs": [],
+        "block_ids": [
+          176
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          175
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "4 Application specific transformer variants"
+        ],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          176
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 176,
+            "end": 311,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n4 Application specific transformer variants\n\nFor completeness we will give some simple examples for how the standard transformer architecture above is used and modified for specific applications. This includes adding a head to the transformer blocks to carry out the desired prediction task, but also modifications to the standard construction of the body.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 427
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "9df687e2cb9e62a23ad5d8c2521095ae5cfe69efad39ef657aa9d0f91b243854",
+      "id": "embed-e00875ec849e5ad7842d50b8c353b1f55d1bfb74b677ed376b68aa3791126fee",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-7093abcb0e54f52f539d64ff"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "172"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "blk-155"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-619854d2b4ab8215a52dbe95"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "175"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "177"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-a9037fd6d85be2c1f14725f5",
+        "asset_refs": [],
+        "block_ids": [
+          178,
+          179,
+          180,
+          181,
+          182,
+          "blk-155",
+          23
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          175,
+          177
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "4 Application specific transformer variants",
+          "4.1 Auto-regressive language modelling"
+        ],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          178,
+          179,
+          180,
+          181,
+          182,
+          "blk-155",
+          23
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 178,
+            "end": 358,
+            "start": 0
+          },
+          {
+            "block_id": 179,
+            "end": 710,
+            "start": 0
+          },
+          {
+            "block_id": 180,
+            "end": 366,
+            "start": 0
+          },
+          {
+            "block_id": 181,
+            "end": 157,
+            "start": 0
+          },
+          {
+            "block_id": 182,
+            "end": 157,
+            "start": 0
+          },
+          {
+            "block_id": "blk-155",
+            "end": 49,
+            "start": 0
+          },
+          {
+            "block_id": 23,
+            "end": 227,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n4 Application specific transformer variants\n4.1 Auto-regressive language modelling\n\nIn auto-regressive language modelling the goal is to predict the next word wn in the sequence given the previous words w1:n−1, that is to return p(wn = w|w1:n−1). Two modifications are required to use the transformer for this task — a change to the body to make the architecture efficient and the addition of a head to make the predictions for the next word.\n\nModification to the body: auto-regressive masking. Applying the version of the transformer we have covered so far to auto-regressive prediction is computationally expensive, both during training and testing. To see this, note that AR prediction requires making a sequence of predictions: you start by predicting the first word p(w1 = w), then you predict the second given the first p(w2 = w|w1), then the third word given the first two p(w2 = w|w1,w2), and so on until you predict the last item in the sequence p(wN = w|w1:N−1). This requires applying the transformer N − 1 times with input sequences that grow by one word each time: w1,w1:2,...,w1:N−1. This is very costly at both training-time and test-time.\n\nFortunately, there is a neat way around this by enabling the transformer to support incremental updates whereby if you add a new token to an existing sequence, you do not change the representation for the old tokens. To make this property clear, I will define it mathematically: let the output of the incremental transformer applied to the first n words be denoted20\n\nX(n) = transformer-incremental(w1:n). Then the output of the incremental transformer when applied to n + 1 words is X(n+1) = transformer-incremental(w1:n+1).\n\nIn the incremental transformer X(n) = X1:(nD,+1)1:n i.e. the representation of the old tokens has not changed by adding the new one. If we have this property\n\n19 Vision transformers [Dosovitskiy et al., 2021]\n\nuse x(0)n = Wpn + en where pn is the nth vectorised patch, en is the learned position embedding, and W is the patch embedding matrix. Arguably it would be more intuitive to append the position embedding to the patch embedding. ",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 2203
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "24805b04ed2c27765269d3c2daf493821a52647e0c841c3d2bad86e2cc10f69f",
+      "id": "embed-efff0503e70deebdf0584ce16198085f2790abefa20f056a03e11e86d2a1794e",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-887bb324feee80553ae0f09d"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "172"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "28"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "blk-155"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-a9037fd6d85be2c1f14725f5"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "175"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "177"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-7093abcb0e54f52f539d64ff",
+        "asset_refs": [],
+        "block_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          "blk-162",
+          "blk-163",
+          29,
+          "blk-165",
+          185,
+          186,
+          187,
+          188,
+          190,
+          189,
+          192
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          175,
+          177
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "4 Application specific transformer variants",
+          "4.1 Auto-regressive language modelling"
+        ],
+        "page_refs": [
+          7,
+          8
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          "blk-162",
+          "blk-163",
+          29,
+          "blk-165",
+          185,
+          186,
+          187,
+          188,
+          190,
+          189,
+          192
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 23,
+            "end": 333,
+            "start": 37
+          },
+          {
+            "block_id": 24,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "block_id": 25,
+            "end": 6,
+            "start": 0
+          },
+          {
+            "block_id": 26,
+            "end": 17,
+            "start": 0
+          },
+          {
+            "block_id": 27,
+            "end": 6,
+            "start": 0
+          },
+          {
+            "block_id": "blk-162",
+            "end": 31,
+            "start": 0
+          },
+          {
+            "block_id": "blk-163",
+            "end": 12,
+            "start": 0
+          },
+          {
+            "block_id": 29,
+            "end": 98,
+            "start": 0
+          },
+          {
+            "block_id": "blk-165",
+            "end": 183,
+            "start": 0
+          },
+          {
+            "block_id": 185,
+            "end": 294,
+            "start": 0
+          },
+          {
+            "block_id": 186,
+            "end": 577,
+            "start": 0
+          },
+          {
+            "block_id": 187,
+            "end": 145,
+            "start": 0
+          },
+          {
+            "block_id": 188,
+            "end": 219,
+            "start": 0
+          },
+          {
+            "block_id": 190,
+            "end": 37,
+            "start": 0
+          },
+          {
+            "block_id": 189,
+            "end": 38,
+            "start": 0
+          },
+          {
+            "block_id": 192,
+            "end": 1,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n4 Application specific transformer variants\n4.1 Auto-regressive language modelling\n\nnth vectorised patch, en is the learned position embedding, and W is the patch embedding matrix. Arguably it would be more intuitive to append the position embedding to the patch embedding. However, if we use the concatenation approach and consider what happens after applying a linear transform,\n\nV\n\nWpn en\n\n= V11 V12 V21 V22\n\nWpn en\n\n= V11Wpn + V12en V21Wpn + V22en\n\n= W′pn + e′n\n\nwe recover the additive construction, which is one hint as to why the additive construction works.\n\n20 Note that I’m overloading the notation here: previously superscripts denoted layers in the transformer, but here I’m using them to denote the number of items in the input sequence.\n\nthen 1. at test-time auto-regressive generation can use incremental updates to compute the new representation efficiently, 2. at training time we can make the N auto-regressive predictions for the whole sequence p(w1 = w)p(w2 = w|w1)p(w2 = w|w1,w2)...p(wN = w|w1:N−1) in a single forwards pass.\n\nUnfortunately, the standard transformer introduced above does not have this property due to the form of the attention used. Every token attends to every other token, so if we add a new token to the sequence then the representation for every token changes throughout the transformer. However, if we mask the attention matrix so that it is upper-triangular An,n′ = 0 when n > n′ then the representation of each word only depends on the previous words.21 This then gives us the incremental property as none of the other operations in the transformer operate across the sequence.22\n\nAdding a head. We’re now almost set to perform auto-regressive language modelling. We apply the masked transformer block M times to the input se-\n\nquence of words. We then take the representation at token n − 1, that is x(nM−1) which captures causal information in the sequence at this point, and generate the probability of the next word through a softmax operation\n\nexp(gw⊤x(nM−1)) W w=1 exp(gw⊤x(nM−1))\n\np(wn = w|w1:n−1) = p(wn = w|x(nM−1)) =\n\n.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 2178
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "f085a7f1c155e246b2f7bd4dcedc97ce6d9fad4b091fb3bc7c6e7dd705ccec0a",
+      "id": "embed-429c0081e16b6f9966dd5a607d549f36ecb7ab6fc1214c1136dd3b5dce5dce31",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-3db37978b3bfde404b8c6f30"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-7093abcb0e54f52f539d64ff"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "175"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "177"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-887bb324feee80553ae0f09d",
+        "asset_refs": [],
+        "block_ids": [
+          188,
+          190,
+          189,
+          192,
+          193
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          175,
+          177
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "4 Application specific transformer variants",
+          "4.1 Auto-regressive language modelling"
+        ],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          188,
+          190,
+          189,
+          192,
+          193
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 188,
+            "end": 219,
+            "start": 131
+          },
+          {
+            "block_id": 190,
+            "end": 37,
+            "start": 0
+          },
+          {
+            "block_id": 189,
+            "end": 38,
+            "start": 0
+          },
+          {
+            "block_id": 192,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "block_id": 193,
+            "end": 103,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n4 Application specific transformer variants\n4.1 Auto-regressive language modelling\n\nat this point, and generate the probability of the next word through a softmax operation\n\nexp(gw⊤x(nM−1)) W w=1 exp(gw⊤x(nM−1))\n\np(wn = w|w1:n−1) = p(wn = w|x(nM−1)) =\n\n.\n\nHere W is the vocabulary size, the wth word is w and {gw}Ww=1 are softmax weights that will be learned.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 442
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "42b1610c27e3c4ecc571fe504fc57c91964285d7b74f987bf0d5ab733d155b83",
+      "id": "embed-0318865fa836925f8467ebbbbb49aa02866901372dfa727f18cc52ffc50a5d1c",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-eb84606b1ce30c2aaa02cd2d"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-887bb324feee80553ae0f09d"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "175"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "194"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-3db37978b3bfde404b8c6f30",
+        "asset_refs": [],
+        "block_ids": [
+          195,
+          196,
+          197,
+          198
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          175,
+          194
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "4 Application specific transformer variants",
+          "4.2 Image classification"
+        ],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          195,
+          196,
+          197,
+          198
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 195,
+            "end": 317,
+            "start": 0
+          },
+          {
+            "block_id": 196,
+            "end": 160,
+            "start": 0
+          },
+          {
+            "block_id": 197,
+            "end": 157,
+            "start": 0
+          },
+          {
+            "block_id": 198,
+            "end": 347,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n4 Application specific transformer variants\n4.2 Image classification\n\nFor image classification the goal is to predict the label y given the input image which has been tokenised into the sequence X(0), that is p(y|X(0)). One way of computing this distribution would be to apply the standard transformer body M times to the tokenised image patches before aggregating the final layer of the\n\ntransformer, X(M), across the sequence e.g. by spatial pooling h = Nn=1 x(nM) in order to form a feature representation for the entire image. The representation\n\nh could then be used to perform softmax classification. An alternative approach is found to perform better [Dosovitskiy et al., 2021]. Instead we introduce a\n\nnew fixed (learned) token at the start n = 0 of the input sequence x(0)0 . At the head we use the n = 0 vector, x(0M), to perform the softmax classification. This approach has the advantage that the transformer maintains and refines a global representation of the sequence at each layer m of the transformer that is appropriate for classification.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 1128
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "c5a0a02dab52f9186e1ece4d5b85364fd78d5bf582ba5974c0ffe86591884395",
+      "id": "embed-9aa4ae64941f68a0ca7ec6e2f9b4fd722cdd8c730f176756396e67a8e1e241a4",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-7e52e81592924a802eead5da"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-3db37978b3bfde404b8c6f30"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "175"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "199"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-eb84606b1ce30c2aaa02cd2d",
+        "asset_refs": [],
+        "block_ids": [
+          200
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          175,
+          199
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "4 Application specific transformer variants",
+          "4.3 More complex uses"
+        ],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          200
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 200,
+            "end": 288,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n4 Application specific transformer variants\n4.3 More complex uses\n\nThe transformer block can also be used as part of more complicated systems e.g. in encoder-decoder architectures for sequence-to-sequence modelling for translation [Devlin et al., 2019, Vaswani et al., 2017] or in masked auto-encoders for self-supervised vision systems [He et al., 2021].",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 426
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "e228850d7be475ecc1c4805629bc4c586d4e627af4ce2c91f78767ba55eaebb3",
+      "id": "embed-4435b2fb01e0f4e39e3338ad5ef750d635855f4eff49559df7ffcb98875320d5",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-3bbd6ff4315cb3ccd76850a4"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "184"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-eb84606b1ce30c2aaa02cd2d"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "201"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-7e52e81592924a802eead5da",
+        "asset_refs": [],
+        "block_ids": [
+          202,
+          203,
+          "blk-185",
+          "blk-186",
+          205,
+          206
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          201
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "5 Conclusion"
+        ],
+        "page_refs": [
+          8,
+          9
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          202,
+          203,
+          "blk-185",
+          "blk-186",
+          205,
+          206
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 202,
+            "end": 152,
+            "start": 0
+          },
+          {
+            "block_id": 203,
+            "end": 156,
+            "start": 0
+          },
+          {
+            "block_id": "blk-185",
+            "end": 130,
+            "start": 0
+          },
+          {
+            "block_id": "blk-186",
+            "end": 258,
+            "start": 0
+          },
+          {
+            "block_id": 205,
+            "end": 342,
+            "start": 0
+          },
+          {
+            "block_id": 206,
+            "end": 267,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n5 Conclusion\n\nThis concludes this basic introduction to transformers which aspired to be mathematically precise and to provide intuitions behind the design decisions.\n\nWe have not talked about loss functions or training in any detail, but this is because rather standard deep learning approaches are used for these. Briefly,\n\n21 Notice that this masking operation also encodes position information since you can infer the order of the tokens from the mask.\n\n22 This restriction to the attention will cause a loss of representational power. It’s an open question as to how significant this is and whether increasing the capacity of the model can mitigate it e.g. by using higher dimensional tokens, i.e. increasing D.\n\ntransformers are typically trained using the Adam optimiser. They are often slow to train compared to other architectures and typically get more unstable as training progresses. Gradient clipping, decaying learning rate schedules, and increasing batch sizes through training help to mitigate these instabilities, but often they still persist.\n\nAcknowledgements. We thank Dr. Max Patacchiola, Sasha Shysheya, John Bronskill, Runa Eschenhagen and Jess Riedel for feedback on previous versions of this note. Richard E. Turner is supported by Microsoft, Google, Amazon, ARM, Improbable and EPSRC grant EP/T005386/1.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 1402
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "8171628c60752e735feb8665ef1ee362af830537c76e56ef9b3412fa659268d0",
+      "id": "embed-dabf694435049b9a1dcbbb2b373557e82ff47d7387a6dd1a3c063b79dc8dd3bd",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-0f71bb64725f15fd6470f74c"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-7e52e81592924a802eead5da"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "201"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "207"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-3bbd6ff4315cb3ccd76850a4",
+        "asset_refs": [],
+        "block_ids": [
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          201,
+          207
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "5 Conclusion",
+          "References"
+        ],
+        "page_refs": [
+          9
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 208,
+            "end": 114,
+            "start": 0
+          },
+          {
+            "block_id": 209,
+            "end": 169,
+            "start": 0
+          },
+          {
+            "block_id": 210,
+            "end": 489,
+            "start": 0
+          },
+          {
+            "block_id": 211,
+            "end": 466,
+            "start": 0
+          },
+          {
+            "block_id": 212,
+            "end": 138,
+            "start": 0
+          },
+          {
+            "block_id": 213,
+            "end": 105,
+            "start": 0
+          },
+          {
+            "block_id": 214,
+            "end": 393,
+            "start": 0
+          },
+          {
+            "block_id": 215,
+            "end": 73,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n5 Conclusion\nReferences\n\nJimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E Hinton. Layer normalization. arXiv preprint arXiv:1607.06450, 2016.\n\nKaifeng Bi, Lingxi Xie, Hengheng Zhang, Xin Chen, Xiaotao Gu, and Qi Tian. Pangu-weather: A 3d high-resolution model for fast and accurate global weather forecast, 2022.\n\nJacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. BERT: Pre-training of deep bidirectional transformers for language understanding. In Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers), pages 4171–4186, Minneapolis, Minnesota, June 2019. Association for Computational Linguistics. doi: 10.18653/v1/N19-1423. URL https://aclanthology.org/N19-1423.\n\nAlexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, Jakob Uszkoreit, and Neil Houlsby. An image is worth 16x16 words: Transformers for image recognition at scale. In 9th International Conference on Learning Representations, ICLR 2021, Virtual Event, Austria, May 3-7, 2021. OpenReview.net, 2021. URL https: //openreview.net/forum?id=YicbFdNTTy.\n\nKaiming He, Xinlei Chen, Saining Xie, Yanghao Li, Piotr Dollár, and Ross Girshick. Masked autoencoders are scalable vision learners, 2021.\n\nMary Phuong and Marcus Hutter. Formal algorithms for transformers. arXiv preprint arXiv:2207.09238, 2022.\n\nSheng Shen, Zhewei Yao, Amir Gholami, Michael Mahoney, and Kurt Keutzer. PowerNorm: Rethinking batch normalization in transformers. In Hal Daumé III and Aarti Singh, editors, Proceedings of the 37th International Conference on Machine Learning, volume 119 of Proceedings of Machine Learning Research, pages 8741–8751. PMLR, 13–18 Jul 2020. URL https: //proceedings.mlr.press/v119/shen20e.html.\n\nChristian Szegedy, Sergey Ioffe, Vincent Vanhoucke, and Alexander Alemi. ",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 2065
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "d6df1e1f0838616fefd7e6e63d24dfad8e54c105fcc82de624e20714c7feb06d",
+      "id": "embed-52f9b92a8592d0f0ee6188dcdeda22483515ba91cef0769418d0aba38c6391a7",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-3bbd6ff4315cb3ccd76850a4"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "201"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "207"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-0f71bb64725f15fd6470f74c",
+        "asset_refs": [],
+        "block_ids": [
+          214,
+          215,
+          216,
+          218,
+          219,
+          220
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          201,
+          207
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "5 Conclusion",
+          "References"
+        ],
+        "page_refs": [
+          9,
+          10
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          214,
+          215,
+          216,
+          218,
+          219,
+          220
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [
+          {
+            "block_id": 214,
+            "end": 393,
+            "start": 282
+          },
+          {
+            "block_id": 215,
+            "end": 238,
+            "start": 0
+          },
+          {
+            "block_id": 216,
+            "end": 203,
+            "start": 0
+          },
+          {
+            "block_id": 218,
+            "end": 253,
+            "start": 0
+          },
+          {
+            "block_id": 219,
+            "end": 371,
+            "start": 0
+          },
+          {
+            "block_id": 220,
+            "end": 449,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n5 Conclusion\nReferences\n\nLearning Research, pages 8741–8751. PMLR, 13–18 Jul 2020. URL https: //proceedings.mlr.press/v119/shen20e.html.\n\nChristian Szegedy, Sergey Ioffe, Vincent Vanhoucke, and Alexander Alemi. Inception-v4, inception-resnet and the impact of residual connections on learning. In Proceedings of the AAAI conference on artificial intelligence, volume 31, 2017.\n\nAshish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Lukasz Kaiser, and Illia Polosukhin. Attention is all you need. In I. Guyon, U. Von Luxburg, S. Bengio, H. Wallach,\n\nR. Fergus, S. Vishwanathan, and R. Garnett, editors, Advances in Neural Information Processing Systems, volume 30. Curran Associates, Inc., 2017. URL https://proceedings.neurips.cc/paper_files/paper/ 2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf.\n\nK. Wu, H. Peng, M. Chen, J. Fu, and H. Chao. Rethinking and improving relative position encoding for vision transformer. In 2021 IEEE/CVF International Conference on Computer Vision (ICCV), pages 10013–10021, Los Alamitos, CA, USA, oct 2021. IEEE Computer Society. doi: 10.1109/ ICCV48922.2021.00988. URL https://doi.ieeecomputersociety.org/ 10.1109/ICCV48922.2021.00988.\n\nRuibin Xiong, Yunchang Yang, Di He, Kai Zheng, Shuxin Zheng, Chen Xing, Huishuai Zhang, Yanyan Lan, Liwei Wang, and Tieyan Liu. On layer normalization in the transformer architecture. In Hal Daumé III and Aarti Singh, editors, Proceedings of the 37th International Conference on Machine Learning, volume 119 of Proceedings of Machine Learning Research, pages 10524– 10533. PMLR, 13–18 Jul 2020. URL https://proceedings.mlr.press/ v119/xiong20b.html.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 1742
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-050e773c5e0b40301c695fad3c782f979d28065bb3e100c284deb687f4af1edf",
+      "reason": "canonical_container",
+      "relationships": [
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-15"
+        },
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-8"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "70"
+        }
+      ],
+      "source": {
+        "anchor_id": 72,
+        "asset_refs": [],
+        "block_ids": [
+          72
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          70
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "1 Preliminaries"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          72
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "list"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-d6b294e44970b7f9067fd6cb87aa493b2396dcc5472dcef697099edb80007da6",
+      "reason": "canonical_container",
+      "relationships": [
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-11"
+        },
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-12"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "blk-8"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "70"
+        }
+      ],
+      "source": {
+        "anchor_id": 53,
+        "asset_refs": [],
+        "block_ids": [
+          53
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          70
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "1 Preliminaries"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          53
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "list"
+    },
+    {
+      "content_sha256": "7a844959a511c1f2970bd178a33e93ab52f1bdb15842efd89d5ce2438df02859",
+      "id": "embed-056203a35037f2d853683d323adb14c12b497744b5e84b984daf5ccdf82e935e",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        }
+      ],
+      "source": {
+        "anchor_id": 68,
+        "asset_refs": [
+          "s3://odl-parser-images-prod-445567096027/images/1632aaae1ec04325767850fbcf761c2d02f4a2e2e2a1a6acd46c35e4e5b1634a.png"
+        ],
+        "block_ids": [
+          68
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          68
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n\nVisual description: The figure shows a diagram of an input vector X^(0) with N columns, each representing a token. The vector of features for the nth token is labeled as x^(0)\\_n.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 275
+      },
+      "type": "figure"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-26b286f4118166eb175eea9baf42b22b264ee1f8d5222b9db00201c1bc6e22c4",
+      "reason": "canonical_container",
+      "relationships": [
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-23"
+        },
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-29"
+        },
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-31"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        }
+      ],
+      "source": {
+        "anchor_id": 69,
+        "asset_refs": [],
+        "block_ids": [
+          69
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          69
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "list"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-001fe94c46619f9ad896a435ff8c21981e9fb9c5d92dbde09a052c64c94ed7c9",
+      "reason": "standalone_caption",
+      "relationships": [
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "59"
+        },
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "60"
+        },
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "61"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "69"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        }
+      ],
+      "source": {
+        "anchor_id": "blk-23",
+        "asset_refs": [],
+        "block_ids": [
+          "blk-23"
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          "blk-23"
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "caption"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-8fc2d08af9d03db91aed8303b57811e11d25b3c9aacd655b7d6264b2b8667ea7",
+      "reason": "canonical_container",
+      "relationships": [
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-26"
+        },
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-27"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "blk-23"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        }
+      ],
+      "source": {
+        "anchor_id": 60,
+        "asset_refs": [],
+        "block_ids": [
+          60
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          60
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "list"
+    },
+    {
+      "content_sha256": "ecd649c01c8fa85e9916bdec51b4e2be1286ee1d93f8b04c32e46c04a751b1e5",
+      "id": "embed-3b532e0aafb568cfb08ca59fff59c99b2f8d9602aeedfe72ebf236c62207e12b",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "blk-23"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        }
+      ],
+      "source": {
+        "anchor_id": 61,
+        "asset_refs": [
+          "s3://odl-parser-images-prod-445567096027/images/b848704e0119eaff06286bdb45a13634ee01b92043d4a58ee17c0c7b41ad6e1f.png"
+        ],
+        "block_ids": [
+          61
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          61
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n\nVisual description: The figure shows a process of transforming an image into a vector representation. It starts with an image divided into N patches, each represented as a vector. These vectors are then combined into a matrix X(0) with D rows and N columns. The equation x\\_n(0) = W vec shows the relationship between the nth patch and its vector representation.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 458
+      },
+      "type": "figure"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-0099c2dd5b0998bf1bff07012d3d1dd9b55b437ec8bbf7080114869880b2a07a",
+      "reason": "standalone_caption",
+      "relationships": [
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "62"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "69"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        }
+      ],
+      "source": {
+        "anchor_id": "blk-29",
+        "asset_refs": [],
+        "block_ids": [
+          "blk-29"
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          "blk-29"
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "caption"
+    },
+    {
+      "content_sha256": "405db93d4eecf0ef9b628a41903fd7897dfe83c9a591670d5911fe5e739df09e",
+      "id": "embed-f3baf5e858cfcd7c13db9ca95f4288463f0fdf8146cf9153a8f7665d3fd138c1",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 90,
+        "asset_refs": [
+          "s3://odl-parser-images-prod-445567096027/images/3eacdefddd3589776601451198fe2e0bf66c406f4a8512c13434bd764bc5cbb0.png"
+        ],
+        "block_ids": [
+          90
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          90
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\n\nVisual description: The figure shows three matrices labeled as Y(m), X(m-1), and A(m). The matrix Y(m) has dimensions D x N, the matrix X(m-1) has dimensions D x N, and the matrix A(m) has dimensions N x N. The matrix Y(m) is multiplied by a scalar d and then added to the matrix X(m-1) to produce the matrix A(m).",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 458
+      },
+      "type": "figure"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-4e466f3a76a13a7ec5c0bf97a7666859bebc801acd15124657672cb5b175bb6b",
+      "reason": "standalone_caption",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 91,
+        "asset_refs": [],
+        "block_ids": [
+          91
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          91
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "caption"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-1af9effaad2270545caade4cb350af08d1ed57acdb00261539b1cc42db4a0ef2",
+      "reason": "canonical_container",
+      "relationships": [
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-52"
+        },
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-54"
+        },
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-55"
+        },
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-56"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 79,
+        "asset_refs": [],
+        "block_ids": [
+          79
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          3
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          79
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "list"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-921c15014dc8e663d98e8e5ad898c1af5d68563a57671316b7ab9b0785fd6df5",
+      "reason": "canonical_container",
+      "relationships": [
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-101"
+        },
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-102"
+        },
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-107"
+        },
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-108"
+        },
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-109"
+        },
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-91"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 101,
+        "asset_refs": [],
+        "block_ids": [
+          101
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          4
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          101
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "list"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-3d48256f66d5e4b73cafc5898e5ed8a8446889ffa00602701b1da79598491865",
+      "reason": "standalone_caption",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 140,
+        "asset_refs": [],
+        "block_ids": [
+          140
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          140
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "caption"
+    },
+    {
+      "content_sha256": "9bead66867154a7ba382681e70b6ed9a88824f75a4debeb3ecf1cc5850dd95a6",
+      "id": "embed-aec5c11f39e8bb96b719ef70aa5fbf2ab762fd04cdb15df8a1b12b489eeace63",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "80"
+        }
+      ],
+      "source": {
+        "anchor_id": 141,
+        "asset_refs": [
+          "s3://odl-parser-images-prod-445567096027/images/97ef8359abf5e4a608ada18405d93c26531d0f5ebc51735ba0d56f8588ba5920.png"
+        ],
+        "block_ids": [
+          141
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          80
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.1 Stage 1: self-attention across the sequence"
+        ],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          141
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.1 Stage 1: self-attention across the sequence\n\nVisual description: The figure shows a mathematical equation with matrices and vectors. The equation is Y(m) = sum from h=1 to H of Vh times X(m-1) times Ah(m). The dimensions of the matrices and vectors are shown below the equation.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 377
+      },
+      "type": "figure"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-860b2830f6e167ee8311d42939f84fd6e854d039950952f6b298e2655581b957",
+      "reason": "canonical_container",
+      "relationships": [
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-127"
+        },
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-128"
+        },
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-129"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "147"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        }
+      ],
+      "source": {
+        "anchor_id": 139,
+        "asset_refs": [],
+        "block_ids": [
+          139
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          147
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.3 The transformer block: Putting it all together with residual connections and layer normalisation"
+        ],
+        "page_refs": [
+          5
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          139
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "list"
+    },
+    {
+      "content_sha256": "b5935f3fdaf6ef95013633363802a65d3f8fcac8d40b5eb5a0937eb2c14a13f7",
+      "id": "embed-12740e30514d37d13f66553eb164e6fbbde55d0e54fde194624446e4e30f224a",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "147"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        }
+      ],
+      "source": {
+        "anchor_id": 161,
+        "asset_refs": [
+          "s3://odl-parser-images-prod-445567096027/images/05ae857833a6d039121b17f493fb53561acf14c2a575856123604acfdaa4e91c.png"
+        ],
+        "block_ids": [
+          161
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          147
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.3 The transformer block: Putting it all together with residual connections and layer normalisation"
+        ],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          161
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.3 The transformer block: Putting it all together with residual connections and layer normalisation\n\nVisual description: The figure shows two 3D cubes representing different normalization methods for transformers. The left cube is labeled \"LayerNorm for transformers (TokenNorm)\" and the right cube is labeled \"BatchNorm for transformers.\" Each cube has dimensions labeled as \"d=1\" and \"d=D\" for depth, \"n=1\" and \"n=N\" for sequence length, and \"feature\" for the feature dimension. The left cube has a shaded area indicating the normalization applied to each token, while the right cube has a shaded area indicating the normalization applied across the batch.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 754
+      },
+      "type": "figure"
+    },
+    {
+      "content_sha256": "1537f3421ea05b2203b323c6868bfa92a52cda994be301ff8cfb91c811c2d230",
+      "id": "embed-a3e74a8537b97cec653731a402a79722b82cc9f79ade713ae9922432befbc050",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "147"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        }
+      ],
+      "source": {
+        "anchor_id": 167,
+        "asset_refs": [
+          "s3://odl-parser-images-prod-445567096027/images/4adc88a348eaf72cf51a52155204728b636d4a828ee8d2e763df87f1dfd9e77d.png"
+        ],
+        "block_ids": [
+          167
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          147
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.3 The transformer block: Putting it all together with residual connections and layer normalisation"
+        ],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          167
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.3 The transformer block: Putting it all together with residual connections and layer normalisation\n\nVisual description: The figure shows a flowchart of a mathematical model with equations and labeled components. The equations are X(m) = Y(m) + MLP(Y(m)), Y(m) = LayerNorm(Y(m)), Y(m) = X(m-1) + MHSA(X(m-1)), and X(m-1) = LayerNorm(X(m-1)). The flowchart includes arrows pointing from X(m) to Y(m), Y(m) to X(m-1), and X(m-1) to Y(m). The labels MLP, MHSA, and Norm are also present.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 580
+      },
+      "type": "figure"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-73bada9edba1f98c61d9301b19b50859644ecc5ea4adf3eaf8c5f766045a55e9",
+      "reason": "standalone_caption",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "147"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        }
+      ],
+      "source": {
+        "anchor_id": 168,
+        "asset_refs": [],
+        "block_ids": [
+          168
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          147
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.3 The transformer block: Putting it all together with residual connections and layer normalisation"
+        ],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          168
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "caption"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-48239f0672955200b34d953567f6e2c4c9e19465026bc84e61da45bcf221a050",
+      "reason": "canonical_container",
+      "relationships": [
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-138"
+        },
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-141"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "147"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        }
+      ],
+      "source": {
+        "anchor_id": 163,
+        "asset_refs": [],
+        "block_ids": [
+          163
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          147
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.3 The transformer block: Putting it all together with residual connections and layer normalisation"
+        ],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          163
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "list"
+    },
+    {
+      "content_sha256": "0ca67052d0da62b0a19a155431f1db2272c7a3b27e40cc74a933877ca782cc94",
+      "id": "embed-4fd687bd7fc38009c19783ddfdad5de6a16ef78bad60e94e2a4cd860443f3557",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "blk-138"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "147"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "74"
+        }
+      ],
+      "source": {
+        "anchor_id": 30,
+        "asset_refs": [
+          "s3://odl-parser-images-prod-445567096027/images/1b571de6719f6ee79c54221fd64243c2fc93322b13b66f676dce3d3eb4051ddd.png"
+        ],
+        "block_ids": [
+          30
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          74,
+          147
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "2 The transformer block",
+          "2.3 The transformer block: Putting it all together with residual connections and layer normalisation"
+        ],
+        "page_refs": [
+          6
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          30
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "eligible",
+      "text": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026\nAn Introduction to Transformers\n2 The transformer block\n2.3 The transformer block: Putting it all together with residual connections and layer normalisation\n\nVisual description: The figure is a diagram comparing two types of normalization techniques for CNNs: LayerNorm and BatchNorm. The left side shows LayerNorm for CNNs, represented by a cube with dimensions labeled as 'd=1', 'd=D', and 'batch'. The right side shows BatchNorm for CNNs, also represented by a cube with dimensions labeled as 'd=1', 'd=D', 'n=1', and 'n=N'. The cubes are divided into smaller squares, with the left side having a shaded area indicating the normalization process.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 688
+      },
+      "type": "figure"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-159fe2f25e4e84008917b7b823faa3b14ea995e3bfe5f7a1b89db95212f0190c",
+      "reason": "canonical_container",
+      "relationships": [
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-155"
+        },
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-165"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "175"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "177"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        }
+      ],
+      "source": {
+        "anchor_id": 172,
+        "asset_refs": [],
+        "block_ids": [
+          172
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          175,
+          177
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "4 Application specific transformer variants",
+          "4.1 Auto-regressive language modelling"
+        ],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          172
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "list"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-3e81d12511c59af3a3cddad2e85416840678878be252d0f5dfba558408ee0bb3",
+      "reason": "canonical_container",
+      "relationships": [
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-162"
+        },
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-163"
+        },
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "blk-155"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "175"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "177"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        }
+      ],
+      "source": {
+        "anchor_id": 28,
+        "asset_refs": [],
+        "block_ids": [
+          28
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          175,
+          177
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "4 Application specific transformer variants",
+          "4.1 Auto-regressive language modelling"
+        ],
+        "page_refs": [
+          7
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          28
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "list"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-78770770adf7891768a4c415e74a98fda8aa846846f39a9427d25324d827b867",
+      "reason": "canonical_container",
+      "relationships": [
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-185"
+        },
+        {
+          "kind": "child",
+          "strength": "explicit",
+          "target_id": "blk-186"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "201"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "63"
+        }
+      ],
+      "source": {
+        "anchor_id": 184,
+        "asset_refs": [],
+        "block_ids": [
+          184
+        ],
+        "document_id": "4b5f55c2-2940-55fa-a721-e0d26a274a25",
+        "filename": "2304.10557v6.pdf",
+        "heading_ids": [
+          63,
+          201
+        ],
+        "heading_path": [
+          "An Introduction to Transformers",
+          "5 Conclusion"
+        ],
+        "page_refs": [
+          8
+        ],
+        "part": 1,
+        "published_version": "24f6d067b1aec73a",
+        "source_lineage_ids": [
+          184
+        ],
+        "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
+        "spans": [],
+        "title": "arXiv:2304.10557v6 [cs.LG] 20 Jan 2026"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "list"
+    }
+  ],
+  "missing_pages": [],
+  "schema_version": "1.0",
+  "token_budget": {
+    "bound_applies_to": "byte_covering_tokenizers",
+    "max_input_tokens": 4096,
+    "method": "utf8_byte_count",
+    "model_id": "amazon.titan-embed-text-v2:0",
+    "model_max_characters": 50000,
+    "model_max_tokens": 8192,
+    "provider_tokenizer_verified": false
+  }
+}

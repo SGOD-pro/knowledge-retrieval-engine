@@ -1,0 +1,60 @@
+{
+  "artifact_origin": "local CSV/Excel adapter and Phase 2 chunker",
+  "automated_failures": [],
+  "automated_flags": {},
+  "binding_notes": {},
+  "build_ms": 0.24,
+  "by_type": {
+    "dataset_schema": {
+      "eligible": 1,
+      "max_input_bytes": 146,
+      "utf8_bytes": 146
+    }
+  },
+  "canonical_artifact": {
+    "integrity": "in_memory",
+    "sha256": "22c7b83cbb25ad50d266eed32e5122cf72aef43963aaf05302c74a8f3077dc05"
+  },
+  "canonical_issues": [],
+  "canonical_status": "COMPLETE",
+  "coverage": {
+    "canonical_narrative_bytes": 0,
+    "duplicated_bytes": 0,
+    "duplication_ratio": 0,
+    "eligible_unique_bytes": 0,
+    "missing_narrative_bytes": 0
+  },
+  "dataset_schema_checks": [
+    [
+      null,
+      5,
+      4
+    ]
+  ],
+  "document": "MO_Post_2024_25.csv",
+  "eligible_inputs": 1,
+  "excluded_inputs": 0,
+  "exclusion_reasons": {},
+  "flag_counts": {},
+  "manifest_sha256": "67589d49b6d4d0736d6c631c67262bfdac07322a9ff67c760b2be519d106b5b8",
+  "max_input_bytes": 146,
+  "missing_pages": [],
+  "model_calls": 0,
+  "neighbor_section_transitions": 0,
+  "relationship_counts": {},
+  "reproducible": true,
+  "semantic_judgments": [
+    "Schema preserves SYSTEM, SANCTION, FILLED and VACANT in source column order."
+  ],
+  "status": "reviewed",
+  "table_checks": [],
+  "token_budget": {
+    "bound_applies_to": "byte_covering_tokenizers",
+    "max_input_tokens": 4096,
+    "method": "utf8_byte_count",
+    "model_id": "amazon.titan-embed-text-v2:0",
+    "model_max_characters": 50000,
+    "model_max_tokens": 8192,
+    "provider_tokenizer_verified": false
+  }
+}

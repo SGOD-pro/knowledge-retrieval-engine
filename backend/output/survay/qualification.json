@@ -1,0 +1,60 @@
+{
+  "artifact_origin": "local CSV/Excel adapter and Phase 2 chunker",
+  "automated_failures": [],
+  "automated_flags": {},
+  "binding_notes": {},
+  "build_ms": 54.87,
+  "by_type": {
+    "dataset_schema": {
+      "eligible": 1,
+      "max_input_bytes": 320,
+      "utf8_bytes": 320
+    }
+  },
+  "canonical_artifact": {
+    "integrity": "in_memory",
+    "sha256": "eab12f25140844e714e08246e5a95fef7d1d5c7b67618dd03bf3e0be92f4a8d6"
+  },
+  "canonical_issues": [],
+  "canonical_status": "COMPLETE",
+  "coverage": {
+    "canonical_narrative_bytes": 0,
+    "duplicated_bytes": 0,
+    "duplication_ratio": 0,
+    "eligible_unique_bytes": 0,
+    "missing_narrative_bytes": 0
+  },
+  "dataset_schema_checks": [
+    [
+      null,
+      10,
+      60255
+    ]
+  ],
+  "document": "survay.csv",
+  "eligible_inputs": 1,
+  "excluded_inputs": 0,
+  "exclusion_reasons": {},
+  "flag_counts": {},
+  "manifest_sha256": "1a93e0a1da96bea1d2419347a5a5d41eaa7f0b66217e7cd398a67237c372bcdf",
+  "max_input_bytes": 320,
+  "missing_pages": [],
+  "model_calls": 0,
+  "neighbor_section_transitions": 0,
+  "relationship_counts": {},
+  "reproducible": true,
+  "semantic_judgments": [
+    "Schema preserves Units, Variable_code, Variable_name, and Value. Unit values in data rows remain outside embedding input."
+  ],
+  "status": "reviewed",
+  "table_checks": [],
+  "token_budget": {
+    "bound_applies_to": "byte_covering_tokenizers",
+    "max_input_tokens": 4096,
+    "method": "utf8_byte_count",
+    "model_id": "amazon.titan-embed-text-v2:0",
+    "model_max_characters": 50000,
+    "model_max_tokens": 8192,
+    "provider_tokenizer_verified": false
+  }
+}

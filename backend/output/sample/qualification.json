@@ -1,0 +1,105 @@
+{
+  "artifact_origin": "local CSV/Excel adapter and Phase 2 chunker",
+  "automated_failures": [],
+  "automated_flags": {},
+  "binding_notes": {},
+  "build_ms": 0.29,
+  "by_type": {
+    "dataset_schema": {
+      "eligible": 10,
+      "max_input_bytes": 76,
+      "utf8_bytes": 735
+    }
+  },
+  "canonical_artifact": {
+    "integrity": "in_memory",
+    "sha256": "63b5d6b7b405421a109c216e8eb87ee637f470053a3951630b485d26d8aa9691"
+  },
+  "canonical_issues": [],
+  "canonical_status": "COMPLETE",
+  "coverage": {
+    "canonical_narrative_bytes": 0,
+    "duplicated_bytes": 0,
+    "duplication_ratio": 0,
+    "eligible_unique_bytes": 0,
+    "missing_narrative_bytes": 0
+  },
+  "dataset_schema_checks": [
+    [
+      "Sheet1",
+      2,
+      0
+    ],
+    [
+      "Sheet2",
+      2,
+      0
+    ],
+    [
+      "Sheet3",
+      2,
+      0
+    ],
+    [
+      "Sheet4",
+      2,
+      0
+    ],
+    [
+      "Sheet5",
+      2,
+      0
+    ],
+    [
+      "Sheet6",
+      2,
+      0
+    ],
+    [
+      "Sheet7",
+      2,
+      0
+    ],
+    [
+      "Sheet8",
+      2,
+      0
+    ],
+    [
+      "Sheet9",
+      2,
+      0
+    ],
+    [
+      "Sheet10",
+      2,
+      0
+    ]
+  ],
+  "document": "sample.xlsx",
+  "eligible_inputs": 10,
+  "excluded_inputs": 0,
+  "exclusion_reasons": {},
+  "flag_counts": {},
+  "manifest_sha256": "8d486140562d6c944d245372c30b29bb564a7bef2ced669bbca3e9f2da6cf2d9",
+  "max_input_bytes": 76,
+  "missing_pages": [],
+  "model_calls": 0,
+  "neighbor_section_transitions": 0,
+  "relationship_counts": {},
+  "reproducible": true,
+  "semantic_judgments": [
+    "**Confirmed schema risk.** Sheet1 has one row with Revenue and numeric 100. The adapter treats the whole row as headings, making 100 the second column name with zero data rows. Sheet2 and Sheet3 show the same pattern with 20 and 30. These are unreliable schema labels for retrieval."
+  ],
+  "status": "reviewed",
+  "table_checks": [],
+  "token_budget": {
+    "bound_applies_to": "byte_covering_tokenizers",
+    "max_input_tokens": 4096,
+    "method": "utf8_byte_count",
+    "model_id": "amazon.titan-embed-text-v2:0",
+    "model_max_characters": 50000,
+    "model_max_tokens": 8192,
+    "provider_tokenizer_verified": false
+  }
+}
