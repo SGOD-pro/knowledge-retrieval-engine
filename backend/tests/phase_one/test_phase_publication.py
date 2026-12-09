@@ -73,7 +73,10 @@ def test_source_replay_binds_caption_and_recovers_numbered_displays(tmp_path, se
     assert {art: artifact["blocks"][art]["caption_id"] for art in ("141", "161")} == {"141": 142, "161": 162}
     assert artifact["blocks"]["90"].get("description") is None
     formulas = [row for row in artifact["blocks"].values() if row["type"] == "formula" and row["page"] == 3]
-    assert {row["label"] for row in formulas if row["status"] == "evidence"} >= {"1", "2"}
+    assert {row["label"] for row in formulas} >= {"1", "2"}
+    assert all(row["status"] == "unresolved" and row["reason"] == "formula_structure_unverified"
+               for row in formulas)
+    assert not {row["id"] for row in formulas} & set(artifact["typed_evidence_ids"])
     assert all(row["bbox"] and row["source_fragments"] for row in formulas)
     again = tmp_path / "replayed"
     replay_document(destination, again, source_pdf=pdf)
@@ -500,3 +503,19 @@ def test_table_replacement_keeps_its_consumed_native_list_locator():
     assert classify_block(result["list"], {}, None)[0] == "excluded"
     assert result["table"]["parent_id"] is None
     assert result["table"]["source_block_ids"] == ["header", "row"]
+
+
+def test_positioned_appendix_heading_does_not_inherit_previous_appendix():
+    from phase1.publication.source_sections import restore_source_sections
+    from phase1.repair.structure.layout import PageLayout, SourceText
+
+    title = "Appendix D. Experimental Details"
+    layout = PageLayout(200, (
+        (SourceText("Appendix D. Experimental", 20, 40, 145, 10),),
+        (SourceText("Details", 20, 52, 45, 10),),
+    ))
+    block = {"id": "d", "type": "heading", "level": 3, "page": 4,
+             "bbox": [19, 137, 181, 161], "content": title}
+    restored, = restore_source_sections([block], lambda _: layout)
+    assert restored["level"] == 2
+    assert restored["heading_provenance"] == "source_positioned_text"

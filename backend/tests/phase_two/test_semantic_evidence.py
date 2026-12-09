@@ -148,3 +148,31 @@ def test_structured_caption_value_does_not_abort_an_unresolved_figure():
     )
     manifest = build_embedding_inputs(doc)
     assert [row["status"] for row in manifest["inputs"]] == ["eligible", "excluded"]
+
+
+def test_positioned_display_requires_verified_expression_structure():
+    doc = chunk(
+        {"id": "positioned", "type": "formula", "label": "2",
+         "content": "     N\ny =  X  x\n    i=1", "formula_provenance": "source_positioned_glyphs"},
+        {"id": "structured", "type": "formula", "content": r"$$y=\sum_{i=1}^N x_i$$"},
+    )
+    records = {row["source"]["anchor_id"]: row for row in build_embedding_inputs(doc)["inputs"]}
+    assert records["positioned"]["reason"] == "formula_structure_unverified"
+    assert records["positioned"]["text"] is None
+    assert records["structured"]["status"] == "eligible"
+
+    # A schema 2.0 artifact built before the publication guard can still be read.
+    doc["blocks"]["positioned"]["status"] = "evidence"
+    doc["blocks"]["positioned"].pop("reason")
+    doc["typed_evidence_ids"].append("positioned")
+    doc["unresolved"] = []
+    old_records = {row["source"]["anchor_id"]: row for row in build_embedding_inputs(doc)["inputs"]}
+    assert old_records["positioned"]["reason"] == "formula_structure_unverified"
+    assert old_records["positioned"]["text"] is None
+
+
+def test_corrupt_pdf_glyphs_do_not_enter_narrative_inputs():
+    doc = chunk({"id": "damaged", "type": "paragraph", "content": "Terms satisfy x = \ue000."})
+    records = build_embedding_inputs(doc)["inputs"]
+    assert all(row["text"] is None for row in records)
+    assert "damaged" in {row["source"]["anchor_id"] for row in records}

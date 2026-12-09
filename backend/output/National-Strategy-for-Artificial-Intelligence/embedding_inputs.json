@@ -1,7 +1,7 @@
 {
   "canonical_artifact": {
     "integrity": "upstream_digests_verified",
-    "sha256": "2bf1b33368085467a9fac6ff76a3289a486e9cddc050202fa57af1d49970b601"
+    "sha256": "15e59cfd191c888390e085c7e2f3db28b122b7af7b1b0f56cd947cde6ff6ef9f"
   },
   "canonical_issues": [
     {
@@ -5658,6 +5658,12 @@
     {
       "kind": "paragraph",
       "page": 108,
+      "reason": "undecodable_source_glyphs",
+      "target_id": "local-108-10-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 108,
       "reason": "offline_text_requires_layout_review",
       "target_id": "local-108-11-1"
     },
@@ -5670,6 +5676,12 @@
     {
       "kind": "paragraph",
       "page": 108,
+      "reason": "undecodable_source_glyphs",
+      "target_id": "local-108-13-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 108,
       "reason": "offline_text_requires_layout_review",
       "target_id": "local-108-14-1"
     },
@@ -5678,6 +5690,12 @@
       "page": 108,
       "reason": "offline_text_requires_layout_review",
       "target_id": "local-108-15-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 108,
+      "reason": "undecodable_source_glyphs",
+      "target_id": "local-108-16-1"
     },
     {
       "kind": "paragraph",
@@ -5708,6 +5726,12 @@
       "page": 109,
       "reason": "offline_text_requires_layout_review",
       "target_id": "local-109-3-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 109,
+      "reason": "undecodable_source_glyphs",
+      "target_id": "local-109-4-1"
     },
     {
       "kind": "paragraph",
@@ -5756,6 +5780,12 @@
       "page": 109,
       "reason": "offline_text_requires_layout_review",
       "target_id": "local-109-12-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 109,
+      "reason": "undecodable_source_glyphs",
+      "target_id": "local-109-13-1"
     },
     {
       "kind": "paragraph",
@@ -6701,10 +6731,10 @@
     }
   ],
   "coverage": {
-    "canonical_narrative_bytes": 193625,
+    "canonical_narrative_bytes": 192246,
     "duplicated_bytes": 1884,
-    "duplication_ratio": 0.009636385025753291,
-    "eligible_unique_bytes": 193625,
+    "duplication_ratio": 0.009704836964920414,
+    "eligible_unique_bytes": 192246,
     "missing_narrative_bytes": 0
   },
   "document": {
@@ -19736,7 +19766,7 @@
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-a4922d5e0d6d6072a6ffcb4b"
+          "target_id": "chunk-7ca6c917641d8f289170d35b"
         },
         {
           "kind": "previous_chunk_id",
@@ -19818,276 +19848,6 @@
       "type": "narrative"
     },
     {
-      "content_sha256": "c8d38b155f72fe291a636fda367682e4832b154fe5f2d9bb5834ae94bd9ca0aa",
-      "id": "embed-df25d162a779d11e69bf740474cecf4fbcf072bc02ec454b45303e37c663d900",
-      "reason": null,
-      "relationships": [
-        {
-          "kind": "next_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-2b287f91f555052bbeaa51c0"
-        },
-        {
-          "kind": "previous_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-b722b2bef619a7ffbb81a856"
-        }
-      ],
-      "source": {
-        "anchor_id": "chunk-a4922d5e0d6d6072a6ffcb4b",
-        "asset_refs": [],
-        "block_ids": [
-          "local-108-10-1"
-        ],
-        "document_id": "pdf-da5404dbb584c8956aae707d",
-        "filename": "National-Strategy-for-Artificial-Intelligence.pdf",
-        "heading_ids": [],
-        "heading_path": [],
-        "page_refs": [
-          108
-        ],
-        "part": 1,
-        "published_version": "e45f4ac10ad27e17",
-        "source_lineage_ids": [
-          "local-108-10-1"
-        ],
-        "source_version": "da5404dbb584c8956aae707dfcfe324dc1df11a179bc8288af0e898f4e37dcc5",
-        "spans": [
-          {
-            "block_id": "local-108-10-1",
-            "end": 156,
-            "start": 0
-          }
-        ],
-        "title": "National-Strategy-for-Artificial-Intelligence.pdf"
-      },
-      "status": "eligible",
-      "text": "National-Strategy-for-Artificial-Intelligence.pdf\n\n In China, governments play a deliberate and explicit role\nin funding scientific research (giving USD800,000 to\nUSD1 million in subsidies to AI companies).",
-      "token_budget": {
-        "estimated_tokens": null,
-        "limit": 4096,
-        "provider_tokens": null,
-        "utf8_bytes": 209
-      },
-      "type": "narrative"
-    },
-    {
-      "content_sha256": "a150796fcde5db0b884d12386b0c3508287024abad6f459989039e696abcc876",
-      "id": "embed-1b7b0e44ddfb816b27c3e170e4d1a9461be8019758e103936e63cbae161cb4d4",
-      "reason": null,
-      "relationships": [
-        {
-          "kind": "next_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-c7782105821b028243812584"
-        },
-        {
-          "kind": "previous_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-a4922d5e0d6d6072a6ffcb4b"
-        }
-      ],
-      "source": {
-        "anchor_id": "chunk-2b287f91f555052bbeaa51c0",
-        "asset_refs": [],
-        "block_ids": [
-          "local-108-13-1"
-        ],
-        "document_id": "pdf-da5404dbb584c8956aae707d",
-        "filename": "National-Strategy-for-Artificial-Intelligence.pdf",
-        "heading_ids": [],
-        "heading_path": [],
-        "page_refs": [
-          108
-        ],
-        "part": 1,
-        "published_version": "e45f4ac10ad27e17",
-        "source_lineage_ids": [
-          "local-108-13-1"
-        ],
-        "source_version": "da5404dbb584c8956aae707dfcfe324dc1df11a179bc8288af0e898f4e37dcc5",
-        "spans": [
-          {
-            "block_id": "local-108-13-1",
-            "end": 89,
-            "start": 0
-          }
-        ],
-        "title": "National-Strategy-for-Artificial-Intelligence.pdf"
-      },
-      "status": "eligible",
-      "text": "National-Strategy-for-Artificial-Intelligence.pdf\n\n The Innovation Fund Denmark has provided EUR20\nmillion as funding for big data in 2017.",
-      "token_budget": {
-        "estimated_tokens": null,
-        "limit": 4096,
-        "provider_tokens": null,
-        "utf8_bytes": 142
-      },
-      "type": "narrative"
-    },
-    {
-      "content_sha256": "3295f821ec53188e76aa59768b638c8de4df4817ec65b905d334bf0d222bb280",
-      "id": "embed-fb033e322c2f56b2f6e3fd31d9a4a136e63191bc0a4dd6a937ee5cec28cb3f10",
-      "reason": null,
-      "relationships": [
-        {
-          "kind": "next_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-828018a24ac879cfd2a6ca1f"
-        },
-        {
-          "kind": "previous_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-2b287f91f555052bbeaa51c0"
-        }
-      ],
-      "source": {
-        "anchor_id": "chunk-c7782105821b028243812584",
-        "asset_refs": [],
-        "block_ids": [
-          "local-108-16-1"
-        ],
-        "document_id": "pdf-da5404dbb584c8956aae707d",
-        "filename": "National-Strategy-for-Artificial-Intelligence.pdf",
-        "heading_ids": [],
-        "heading_path": [],
-        "page_refs": [
-          108
-        ],
-        "part": 1,
-        "published_version": "e45f4ac10ad27e17",
-        "source_lineage_ids": [
-          "local-108-16-1"
-        ],
-        "source_version": "da5404dbb584c8956aae707dfcfe324dc1df11a179bc8288af0e898f4e37dcc5",
-        "spans": [
-          {
-            "block_id": "local-108-16-1",
-            "end": 587,
-            "start": 0
-          }
-        ],
-        "title": "National-Strategy-for-Artificial-Intelligence.pdf"
-      },
-      "status": "eligible",
-      "text": "National-Strategy-for-Artificial-Intelligence.pdf\n\n With an annual budget of more than EUR3 billion, the\nGerman Research Foundation (DFG) is the main source\nof funding for basic research in AI in Germany.\n In the past thirty years (1988-2018), applied AI has been\nfunded continuously by the Federal Ministry of\nEducation and Research (Bundesministerium für Bildung\nund Forschung - BMBF), for a total of EUR215 million.\n Current annual investment in AI is EUR40-50 million.\nBetween 1988 and 2017, DFKI received EUR200 million\nfrom BMBF. There is additional funding allocated to\nuniversities and other research centres by the\ngovernment.",
-      "token_budget": {
-        "estimated_tokens": null,
-        "limit": 4096,
-        "provider_tokens": null,
-        "utf8_bytes": 645
-      },
-      "type": "narrative"
-    },
-    {
-      "content_sha256": "6df82bcd6e667c7070c6685f6992226813034b0c338eba3950876c31e1bf8110",
-      "id": "embed-cca8454069c3ebd1b59428550c83ddd1f4fa3d91cded12d967bf3a267f1a96c9",
-      "reason": null,
-      "relationships": [
-        {
-          "kind": "next_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-8b840c1bdbf74353ad013862"
-        },
-        {
-          "kind": "previous_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-c7782105821b028243812584"
-        }
-      ],
-      "source": {
-        "anchor_id": "chunk-828018a24ac879cfd2a6ca1f",
-        "asset_refs": [],
-        "block_ids": [
-          "local-109-4-1"
-        ],
-        "document_id": "pdf-da5404dbb584c8956aae707d",
-        "filename": "National-Strategy-for-Artificial-Intelligence.pdf",
-        "heading_ids": [],
-        "heading_path": [],
-        "page_refs": [
-          109
-        ],
-        "part": 1,
-        "published_version": "e45f4ac10ad27e17",
-        "source_lineage_ids": [
-          "local-109-4-1"
-        ],
-        "source_version": "da5404dbb584c8956aae707dfcfe324dc1df11a179bc8288af0e898f4e37dcc5",
-        "spans": [
-          {
-            "block_id": "local-109-4-1",
-            "end": 251,
-            "start": 0
-          }
-        ],
-        "title": "National-Strategy-for-Artificial-Intelligence.pdf"
-      },
-      "status": "eligible",
-      "text": "National-Strategy-for-Artificial-Intelligence.pdf\n\n The Irish government spends, through the Irish\nEconomic Development Agency (IDA), Enterprise\nIreland, and Science Foundation Ireland, over EUR700\nmillion on R&D annually. Enterprise Ireland funds Irish\ncompanies and is the largest VC fund in Europe.",
-      "token_budget": {
-        "estimated_tokens": null,
-        "limit": 4096,
-        "provider_tokens": null,
-        "utf8_bytes": 304
-      },
-      "type": "narrative"
-    },
-    {
-      "content_sha256": "b13be42b454096bb3be22447545dc78feeaeba9998ec56aa8fd60f8ef69a9f7a",
-      "id": "embed-ad81d87c7ca6474d63adbd5f81bb68cf466601a0d926b755102849d6a6e98010",
-      "reason": null,
-      "relationships": [
-        {
-          "kind": "next_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-7ca6c917641d8f289170d35b"
-        },
-        {
-          "kind": "previous_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-828018a24ac879cfd2a6ca1f"
-        }
-      ],
-      "source": {
-        "anchor_id": "chunk-8b840c1bdbf74353ad013862",
-        "asset_refs": [],
-        "block_ids": [
-          "local-109-13-1"
-        ],
-        "document_id": "pdf-da5404dbb584c8956aae707d",
-        "filename": "National-Strategy-for-Artificial-Intelligence.pdf",
-        "heading_ids": [],
-        "heading_path": [],
-        "page_refs": [
-          109
-        ],
-        "part": 1,
-        "published_version": "e45f4ac10ad27e17",
-        "source_lineage_ids": [
-          "local-109-13-1"
-        ],
-        "source_version": "da5404dbb584c8956aae707dfcfe324dc1df11a179bc8288af0e898f4e37dcc5",
-        "spans": [
-          {
-            "block_id": "local-109-13-1",
-            "end": 281,
-            "start": 0
-          }
-        ],
-        "title": "National-Strategy-for-Artificial-Intelligence.pdf"
-      },
-      "status": "eligible",
-      "text": "National-Strategy-for-Artificial-Intelligence.pdf\n\n Since 2016, EUR170 million has been invested in the\nIndustry 4.0 project Industria Conectada 4.0 under the\nNational R&D and Innovation Plan. Industry 4.0 focuses\non skills, cooperation, industrial adoption, and digital\ntechnologies (robotics, AI, cloud, cybersecurity, big\ndata).",
-      "token_budget": {
-        "estimated_tokens": null,
-        "limit": 4096,
-        "provider_tokens": null,
-        "utf8_bytes": 334
-      },
-      "type": "narrative"
-    },
-    {
       "content_sha256": "87fd6304880e3b5cdbef3c7393366b82c4d6d6a229ca508937bbad65a2251429",
       "id": "embed-7a7cab4f986b2ad4785f3539c952726586186e78303d7417860116858d96795b",
       "reason": null,
@@ -20100,7 +19860,7 @@
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-8b840c1bdbf74353ad013862"
+          "target_id": "chunk-b722b2bef619a7ffbb81a856"
         }
       ],
       "source": {
@@ -29006,8 +28766,8 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-92f3b0dd6d2bb8c790f9c651c39559b11e7d0bc2c91d3016bdb669a31a12456c",
-      "reason": "unresolved_canonical_evidence",
+      "id": "embed-ce6393fce07b95101f08209c0621c4218e54ed633e9c5a379f43025c46b73e1b",
+      "reason": "undecodable_source_glyphs",
       "relationships": [],
       "source": {
         "anchor_id": "local-33-2-3",
@@ -29080,8 +28840,8 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-d2be98a5df38f6f2e7502103c2f238389b461a5197fe746cf7c1ce68ef0f5713",
-      "reason": "unresolved_canonical_evidence",
+      "id": "embed-d9a1ff3fe04ed68e44e96a7c4a4ac0ca3d8e35cebf9aa0ec37e5ff69605ea061",
+      "reason": "undecodable_source_glyphs",
       "relationships": [],
       "source": {
         "anchor_id": "local-33-5-1",
@@ -29117,8 +28877,8 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-a85de92071d1036eee2519ec01e904b7a5e4b3176ebcc73087ed36d467b26ec7",
-      "reason": "unresolved_canonical_evidence",
+      "id": "embed-4807d34a50602e076aed5c09dedacc8a6f222c739b124d72dace6d1b06abba8b",
+      "reason": "undecodable_source_glyphs",
       "relationships": [],
       "source": {
         "anchor_id": "local-33-7-1",
@@ -29339,8 +29099,8 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-78264e07d9aa73386ed8836bc75de8693eee9f813e3695b68e558e27ce03b981",
-      "reason": "unresolved_canonical_evidence",
+      "id": "embed-7dc874138d1df4fb9f82fa504b9dcd7447c73506aad86241cfde098a449a0edc",
+      "reason": "undecodable_source_glyphs",
       "relationships": [],
       "source": {
         "anchor_id": "local-34-4-1",
@@ -55276,8 +55036,8 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-6cb3532967b9d0e7a33823da62e95ff50218105ddedcfb1b9f762e6fa3a020f6",
-      "reason": "unresolved_canonical_evidence",
+      "id": "embed-ab217f76a2b6a1dd8290fdfb4bce483467ca6cc8fc5650373ae53a52c4bf94e3",
+      "reason": "undecodable_source_glyphs",
       "relationships": [],
       "source": {
         "anchor_id": "local-108-6-1",
@@ -55313,8 +55073,8 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-61183a52a8cd4b9d1647ae9cc44916d4df4419b5fc912e6c3e9b419d178d9cfe",
-      "reason": "unresolved_canonical_evidence",
+      "id": "embed-e4dab18e8b0333ffb15a3ba7094ef8ba67d1a75cc307eaed897ce295e1daab6f",
+      "reason": "undecodable_source_glyphs",
       "relationships": [],
       "source": {
         "anchor_id": "local-108-7-1",
@@ -55387,8 +55147,8 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-433d3b89bf397be1a80a9cf4afe2b5ad735c28b25403027eebca16d9e1b46010",
-      "reason": "unresolved_canonical_evidence",
+      "id": "embed-d737b87526d5d0c3efaff0f0ceed48318b26896b7ab8d200d26b2ace209e21d8",
+      "reason": "undecodable_source_glyphs",
       "relationships": [],
       "source": {
         "anchor_id": "local-108-9-1",
@@ -55407,6 +55167,43 @@
         "published_version": "e45f4ac10ad27e17",
         "source_lineage_ids": [
           "local-108-9-1"
+        ],
+        "source_version": "da5404dbb584c8956aae707dfcfe324dc1df11a179bc8288af0e898f4e37dcc5",
+        "spans": [],
+        "title": "National-Strategy-for-Artificial-Intelligence.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-6125e20beca16efe742cbc549034d6a7654444b1bea3b4ff31d5803e41474faa",
+      "reason": "undecodable_source_glyphs",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-108-10-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-108-10-1"
+        ],
+        "document_id": "pdf-da5404dbb584c8956aae707d",
+        "filename": "National-Strategy-for-Artificial-Intelligence.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          108
+        ],
+        "part": 1,
+        "published_version": "e45f4ac10ad27e17",
+        "source_lineage_ids": [
+          "local-108-10-1"
         ],
         "source_version": "da5404dbb584c8956aae707dfcfe324dc1df11a179bc8288af0e898f4e37dcc5",
         "spans": [],
@@ -55461,8 +55258,8 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-e2ef550b24957702ead35b44218aabb4d9a31760909b9154bd922b26eda090d5",
-      "reason": "unresolved_canonical_evidence",
+      "id": "embed-3a55b422d781ee62d55aa384f5fa2909cade82ed958fcec58973bb9e3127980c",
+      "reason": "undecodable_source_glyphs",
       "relationships": [],
       "source": {
         "anchor_id": "local-108-12-1",
@@ -55481,6 +55278,43 @@
         "published_version": "e45f4ac10ad27e17",
         "source_lineage_ids": [
           "local-108-12-1"
+        ],
+        "source_version": "da5404dbb584c8956aae707dfcfe324dc1df11a179bc8288af0e898f4e37dcc5",
+        "spans": [],
+        "title": "National-Strategy-for-Artificial-Intelligence.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-28d81016857711c5c1ca440ce88974b836f8466e1f14a12a77323fa3d57cde5b",
+      "reason": "undecodable_source_glyphs",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-108-13-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-108-13-1"
+        ],
+        "document_id": "pdf-da5404dbb584c8956aae707d",
+        "filename": "National-Strategy-for-Artificial-Intelligence.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          108
+        ],
+        "part": 1,
+        "published_version": "e45f4ac10ad27e17",
+        "source_lineage_ids": [
+          "local-108-13-1"
         ],
         "source_version": "da5404dbb584c8956aae707dfcfe324dc1df11a179bc8288af0e898f4e37dcc5",
         "spans": [],
@@ -55535,8 +55369,8 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-7434e152ad9e97e1a523537fb07c2c3687a39ee17bdab7cfaabe652ee619fd9c",
-      "reason": "unresolved_canonical_evidence",
+      "id": "embed-ffc44c290b11bfa4ea1263b34a63e41de0c13d8ab0ee953db785f712e8d9a5e1",
+      "reason": "undecodable_source_glyphs",
       "relationships": [],
       "source": {
         "anchor_id": "local-108-15-1",
@@ -55555,6 +55389,43 @@
         "published_version": "e45f4ac10ad27e17",
         "source_lineage_ids": [
           "local-108-15-1"
+        ],
+        "source_version": "da5404dbb584c8956aae707dfcfe324dc1df11a179bc8288af0e898f4e37dcc5",
+        "spans": [],
+        "title": "National-Strategy-for-Artificial-Intelligence.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-4e4243e220c773a87d46cae8578f65c97f0883e62f8a22cebf558f8d810a3113",
+      "reason": "undecodable_source_glyphs",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-108-16-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-108-16-1"
+        ],
+        "document_id": "pdf-da5404dbb584c8956aae707d",
+        "filename": "National-Strategy-for-Artificial-Intelligence.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          108
+        ],
+        "part": 1,
+        "published_version": "e45f4ac10ad27e17",
+        "source_lineage_ids": [
+          "local-108-16-1"
         ],
         "source_version": "da5404dbb584c8956aae707dfcfe324dc1df11a179bc8288af0e898f4e37dcc5",
         "spans": [],
@@ -55646,8 +55517,8 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-7aeaf6635460c1ebcbda060df236a224a66eaa0f4811072d1110a895e1ef5db0",
-      "reason": "unresolved_canonical_evidence",
+      "id": "embed-ff59c0234be497a926fdf5d0b879514856863025c31ce07fe2869b4d650e2d6f",
+      "reason": "undecodable_source_glyphs",
       "relationships": [],
       "source": {
         "anchor_id": "local-109-2-1",
@@ -55720,8 +55591,8 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-ea548f310046fc707191b9b5644a7e0990290754b8b9e063c836b5c6b4501d81",
-      "reason": "unresolved_canonical_evidence",
+      "id": "embed-d7b2b5bf02995456a48681cdaf7da0eb145b1dde3697fe024ee8cef4dc34a6a2",
+      "reason": "undecodable_source_glyphs",
       "relationships": [],
       "source": {
         "anchor_id": "local-109-3-1",
@@ -55740,6 +55611,43 @@
         "published_version": "e45f4ac10ad27e17",
         "source_lineage_ids": [
           "local-109-3-1"
+        ],
+        "source_version": "da5404dbb584c8956aae707dfcfe324dc1df11a179bc8288af0e898f4e37dcc5",
+        "spans": [],
+        "title": "National-Strategy-for-Artificial-Intelligence.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-9ef2334da15a6a5419d7e450199fa74bb82efc37d10c834ecb6bf09b15710db0",
+      "reason": "undecodable_source_glyphs",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-109-4-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-109-4-1"
+        ],
+        "document_id": "pdf-da5404dbb584c8956aae707d",
+        "filename": "National-Strategy-for-Artificial-Intelligence.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          109
+        ],
+        "part": 1,
+        "published_version": "e45f4ac10ad27e17",
+        "source_lineage_ids": [
+          "local-109-4-1"
         ],
         "source_version": "da5404dbb584c8956aae707dfcfe324dc1df11a179bc8288af0e898f4e37dcc5",
         "spans": [],
@@ -55794,8 +55702,8 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-e07f7a1c6458369812be6a29def883f0fb5e5760e3f481420db4ab38038cd519",
-      "reason": "unresolved_canonical_evidence",
+      "id": "embed-b930118e3f0b853b86b7dc0da267d1d6660e2d86908059221d49894048d8f896",
+      "reason": "undecodable_source_glyphs",
       "relationships": [],
       "source": {
         "anchor_id": "local-109-6-1",
@@ -55831,8 +55739,8 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-dfcb6f62d03d8ebe06b9a6579fe6a5112a4675edd0d2270e4acc12afdfa289bc",
-      "reason": "unresolved_canonical_evidence",
+      "id": "embed-13dfb78f700a067efef0562154589d53dae5a05f66cd2d75bc679c9ee147658b",
+      "reason": "undecodable_source_glyphs",
       "relationships": [],
       "source": {
         "anchor_id": "local-109-7-1",
@@ -55905,8 +55813,8 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-4bd9bc41ebb6df5ce9a64d7b6f950a6336648fadad53887cbca97dec7d5b607e",
-      "reason": "unresolved_canonical_evidence",
+      "id": "embed-81c1ba82ee6b2601a34212c0428d015b0592a0401bb913806cb2cfe6871d4b62",
+      "reason": "undecodable_source_glyphs",
       "relationships": [],
       "source": {
         "anchor_id": "local-109-9-1",
@@ -55942,8 +55850,8 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-a4121b5110f1921b7462a5734968c4a0eb3b398800ca4b7b76f3a7b7b8087f54",
-      "reason": "unresolved_canonical_evidence",
+      "id": "embed-2af2ef3d8832c566ac796d4ad55fc3510b69d9570da123e9faba1f94e09991ff",
+      "reason": "undecodable_source_glyphs",
       "relationships": [],
       "source": {
         "anchor_id": "local-109-10-1",
@@ -56016,8 +55924,8 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-85f37e45a525563edd7e218d92ddbb4afe51257e622a7cb5532548f2c840ac94",
-      "reason": "unresolved_canonical_evidence",
+      "id": "embed-729c92c0c0f2a275a00e72e71e7141a9fca31b3c3d977bb3b0db7b0b2fe24154",
+      "reason": "undecodable_source_glyphs",
       "relationships": [],
       "source": {
         "anchor_id": "local-109-12-1",
@@ -56036,6 +55944,43 @@
         "published_version": "e45f4ac10ad27e17",
         "source_lineage_ids": [
           "local-109-12-1"
+        ],
+        "source_version": "da5404dbb584c8956aae707dfcfe324dc1df11a179bc8288af0e898f4e37dcc5",
+        "spans": [],
+        "title": "National-Strategy-for-Artificial-Intelligence.pdf"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-c7bafcbe33f580546eb4bf318164915b2fab76d9f681fc360bfa7608e553a159",
+      "reason": "undecodable_source_glyphs",
+      "relationships": [],
+      "source": {
+        "anchor_id": "local-109-13-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-109-13-1"
+        ],
+        "document_id": "pdf-da5404dbb584c8956aae707d",
+        "filename": "National-Strategy-for-Artificial-Intelligence.pdf",
+        "heading_ids": [],
+        "heading_path": [],
+        "page_refs": [
+          109
+        ],
+        "part": 1,
+        "published_version": "e45f4ac10ad27e17",
+        "source_lineage_ids": [
+          "local-109-13-1"
         ],
         "source_version": "da5404dbb584c8956aae707dfcfe324dc1df11a179bc8288af0e898f4e37dcc5",
         "spans": [],
@@ -56090,8 +56035,8 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-2339fe024ea4ff490db67298f784c1dfbb768ff593211851014252a0f2986fb5",
-      "reason": "unresolved_canonical_evidence",
+      "id": "embed-089759a773dcf09908f2a6a359d04d063397f732f70c0105aed1a33de35c311e",
+      "reason": "undecodable_source_glyphs",
       "relationships": [],
       "source": {
         "anchor_id": "local-109-15-1",
@@ -56127,8 +56072,8 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-2c5d25ebd60e9e8543d5f1a16b158b0b58d3ee10594c075d84b8e06665d481e4",
-      "reason": "unresolved_canonical_evidence",
+      "id": "embed-671cd1c01c36aa3424b14a5a0e7054ee7a74ead876efbaa85463593ffe4e925b",
+      "reason": "undecodable_source_glyphs",
       "relationships": [],
       "source": {
         "anchor_id": "local-109-16-1",

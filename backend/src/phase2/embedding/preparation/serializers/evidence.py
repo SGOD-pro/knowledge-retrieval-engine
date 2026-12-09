@@ -94,8 +94,6 @@ def typed_content(block, filename, caption):
         return "figure", [caption] if isinstance(caption, str) and caption else [], units, None
     if kind in FORMULAS:
         context = [caption] if caption else []
-        if block.get("formula_provenance") == "source_positioned_glyphs":
-            context.append(f"Equation ({block['label']}), positioned PDF glyphs")
         return "formula", context, [content] if content else [], None
     if kind in CODE:
         code = block.get("pseudocode") if kind == "algorithm" else content

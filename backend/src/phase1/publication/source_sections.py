@@ -32,12 +32,14 @@ def restore_source_sections(blocks, page_layout):
     result = []
     for block in blocks:
         result.append(block)
-        if (block["type"] not in {"paragraph", "text block", "list item"} or not block.get("bbox")
+        if (block["type"] not in {"heading", "paragraph", "text block", "list item"} or not block.get("bbox")
                 or not (content := block.get("content")) or block.get("exclusion_reason")):
             continue
         text = content.strip()
         appendix = _APPENDIX.match(text) or _REFERENCE_SECTION.fullmatch(text)
         numbered = _NUMBERED.fullmatch(" ".join(text.split()))
+        if block["type"] == "heading" and not _APPENDIX.match(text):
+            continue
         if not appendix and not numbered:
             continue
         layout = page_layout(block.get("page"))
@@ -45,6 +47,10 @@ def restore_source_sections(blocks, page_layout):
         if not rows or layout is None:
             continue
         if numbered and not appendix and not _is_heading_row(rows[0]):
+            continue
+        if block["type"] == "heading":
+            if _glyphs(text) == _glyphs("".join(span.text for row in rows for span in row)):
+                result[-1] = {**block, "level": 2, "heading_provenance": "source_positioned_text"}
             continue
         selected = [rows[0]]
         for row in rows[1:]:

@@ -9,6 +9,7 @@ from hashlib import sha256
 from pathlib import Path
 from typing import Literal
 
+from phase1.publication.coverage import source_text_issue
 from phase2.contracts import (
     CanonicalArtifact,
     EmbeddingDocument,
@@ -219,8 +220,9 @@ def _assemble(doc, *, max_input_tokens, artifact_sha256, integrity) -> Embedding
                   if isinstance(source, str) and source]
         assets = [source.partition("?")[0] if source.startswith(("http://", "https://")) else source for source in assets]
         if doc["status"] == "FAILED" or block["status"] != "evidence" or key in invalid | unsafe:
-            reason = ("invalid_structural_reference" if key in invalid else "unresolved_canonical_evidence" if key in unsafe
-                      else block.get("reason") or f"canonical_{block['status']}")
+            reason = ("invalid_structural_reference" if key in invalid else source_text_issue(block)
+                      or ("unresolved_canonical_evidence" if key in unsafe else block.get("reason"))
+                      or f"canonical_{block['status']}")
             record(block["type"], block["id"], 1, heading_ids, refs, pages, links,
                    reason="canonical_document_failed" if doc["status"] == "FAILED" else reason, assets=assets)
             continue

@@ -17,7 +17,7 @@
     "status": "missing_canonical_fixture"
   },
   "binding_notes": {},
-  "build_ms_traced": 66.3,
+  "build_ms_traced": 77.8,
   "by_type": {
     "narrative": {
       "eligible": 23,
@@ -47,10 +47,12 @@
   "eligible_inputs": 23,
   "excluded_inputs": 266,
   "exclusion_reasons": {
-    "unresolved_canonical_evidence": 266
+    "undecodable_source_glyphs": 5,
+    "unresolved_canonical_evidence": 261
   },
   "exclusions": {
-    "unresolved_canonical_evidence": 266
+    "undecodable_source_glyphs": 5,
+    "unresolved_canonical_evidence": 261
   },
   "file": "2501.05730v1.pdf",
   "flag_counts": {
@@ -58,15 +60,15 @@
     "tiny_body_under_120_bytes": 3
   },
   "integrity": "upstream_digests_verified",
-  "manifest_sha256": "307237c8c8b2050d5d7772ffae031d5faf9607851dd035066278538df4fbb905",
+  "manifest_sha256": "3622f9fbebd728c6c7759e953bb96f1e1de4cdf3d4afb056905b6c60a439b369",
   "max_input_bytes": 1842,
   "missing_pages": [],
   "model_calls": 0,
   "neighbor_section_transitions": 0,
   "offline_stub_requests": 0,
-  "peak_traced_bytes": 2187255,
+  "peak_traced_bytes": 2189981,
   "provider_tokens": null,
-  "recovery_ms": 72.66,
+  "recovery_ms": 75.48,
   "relationship_counts": {
     "next_chunk_id": 22,
     "previous_chunk_id": 22

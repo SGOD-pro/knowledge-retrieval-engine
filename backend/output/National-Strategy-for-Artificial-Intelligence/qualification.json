@@ -2,10 +2,6 @@
   "artifact_origin": "local positioned PDF text recovery with partial layout coverage",
   "automated_failures": [],
   "automated_flags": {
-    "embed-1b7b0e44ddfb816b27c3e170e4d1a9461be8019758e103936e63cbae161cb4d4": [
-      "tiny_body_under_120_bytes",
-      "less_than_100_new_narrative_bytes"
-    ],
     "embed-239e4d4c204c4023ef0fe00c9eaead7d60900f8b353460d78909ce1ac802f2bc": [
       "tiny_body_under_120_bytes"
     ],
@@ -54,15 +50,15 @@
     "status": "missing_canonical_fixture"
   },
   "binding_notes": {},
-  "build_ms_traced": 263.5,
+  "build_ms_traced": 334.8,
   "by_type": {
     "narrative": {
-      "eligible": 228,
+      "eligible": 223,
       "max_input_bytes": 2091,
-      "utf8_bytes": 207633
+      "utf8_bytes": 205999
     },
     "paragraph": {
-      "excluded": 1111,
+      "excluded": 1116,
       "max_input_bytes": 0,
       "utf8_bytes": 0
     }
@@ -70,33 +66,36 @@
   "canonical_issue_counts": {
     "offline_pdf_text_layer_missing": 5,
     "offline_text_requires_layout_review": 1111,
-    "offline_visual_layout_unverified": 1
+    "offline_visual_layout_unverified": 1,
+    "undecodable_source_glyphs": 5
   },
-  "canonical_issues": 1117,
+  "canonical_issues": 1122,
   "canonical_status": "PARTIAL",
   "coverage": {
-    "canonical_narrative_bytes": 193625,
+    "canonical_narrative_bytes": 192246,
     "duplicated_bytes": 1884,
-    "duplication_ratio": 0.009636385025753291,
-    "eligible_unique_bytes": 193625,
+    "duplication_ratio": 0.009704836964920414,
+    "eligible_unique_bytes": 192246,
     "missing_narrative_bytes": 0
   },
   "document": "National-Strategy-for-Artificial-Intelligence.pdf",
-  "eligible_inputs": 228,
-  "excluded_inputs": 1111,
+  "eligible_inputs": 223,
+  "excluded_inputs": 1116,
   "exclusion_reasons": {
-    "unresolved_canonical_evidence": 1111
+    "undecodable_source_glyphs": 23,
+    "unresolved_canonical_evidence": 1093
   },
   "exclusions": {
-    "unresolved_canonical_evidence": 1111
+    "undecodable_source_glyphs": 23,
+    "unresolved_canonical_evidence": 1093
   },
   "file": "National-Strategy-for-Artificial-Intelligence.pdf",
   "flag_counts": {
-    "less_than_100_new_narrative_bytes": 8,
-    "tiny_body_under_120_bytes": 13
+    "less_than_100_new_narrative_bytes": 7,
+    "tiny_body_under_120_bytes": 12
   },
   "integrity": "upstream_digests_verified",
-  "manifest_sha256": "56cefb2681bd947d2b7a32221a39578214aface39e220188300c4fb7e493aee4",
+  "manifest_sha256": "e77039fd155a70a1f340615121205491732026f598afa3980717ce9063237431",
   "max_input_bytes": 2091,
   "missing_pages": [
     1,
@@ -108,12 +107,12 @@
   "model_calls": 0,
   "neighbor_section_transitions": 0,
   "offline_stub_requests": 0,
-  "peak_traced_bytes": 11633382,
+  "peak_traced_bytes": 11609871,
   "provider_tokens": null,
-  "recovery_ms": 339.29,
+  "recovery_ms": 378.67,
   "relationship_counts": {
-    "next_chunk_id": 227,
-    "previous_chunk_id": 227
+    "next_chunk_id": 222,
+    "previous_chunk_id": 222
   },
   "reproducible": true,
   "source_sha256": "da5404dbb584c8956aae707dfcfe324dc1df11a179bc8288af0e898f4e37dcc5",

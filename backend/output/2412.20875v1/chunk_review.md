@@ -4,7 +4,7 @@ Source SHA-256: `927420d4297edb4f6ff566961a14c98af54a458f44a9cdb9f587bb9079fa877
 
 Recovery: frozen native extraction and source-transcribed visual fixtures. Canonical status: **PARTIAL**.
 
-Eligible inputs: 65. Excluded inputs: 204.
+Eligible inputs: 60. Excluded inputs: 209.
 Narrative bytes covered: 42757 of 42757. Overlap: 2.43%.
 Missing text-layer pages: none.
 
@@ -12,7 +12,7 @@ Missing text-layer pages: none.
 |---|---:|
 | caption | 0 |
 | figure | 4 |
-| formula | 5 |
+| formula | 0 |
 | image | 0 |
 | list | 0 |
 | list item | 0 |
@@ -24,11 +24,11 @@ Missing text-layer pages: none.
 ## Unresolved evidence
 
 - figure_description_missing_or_unbound: 16
+- formula_structure_unverified: 5
 - model_reported_unreadable: 16
 
 ## Review flags
 
-- formula_has_no_explicit_surrounding_prose: 1
 - less_than_100_new_narrative_bytes: 2
 - source_paragraph_ends_without_sentence_punctuation: 10
 - tiny_body_under_120_bytes: 2

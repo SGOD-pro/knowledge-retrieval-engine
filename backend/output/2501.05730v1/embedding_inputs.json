@@ -3505,8 +3505,8 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-7922142fe1132765c23ecb6a9c1d410b0d74c1bbce5bce727093350ab6fd385a",
-      "reason": "unresolved_canonical_evidence",
+      "id": "embed-1d5fa97cca69e954a1f6cf21161b9215cb68f1e428cd1fd6e39908366799c1c3",
+      "reason": "undecodable_source_glyphs",
       "relationships": [],
       "source": {
         "anchor_id": "local-2-4-3",
@@ -6095,8 +6095,8 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-fe70ac302a3f6d622433c168c3a406445950078f5af00bd8b2c890f9e7cce6db",
-      "reason": "unresolved_canonical_evidence",
+      "id": "embed-df21965f70462a74e007636a7b835b047dca902e8ca3cd26823420843d13c8d3",
+      "reason": "undecodable_source_glyphs",
       "relationships": [],
       "source": {
         "anchor_id": "local-4-21-1",
@@ -6872,8 +6872,8 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-bd456d5c8b0642a802f58b8e869df588d1b84397881a9389cc964b2767303a91",
-      "reason": "unresolved_canonical_evidence",
+      "id": "embed-1f32bde4d55b46cb8f90db8e1c014997bd8b02709110cc4a38e103b19fca5b55",
+      "reason": "undecodable_source_glyphs",
       "relationships": [],
       "source": {
         "anchor_id": "local-4-39-1",
@@ -7094,8 +7094,8 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-c08056c9a1d61537a44acea98f0952e16cbad2988e3528d0413e998c21837043",
-      "reason": "unresolved_canonical_evidence",
+      "id": "embed-d56e4b56467e63cacdb80ca362d1f0be8d53097ab5929350b644e9ed2fcdc5ba",
+      "reason": "undecodable_source_glyphs",
       "relationships": [],
       "source": {
         "anchor_id": "local-4-45-1",
@@ -7205,8 +7205,8 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-70c387bf49b044794f3811d29461dd32eca3b5d8402954a2d498c0fd7b559fa1",
-      "reason": "unresolved_canonical_evidence",
+      "id": "embed-1776ecbc12580135dadd4485e18a131f60483f1d418ca46d0b493e2155180501",
+      "reason": "undecodable_source_glyphs",
       "relationships": [],
       "source": {
         "anchor_id": "local-4-48-1",

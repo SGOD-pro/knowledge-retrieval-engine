@@ -2,120 +2,128 @@
   "artifact_origin": "versioned native extraction replayed against the original PDF",
   "automated_failures": [],
   "automated_flags": {
-    "embed-011e10b95eb77f2c5def42fcf2690301f8e12e254e0907ef55dd499bc404061c": [
+    "embed-076db0799f37113a33a2cd2278d9c60491ef1dfc8cdaa6c6c30c48b1bea19954": [
       "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-0141dc03dc3d81c38180602d64a578d61ef02f6d220ea26e4c1898426ca0e9d3": [
+    "embed-0bb24b5c7e8c7936dede7419ffd314086e7853991221b9190562a438671be782": [
       "source_paragraph_ends_without_sentence_punctuation",
       "tiny_body_under_120_bytes",
       "less_than_100_new_narrative_bytes"
     ],
-    "embed-0ba80b2d5e739bb9c5e4a875cb1e140556bf4fd6e00ff3aa15e1c6ff1e7a4396": [
+    "embed-1418d895df88b4bd2c09317347c70046037588dabb705a48a2e023aedde77157": [
       "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-14b94d9d57782e83c87eafe74d4237eec77964872644df8cad656835e8cbe68f": [
+    "embed-1e06b7739a44828c12c295a03e2c9325c6f4d9621dbe282fb6eeaebe75686b32": [
       "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-18eeb127612c6423bc5f0c1102d72c891fadec91cbe21be5311c25694a484721": [
+    "embed-1e9dc4546c1d224422be5b11f2d1e109afac0bf58bf1bb392bea857cbd2c739f": [
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-25f6a5f3e6e4701651401bab10424cf78880709076eb6bbfefc927255647bb91": [
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
+    ],
+    "embed-347b6e795d86c9abd80f7f167fd1e557bef0c80d7c9c71b3ce63f82563878c7d": [
       "source_paragraph_ends_without_sentence_punctuation",
       "tiny_body_under_120_bytes",
       "less_than_100_new_narrative_bytes"
     ],
-    "embed-32bc457214e8e27e92aef4f21da9363a98de2c489306db0872ad7d35f30500d0": [
+    "embed-386b1acd6d1ca29705b42201dfc799d2cae6b25612670c9713df425f6411b673": [
       "source_paragraph_ends_without_sentence_punctuation",
       "tiny_body_under_120_bytes",
       "less_than_100_new_narrative_bytes"
     ],
-    "embed-37add4db0819162dd23275b5cd24aa7e2a8609e0fc13761c546debcb0e9c61b1": [
-      "source_paragraph_ends_without_sentence_punctuation",
-      "tiny_body_under_120_bytes",
-      "less_than_100_new_narrative_bytes"
-    ],
-    "embed-3a1cdf5b8cddcd76787c89f2aa890d51538a6ea70c881c682845535300dc932a": [
+    "embed-4766056986bfeb0181b95fa17f5fb043ccde78559882ecc05361a649b67d1854": [
       "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-4ad2c776104efd00be870a4e82a1bc2eb84b21b7ccd41694b009421c47a3477f": [
+    "embed-4a392b81ae5b191bcd5118f69bfa9e9c32b313479b6d8024a1471fee010ea2c5": [
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-63c166d434511487fa5f93d2658e915fc83b32c43d31dd1bd9c9b9b4fbd00bcd": [
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-65e9b3324f71101edda8ba7604cc06017a8cc7fafbf5cd6b57029ed7f4730cc4": [
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-67587743da6aeb9f3de5197611769a7c4a9526b24e38ba79af8acd1213b732c2": [
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-7430f4af2741f3b8df5a457fec4c10316c0dadd10975d30a14e64d6a35de9e2d": [
       "source_paragraph_ends_without_sentence_punctuation",
       "tiny_body_under_120_bytes",
       "less_than_100_new_narrative_bytes"
     ],
-    "embed-4e4e96da2c0c94604ad95e20288a64418f776349aed9ca9f975e3d44b034fef6": [
-      "source_paragraph_ends_without_sentence_punctuation"
-    ],
-    "embed-4fc3f25364a9244737d464c1a401e35f1efcf5dafe8202cd985f06e3873ae2c1": [
+    "embed-7a8c2119609258cddee48a88541206060754b7db81fe18d3ca0fa086f546fe49": [
       "source_paragraph_ends_without_sentence_punctuation",
       "tiny_body_under_120_bytes",
       "less_than_100_new_narrative_bytes"
     ],
-    "embed-53a56c528385f9fbb0b4892323abd813ec122f937723e3554d01e2eaaa4c3fd0": [
-      "source_paragraph_ends_without_sentence_punctuation"
-    ],
-    "embed-67b76c2b6f0a0bb23ac53f7a2d9c814937abf1b325dfbb7c20002a97db485017": [
-      "source_paragraph_ends_without_sentence_punctuation"
-    ],
-    "embed-87c36f959f37f7535b2f80679668efa42361e1f2819b3a81060d44e1e262cb6a": [
+    "embed-844bf651bd068eece198807f58b7a4503d11ea6ad0f125e34b9cd53b6320c196": [
       "source_paragraph_ends_without_sentence_punctuation",
       "tiny_body_under_120_bytes",
       "less_than_100_new_narrative_bytes"
     ],
-    "embed-8f7467ed4c017ba0e17e46a50188d0fb9fff6e9fd7303a4dee616063c51f8bd1": [
-      "source_paragraph_ends_without_sentence_punctuation"
-    ],
-    "embed-911454b2402dfaa751c280afa0ce0042327c4ed76348c3f6dfa42af0bc37f0c4": [
+    "embed-84da346ba82583c2e8ccd79ebaf15ff984aba7bd83f75896d86ff30bf6cf2eb3": [
       "source_paragraph_ends_without_sentence_punctuation",
       "tiny_body_under_120_bytes",
       "less_than_100_new_narrative_bytes"
     ],
-    "embed-918754e6b6bef3ae4d73159c56fcc58e5a29bf70e6143f881d80a91f3eacfca6": [
-      "tiny_body_under_120_bytes",
-      "less_than_100_new_narrative_bytes"
-    ],
-    "embed-921b0ba5950eb32105d7d0a9220f8d6d5df9864445ba9f54761c753f156e8aa6": [
+    "embed-852f5fd2f8f12adbdbabace99c51acc1cbedd6122be02f76dbd6b98d392218f7": [
       "source_paragraph_ends_without_sentence_punctuation",
       "tiny_body_under_120_bytes",
       "less_than_100_new_narrative_bytes"
     ],
-    "embed-94c67b00358459dca608974a12b6faca45a224cd32ecd097a668cecbff8d7454": [
-      "source_paragraph_ends_without_sentence_punctuation"
-    ],
-    "embed-aac5d22388da524e6b8944d6bda7e6df9adb1973f551f3d2cdfe9de9b8948120": [
-      "source_paragraph_ends_without_sentence_punctuation"
-    ],
-    "embed-ab08e776ee90eefe449bb9678d49ff8f6ab55ec8e396beea693a8a53325710c8": [
+    "embed-85a72ce41a73dc85bb729fa97bf1359a858272a81e4d31f512a9a06b6d477487": [
       "source_paragraph_ends_without_sentence_punctuation",
       "tiny_body_under_120_bytes",
       "less_than_100_new_narrative_bytes"
     ],
-    "embed-af02b5a386a76a0108e8b0409c98b0d79b0628eace832112c5eda76382d4674e": [
-      "source_paragraph_ends_without_sentence_punctuation"
-    ],
-    "embed-b113811e043c5457d91a18876f313c1c4e06eccec17bc2bff7a265471478384f": [
-      "source_paragraph_ends_without_sentence_punctuation"
-    ],
-    "embed-bd369226060b0320f7f5517cf869bdc3fbc9e931f34c44807ee1162b6e38724f": [
+    "embed-8e12ae6de33a31c5ba1fc758db746ef07ee805442938bd98001c64330a81d11a": [
       "source_paragraph_ends_without_sentence_punctuation",
       "tiny_body_under_120_bytes",
       "less_than_100_new_narrative_bytes"
     ],
-    "embed-c09afbe68efddc3653cc1fc58d84cff36e1b7bac76cf1361bed7c840dd221e4f": [
+    "embed-8f34f0424012148a1ff243a0f1e2b66d1887113303a14f26cc99d3a578698802": [
       "source_paragraph_ends_without_sentence_punctuation",
       "tiny_body_under_120_bytes",
       "less_than_100_new_narrative_bytes"
     ],
-    "embed-d91921b14936e7d1f158f4c89be2fbb1975d3569d9eb015c527001cdc7833ca3": [
+    "embed-9d0a0ae935b54a65b7d71d29c6ca0651d2d135b761e178abee704fdc1fb3151a": [
       "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-e680b2eed9545bf3a44f622bb928eba86dc6494f13458312cf2c7f20ae710d7f": [
+    "embed-b5d6de022c0c8bc9481e2af09f2ca8f5f47328a03c97c5b2474a0d2cf397d263": [
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-c18893fb68534097ca16a2c496ad69803ec0157dbfe0ecb6e4225e729e38ec0a": [
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-c6fe225e85a69872e293529940aa1f1acc1d1b31fee7fbeed0eee570660fb2c0": [
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-ccbc76a7f34f6ecfa352c70bc62f8793265cf4a9a541e87d9b1058d8fc5d19c2": [
       "source_paragraph_ends_without_sentence_punctuation",
       "tiny_body_under_120_bytes",
       "less_than_100_new_narrative_bytes"
     ],
-    "embed-f99b69cc8f7168806a46249302dcd104d7eb3083a82ee58f21ffeb1511ba1f84": [
+    "embed-cef7e30315599bd0dbb82cce1e8847834736661e5ce3e4af53ba082051cf84ac": [
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-e6c65575eba88420bcb43993140416dea42e4f17bad3a72eaac219aeb5a7513c": [
+      "source_paragraph_ends_without_sentence_punctuation",
+      "tiny_body_under_120_bytes",
+      "less_than_100_new_narrative_bytes"
+    ],
+    "embed-ef424bd5b4cb609c2b32e3551349b9b8fc4793aef50a3927eb52c204ab3b13c3": [
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-f3e90c5981e3bbe17e31cc3290c4fe22add4ff9986d780a0ac1db0f4ec1c2bf7": [
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-fd7c0899676b2caefb43c60c626395b3be5a324d90c342372d55f62f4abd644d": [
       "source_paragraph_ends_without_sentence_punctuation"
     ]
   },
   "before": {
-    "build_ms_traced": 100.3,
     "by_type": {
       "caption": {
         "excluded": 18,
@@ -246,7 +254,7 @@
     "status": "reviewed"
   },
   "binding_notes": {},
-  "build_ms_traced": 89.6,
+  "build_ms_traced": 104.4,
   "by_type": {
     "caption": {
       "excluded": 19,
@@ -285,20 +293,20 @@
       "utf8_bytes": 0
     },
     "narrative": {
-      "eligible": 58,
-      "max_input_bytes": 2137,
-      "utf8_bytes": 50986
+      "eligible": 61,
+      "max_input_bytes": 2066,
+      "utf8_bytes": 50544
     },
     "paragraph": {
-      "excluded": 43,
+      "excluded": 53,
       "max_input_bytes": 0,
       "utf8_bytes": 0
     },
     "table": {
       "eligible": 10,
       "excluded": 13,
-      "max_input_bytes": 3980,
-      "utf8_bytes": 15493
+      "max_input_bytes": 4089,
+      "utf8_bytes": 15245
     },
     "text block": {
       "excluded": 1,
@@ -311,26 +319,28 @@
     "figure_description_missing_or_unbound": 4,
     "heading_alignment_missing": 1,
     "table_cells_empty": 2,
+    "undecodable_source_glyphs": 10,
     "visual_description_unverified": 1
   },
-  "canonical_issues": 12,
+  "canonical_issues": 22,
   "canonical_status": "PARTIAL",
   "coverage": {
-    "canonical_narrative_bytes": 44105,
-    "duplicated_bytes": 836,
-    "duplication_ratio": 0.018602167285997197,
-    "eligible_unique_bytes": 44105,
+    "canonical_narrative_bytes": 43895,
+    "duplicated_bytes": 791,
+    "duplication_ratio": 0.017701293469990602,
+    "eligible_unique_bytes": 43895,
     "missing_narrative_bytes": 0
   },
   "document": "2212.14776v3.pdf",
-  "eligible_inputs": 70,
-  "excluded_inputs": 113,
+  "eligible_inputs": 73,
+  "excluded_inputs": 123,
   "exclusion_reasons": {
     "canonical_container": 21,
     "grouped_source_fragment": 1,
     "source_figure_axis": 36,
     "source_figure_component": 31,
     "standalone_caption": 14,
+    "undecodable_source_glyphs": 10,
     "unresolved_canonical_evidence": 10
   },
   "exclusions": {
@@ -339,30 +349,31 @@
     "source_figure_axis": 36,
     "source_figure_component": 31,
     "standalone_caption": 14,
+    "undecodable_source_glyphs": 10,
     "unresolved_canonical_evidence": 10
   },
   "file": "2212.14776v3.pdf",
   "flag_counts": {
     "less_than_100_new_narrative_bytes": 14,
-    "source_paragraph_ends_without_sentence_punctuation": 27,
+    "source_paragraph_ends_without_sentence_punctuation": 30,
     "tiny_body_under_120_bytes": 14
   },
   "integrity": "upstream_digests_verified",
-  "manifest_sha256": "81a00a4fdeb47ee6971b5766905d193774e79669cf9a980fa6abe65baa2a620a",
-  "max_input_bytes": 3980,
+  "manifest_sha256": "8fd95c9b2a49236097c7a22c1c37336a778204753868a6f0870c1ab362ac02da",
+  "max_input_bytes": 4089,
   "missing_pages": [],
   "model_calls": 0,
   "neighbor_section_transitions": 0,
   "offline_stub_requests": 0,
-  "peak_traced_bytes": 4035554,
+  "peak_traced_bytes": 4047862,
   "provider_tokens": null,
-  "recovery_ms": 519.73,
+  "recovery_ms": 508.01,
   "relationship_counts": {
     "caption_id": 1,
-    "next_chunk_id": 34,
+    "next_chunk_id": 37,
     "parent_id": 29,
-    "previous_chunk_id": 34,
-    "section": 180
+    "previous_chunk_id": 37,
+    "section": 166
   },
   "reproducible": true,
   "source_sha256": "bce22600474513c61b8c47701d19275bb465dae909f1ede1598521dcf0ba57da",

@@ -4,8 +4,8 @@ Source SHA-256: `bce22600474513c61b8c47701d19275bb465dae909f1ede1598521dcf0ba57d
 
 Recovery: versioned native extraction replayed against the original PDF. Canonical status: **PARTIAL**.
 
-Eligible inputs: 70. Excluded inputs: 113.
-Narrative bytes covered: 44105 of 44105. Overlap: 1.86%.
+Eligible inputs: 73. Excluded inputs: 123.
+Narrative bytes covered: 43895 of 43895. Overlap: 1.77%.
 Missing text-layer pages: none.
 
 | Eligible type | Inputs |
@@ -17,7 +17,7 @@ Missing text-layer pages: none.
 | image | 0 |
 | list | 0 |
 | list item | 0 |
-| narrative | 58 |
+| narrative | 61 |
 | paragraph | 0 |
 | table | 10 |
 | text block | 0 |
@@ -28,12 +28,13 @@ Missing text-layer pages: none.
 - figure_description_missing_or_unbound: 4
 - heading_alignment_missing: 1
 - table_cells_empty: 2
+- undecodable_source_glyphs: 10
 - visual_description_unverified: 1
 
 ## Review flags
 
 - less_than_100_new_narrative_bytes: 14
-- source_paragraph_ends_without_sentence_punctuation: 27
+- source_paragraph_ends_without_sentence_punctuation: 30
 - tiny_body_under_120_bytes: 14
 
 Open [canonical chunks](chunked.json), [prepared inputs](embedding_inputs.json), and [qualification details](qualification.json) for exact offsets, payloads, and before/after counts.

@@ -4,7 +4,7 @@ Source SHA-256: `bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df69
 
 Recovery: versioned native extraction replayed against the original PDF. Canonical status: **PARTIAL**.
 
-Eligible inputs: 47. Excluded inputs: 36.
+Eligible inputs: 44. Excluded inputs: 39.
 Narrative bytes covered: 33285 of 33285. Overlap: 2.32%.
 Missing text-layer pages: none.
 
@@ -12,7 +12,7 @@ Missing text-layer pages: none.
 |---|---:|
 | caption | 0 |
 | figure | 1 |
-| formula | 4 |
+| formula | 1 |
 | image | 0 |
 | list | 0 |
 | narrative | 38 |
@@ -21,11 +21,11 @@ Missing text-layer pages: none.
 
 ## Unresolved evidence
 
+- formula_structure_unverified: 3
 - visual_description_unverified: 4
 
 ## Review flags
 
-- formula_has_no_explicit_surrounding_prose: 3
 - less_than_100_new_narrative_bytes: 2
 - source_paragraph_ends_without_sentence_punctuation: 8
 - tiny_body_under_120_bytes: 2

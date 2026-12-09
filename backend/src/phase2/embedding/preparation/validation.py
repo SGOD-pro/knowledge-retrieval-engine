@@ -2,6 +2,8 @@
 
 from collections import defaultdict
 
+from phase1.publication.coverage import source_text_issue
+
 NARRATIVE = {"paragraph", "text block", "text", "list item"}
 
 
@@ -68,6 +70,8 @@ def validate_document(doc):
             raise ValueError(f"Invalid root membership: {ref}")
 
     for key, block in blocks.items():
+        if source_text_issue(block):
+            unsafe.add(key)
         if not required_id(block.get("id")) or str(block["id"]) != key:
             raise ValueError(f"Block identity mismatch: {key}")
         for field in ("source_version", "published_version"):

@@ -4,14 +4,14 @@ Source SHA-256: `ad6e0372551b5050e1dda8b30af5b5d9b5ee1e98b61e67f550eeea9e03a0fe6
 
 Recovery: versioned native extraction replayed against the original PDF. Canonical status: **PARTIAL**.
 
-Eligible inputs: 34. Excluded inputs: 49.
+Eligible inputs: 28. Excluded inputs: 55.
 Narrative bytes covered: 29646 of 29646. Overlap: 1.69%.
 Missing text-layer pages: none.
 
 | Eligible type | Inputs |
 |---|---:|
 | caption | 0 |
-| formula | 6 |
+| formula | 0 |
 | image | 0 |
 | list | 0 |
 | narrative | 28 |
@@ -19,12 +19,12 @@ Missing text-layer pages: none.
 
 ## Unresolved evidence
 
+- formula_structure_unverified: 6
 - patch_rejected: 1
 - visual_description_unverified: 7
 
 ## Review flags
 
-- formula_has_no_explicit_surrounding_prose: 5
 - source_paragraph_ends_without_sentence_punctuation: 7
 
 Open [canonical chunks](chunked.json), [prepared inputs](embedding_inputs.json), and [qualification details](qualification.json) for exact offsets, payloads, and before/after counts.

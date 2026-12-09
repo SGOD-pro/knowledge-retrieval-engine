@@ -1,6 +1,7 @@
 """Shared publication states for structured source evidence."""
 
 import re
+from unicodedata import category
 
 from phase1.publication import DESCRIPTION_LABEL, FIGURE_TYPES
 from phase1.repair.vision.eligibility import unreadable
@@ -41,6 +42,15 @@ def verified_visual_description(record, block, source_version, source_sha256):
             and bool(block.get("bbox")) and list(block["bbox"]) == verification.get("bbox"))
 
 
+def source_text_issue(block):
+    if block.get("formula_provenance") == "source_positioned_glyphs":
+        return "formula_structure_unverified"
+    content = block.get("content")
+    if isinstance(content, str) and any(char == "\ufffd" or category(char) == "Co" for char in content):
+        return "undecodable_source_glyphs"
+    return None
+
+
 def classify_block(block, figures, source_version, *, attach_description=False, source_sha256=None):
     kind = block.get("type")
     content = block.get("content")
@@ -48,6 +58,8 @@ def classify_block(block, figures, source_version, *, attach_description=False, 
     if block.get("exclusion_reason"):
         return "excluded", block["exclusion_reason"]
     if reason := block.get("structural_unresolved_reason"):
+        return "unresolved", reason
+    if reason := source_text_issue(block):
         return "unresolved", reason
     if block.get("figure_axis_ticks"):
         return "excluded", "figure_axis_ticks"
