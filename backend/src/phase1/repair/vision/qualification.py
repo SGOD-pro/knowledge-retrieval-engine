@@ -41,6 +41,13 @@ class QualificationCrop:
     crop_width: int
     crop_height: int
     dpi: int
+    associated_targets: tuple[BoundedRegion, ...] = ()
+
+    @property
+    def target_ids(self) -> tuple[str, ...]:
+        if self.associated_targets:
+            return tuple(item.target_id for item in self.associated_targets)
+        return (self.region.target_id,)
 
 
 @dataclass(frozen=True, slots=True)
@@ -81,7 +88,8 @@ def build_qualification_plan(
         by_page[region.page].append(region)
 
     grouped = defaultdict(list)
-    seen = set()
+    seen: set[str] = set()
+    seen_crops: dict[str, tuple[tuple[int, RepairKind], list[BoundedRegion], str, int, int, int]] = {}
     duplicates, cached = 0, 0
     deferred = [region.target_id for region in regions[_MAX_DOCUMENT_REGIONS:]]
     for number, page_regions in by_page.items():
@@ -100,14 +108,19 @@ def build_qualification_plan(
             key = sha256(identity.encode()).hexdigest()
             if key in seen:
                 duplicates += 1
+                if key in seen_crops:
+                    seen_crops[key][1].append(region)
                 continue
             seen.add(key)
             if key in verified_keys:
                 cached += 1
                 continue
-            grouped[number, region.kind].append(QualificationCrop(
-                region, crop_hash, key, rendered.width, rendered.height, dpi,
-            ))
+            seen_crops[key] = ((number, region.kind), [region], crop_hash, rendered.width, rendered.height, dpi)
+
+    for key, (group_key, assoc, crop_hash, width, height, dpi) in seen_crops.items():
+        grouped[group_key].append(QualificationCrop(
+            assoc[0], crop_hash, key, width, height, dpi, associated_targets=tuple(assoc),
+        ))
 
     requests = []
     for (_, kind), pending in grouped.items():

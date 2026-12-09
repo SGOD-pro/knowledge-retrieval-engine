@@ -1,6 +1,7 @@
 """Bedrock dispatch, per-attempt accounting, and job limits."""
 import json
 import logging
+import math
 import time
 from collections.abc import Callable
 from dataclasses import replace
@@ -23,6 +24,24 @@ from phase1.audit.pricing import lookup_rate
 from phase1.audit.telemetry import CallRecord
 
 logger = logging.getLogger("phase1.pdf_repair")
+
+_DEFAULT_IMAGE_ESTIMATE_TOKENS = 1500
+_DEFAULT_IMAGE_RESERVE_TOKENS = 3000
+
+
+def estimate_image_tokens(width: int | None, height: int | None) -> int:
+    """Estimate vision input tokens from crop pixel dimensions."""
+    if width is None or height is None or width <= 0 or height <= 0:
+        return _DEFAULT_IMAGE_ESTIMATE_TOKENS
+    return max(128, math.ceil((width * height) / 768) + 64)
+
+
+def reserve_image_tokens(width: int | None, height: int | None) -> int:
+    """Conservative upper-bound image token reservation for budget enforcement."""
+    if width is None or height is None or width <= 0 or height <= 0:
+        return _DEFAULT_IMAGE_RESERVE_TOKENS
+    return min(_DEFAULT_IMAGE_RESERVE_TOKENS, max(512, estimate_image_tokens(width, height) * 2))
+
 
 class _DispatchDeferred(BedrockError):
     pass
@@ -117,7 +136,8 @@ class _LedgerAdapter:
                         raise BudgetExceeded(f"Unknown rate for model={model.value} region={self._region}")
                     pricing = Pricing(rate.input_per_million, rate.output_per_million)
                     schema_chars = len(json.dumps(tool_config)) if tool_config is not None else 0
-                    bound = len(prompt) + len(system) + schema_chars + 512 + 3000 * image_requests
+                    image_reserve = reserve_image_tokens(image.width, image.height) if image is not None else 0
+                    bound = len(prompt) + len(system) + schema_chars + 128 + image_reserve
                     ticket = self._ledger._reserve(self._scope, pricing.usage(
                         bound, max_output_tokens, image_requests=image_requests,
                     ))
