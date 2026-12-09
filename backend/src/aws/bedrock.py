@@ -1,6 +1,6 @@
 """Bedrock Runtime client wrapper for invoking Nova LLMs."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from enum import StrEnum
 from io import BytesIO
@@ -167,6 +167,7 @@ class BedrockClient:
         *,
         system: str | None = None,
         image: BedrockImage | None = None,
+        images: Sequence[BedrockImage] | None = None,
         max_output_tokens: int = 1024,
         temperature: float = 0.0,
         tool_config: dict[str, Any] | None = None,
@@ -178,12 +179,15 @@ class BedrockClient:
             raise ValueError("Prompt must not be empty")
         if max_output_tokens <= 0:
             raise ValueError("max_output_tokens must be a positive integer")
+        if image is not None and images is not None:
+            raise ValueError("Pass either image or images, not both")
 
+        all_images = [image] if image is not None else list(images or ())
         content: list[dict[str, Any]] = [{"text": prompt}]
-        if image is not None:
+        for item in all_images:
             if resolved_model is not BedrockModelName.NOVA_LITE:
                 raise ValueError("Image input requires Nova Lite")
-            content.append({"image": {"format": image.format, "source": {"bytes": image.data}}})
+            content.append({"image": {"format": item.format, "source": {"bytes": item.data}}})
         kwargs: dict[str, Any] = {
             "modelId": resolved_model.value,
             "messages": [{"role": "user", "content": content}],

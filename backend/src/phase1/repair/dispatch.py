@@ -3,7 +3,7 @@ import json
 import logging
 import math
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import replace
 from functools import partial
 from threading import Lock
@@ -30,17 +30,15 @@ _DEFAULT_IMAGE_RESERVE_TOKENS = 3000
 
 
 def estimate_image_tokens(width: int | None, height: int | None) -> int:
-    """Estimate vision input tokens from crop pixel dimensions."""
+    """Heuristic vision token estimate from crop pixels; not a guaranteed upper bound."""
     if width is None or height is None or width <= 0 or height <= 0:
         return _DEFAULT_IMAGE_ESTIMATE_TOKENS
     return max(128, math.ceil((width * height) / 768) + 64)
 
 
 def reserve_image_tokens(width: int | None, height: int | None) -> int:
-    """Conservative upper-bound image token reservation for budget enforcement."""
-    if width is None or height is None or width <= 0 or height <= 0:
-        return _DEFAULT_IMAGE_RESERVE_TOKENS
-    return min(_DEFAULT_IMAGE_RESERVE_TOKENS, max(512, estimate_image_tokens(width, height) * 2))
+    """Conservative upper-bound image token reservation until provider usage qualifies heuristics."""
+    return _DEFAULT_IMAGE_RESERVE_TOKENS
 
 
 class _DispatchDeferred(BedrockError):
@@ -92,12 +90,13 @@ class _LedgerAdapter:
         system: str,
         max_output_tokens: int,
         image: BedrockImage | None = None,
+        images: Sequence[BedrockImage] | None = None,
         tool_config: dict[str, Any] | None = None,
         target_ids: tuple[str, ...] = (),
     ) -> BedrockResponse:
         attempt = partial(
             self._invoke_once, model=model, repair_kind=repair_kind, prompt=prompt, system=system,
-            max_output_tokens=max_output_tokens, image=image, target_ids=target_ids,
+            max_output_tokens=max_output_tokens, image=image, images=images, target_ids=target_ids,
         )
         try:
             return attempt(tool_config=tool_config)
@@ -117,14 +116,17 @@ class _LedgerAdapter:
         system: str,
         max_output_tokens: int,
         image: BedrockImage | None,
+        images: Sequence[BedrockImage] | None = None,
         tool_config: dict[str, Any] | None,
         target_ids: tuple[str, ...],
         fallback: bool = False,
     ) -> BedrockResponse:
+        resolved_images = [image] if image is not None else list(images or ())
+
         def before_attempt(index: int) -> Callable[[object, bool], None]:
             ticket = None
             pricing = None
-            image_requests = int(image is not None)
+            image_requests = len(resolved_images)
             with self._lock:
                 if time.perf_counter() >= self._deadline:
                     raise _DispatchDeferred("job_deadline_exceeded")
@@ -136,7 +138,7 @@ class _LedgerAdapter:
                         raise BudgetExceeded(f"Unknown rate for model={model.value} region={self._region}")
                     pricing = Pricing(rate.input_per_million, rate.output_per_million)
                     schema_chars = len(json.dumps(tool_config)) if tool_config is not None else 0
-                    image_reserve = reserve_image_tokens(image.width, image.height) if image is not None else 0
+                    image_reserve = sum(reserve_image_tokens(img.width, img.height) for img in resolved_images)
                     bound = len(prompt) + len(system) + schema_chars + 128 + image_reserve
                     ticket = self._ledger._reserve(self._scope, pricing.usage(
                         bound, max_output_tokens, image_requests=image_requests,
@@ -163,9 +165,14 @@ class _LedgerAdapter:
 
             return finish
 
+        invoke_image_kwargs: dict[str, Any] = (
+            {"images": resolved_images} if len(resolved_images) > 1
+            else {"image": resolved_images[0]} if len(resolved_images) == 1
+            else {}
+        )
         reply = self._bedrock.invoke(
-            model, prompt, system=system, image=image, max_output_tokens=max_output_tokens,
-            tool_config=tool_config, before_attempt=before_attempt,
+            model, prompt, system=system, max_output_tokens=max_output_tokens,
+            tool_config=tool_config, before_attempt=before_attempt, **invoke_image_kwargs,
         )
         if tool_config is not None and reply.stop_reason == "malformed_tool_use":
             raise BedrockToolUseError("Bedrock returned a malformed tool use stop reason")
