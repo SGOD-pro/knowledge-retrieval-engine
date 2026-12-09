@@ -2,11 +2,11 @@
   "artifact_origin": "local positioned PDF text recovery with partial layout coverage",
   "automated_failures": [],
   "automated_flags": {
-    "embed-1051e2d6dce1ed2051a78c77efb1c1c7684006fb4afe6c5520fd5d1edff73f5c": [
+    "embed-3996e5d46842202ce47be2d6c14db9375d1e1e0ee0a8026ae12d9d4ae1839edc": [
       "tiny_body_under_120_bytes",
       "less_than_100_new_narrative_bytes"
     ],
-    "embed-4fbe763b2ff705a33634f56dc0e19ea0b253603fcc90a1a06046b397ec9d1243": [
+    "embed-5f2e38380a24da8e69bb5c136ce4694f84e4d9dfb9167351c2198d6014b7ce0e": [
       "tiny_body_under_120_bytes",
       "less_than_100_new_narrative_bytes"
     ]
@@ -15,7 +15,7 @@
     "status": "missing_canonical_fixture"
   },
   "binding_notes": {},
-  "build_ms_traced": 185.9,
+  "build_ms_traced": 281.4,
   "by_type": {
     "narrative": {
       "eligible": 29,
@@ -23,17 +23,17 @@
       "utf8_bytes": 9972
     },
     "paragraph": {
-      "excluded": 1636,
+      "excluded": 1627,
       "max_input_bytes": 0,
       "utf8_bytes": 0
     }
   },
   "canonical_issue_counts": {
     "offline_pdf_text_layer_missing": 7,
-    "offline_text_requires_layout_review": 1636,
+    "offline_text_requires_layout_review": 1627,
     "offline_visual_layout_unverified": 1
   },
-  "canonical_issues": 1644,
+  "canonical_issues": 1635,
   "canonical_status": "PARTIAL",
   "coverage": {
     "canonical_narrative_bytes": 8951,
@@ -44,12 +44,12 @@
   },
   "document": "2022050694-NFRA-Annual-Report.pdf",
   "eligible_inputs": 29,
-  "excluded_inputs": 1636,
+  "excluded_inputs": 1627,
   "exclusion_reasons": {
-    "unresolved_canonical_evidence": 1636
+    "unresolved_canonical_evidence": 1627
   },
   "exclusions": {
-    "unresolved_canonical_evidence": 1636
+    "unresolved_canonical_evidence": 1627
   },
   "file": "2022050694-NFRA-Annual-Report.pdf",
   "flag_counts": {
@@ -57,7 +57,7 @@
     "tiny_body_under_120_bytes": 2
   },
   "integrity": "upstream_digests_verified",
-  "manifest_sha256": "1ef7d4cf281112097370538f8d9abeebf71f04753fc1ec1b9ccf24f4ecf8140d",
+  "manifest_sha256": "b34701d2438f96b832c0acdf07896446de67389b798d8a040cccf4982e386f3c",
   "max_input_bytes": 1092,
   "missing_pages": [
     2,
@@ -71,12 +71,13 @@
   "model_calls": 0,
   "neighbor_section_transitions": 0,
   "offline_stub_requests": 0,
-  "peak_traced_bytes": 11026651,
+  "peak_traced_bytes": 11530964,
   "provider_tokens": null,
-  "recovery_ms": 147.59,
+  "recovery_ms": 916.65,
   "relationship_counts": {
     "next_chunk_id": 28,
-    "previous_chunk_id": 28
+    "previous_chunk_id": 28,
+    "section": 29
   },
   "reproducible": true,
   "source_sha256": "36acf49354cfa968bc51b8406761506367c430a2be999d3e88bdf9315113dce7",

@@ -2,7 +2,7 @@
   "artifact_origin": "local positioned PDF text recovery with partial layout coverage",
   "automated_failures": [],
   "automated_flags": {
-    "embed-c9d10e4ca66bac0fa99caa6839acb9abd2c8eb62e4b8e0db9a2cb8923f18f7d5": [
+    "embed-ad83abf92c8a34ff30e4471d680310f3b3469a7df07e48018c6c33f1b956dff9": [
       "tiny_body_under_120_bytes",
       "less_than_100_new_narrative_bytes"
     ]
@@ -15,20 +15,20 @@
   "by_type": {
     "narrative": {
       "eligible": 18,
-      "max_input_bytes": 1647,
-      "utf8_bytes": 13584
+      "max_input_bytes": 1706,
+      "utf8_bytes": 14300
     },
     "paragraph": {
-      "excluded": 109,
+      "excluded": 68,
       "max_input_bytes": 0,
       "utf8_bytes": 0
     }
   },
   "canonical_issue_counts": {
-    "offline_text_requires_layout_review": 109,
+    "offline_text_requires_layout_review": 68,
     "offline_visual_layout_unverified": 1
   },
-  "canonical_issues": 110,
+  "canonical_issues": 69,
   "canonical_status": "PARTIAL",
   "coverage": {
     "canonical_narrative_bytes": 12743,
@@ -39,12 +39,12 @@
   },
   "document": "Newsletter-NITI-SandhanOct-25.pdf",
   "eligible_inputs": 18,
-  "excluded_inputs": 109,
+  "excluded_inputs": 68,
   "exclusion_reasons": {
-    "unresolved_canonical_evidence": 109
+    "unresolved_canonical_evidence": 68
   },
   "exclusions": {
-    "unresolved_canonical_evidence": 109
+    "unresolved_canonical_evidence": 68
   },
   "file": "Newsletter-NITI-SandhanOct-25.pdf",
   "flag_counts": {
@@ -52,18 +52,19 @@
     "tiny_body_under_120_bytes": 1
   },
   "integrity": "upstream_digests_verified",
-  "manifest_sha256": "9c3510e76679f3d471d1d20c694ee459f2151cf321e1a7abc04df87e333eaf23",
-  "max_input_bytes": 1647,
+  "manifest_sha256": "e1202b402d23a84d1bb60c4766fd720dd00ee835be08f0cc9209b46b67d4a98c",
+  "max_input_bytes": 1706,
   "missing_pages": [],
   "model_calls": 0,
   "neighbor_section_transitions": 0,
   "offline_stub_requests": 0,
-  "peak_traced_bytes": 1053572,
+  "peak_traced_bytes": 1032583,
   "provider_tokens": null,
-  "recovery_ms": 102.37,
+  "recovery_ms": 252.63,
   "relationship_counts": {
-    "next_chunk_id": 17,
-    "previous_chunk_id": 17
+    "next_chunk_id": 3,
+    "previous_chunk_id": 3,
+    "section": 34
   },
   "reproducible": true,
   "source_sha256": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",

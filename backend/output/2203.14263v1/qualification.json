@@ -2,13 +2,13 @@
   "artifact_origin": "local positioned PDF text recovery with partial layout coverage",
   "automated_failures": [],
   "automated_flags": {
-    "embed-14f3e3fc14e043dc5e7f0b124690b930dc50672b7e407138964dd1c90d74913b": [
+    "embed-399dc1ef1bddbb448124ced72aefb4b45f37e11372d5284f9fd0c43659d0ff4a": [
       "tiny_body_under_120_bytes"
     ],
-    "embed-64de1d3ca1fae7a0bdfc8bdff75deec3bb52718f9227a0f762ff4a9f6d16c531": [
+    "embed-5a7cce04d307699837defd8fd67fc6f3965cb42c5c2c839cb16d99872a565dd0": [
       "tiny_body_under_120_bytes"
     ],
-    "embed-bc47817d20f41b105c0787fc0290224fd52a3f52ff701f72f58677bfa2167e54": [
+    "embed-8cee9343483424fdb6aa1b91fc48636629f58bb5334ab2ae5fd67962fb857943": [
       "tiny_body_under_120_bytes"
     ]
   },
@@ -16,24 +16,24 @@
     "status": "missing_canonical_fixture"
   },
   "binding_notes": {},
-  "build_ms_traced": 148.3,
+  "build_ms_traced": 159.6,
   "by_type": {
     "narrative": {
       "eligible": 35,
-      "max_input_bytes": 1755,
-      "utf8_bytes": 23731
+      "max_input_bytes": 1835,
+      "utf8_bytes": 27176
     },
     "paragraph": {
-      "excluded": 817,
+      "excluded": 811,
       "max_input_bytes": 0,
       "utf8_bytes": 0
     }
   },
   "canonical_issue_counts": {
-    "offline_text_requires_layout_review": 817,
+    "offline_text_requires_layout_review": 811,
     "offline_visual_layout_unverified": 1
   },
-  "canonical_issues": 818,
+  "canonical_issues": 812,
   "canonical_status": "PARTIAL",
   "coverage": {
     "canonical_narrative_bytes": 23097,
@@ -44,30 +44,31 @@
   },
   "document": "2203.14263v1.pdf",
   "eligible_inputs": 35,
-  "excluded_inputs": 817,
+  "excluded_inputs": 811,
   "exclusion_reasons": {
-    "unresolved_canonical_evidence": 817
+    "unresolved_canonical_evidence": 811
   },
   "exclusions": {
-    "unresolved_canonical_evidence": 817
+    "unresolved_canonical_evidence": 811
   },
   "file": "2203.14263v1.pdf",
   "flag_counts": {
     "tiny_body_under_120_bytes": 3
   },
   "integrity": "upstream_digests_verified",
-  "manifest_sha256": "6926491167e32c18f0b283d851fec1b42f630d7db088172af511e2e998cd2d48",
-  "max_input_bytes": 1755,
+  "manifest_sha256": "7dc3bf05be2180994af5ec5c4112e32302e3941066ae34ff39f5cc9fba77b034",
+  "max_input_bytes": 1835,
   "missing_pages": [],
   "model_calls": 0,
   "neighbor_section_transitions": 0,
   "offline_stub_requests": 0,
-  "peak_traced_bytes": 6116563,
+  "peak_traced_bytes": 6428706,
   "provider_tokens": null,
-  "recovery_ms": 191.07,
+  "recovery_ms": 620.95,
   "relationship_counts": {
-    "next_chunk_id": 34,
-    "previous_chunk_id": 34
+    "next_chunk_id": 30,
+    "previous_chunk_id": 30,
+    "section": 57
   },
   "reproducible": true,
   "source_sha256": "526187ff6d7cea6acb3dbc106e28aad2a34724a49bdae1b0c9b3069728d171d9",

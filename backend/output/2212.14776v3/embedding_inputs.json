@@ -1,7 +1,7 @@
 {
   "canonical_artifact": {
     "integrity": "upstream_digests_verified",
-    "sha256": "2a9704b556c00126d357578c9758f9760bbc141ab1249598ddbdedde5d13cf75"
+    "sha256": "585dec2a9b3f3b57d3d28215241b0376be7984189cd928729b93a0e48d95f102"
   },
   "canonical_issues": [
     {
@@ -140,23 +140,23 @@
     }
   ],
   "coverage": {
-    "canonical_narrative_bytes": 43179,
+    "canonical_narrative_bytes": 43119,
     "duplicated_bytes": 714,
-    "duplication_ratio": 0.01626683070193425,
-    "eligible_unique_bytes": 43179,
+    "duplication_ratio": 0.01628909725549244,
+    "eligible_unique_bytes": 43119,
     "missing_narrative_bytes": 0
   },
   "document": {
     "document_id": "113771bd-bacc-5e41-837a-411190be5ad5",
     "filename": "2212.14776v3.pdf",
-    "published_version": "6f8e7889583d60d2",
+    "published_version": "f4eaf98de1c40ed4",
     "source_version": "98890697-c6b0-58e3-92e4-5bb5cbe6707e"
   },
   "document_status": "PARTIAL",
   "inputs": [
     {
       "content_sha256": "2913a7c2c89f8696e751f3d8d19733bf48539c977c923087e1f314029bdd9438",
-      "id": "embed-78f84de886e29a18bd2923afd0e4a18453544d878f7f766faefb4316eec723e6",
+      "id": "embed-54a98e0f925ca2ba2a63fde0214d8b48aeba2a31c7171e522d9d4d2a8adb3205",
       "reason": null,
       "relationships": [
         {
@@ -166,7 +166,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-d44428dfa8c76139cf087ffd",
+        "anchor_id": "chunk-3b9879b045142a32eda63e1a",
         "asset_refs": [],
         "block_ids": [
           1143
@@ -183,7 +183,7 @@
           1
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1143
         ],
@@ -209,7 +209,7 @@
     },
     {
       "content_sha256": "0353093c8a3503cd1b427fadeda6844cfce508de03f8eae9868c6da3b324e44c",
-      "id": "embed-e8a91edc8e0abeddbd2f820fd17977675e89381d8f9137d6b4e381d69673c9a0",
+      "id": "embed-36a92d70828a78d6e9ef79c026b8f9d5328028768a720b25e9ecead7ffbd9ede",
       "reason": null,
       "relationships": [
         {
@@ -224,7 +224,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-3957f69aa0359eb5938d31ba",
+        "anchor_id": "chunk-caff0c992cb16259dde254e8",
         "asset_refs": [],
         "block_ids": [
           1145,
@@ -246,7 +246,7 @@
           1
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1145,
           1146,
@@ -290,7 +290,7 @@
     },
     {
       "content_sha256": "debcf595a18bf282728cea3bb30731684b5c5e01d9bfe3a475c6622e3a745782",
-      "id": "embed-43a271bd02dd89c290d5eb9bc60e43165eb855a4397d0df0707f221f8ee3936b",
+      "id": "embed-1839f61335fbb8228ef05a00cd2ae65e11ccf7c2affbe88cc70428a0889204f0",
       "reason": null,
       "relationships": [
         {
@@ -310,7 +310,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-65ab58e74bea835ce6bb1275",
+        "anchor_id": "chunk-59f0cece0de23cc316917991",
         "asset_refs": [],
         "block_ids": [
           1150,
@@ -332,7 +332,7 @@
           1
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1150,
           1151
@@ -364,13 +364,13 @@
     },
     {
       "content_sha256": "116e4baec36f3d6b34508e5762f7c28ed3da41c1397f5dff57c385381cc92991",
-      "id": "embed-a4746590cddbd7f63baf65308a3db412afa71307e2b50c2fe361b60897f8dc7f",
+      "id": "embed-ce8982b8ea1fbec52c8e04df821cb0f24870efc0e8ba295611071070904abcef",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-4afc5620a4df0a5734b8b3ae"
+          "target_id": "chunk-3119440ac990f2736de40945"
         },
         {
           "kind": "parent_id",
@@ -394,7 +394,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-998ba0588b645942c9caa19f",
+        "anchor_id": "chunk-25fd6d210d6a5708dd8f7d67",
         "asset_refs": [],
         "block_ids": [
           1153,
@@ -421,7 +421,7 @@
           2
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1153,
           1154,
@@ -488,34 +488,19 @@
       "type": "narrative"
     },
     {
-      "content_sha256": "32925603e088b6df02930cdb52fe5e1f6a0a5c65fb496f81a391a3b3ea97c37a",
-      "id": "embed-b77e9b33f68b5d4723d2a4253746b1fa58986ab5b4795321b580aac4fbc1639c",
+      "content_sha256": "c252f78e65e51a0df86fd4ab9eea9a81f52c83ec32a16ff9187bc547264d4e22",
+      "id": "embed-2f406dbfd2b659d8645434c21e4b6cd0cef588adb7e93c1a710670d6206efd73",
       "reason": null,
       "relationships": [
-        {
-          "kind": "next_chunk_id",
-          "strength": "proximity",
-          "target_id": "chunk-823c804a8b6e4d834f63b046"
-        },
         {
           "kind": "parent_id",
           "strength": "explicit",
           "target_id": "1139"
         },
         {
-          "kind": "parent_id",
-          "strength": "explicit",
-          "target_id": "1162"
-        },
-        {
-          "kind": "parent_id",
-          "strength": "explicit",
-          "target_id": "blk-25"
-        },
-        {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-998ba0588b645942c9caa19f"
+          "target_id": "chunk-25fd6d210d6a5708dd8f7d67"
         },
         {
           "kind": "section",
@@ -529,20 +514,14 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-4afc5620a4df0a5734b8b3ae",
+        "anchor_id": "chunk-3119440ac990f2736de40945",
         "asset_refs": [],
         "block_ids": [
           "blk-21",
           "blk-22",
           "blk-23",
           "h-40-body",
-          "blk-24",
-          "blk-25",
-          1140,
-          1141,
-          1142,
-          "blk-29",
-          1163
+          "blk-24"
         ],
         "document_id": "113771bd-bacc-5e41-837a-411190be5ad5",
         "filename": "2212.14776v3.pdf",
@@ -558,19 +537,13 @@
           2
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "blk-21",
           "blk-22",
           "blk-23",
           "h-40-body",
-          "blk-24",
-          "blk-25",
-          1140,
-          1141,
-          1142,
-          "blk-29",
-          1163
+          "blk-24"
         ],
         "source_version": "98890697-c6b0-58e3-92e4-5bb5cbe6707e",
         "spans": [
@@ -598,12 +571,78 @@
             "block_id": "blk-24",
             "end": 138,
             "start": 0
-          },
-          {
-            "block_id": "blk-25",
-            "end": 18,
-            "start": 0
-          },
+          }
+        ],
+        "title": "arXiv:2212.14776v3 [cs.LG] 14 May 2023"
+      },
+      "status": "eligible",
+      "text": "arXiv:2212.14776v3 [cs.LG] 14 May 2023\n1. Introduction\n\n2. We define and introduce a new type of machine learning problem/task, which we call the selective dependence classification (SDC) problem. It captures the essence of problems where attention mechanisms are motivated as a reasonable solution.\n\n3. We define a simplified attention mechanism called the Focus-Classify Attention Model (FCAM) that is apt for SDC problems. Using FCAM for SDC tasks allows for a natural and objective notion of interpretability.\n\n4. We describe and illustrate various modes of operation of an FCAM on SDC tasks,\n\nand example conditions under which the attention model trains well, generalises well, but has poor interpretability.\n\n5. We experimentally analyse some variants of attention models that are designed to improve performance and interpretability via sparsity.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 854
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "745281eec99f4d5cf0d1b5dfd5a43288ab2197f3074c47c153d4bbb3b3374368",
+      "id": "embed-87f174f70f5027b4d6ce732bc2f237df63f739b690c1a76270dcaa4226427447",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "blk-25"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "1152"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-25"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-3f738d84056852f796fd643c",
+        "asset_refs": [],
+        "block_ids": [
+          1140,
+          1141,
+          1142
+        ],
+        "document_id": "113771bd-bacc-5e41-837a-411190be5ad5",
+        "filename": "2212.14776v3.pdf",
+        "heading_ids": [
+          1158,
+          1152,
+          "blk-25"
+        ],
+        "heading_path": [
+          "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
+          "1. Introduction",
+          "1.2. Related Works"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "f4eaf98de1c40ed4",
+        "source_lineage_ids": [
+          1140,
+          1141,
+          1142
+        ],
+        "source_version": "98890697-c6b0-58e3-92e4-5bb5cbe6707e",
+        "spans": [
           {
             "block_id": 1140,
             "end": 138,
@@ -618,44 +657,29 @@
             "block_id": 1142,
             "end": 430,
             "start": 0
-          },
-          {
-            "block_id": "blk-29",
-            "end": 42,
-            "start": 0
-          },
-          {
-            "block_id": 1163,
-            "end": 172,
-            "start": 0
           }
         ],
         "title": "arXiv:2212.14776v3 [cs.LG] 14 May 2023"
       },
       "status": "eligible",
-      "text": "arXiv:2212.14776v3 [cs.LG] 14 May 2023\n1. Introduction\n\n2. We define and introduce a new type of machine learning problem/task, which we call the selective dependence classification (SDC) problem. It captures the essence of problems where attention mechanisms are motivated as a reasonable solution.\n\n3. We define a simplified attention mechanism called the Focus-Classify Attention Model (FCAM) that is apt for SDC problems. Using FCAM for SDC tasks allows for a natural and objective notion of interpretability.\n\n4. We describe and illustrate various modes of operation of an FCAM on SDC tasks,\n\nand example conditions under which the attention model trains well, generalises well, but has poor interpretability.\n\n5. We experimentally analyse some variants of attention models that are designed to improve performance and interpretability via sparsity.\n\n1.2. Related Works\n\nJain and Wallace (2019) and Wiegreffe and Pinter (2019) study the relationship between the attention vector α and real world explanations.\n\nThere have been links made between multiple instance learning (MIL) Maron and Lozano-P´erez (1998); Sabato and Tishby (2012) and attention models Ilse et al. (2018). Attention models are shown to be a good tool to solve MIL problems, but MIL problems do not capture the essence of attention models used in practical architectures.\n\nLatent variable alignment Deng et al. (2018), is standard problem used in the analysis of attention models, and is used as the theoretical basis for deriving the various loss functions used in attention models via approximations of maximum likelihood. The SDC task defined in this paper can be viewed as a special case of latent variable alignment with a few extra assumptions that make the measurement of interpretability easier.\n\n1.3. Interpretability and Attention models\n\nIn numerous NLP tasks and other domains, neural attention has emerged as a critical component of many state-of-the-art results. One primary reason for such results is often",
+      "text": "arXiv:2212.14776v3 [cs.LG] 14 May 2023\n1. Introduction\n1.2. Related Works\n\nJain and Wallace (2019) and Wiegreffe and Pinter (2019) study the relationship between the attention vector α and real world explanations.\n\nThere have been links made between multiple instance learning (MIL) Maron and Lozano-P´erez (1998); Sabato and Tishby (2012) and attention models Ilse et al. (2018). Attention models are shown to be a good tool to solve MIL problems, but MIL problems do not capture the essence of attention models used in practical architectures.\n\nLatent variable alignment Deng et al. (2018), is standard problem used in the analysis of attention models, and is used as the theoretical basis for deriving the various loss functions used in attention models via approximations of maximum likelihood. The SDC task defined in this paper can be viewed as a special case of latent variable alignment with a few extra assumptions that make the measurement of interpretability easier.",
       "token_budget": {
         "estimated_tokens": null,
         "limit": 4096,
         "provider_tokens": null,
-        "utf8_bytes": 1998
+        "utf8_bytes": 979
       },
       "type": "narrative"
     },
     {
-      "content_sha256": "78a190d99e919ca0301dfc05cf7846b01c2fd8304f05e61630bd86ecefa00b56",
-      "id": "embed-229c83459b2ac0bb08bb2862775290bb54669f594038160827ff19cf95d8f8f3",
+      "content_sha256": "3197cfd3be3dea2831b27e4624d8de2169a1ea626d9d6e0079379018953898d2",
+      "id": "embed-46ecc1004ddf92386cb05bd0f82cf6117c11cd5de5972c9d41bf2bbceb5fc130",
       "reason": null,
       "relationships": [
         {
-          "kind": "parent_id",
-          "strength": "explicit",
-          "target_id": "1201"
-        },
-        {
-          "kind": "previous_chunk_id",
+          "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-4afc5620a4df0a5734b8b3ae"
+          "target_id": "chunk-d85a5c74854f77c6c63f6cbb"
         },
         {
           "kind": "section",
@@ -666,10 +690,92 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
-        "anchor_id": "chunk-823c804a8b6e4d834f63b046",
+        "anchor_id": "chunk-2f86296d811b3d6c2c7b38be",
+        "asset_refs": [],
+        "block_ids": [
+          1163
+        ],
+        "document_id": "113771bd-bacc-5e41-837a-411190be5ad5",
+        "filename": "2212.14776v3.pdf",
+        "heading_ids": [
+          1158,
+          1152,
+          "blk-29"
+        ],
+        "heading_path": [
+          "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "f4eaf98de1c40ed4",
+        "source_lineage_ids": [
+          1163
+        ],
+        "source_version": "98890697-c6b0-58e3-92e4-5bb5cbe6707e",
+        "spans": [
+          {
+            "block_id": 1163,
+            "end": 172,
+            "start": 0
+          }
+        ],
+        "title": "arXiv:2212.14776v3 [cs.LG] 14 May 2023"
+      },
+      "status": "eligible",
+      "text": "arXiv:2212.14776v3 [cs.LG] 14 May 2023\n1. Introduction\n1.3. Interpretability and Attention models\n\nIn numerous NLP tasks and other domains, neural attention has emerged as a critical component of many state-of-the-art results. One primary reason for such results is often",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 271
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "1d1f5f528c418bc01c709bba5507e2eb53241299857ae6289fa98a00b653764e",
+      "id": "embed-4b43a66ef4ce2c9b0a60b2297df2677165ac00a8ee3c7d573c923f0abf3dadaa",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "parent_id",
+          "strength": "explicit",
+          "target_id": "1201"
+        },
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-2f86296d811b3d6c2c7b38be"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "1152"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-d85a5c74854f77c6c63f6cbb",
         "asset_refs": [],
         "block_ids": [
           1200,
@@ -681,17 +787,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1200,
           "blk-69",
@@ -724,24 +832,24 @@
         "title": "arXiv:2212.14776v3 [cs.LG] 14 May 2023"
       },
       "status": "eligible",
-      "text": "arXiv:2212.14776v3 [cs.LG] 14 May 2023\n1. Introduction\n\nattributed to the ability of these models to attend to a specific part of the input for the downstream task. To this part, we raise the following questions\n\n1. How can we compare the performance of attention models on a particular task?\n\n2. How can we quantitatively measure the interpretability of attention models?\n\nThe main character in the play of the attention mechanism is the attention vector. Intuitively, the attention vector specifies which part of the input is responsible for the downstream task. In this paper we analyse the attention vector by comparing it with the ‘ideal’ selection that chooses only the relevant input segment.",
+      "text": "arXiv:2212.14776v3 [cs.LG] 14 May 2023\n1. Introduction\n1.3. Interpretability and Attention models\n\nattributed to the ability of these models to attend to a specific part of the input for the downstream task. To this part, we raise the following questions\n\n1. How can we compare the performance of attention models on a particular task?\n\n2. How can we quantitatively measure the interpretability of attention models?\n\nThe main character in the play of the attention mechanism is the attention vector. Intuitively, the attention vector specifies which part of the input is responsible for the downstream task. In this paper we analyse the attention vector by comparing it with the ‘ideal’ selection that chooses only the relevant input segment.",
       "token_budget": {
         "estimated_tokens": null,
         "limit": 4096,
         "provider_tokens": null,
-        "utf8_bytes": 703
+        "utf8_bytes": 746
       },
       "type": "narrative"
     },
     {
       "content_sha256": "2560ccd4ae127c14e3a39f1c8dcf737ee79acc5a37167f90a6de876574225286",
-      "id": "embed-ce049d27a7cb737c51fbfb1a8e82c65ab2286e2c201ae312690eff44cdb6d620",
+      "id": "embed-95c475bd13b3e307ea70df8a6a6d77039749e4f141fbe91cc0647e1c8569ae8d",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-3849e6e426795746d70118fd"
+          "target_id": "chunk-54fc9d50e4f406e9ccec4561"
         },
         {
           "kind": "section",
@@ -755,7 +863,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-90fe897c6ad7e61dba869c14",
+        "anchor_id": "chunk-b6116e3bd21c70012406b751",
         "asset_refs": [],
         "block_ids": [
           1204,
@@ -775,7 +883,7 @@
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1204,
           1205
@@ -807,7 +915,7 @@
     },
     {
       "content_sha256": "3f6399f5174c2df3674ce3133e082af577d5346e7d8b2c4c6b6740c9e4166c64",
-      "id": "embed-d67b461730ce7a13f1adf1b2aad88ddba7d481d6566e6c257f56e3b3e86c53f9",
+      "id": "embed-1ecfa1fada4643a3bd27e8f545c79969330a61de63d6de57861632905d625c4b",
       "reason": null,
       "relationships": [
         {
@@ -818,7 +926,7 @@
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-90fe897c6ad7e61dba869c14"
+          "target_id": "chunk-b6116e3bd21c70012406b751"
         },
         {
           "kind": "section",
@@ -832,7 +940,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-3849e6e426795746d70118fd",
+        "anchor_id": "chunk-54fc9d50e4f406e9ccec4561",
         "asset_refs": [],
         "block_ids": [
           1209,
@@ -853,7 +961,7 @@
           4
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1209,
           "blk-79",
@@ -891,7 +999,7 @@
     },
     {
       "content_sha256": "cda5e06e8807c29c4aa692c384025aaf1124f91e1f7a11242295cc17d5500b8b",
-      "id": "embed-78f378407560f4ae7dc5b6ca51ab4c02eef4eb5aea4a57a4a1c5ac44e77d725d",
+      "id": "embed-4dc5d4e111b1beb8f3dca6bf46dabab2c7761ecbc5d949af82461c41f8281afd",
       "reason": null,
       "relationships": [
         {
@@ -906,7 +1014,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-9872b339b29d0c80b59c085f",
+        "anchor_id": "chunk-b1a74490d1db819d7b2c9ef9",
         "asset_refs": [],
         "block_ids": [
           1212
@@ -925,7 +1033,7 @@
           4
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1212
         ],
@@ -951,13 +1059,13 @@
     },
     {
       "content_sha256": "b9e88cc75a8f87dee50c913f7792ad646a2c4b5b754ba81ddb13b4b83c1b675d",
-      "id": "embed-5c6985a7d06b4a75cfc6f61d7c5d6f7016210fb49442fba57fa5224160a6b612",
+      "id": "embed-6fcd1d1ab7a2eb7dc26c5f2bf5e06699bc82090456aebf778fc5317a3d17cf63",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-f134d40094d1a1f2b677bfa5"
+          "target_id": "chunk-d3071a24010caeec1fe8ac65"
         },
         {
           "kind": "section",
@@ -976,7 +1084,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-1d25c9dd6bd9c173a9c8d4fe",
+        "anchor_id": "chunk-b1327aeadedf4ddea3a29d69",
         "asset_refs": [],
         "block_ids": [
           1214,
@@ -1002,7 +1110,7 @@
           5
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1214,
           1215,
@@ -1052,18 +1160,18 @@
     },
     {
       "content_sha256": "a72f517c462d3389d32a85a631bab7b644113956ed87e3e4779e45cfc61a5408",
-      "id": "embed-3c2912ead771232bcfea51ac6885b91184f72c3b4f33e00912cbf49f712252a3",
+      "id": "embed-6e256cb50c2aee3b37321491230ba17b50b6faf8108ba1eaf6f6640826e5ddcc",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-0a0d3ad8fce87e9bdf7c6ed3"
+          "target_id": "chunk-16d241ffaad32f2c18d6008c"
         },
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-1d25c9dd6bd9c173a9c8d4fe"
+          "target_id": "chunk-b1327aeadedf4ddea3a29d69"
         },
         {
           "kind": "section",
@@ -1082,7 +1190,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-f134d40094d1a1f2b677bfa5",
+        "anchor_id": "chunk-d3071a24010caeec1fe8ac65",
         "asset_refs": [],
         "block_ids": [
           1220,
@@ -1104,7 +1212,7 @@
           5
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1220,
           1221
@@ -1136,13 +1244,13 @@
     },
     {
       "content_sha256": "2bff7c43dca4d5b3bc59848d92083751c643757ca71a5f9a5d7f073b0722bc2b",
-      "id": "embed-57b61b788ee61a28f2a7aeb3fa301bb1fc55a62582659f36a3677fcd7dad8de4",
+      "id": "embed-93269cef40a3d0b80f59912dfa4df0784e3e2a794f5a09fd8d17f157800c65f8",
       "reason": null,
       "relationships": [
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-f134d40094d1a1f2b677bfa5"
+          "target_id": "chunk-d3071a24010caeec1fe8ac65"
         },
         {
           "kind": "section",
@@ -1161,7 +1269,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-0a0d3ad8fce87e9bdf7c6ed3",
+        "anchor_id": "chunk-16d241ffaad32f2c18d6008c",
         "asset_refs": [],
         "block_ids": [
           1228
@@ -1182,7 +1290,7 @@
           5
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1228
         ],
@@ -1208,13 +1316,13 @@
     },
     {
       "content_sha256": "c134f93e2595e6cda9cd5c1b1e1bb8f16d251dd73154c3d909064655fc16a3b1",
-      "id": "embed-4a38a29e9d3df901e2db53ae6f2a6863b27bf01b69df9e10cc6a1aac3ee5b412",
+      "id": "embed-752b5705cf8e719d26ac5b8c6f0fda2fc3995ffe9cbaae2630b62b3c2fe18557",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-a8cd3eb9c93cad157639419b"
+          "target_id": "chunk-ae059d516efe6431e15763cc"
         },
         {
           "kind": "section",
@@ -1233,7 +1341,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-60ffcb307d230696b110594b",
+        "anchor_id": "chunk-e11c4cc96cc5b040574c7344",
         "asset_refs": [],
         "block_ids": [
           1230,
@@ -1257,7 +1365,7 @@
           6
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1230,
           1233,
@@ -1295,13 +1403,13 @@
     },
     {
       "content_sha256": "b8e12faf7e217ddfe3eb9e919daae0597cf4150ed775f4cc20edf266d5069825",
-      "id": "embed-517f75d590bed6c1e0100a4ff8c658ba7b21e3308c30c0e00ae6cc866572050c",
+      "id": "embed-38c17711b7c14a09aba3a4430ed7a9dd039f628463b0a28cb0ff7c3af3d4088b",
       "reason": null,
       "relationships": [
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-60ffcb307d230696b110594b"
+          "target_id": "chunk-e11c4cc96cc5b040574c7344"
         },
         {
           "kind": "section",
@@ -1320,7 +1428,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-a8cd3eb9c93cad157639419b",
+        "anchor_id": "chunk-ae059d516efe6431e15763cc",
         "asset_refs": [],
         "block_ids": [
           1238,
@@ -1350,7 +1458,7 @@
           6
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1238,
           1235,
@@ -1430,13 +1538,13 @@
     },
     {
       "content_sha256": "10490928e5e726fa5d7ef42c7c30d8a6254c0252a0c05c7a763d7c734dbc1dd2",
-      "id": "embed-67f05d61086a09adf991986bdf4744763f48bbb906a97266cd1a41c27b5a542c",
+      "id": "embed-e97f803229bc3be5a3a462d058527cf532b231238ba7dfbd7ad0a2558c51fbc9",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-2fff2f6f212cc3d5ae441941"
+          "target_id": "chunk-a2c9963af795436a7e7a7fa8"
         },
         {
           "kind": "section",
@@ -1450,7 +1558,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-582b29b5653034bcf5735999",
+        "anchor_id": "chunk-0483fc10d81a655c7d2621a7",
         "asset_refs": [],
         "block_ids": [
           1250
@@ -1469,7 +1577,7 @@
           6
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1250
         ],
@@ -1495,18 +1603,18 @@
     },
     {
       "content_sha256": "95ab691dbec69319ebaeba0d5a2a4e6a93b3282da6dbbc4ca746dc12df680b30",
-      "id": "embed-9d808febe4dc6ef99d941ce60178cb804729b3f3248eda3be737174b76d78985",
+      "id": "embed-4764029fb5157a18aa89c014d8ce562c22ad7588f9662ea6dedbe02588e2ee24",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-396df99661bebfd49b52d954"
+          "target_id": "chunk-58890cf5a68517722230f114"
         },
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-582b29b5653034bcf5735999"
+          "target_id": "chunk-0483fc10d81a655c7d2621a7"
         },
         {
           "kind": "section",
@@ -1520,7 +1628,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-2fff2f6f212cc3d5ae441941",
+        "anchor_id": "chunk-a2c9963af795436a7e7a7fa8",
         "asset_refs": [],
         "block_ids": [
           1264,
@@ -1540,7 +1648,7 @@
           7
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1264,
           1262
@@ -1572,18 +1680,18 @@
     },
     {
       "content_sha256": "108a23252bc3059616ea9e31b92521560135f802cbab3a0d1ee628e0317b776e",
-      "id": "embed-17a0023c0c385f6279867b4e297cd95b5cf5a959687e34c7ad408a5a09b2a6cb",
+      "id": "embed-6919ab108244a4802bdf0b2dd4553e311d8e3ec94794ed95f9a088263961067d",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-1a8a474666f8ab37c905cb90"
+          "target_id": "chunk-04fd56e2136fde83221f47e6"
         },
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-2fff2f6f212cc3d5ae441941"
+          "target_id": "chunk-a2c9963af795436a7e7a7fa8"
         },
         {
           "kind": "section",
@@ -1597,7 +1705,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-396df99661bebfd49b52d954",
+        "anchor_id": "chunk-58890cf5a68517722230f114",
         "asset_refs": [],
         "block_ids": [
           1258,
@@ -1617,7 +1725,7 @@
           7
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1258,
           1260
@@ -1649,18 +1757,18 @@
     },
     {
       "content_sha256": "5109cabaa3ce50b86fac4d2c93dcb2cad0aeade585d9475fbc33d9bbe05d8d7b",
-      "id": "embed-5eb2687b14cffcad43adf28cfebcb7f76f59812973502376283e53bbb337c324",
+      "id": "embed-ebd7ecfb73cf6e41ab161659d40dcee25ea6013ac9c806d5ffb477ca566c56ea",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-3b1520f89efefaaa22b02044"
+          "target_id": "chunk-fdbbf56fdc4bad34bf9ec5fb"
         },
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-396df99661bebfd49b52d954"
+          "target_id": "chunk-58890cf5a68517722230f114"
         },
         {
           "kind": "section",
@@ -1674,7 +1782,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-1a8a474666f8ab37c905cb90",
+        "anchor_id": "chunk-04fd56e2136fde83221f47e6",
         "asset_refs": [],
         "block_ids": [
           1275,
@@ -1699,7 +1807,7 @@
           7
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1275,
           1274,
@@ -1761,13 +1869,13 @@
     },
     {
       "content_sha256": "432a20f422847b5425cb1d67554011f325a89048e64f524345ff26c1cd61bb49",
-      "id": "embed-a313084c8fbdaed36c210280e09f78a99459dac31b327fbe611c3c898d2464d3",
+      "id": "embed-ec33144f3abbdf8be30002e3feca92c94ad0a2c042e1fdccf48009a36b3321d1",
       "reason": null,
       "relationships": [
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-1a8a474666f8ab37c905cb90"
+          "target_id": "chunk-04fd56e2136fde83221f47e6"
         },
         {
           "kind": "section",
@@ -1781,7 +1889,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-3b1520f89efefaaa22b02044",
+        "anchor_id": "chunk-fdbbf56fdc4bad34bf9ec5fb",
         "asset_refs": [],
         "block_ids": [
           1278,
@@ -1802,7 +1910,7 @@
           7
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1278,
           1279,
@@ -1840,13 +1948,13 @@
     },
     {
       "content_sha256": "49bc0f60f73f77361642f5d0936136372e44e0b8d420775d7a1ddabf361e14b7",
-      "id": "embed-bad3bc808871de9c9f681ad70279daadd6ef6804fe579c74aa733ab156a09bcf",
+      "id": "embed-782b91ef4a4fa959de852e46d60a7dcdfc3addc5681953e35b5f9fb7f006a0f2",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-d6ab55180ffe95067d749e71"
+          "target_id": "chunk-180f41cb201853d74a5a5a60"
         },
         {
           "kind": "section",
@@ -1865,7 +1973,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-79d094c806ea21acdb649877",
+        "anchor_id": "chunk-f8fdd04f6caf0f024d7176fc",
         "asset_refs": [],
         "block_ids": [
           1282,
@@ -1887,7 +1995,7 @@
           7
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1282,
           1283
@@ -1919,13 +2027,13 @@
     },
     {
       "content_sha256": "4df1cd4784a9a9167e0895409d87f32a97461739a090794812058d0cfafb9461",
-      "id": "embed-c16bea695d82c8fd0bd75876768e84a9f6416943abccfd085cea3245ab11ebf0",
+      "id": "embed-c4139e54acf50df7affde3a8ff42e9f58d01e027ced0211e45b583fa66d75c98",
       "reason": null,
       "relationships": [
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-79d094c806ea21acdb649877"
+          "target_id": "chunk-f8fdd04f6caf0f024d7176fc"
         },
         {
           "kind": "section",
@@ -1944,7 +2052,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-d6ab55180ffe95067d749e71",
+        "anchor_id": "chunk-180f41cb201853d74a5a5a60",
         "asset_refs": [],
         "block_ids": [
           1296
@@ -1965,7 +2073,7 @@
           8
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1296
         ],
@@ -1991,7 +2099,7 @@
     },
     {
       "content_sha256": "6fb870090411a07d7e47cb3dd5dd10bd9701ba74ff6e2b1ceedc81eacd6d04ec",
-      "id": "embed-622ee69be38fc72a12def0daf4ad7bdd81586fd973b8ca225889e84e0657f1ad",
+      "id": "embed-9c0ef02ac336502b6bbc9abd5b46abd27cb49635a0c29e8d91386e977dbd3809",
       "reason": null,
       "relationships": [
         {
@@ -2011,7 +2119,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-581bc4541e437ca7c8ab7da1",
+        "anchor_id": "chunk-784199da9b55e19ac6e67bce",
         "asset_refs": [],
         "block_ids": [
           1298,
@@ -2034,7 +2142,7 @@
           8
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1298,
           1299,
@@ -2072,13 +2180,13 @@
     },
     {
       "content_sha256": "66539bfb9704702d1a0420e9a27c03eb580d1de370f1755b5bfe5be51bed94b6",
-      "id": "embed-f5f3d9eb668093dd76ea94d70e87e1ee61f014e38badbffb65d42c7904e4aa3e",
+      "id": "embed-e5eaf542a8522520b2a304294fddc99124d027bd4b0a7a572e0501b7c031eeb8",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-52de55fa237ac5f0998ca424"
+          "target_id": "chunk-07aa138022b2646032b8f624"
         },
         {
           "kind": "section",
@@ -2097,7 +2205,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-979e962d6333a9a191bbed0e",
+        "anchor_id": "chunk-b586e8e32c6d44f820ea787d",
         "asset_refs": [],
         "block_ids": [
           1302
@@ -2118,7 +2226,7 @@
           8
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1302
         ],
@@ -2144,13 +2252,13 @@
     },
     {
       "content_sha256": "9662f945e93d8d82a968c67b3b1897ad44b02be5309b740d0c5fd9eb509df092",
-      "id": "embed-748d598dbfde22f22bd098dffbd5514de8d8db6c3702767a88687e65977978d4",
+      "id": "embed-14319538b2e5e03068bd1094f155f7e5de80f1923870a92b7448cf5018ebfbf7",
       "reason": null,
       "relationships": [
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-979e962d6333a9a191bbed0e"
+          "target_id": "chunk-b586e8e32c6d44f820ea787d"
         },
         {
           "kind": "section",
@@ -2169,7 +2277,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-52de55fa237ac5f0998ca424",
+        "anchor_id": "chunk-07aa138022b2646032b8f624",
         "asset_refs": [],
         "block_ids": [
           1314,
@@ -2192,7 +2300,7 @@
           9
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1314,
           1315,
@@ -2230,13 +2338,13 @@
     },
     {
       "content_sha256": "5f32d37a18f7fb73dd7452c80a6af7718f15f6be3f28debbf2367f296b44681c",
-      "id": "embed-afd13a476d45170fbd71238ebf0c1ef6f0ac2006d243a4ea4d8e443d716402b9",
+      "id": "embed-96a7a664918d748a9058b3985abe3c2856eea1cdfac475650f23bc0b36b2d041",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-a04719d722eed1572f91c08d"
+          "target_id": "chunk-2f17004bac44a7f570e863cf"
         },
         {
           "kind": "section",
@@ -2250,7 +2358,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-0ab26fe1dcd1cf33fd100e1d",
+        "anchor_id": "chunk-93ff9fda304f8568e145ece0",
         "asset_refs": [],
         "block_ids": [
           1318,
@@ -2278,7 +2386,7 @@
           10
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1318,
           1319,
@@ -2352,18 +2460,18 @@
     },
     {
       "content_sha256": "fc9a80205fbb3e9cd9124aa2b186a8145ac220122827f8a0d7f4fde060f30e21",
-      "id": "embed-96d5bf6b520e29b802c8fcd09067a827e82c84df1bb86a989f8cdca69569c16c",
+      "id": "embed-ddd45e5c114f3ccb1a869cb4905d4e69edfa6cdcae969ce26a07848b2f433158",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-f5e5e3fda5abf9b6af8fc309"
+          "target_id": "chunk-8c5d55cc5faf9cdaa107c167"
         },
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-0ab26fe1dcd1cf33fd100e1d"
+          "target_id": "chunk-93ff9fda304f8568e145ece0"
         },
         {
           "kind": "section",
@@ -2377,7 +2485,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-a04719d722eed1572f91c08d",
+        "anchor_id": "chunk-2f17004bac44a7f570e863cf",
         "asset_refs": [],
         "block_ids": [
           1355,
@@ -2407,7 +2515,7 @@
           10
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1355,
           1329,
@@ -2499,18 +2607,18 @@
     },
     {
       "content_sha256": "3106f6b8446d55f720bd1d51499cdf4265e00b21602369b4d54882bef9b8e589",
-      "id": "embed-c1815fcc674a21cde1a172dfa61d3c1a1842b01d097544c90cd08445ba68537a",
+      "id": "embed-0cb7dda19d5c97f4940301b39e8dae21a863a1faecc40d55c5a57e306756ee47",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-09cf72f7045a950b1516258d"
+          "target_id": "chunk-f42b570616125e5cb4ba1843"
         },
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-a04719d722eed1572f91c08d"
+          "target_id": "chunk-2f17004bac44a7f570e863cf"
         },
         {
           "kind": "section",
@@ -2524,7 +2632,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-f5e5e3fda5abf9b6af8fc309",
+        "anchor_id": "chunk-8c5d55cc5faf9cdaa107c167",
         "asset_refs": [],
         "block_ids": [
           1366,
@@ -2549,7 +2657,7 @@
           10
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1366,
           1367,
@@ -2611,18 +2719,18 @@
     },
     {
       "content_sha256": "1a98157c57cd277bcece294c9f0a04a4e93feaae53f69cc8746635fb49a53dd4",
-      "id": "embed-4d4a9ebecebf54b5abc50ce16326512ed11dff5c5368949ea5c9c5b5e59ca6b6",
+      "id": "embed-3a911b31f1b083fb51263b4ccb8fc2d1a7a2a63eebcfc441d99573f2e7e3c3a4",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-2325017ad3c27c9ace245263"
+          "target_id": "chunk-6312405cf0ea0f7d64c39c39"
         },
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-f5e5e3fda5abf9b6af8fc309"
+          "target_id": "chunk-8c5d55cc5faf9cdaa107c167"
         },
         {
           "kind": "section",
@@ -2636,7 +2744,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-09cf72f7045a950b1516258d",
+        "anchor_id": "chunk-f42b570616125e5cb4ba1843",
         "asset_refs": [],
         "block_ids": [
           1370,
@@ -2658,7 +2766,7 @@
           10
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1370,
           1371,
@@ -2702,13 +2810,13 @@
     },
     {
       "content_sha256": "bcfb58a42e3ac83b23c38d49bb63008e2e459670a8b9d13d98ce11f6e8d570dd",
-      "id": "embed-a80c05d32e1b95b3903d586039276333e2a1f0b62e412ca93b663a21b8d289c5",
+      "id": "embed-163576d1511e58cacc4f6f594407e3219453822872333f012039b6a87b0f0e0b",
       "reason": null,
       "relationships": [
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-09cf72f7045a950b1516258d"
+          "target_id": "chunk-f42b570616125e5cb4ba1843"
         },
         {
           "kind": "section",
@@ -2722,7 +2830,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-2325017ad3c27c9ace245263",
+        "anchor_id": "chunk-6312405cf0ea0f7d64c39c39",
         "asset_refs": [],
         "block_ids": [
           1383,
@@ -2743,7 +2851,7 @@
           11
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1383,
           1384,
@@ -2781,7 +2889,7 @@
     },
     {
       "content_sha256": "b21e630727bc83ce4484b54ed31d497b11c8ec7d1cf07f2b5ec857e409d4af4f",
-      "id": "embed-728865063dcaf1696133c552fafbeead0e96edea687285ddc910dcd3283aa27f",
+      "id": "embed-5865949880fb7e1d07a6f830c0921f9c4643377f4f193922484ac0e249ba5c82",
       "reason": null,
       "relationships": [
         {
@@ -2796,7 +2904,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-d1360e4298c86d19afce8d6e",
+        "anchor_id": "chunk-24a1358cb4aa48d42a83b880",
         "asset_refs": [],
         "block_ids": [
           1387
@@ -2815,7 +2923,7 @@
           11
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1387
         ],
@@ -2841,7 +2949,7 @@
     },
     {
       "content_sha256": "b988e2ae06640f06ba6dba9ce0dd5b82d91c9a1ccf4c2e3d731fd1e32cb3b573",
-      "id": "embed-a633804e91b7be38425e6ce31c2f705012059c5866fd0f5cda7792886c57ef68",
+      "id": "embed-d854c0a5da4100f11e4e30ed72f645c4b21c6bc0141aa23f610aac70f6ba668b",
       "reason": null,
       "relationships": [
         {
@@ -2861,7 +2969,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-3ffeb7331b88e8a0c2046d4b",
+        "anchor_id": "chunk-586cb06a01aedd111dae1818",
         "asset_refs": [],
         "block_ids": [
           1389,
@@ -2898,7 +3006,7 @@
           12
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1389,
           1390,
@@ -3014,13 +3122,13 @@
     },
     {
       "content_sha256": "93adac43d44315066b4e8995d49b593506dd46cb3d1fffd9b1897171d5fa29af",
-      "id": "embed-8cdfb7e2259a612953199e7f93da616cee9935dd3c6df86aa58c61a909460702",
+      "id": "embed-452016ec0279412b388c1bf3c43c862dcf7102bc40502e69f868b08968908c4d",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-6229e148feb46c54e1d2c63c"
+          "target_id": "chunk-2b1eda078f0a852211a0c40f"
         },
         {
           "kind": "parent_id",
@@ -3044,7 +3152,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-7d3f574dea6d2628fbd9fdd6",
+        "anchor_id": "chunk-1cf9f23ad3fc9f33054707a4",
         "asset_refs": [],
         "block_ids": [
           1433,
@@ -3073,7 +3181,7 @@
           13
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1433,
           "blk-235",
@@ -3141,7 +3249,7 @@
     },
     {
       "content_sha256": "f82746ecddfe2e6a43c331d4a9fc3b841f4f6fb2f4a7adf5f663cab0ba2c208b",
-      "id": "embed-1b8f0b1b2afd897abf8ac262c6d64d078f6181ae208c2f0659e06dad5b5ad5b9",
+      "id": "embed-92a56f1fd8edb35d88b8926010547aeb0939af41bb0390db2c84e500cb0a4051",
       "reason": null,
       "relationships": [
         {
@@ -3152,7 +3260,7 @@
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-7d3f574dea6d2628fbd9fdd6"
+          "target_id": "chunk-1cf9f23ad3fc9f33054707a4"
         },
         {
           "kind": "section",
@@ -3171,7 +3279,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-6229e148feb46c54e1d2c63c",
+        "anchor_id": "chunk-2b1eda078f0a852211a0c40f",
         "asset_refs": [],
         "block_ids": [
           1439,
@@ -3195,7 +3303,7 @@
           13
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1439,
           "blk-243",
@@ -3239,7 +3347,7 @@
     },
     {
       "content_sha256": "0f5344238f85ed0d984afff2383c85c4e000d3a8c083ec969a725f15473405aa",
-      "id": "embed-e4d3d785b80f7aac11f682a1f325fece7aa34fd89166f57c87753b1f4ee3371b",
+      "id": "embed-45106435083b10f152357daa5b4f402868097d939dba1eb89a1f3e14cad683eb",
       "reason": null,
       "relationships": [
         {
@@ -3254,7 +3362,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-1c8e43bd5f20c7cd73145c16",
+        "anchor_id": "chunk-49126723c28e6a99eeab8e74",
         "asset_refs": [],
         "block_ids": [
           1444
@@ -3273,7 +3381,7 @@
           13
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1444
         ],
@@ -3299,7 +3407,7 @@
     },
     {
       "content_sha256": "18b4ba3b51f2b8199da71366d174294c2ad0a4dbba408be80e73af0a0b02632a",
-      "id": "embed-9d3fbec27d3908c03454e0c981fe1ddb949c5c0a803e19edb686fcf6afcd9b36",
+      "id": "embed-b03715088c66ab9d04450ef7387b6412f6126fa6f9fc79d775dd738597bcf050",
       "reason": null,
       "relationships": [
         {
@@ -3319,7 +3427,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-0f318cf22467e2939b1040a7",
+        "anchor_id": "chunk-0cd03368e540fe3450762ab8",
         "asset_refs": [],
         "block_ids": [
           1446
@@ -3340,7 +3448,7 @@
           13
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1446
         ],
@@ -3366,13 +3474,13 @@
     },
     {
       "content_sha256": "4d53d96f8ae7ada0d0e3e78f117d5f6da7e4b0757ce41b6b6b1549c3a41e74fc",
-      "id": "embed-3d013ca2bc5dd0cde2cb34bdcfad4ad9b22d8ab41896767666d04d5dae340600",
+      "id": "embed-da1069d26d6332bb3de3c70100763719632a43efc377b8fd2739bf1e195b9757",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-2d828db1628072e500cb9c2c"
+          "target_id": "chunk-fa73f472062095a7c55c267a"
         },
         {
           "kind": "parent_id",
@@ -3406,7 +3514,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-f5843a17443b69a2bb206cdb",
+        "anchor_id": "chunk-fd61289b457c7b53de400e7a",
         "asset_refs": [],
         "block_ids": [
           1448,
@@ -3435,7 +3543,7 @@
           14
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1448,
           "blk-253",
@@ -3503,13 +3611,13 @@
     },
     {
       "content_sha256": "4c3b51007ea3fa38017dba0edb2ee744ce1e73ba2b6d1487244df0e791ca0241",
-      "id": "embed-9371898816e1ddeeb4c9a9df026bdef0f78dba1917703439113166763d0cc5c7",
+      "id": "embed-73cd2e7dd35bca5afd091277844213bbb742864533a97c7408455841c6b08a18",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-324588a0ff5fab5464f9fb82"
+          "target_id": "chunk-b3cb9f1ce17f6cfa219ff519"
         },
         {
           "kind": "parent_id",
@@ -3519,7 +3627,7 @@
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-f5843a17443b69a2bb206cdb"
+          "target_id": "chunk-fd61289b457c7b53de400e7a"
         },
         {
           "kind": "section",
@@ -3538,7 +3646,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-2d828db1628072e500cb9c2c",
+        "anchor_id": "chunk-fa73f472062095a7c55c267a",
         "asset_refs": [],
         "block_ids": [
           "blk-260",
@@ -3566,7 +3674,7 @@
           14
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "blk-260",
           1455,
@@ -3634,18 +3742,18 @@
     },
     {
       "content_sha256": "d3e6d08924b438a8d1a767f74d8435a4812eb24d1564ebe99c0e2cea098b44ce",
-      "id": "embed-710ab264df580201bae8e87c6918456601db29f07220da15b394e358795d9b42",
+      "id": "embed-b20b77fb6deea078d4e528839ca3eed1a9cdf78a832b7466f39350267fa3b31c",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-d61e752cb43bbdfa2b1d7e31"
+          "target_id": "chunk-3c203eef4ecef39a5bfc0349"
         },
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-2d828db1628072e500cb9c2c"
+          "target_id": "chunk-fa73f472062095a7c55c267a"
         },
         {
           "kind": "section",
@@ -3664,7 +3772,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-324588a0ff5fab5464f9fb82",
+        "anchor_id": "chunk-b3cb9f1ce17f6cfa219ff519",
         "asset_refs": [],
         "block_ids": [
           1461,
@@ -3692,7 +3800,7 @@
           15
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1461,
           1463,
@@ -3754,18 +3862,18 @@
     },
     {
       "content_sha256": "56be3107f8ec44f98395d76c325a280b74ad4abe146bd1c123fc5bea43da8e4c",
-      "id": "embed-f11dd457269da1365c95e4599fb379506e0bf394f3ce5ef4873a241fbcd88a7e",
+      "id": "embed-6e070a8b771dd6d6992ce9c0a2e73856f69b6a162dff82f7847f8c368e5cdbad",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-fb579cc435dd2e3e0d841574"
+          "target_id": "chunk-5c596563bc465b27590d9b51"
         },
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-324588a0ff5fab5464f9fb82"
+          "target_id": "chunk-b3cb9f1ce17f6cfa219ff519"
         },
         {
           "kind": "section",
@@ -3784,7 +3892,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-d61e752cb43bbdfa2b1d7e31",
+        "anchor_id": "chunk-3c203eef4ecef39a5bfc0349",
         "asset_refs": [],
         "block_ids": [
           1467,
@@ -3812,7 +3920,7 @@
           16
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1467,
           1468,
@@ -3874,13 +3982,13 @@
     },
     {
       "content_sha256": "20174cda61b530926e8cfbb9ed67f179bf9958b374fbf6771c75d359dd5f2e00",
-      "id": "embed-4871934d1eb449dbe407d948b523a59d234988152e176df45487901d282a6792",
+      "id": "embed-97533101bc06da528cb4c2239a05bc9dc1506b1c25e8d8bec0b43cf4f7d2294b",
       "reason": null,
       "relationships": [
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-d61e752cb43bbdfa2b1d7e31"
+          "target_id": "chunk-3c203eef4ecef39a5bfc0349"
         },
         {
           "kind": "section",
@@ -3899,7 +4007,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-fb579cc435dd2e3e0d841574",
+        "anchor_id": "chunk-5c596563bc465b27590d9b51",
         "asset_refs": [],
         "block_ids": [
           1474,
@@ -3925,7 +4033,7 @@
           17
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1474,
           1475,
@@ -3975,7 +4083,7 @@
     },
     {
       "content_sha256": "76834814445dbd44fb9f5eb1d99f553b0dceea0208b9865d3545684b7474e4cf",
-      "id": "embed-f768f2574c7ca25458d2e322322dd695e745d98588c987c50aed69768c22a882",
+      "id": "embed-c3e60d959366ae76b9a1f66215c1064c207338a8b428d1083ce707e96e7f636e",
       "reason": null,
       "relationships": [
         {
@@ -3995,7 +4103,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-22b8c6d5a83757d9e4fd7bad",
+        "anchor_id": "chunk-65dc5338711f276915e40c44",
         "asset_refs": [],
         "block_ids": [
           "section-body-blk-284"
@@ -4014,7 +4122,7 @@
           17
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "section-body-blk-284"
         ],
@@ -4040,13 +4148,13 @@
     },
     {
       "content_sha256": "2a4c0c6bb3961ccc86824fadec53762f51ac9db9d885a94a7301e57b42655f77",
-      "id": "embed-ada55b9f8df9c57ac86f145d0f1dc47a732c5786d20198fd12b56a600b936545",
+      "id": "embed-7e35b15bbf481c0a5238176f67908a5770f3210374b585b30bb7aaa132e58c76",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-bae74d94c5d79816c77c4405"
+          "target_id": "chunk-76e2e95932b008bca3513497"
         },
         {
           "kind": "parent_id",
@@ -4065,7 +4173,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-dba3e1010b0f767592927142",
+        "anchor_id": "chunk-1704f9fa935549fdd05a135e",
         "asset_refs": [],
         "block_ids": [
           113
@@ -4084,7 +4192,7 @@
           17
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           113
         ],
@@ -4110,13 +4218,13 @@
     },
     {
       "content_sha256": "6f58c41f277173328c1c7669da1b5f48e0ad44a1ed0750563770f0342fc790e2",
-      "id": "embed-b413de0aa12a5e3f6bde88d9fd866a954c4bc65c8145448d796e826c45eedea2",
+      "id": "embed-c3df0e5d34ae27e97f06913d4c85d4e6153e9422b6ad126a51a5e39997442076",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-61db82455c268a7d7316e552"
+          "target_id": "chunk-b75bde90fa0f9f1e9fa8bf23"
         },
         {
           "kind": "parent_id",
@@ -4126,7 +4234,7 @@
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-dba3e1010b0f767592927142"
+          "target_id": "chunk-1704f9fa935549fdd05a135e"
         },
         {
           "kind": "section",
@@ -4140,7 +4248,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-bae74d94c5d79816c77c4405",
+        "anchor_id": "chunk-76e2e95932b008bca3513497",
         "asset_refs": [],
         "block_ids": [
           115,
@@ -4164,7 +4272,7 @@
           17
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           115,
           1119,
@@ -4220,7 +4328,7 @@
     },
     {
       "content_sha256": "5cc8185b4c8ec68d2244a4ae54d60ae2097895f84199186cafd04a54153c4445",
-      "id": "embed-7fa928f769c5efb4f68732fc50fcfcb473ed082b5d117215e631c28769a2ac3a",
+      "id": "embed-4293207d8954939ff0c8b374b51328e21336e53a7690834b4b9ebff6c1d27451",
       "reason": null,
       "relationships": [
         {
@@ -4231,7 +4339,7 @@
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-bae74d94c5d79816c77c4405"
+          "target_id": "chunk-76e2e95932b008bca3513497"
         },
         {
           "kind": "section",
@@ -4245,7 +4353,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-61db82455c268a7d7316e552",
+        "anchor_id": "chunk-b75bde90fa0f9f1e9fa8bf23",
         "asset_refs": [],
         "block_ids": [
           1133
@@ -4264,7 +4372,7 @@
           17
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1133
         ],
@@ -4290,13 +4398,13 @@
     },
     {
       "content_sha256": "a60d7d2662916fea3e747d645d4cb841d418fc9985321f0318ee3edaebc6ce58",
-      "id": "embed-56e869e05035b3842d32f96ac25aaff2c7990c511e5af9a54b9d94884ba20708",
+      "id": "embed-5ccbb5e70411ceb81ada9660e7bf68c9b93b2bdc05f5e7eaa532b210c6c49e36",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-ae8e198c5b01ae1d13a813bb"
+          "target_id": "chunk-ba4ff09625ef945dd5a2d974"
         },
         {
           "kind": "parent_id",
@@ -4315,7 +4423,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-ac99ec9b1aa96a1c144a58d1",
+        "anchor_id": "chunk-4bd96e4f9af0a28aeeb1283c",
         "asset_refs": [],
         "block_ids": [
           "section-body-blk-297",
@@ -4335,7 +4443,7 @@
           17
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "section-body-blk-297",
           1481
@@ -4367,18 +4475,18 @@
     },
     {
       "content_sha256": "26875aca7bc60520f2b55f1c590ee4912689a11a8a919b3cd4b9024897aca67e",
-      "id": "embed-fb3850f4b622aef009434c605e5398aa0130e3ee60ff3aba2bb2b449d7a094ed",
+      "id": "embed-5b1d026b33d8d43101edbc3333bd9b0749f2aca74d2f949d878abd8ed7595954",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-e11813d3afa24318bd7f878d"
+          "target_id": "chunk-b7636dc1f34dc2c70f7ebd96"
         },
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-ac99ec9b1aa96a1c144a58d1"
+          "target_id": "chunk-4bd96e4f9af0a28aeeb1283c"
         },
         {
           "kind": "section",
@@ -4392,7 +4500,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-ae8e198c5b01ae1d13a813bb",
+        "anchor_id": "chunk-ba4ff09625ef945dd5a2d974",
         "asset_refs": [],
         "block_ids": [
           1498
@@ -4411,7 +4519,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1498
         ],
@@ -4437,13 +4545,13 @@
     },
     {
       "content_sha256": "8ef71967edf853e8242dc17d5f98798a9c0800dfdd13bffad6960a94efef2abb",
-      "id": "embed-0e09b96153bfca86f20af28151c19e6d8005cf5067126bdc68f2cd3a6b42c28c",
+      "id": "embed-4848da0d5acdddd3dec42f2aa5e4c420b76577972e85b2148134dfd777b5c3ec",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-19797ed1192655ac5a5db2eb"
+          "target_id": "chunk-03a13188d732fbf6925a9152"
         },
         {
           "kind": "parent_id",
@@ -4453,7 +4561,7 @@
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-ae8e198c5b01ae1d13a813bb"
+          "target_id": "chunk-ba4ff09625ef945dd5a2d974"
         },
         {
           "kind": "section",
@@ -4467,7 +4575,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-e11813d3afa24318bd7f878d",
+        "anchor_id": "chunk-b7636dc1f34dc2c70f7ebd96",
         "asset_refs": [],
         "block_ids": [
           1501,
@@ -4491,7 +4599,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1501,
           1499,
@@ -4547,18 +4655,18 @@
     },
     {
       "content_sha256": "840775d05907a1726dfd8c873dff40fd691b0b299803ddf3df0d351aabae464a",
-      "id": "embed-c2fedab7b18f0633555d7701e3968706d105e20741389fc9ff5f861c6f56e7b9",
+      "id": "embed-a30b01d07ada3330238a6ae4f274f5921ff05deef5a40962e181dd9d6e73a485",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-a1d2dda31b7332fdfd3048bb"
+          "target_id": "chunk-266404699a62980a82dab67d"
         },
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-e11813d3afa24318bd7f878d"
+          "target_id": "chunk-b7636dc1f34dc2c70f7ebd96"
         },
         {
           "kind": "section",
@@ -4572,7 +4680,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-19797ed1192655ac5a5db2eb",
+        "anchor_id": "chunk-03a13188d732fbf6925a9152",
         "asset_refs": [],
         "block_ids": [
           1509,
@@ -4595,7 +4703,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1509,
           1507,
@@ -4645,13 +4753,13 @@
     },
     {
       "content_sha256": "75b5096a9b783d295c9438117a29156e307791f8cc0fc1864d9d31f576cd9eeb",
-      "id": "embed-9438dc8a53892d47748b54286f04dca48c62018d52f765515e066beaa9dc9a39",
+      "id": "embed-a8ba51e795e4e2a043b9c9eae7c889c771a2585ac31757359e75e59c3489f054",
       "reason": null,
       "relationships": [
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-19797ed1192655ac5a5db2eb"
+          "target_id": "chunk-03a13188d732fbf6925a9152"
         },
         {
           "kind": "section",
@@ -4665,7 +4773,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-a1d2dda31b7332fdfd3048bb",
+        "anchor_id": "chunk-266404699a62980a82dab67d",
         "asset_refs": [],
         "block_ids": [
           1516,
@@ -4688,7 +4796,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1516,
           1514,
@@ -4738,13 +4846,13 @@
     },
     {
       "content_sha256": "2c551f31f4f6e5f946d5555fa180218e229f8c4b3507d41e2c6681d1fb333ed9",
-      "id": "embed-487632d0e3d7427738b11414486d759f258297e409299fb5f6ac675fa51b4518",
+      "id": "embed-01850d6967d1f1456bfb2a54db8ba1f92dc23cb0253e4d6a587775607d018b9c",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-775932aac25dd3f9b05d3225"
+          "target_id": "chunk-802a0dbf1b37db3ffbf41bed"
         },
         {
           "kind": "section",
@@ -4758,7 +4866,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-04d913a74b5f64f91aa5d9e6",
+        "anchor_id": "chunk-d3ba3667b33b21c6b2b2b74e",
         "asset_refs": [],
         "block_ids": [
           1522
@@ -4777,7 +4885,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1522
         ],
@@ -4803,18 +4911,18 @@
     },
     {
       "content_sha256": "9879111655488124b80190744e2b6ea3cd8286ce60741a06b643a5a0d705ccab",
-      "id": "embed-e854cb72903a40418b1fab5c885204e005d1111e745eca87e8e90465cfcf34ae",
+      "id": "embed-dcdc97c226359885a4799d6886e05b199b4bf2dc1d47c7e9b35b8a73f15b95f0",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-8f3a478d30a2b6737da6e8c5"
+          "target_id": "chunk-b98ed153198d2ecc57d70b04"
         },
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-04d913a74b5f64f91aa5d9e6"
+          "target_id": "chunk-d3ba3667b33b21c6b2b2b74e"
         },
         {
           "kind": "section",
@@ -4828,7 +4936,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-775932aac25dd3f9b05d3225",
+        "anchor_id": "chunk-802a0dbf1b37db3ffbf41bed",
         "asset_refs": [],
         "block_ids": [
           1532,
@@ -4849,7 +4957,7 @@
           19
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1532,
           1533,
@@ -4887,18 +4995,18 @@
     },
     {
       "content_sha256": "c4452466737febfdb480df0dc73a57f87f23a7c57db5a2fb89e05106dfa63bb4",
-      "id": "embed-6a94d8028d4050fdaf2a1c49c2c6604de960d28ce3624f47a89c27b64ddb9ea5",
+      "id": "embed-26c01956c7a83455f2761535262d7b278e07a8b30d2695d0bbabb1f5a36b88bb",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-6f2432fdbdcc7a95db4e679b"
+          "target_id": "chunk-bbae3bc3eea22cfa05444ee1"
         },
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-775932aac25dd3f9b05d3225"
+          "target_id": "chunk-802a0dbf1b37db3ffbf41bed"
         },
         {
           "kind": "section",
@@ -4912,7 +5020,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-8f3a478d30a2b6737da6e8c5",
+        "anchor_id": "chunk-b98ed153198d2ecc57d70b04",
         "asset_refs": [],
         "block_ids": [
           1541
@@ -4931,7 +5039,7 @@
           19
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1541
         ],
@@ -4957,18 +5065,18 @@
     },
     {
       "content_sha256": "2493d2492cbfc69e9f33aeb2e860b610f08438de8c7e77455cc00736ef87b230",
-      "id": "embed-3b947d87944fedb626500892e3960b75ae412b6f4d0cd2c5003526e985ee5601",
+      "id": "embed-461f6912ab14762f247d98563ace0c5a07ead13919bd17389ffba28baa0bd016",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-801457c8577b7834e16b4237"
+          "target_id": "chunk-e15d9483447d3ade957e53fa"
         },
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-8f3a478d30a2b6737da6e8c5"
+          "target_id": "chunk-b98ed153198d2ecc57d70b04"
         },
         {
           "kind": "section",
@@ -4982,7 +5090,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-6f2432fdbdcc7a95db4e679b",
+        "anchor_id": "chunk-bbae3bc3eea22cfa05444ee1",
         "asset_refs": [],
         "block_ids": [
           1537,
@@ -5002,7 +5110,7 @@
           19
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1537,
           1543
@@ -5034,7 +5142,7 @@
     },
     {
       "content_sha256": "b390aad9bc0880dfed22abb3b31331edf1be0875c6c1d880d57007876d3d185b",
-      "id": "embed-cb5cfd35e90fcac1b7d947b1a0fa83bfd9ed9e4b8bfe7e0882a146a3159b71b1",
+      "id": "embed-915a7d8af657cd1805205561fb3dc5e34e4fa85fe35aa62501f3958be1479555",
       "reason": null,
       "relationships": [
         {
@@ -5045,7 +5153,7 @@
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-09194dd850769455c713fb4a"
+          "target_id": "chunk-abf53434bcfd1e1a0eaca95a"
         },
         {
           "kind": "parent_id",
@@ -5060,7 +5168,7 @@
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-6f2432fdbdcc7a95db4e679b"
+          "target_id": "chunk-bbae3bc3eea22cfa05444ee1"
         },
         {
           "kind": "section",
@@ -5074,7 +5182,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-801457c8577b7834e16b4237",
+        "anchor_id": "chunk-e15d9483447d3ade957e53fa",
         "asset_refs": [],
         "block_ids": [
           1546,
@@ -5100,7 +5208,7 @@
           20
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1546,
           "blk-356",
@@ -5168,13 +5276,13 @@
     },
     {
       "content_sha256": "ce33e315689959e89c002c9ce4cb9843233b76fda4a9540f7607013bb053d0b6",
-      "id": "embed-7d4e8b7f99c4ccf5e03397e64db7879f253c6b10caaa3c47573d9c066c603822",
+      "id": "embed-f451c4f25ead873c08b42bb349fffd10de83452751cc49dd15dbea91351dccd0",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-e1083a33db0d82757108f21a"
+          "target_id": "chunk-c532ec7381a4c2be1045bc4a"
         },
         {
           "kind": "parent_id",
@@ -5189,7 +5297,7 @@
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-801457c8577b7834e16b4237"
+          "target_id": "chunk-e15d9483447d3ade957e53fa"
         },
         {
           "kind": "section",
@@ -5203,7 +5311,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-09194dd850769455c713fb4a",
+        "anchor_id": "chunk-abf53434bcfd1e1a0eaca95a",
         "asset_refs": [],
         "block_ids": [
           "blk-368",
@@ -5224,7 +5332,7 @@
           20
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "blk-368",
           "blk-369",
@@ -5262,13 +5370,13 @@
     },
     {
       "content_sha256": "24ee45c0dd1395c4864e30b7c8720e1d84eb675379d55d093be37423794dc760",
-      "id": "embed-58dceedca555f6429302c37e0e2297216844d6ece4f1a1d9c8a58e91ec0d7e56",
+      "id": "embed-84a07e604b8718ff51761085c12625e494c674351e23ac415ce955367d8f7a60",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-4e0d2d61fef6b6febc91fb15"
+          "target_id": "chunk-d3d0214a18ba2d2e99f56689"
         },
         {
           "kind": "parent_id",
@@ -5278,7 +5386,7 @@
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-09194dd850769455c713fb4a"
+          "target_id": "chunk-abf53434bcfd1e1a0eaca95a"
         },
         {
           "kind": "section",
@@ -5292,7 +5400,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-e1083a33db0d82757108f21a",
+        "anchor_id": "chunk-c532ec7381a4c2be1045bc4a",
         "asset_refs": [],
         "block_ids": [
           68,
@@ -5312,7 +5420,7 @@
           20
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           68,
           70
@@ -5344,7 +5452,7 @@
     },
     {
       "content_sha256": "f3e894e2f3da257fdb94e6eb3be2be4f9a913f74224b72b2c4a67edea004675b",
-      "id": "embed-fcab12c34680394decf3af152e1b4951624a09fc0ffe673f05fc08ee962b8a9b",
+      "id": "embed-ca7c0394ba12d39356fbe4fecedd4d4c59d42b32ce59c29ddbd875d81c5093a1",
       "reason": null,
       "relationships": [
         {
@@ -5355,7 +5463,7 @@
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-e1083a33db0d82757108f21a"
+          "target_id": "chunk-c532ec7381a4c2be1045bc4a"
         },
         {
           "kind": "section",
@@ -5369,7 +5477,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-4e0d2d61fef6b6febc91fb15",
+        "anchor_id": "chunk-d3d0214a18ba2d2e99f56689",
         "asset_refs": [],
         "block_ids": [
           75,
@@ -5401,7 +5509,7 @@
           20
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           75,
           83,
@@ -5505,13 +5613,13 @@
     },
     {
       "content_sha256": "959610390f810c1fbdcb73b59037206025559aa585b681b4bea67c4505400d83",
-      "id": "embed-31575d167a939fa00a2497ce2768bb87b40713a622d710e0b515dcebb640b0b4",
+      "id": "embed-218ad2b55ccc7a10dbd8d89b30bd79cc96cad61d2ec256d7e5d9fcf003a7ab37",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-6834f7d956e883e472ce19eb"
+          "target_id": "chunk-316820f145001b0c60f6fa52"
         },
         {
           "kind": "section",
@@ -5525,7 +5633,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-546ed77f6d9c815752090119",
+        "anchor_id": "chunk-c4a7c0cf98f21eb51d9be115",
         "asset_refs": [],
         "block_ids": [
           1550
@@ -5544,7 +5652,7 @@
           21
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1550
         ],
@@ -5570,18 +5678,18 @@
     },
     {
       "content_sha256": "a0d6dbb14455c9286af8fe625c78f47ce778ca524f4e91c9799e086516898430",
-      "id": "embed-f44251e894d7b2d5de78866c608922be113e8e8bf94cecc21b4a1d0c122c12b5",
+      "id": "embed-4dfc8175b804d6739af9199d84429c5a31e033d3c99f5b87a895ecb3f2e3d012",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-9d0d16ee7c4aa7ccfe0cd0f9"
+          "target_id": "chunk-533027ac50482b7288ef3fa3"
         },
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-546ed77f6d9c815752090119"
+          "target_id": "chunk-c4a7c0cf98f21eb51d9be115"
         },
         {
           "kind": "section",
@@ -5595,7 +5703,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-6834f7d956e883e472ce19eb",
+        "anchor_id": "chunk-316820f145001b0c60f6fa52",
         "asset_refs": [],
         "block_ids": [
           1558
@@ -5614,7 +5722,7 @@
           22
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1558
         ],
@@ -5640,18 +5748,18 @@
     },
     {
       "content_sha256": "d19804a9147fec18409b05cadb260f830a1f4b927060d8672c34ce6e892df463",
-      "id": "embed-7e30bf84bc6567f3bfed8f185b5f48a0b5be173842a0dc03ec7d9153799ecc46",
+      "id": "embed-ae3322da5b4b5fdbb55fb3e4f59658d0e2dfa41a10cdb8c71b9e794e03cace83",
       "reason": null,
       "relationships": [
         {
           "kind": "next_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-ae4a7317039c3291f6806393"
+          "target_id": "chunk-8f41c59afc5d68d4d95a352e"
         },
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-6834f7d956e883e472ce19eb"
+          "target_id": "chunk-316820f145001b0c60f6fa52"
         },
         {
           "kind": "section",
@@ -5665,7 +5773,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-9d0d16ee7c4aa7ccfe0cd0f9",
+        "anchor_id": "chunk-533027ac50482b7288ef3fa3",
         "asset_refs": [],
         "block_ids": [
           1568
@@ -5684,7 +5792,7 @@
           23
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1568
         ],
@@ -5710,13 +5818,13 @@
     },
     {
       "content_sha256": "0e2d0b0742d1f404f6db32cac8bd5b7463b98e6d0049cc3e5fd790d51c382bad",
-      "id": "embed-2e182beeeb01402bf91e87d150614af76a03bbe760d773ef0f98dc0536c52b7d",
+      "id": "embed-676ce53a4b9ffd9ae487b9fcbf62f10e9e8958bb2d81c7e98c5ab4a4b38a8980",
       "reason": null,
       "relationships": [
         {
           "kind": "previous_chunk_id",
           "strength": "proximity",
-          "target_id": "chunk-9d0d16ee7c4aa7ccfe0cd0f9"
+          "target_id": "chunk-533027ac50482b7288ef3fa3"
         },
         {
           "kind": "section",
@@ -5730,7 +5838,7 @@
         }
       ],
       "source": {
-        "anchor_id": "chunk-ae4a7317039c3291f6806393",
+        "anchor_id": "chunk-8f41c59afc5d68d4d95a352e",
         "asset_refs": [],
         "block_ids": [
           1577
@@ -5749,7 +5857,7 @@
           24
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1577
         ],
@@ -5775,7 +5883,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-2e57affbbe9e5b8ffa890c047bd2a62b2e687f153ea4ff8614be85dfbd5a11fc",
+      "id": "embed-c555bd781db758f5348695379b08c789180bbf3c115a6edb6a0aaba05589e892",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -5824,7 +5932,7 @@
           2
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1162
         ],
@@ -5844,7 +5952,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-eb846903a8af7cb474a1f1459a6e580c421d30359473801cd102aacd5c234035",
+      "id": "embed-c729ba64ca9671b4fa42a62227a9cb3c8357f9006acb32936fb7562b2c2f306e",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -5913,7 +6021,7 @@
           2
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1139
         ],
@@ -5933,7 +6041,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-f1ee4ef4ad80ef3d9c36b174fca288c8b87dd5d0db1ef92ae5b39c65a97a57ec",
+      "id": "embed-694a984963677c65428430f40ee91f7051aa5284ca5340adfaa8f20055cb7d88",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -5945,6 +6053,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -5959,17 +6072,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1165
         ],
@@ -5989,7 +6104,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-051de41a724d012e7c9e08f7e30196ac40e09397eb29077b13444adc966ab5d0",
+      "id": "embed-f77c5c8c8254b873e08ae232b865997de12686be8ed42fd12ec0b61c1043c38d",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -6001,6 +6116,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -6013,17 +6133,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1166
         ],
@@ -6043,7 +6165,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-312b32e0193aa23b89d467b0d5a36f3aba234eb0f4063784dbdb5265245c2113",
+      "id": "embed-9d2e2f10d29a3f4de28348ad3ab73066f0164249d9f15846a71767601ec055e9",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -6055,6 +6177,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -6067,17 +6194,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1168
         ],
@@ -6097,7 +6226,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-8e8cb7c68bdc2d2bfd850c2d3e20f310d5d9855b3f2728961775767d45c6d76e",
+      "id": "embed-13f88ac6968a0000b9a11d6ccb669e465f6fb49cc2001dcbcc801640d445dacd",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -6109,6 +6238,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -6121,17 +6255,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1169
         ],
@@ -6151,7 +6287,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-b00a7b1c571ca92ebb23750795f1c8689b2a6b88ccbcd5ff3dc1359076edc800",
+      "id": "embed-637f8113196edc7d3fda86d5f90681b2a977905c3ad724ef4d4ffc0294296c68",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -6163,6 +6299,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -6175,17 +6316,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1170
         ],
@@ -6205,7 +6348,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-bba1e428b7148565785f0b8c13f4e1c90558338f042935bf12e55cc27ee1e401",
+      "id": "embed-bcad910ed46f6ed4fe40194829957ce13e16ad6d2dd367aba4c77c0e2cd8521e",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -6217,6 +6360,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -6229,17 +6377,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1171
         ],
@@ -6259,7 +6409,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-d29863ab3d4ca5afc3d3346993c62bb9695de90f965cf4cbc878a9f99d5a71be",
+      "id": "embed-0a2a523b588935c901bfc5dfe3a7f98406457f77402dfd416f6d67591a941ec9",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -6271,6 +6421,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -6283,17 +6438,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1172
         ],
@@ -6313,7 +6470,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-757b21dad994a8fc961405cb80dd7a2579e1976dca23b4878d42b177674605e2",
+      "id": "embed-d0b10180123bf814eb6eb9d164db9823d31df5aa13292ae0593f04842403d9f8",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -6325,6 +6482,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -6337,17 +6499,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1173
         ],
@@ -6367,7 +6531,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-3c70549810cce7800c9983929b57b701e8fad3bf5d52603d131679546ea3b033",
+      "id": "embed-3739eb0b9ab04b49862a78ab5e6e5761c047dd3e7c711beea467ba4991a2eeca",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -6379,6 +6543,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -6391,17 +6560,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1174
         ],
@@ -6421,7 +6592,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-61af9ba76f94f136e7e6ff3d0dea49a606555d08055fa05da69d2d18feb985b5",
+      "id": "embed-dc8ecfdd1703182ed48964fe43c57ae7667c2770e8840bc9e9eb16a8d1bf72dc",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -6433,6 +6604,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -6445,17 +6621,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1175
         ],
@@ -6475,7 +6653,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-26032f96f68aa08c2d64d6caadf115d3864074bc6475eaae55afb3faca7bd338",
+      "id": "embed-75a23ca5acee93ab64a5ca1b0e30c4463a570430e92413f851208b2c4f69e9a3",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -6487,6 +6665,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -6499,17 +6682,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1176
         ],
@@ -6529,7 +6714,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-63d7e63f79029aac73c55cc7dfaf14d1d2e0027a22c08f4d0cce72a934fc34bf",
+      "id": "embed-ddb561ad56e4e5b15f02ab903f15965e97e8f52b17327dcece48366f1eb5bf98",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -6541,6 +6726,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -6553,17 +6743,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1167
         ],
@@ -6583,7 +6775,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-7337117c281e2d36b9aff034c50939288b726e527958aca391cb7105e79f4a89",
+      "id": "embed-486b867a6529f68daec79ed60e22bc59c45a01af306464506c9bb7da71660158",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -6595,6 +6787,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -6607,17 +6804,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1177
         ],
@@ -6637,7 +6836,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-ddbfe4594f0902614dde968f5301be771c6392031b811bd294d8a36b6d4c7337",
+      "id": "embed-6675aac0dc9b623e7c21f0d9569547d8ba21171e353f5fd1bf3ec9746f30733e",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -6649,6 +6848,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -6661,17 +6865,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1179
         ],
@@ -6691,7 +6897,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-70b9929a4b88233f7fb0d53e907eedf5c592c3a3af0ffe4d942db687fe7e12b3",
+      "id": "embed-d84ee53ccb77b25f4b6566d78e4b38967f015bc6a83ec99a9296cc53705afb80",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -6703,6 +6909,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -6715,17 +6926,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1180
         ],
@@ -6745,7 +6958,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-d50744530bae4ff60c582b0bb59a829e0ddcc92317c6e898ee5c3823f0c3cd07",
+      "id": "embed-a50496e17868871b636831bf8d8ebadd3faa913d94ed604c0df2d79513b22af7",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -6757,6 +6970,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -6769,17 +6987,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1181
         ],
@@ -6799,7 +7019,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-d726cd61e7c9e8cccc3ab1d9e213f6221ea6a18c9d3242fbdb6e026d2c8b03ab",
+      "id": "embed-39becec24777e67eb4dde692349c8ccec6564e068256e133975bc8feeb585457",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -6811,6 +7031,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -6823,17 +7048,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1182
         ],
@@ -6853,7 +7080,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-d5e04871a8fbb28cdf83acf2bd75527a4cd9377b8575f3ef8035de5a662453bf",
+      "id": "embed-85f1be40ac24d8e9246b54386e3dc48825a23bb4c80f52369e7509daae52e405",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -6865,6 +7092,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -6877,17 +7109,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1183
         ],
@@ -6907,7 +7141,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-d6965e58655a08add322066878894d52687150458e1bf2aef31ad87a987a59e5",
+      "id": "embed-fb74838ea4286bc1dfc5e949227b092e1420080a3474c1d9d64d870a071edd26",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -6919,6 +7153,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -6931,17 +7170,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1184
         ],
@@ -6961,7 +7202,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-8b38da8bf157f35d42313720e2ea501249043a1b29f2036276ed8946d011ba56",
+      "id": "embed-d50ad1b548d0f522fee8a465529a5d351062a688156232d75f439835c9493eb4",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -6973,6 +7214,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -6985,17 +7231,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1185
         ],
@@ -7015,7 +7263,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-23f2b07b9b4b1781dbdd5532ce3e77aa858c9e7c19f3d3c501e6d177361057eb",
+      "id": "embed-545237b5b71921dad8d48b047b4371bba1f5860a7b3bc48a2d9936dbd72e7f4e",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -7027,6 +7275,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -7039,17 +7292,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1186
         ],
@@ -7069,7 +7324,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-65f267b1dab9abf777fdddf6171bb2f22f0a31ea0ed4fc39eff26368e289750f",
+      "id": "embed-e3279fba1831f0039602d0f1baaf4cc5c36fa1d530fe4c09e2e5beff2ad1cfa5",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -7081,6 +7336,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -7093,17 +7353,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1187
         ],
@@ -7123,7 +7385,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-f310af0f3ec04a5ab2215551cb93e0f71022f546509e279f0df2e9b5e6947fb3",
+      "id": "embed-dfb82d70a1d8b2ef83a666815df0f5d91c730f53aab04572434f008f06718e00",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -7135,6 +7397,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -7147,17 +7414,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1178
         ],
@@ -7177,7 +7446,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-39f1335440982d8b1875ac9700c14b2a8c244427bf84894603a2cc6959214a21",
+      "id": "embed-5bc033d1a7a58c754bb82f3f14e29151ed1a412ae5d7b2e5037d7f1d4c445c1c",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -7189,6 +7458,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -7201,17 +7475,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1188
         ],
@@ -7231,7 +7507,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-beeff36c4e3ab69c811117492852201f04526c0dda58c1698fc8793a751e0f77",
+      "id": "embed-2365f4a1c920f3c79c5a8dbabb5501c560f4d2c7f2701ebef80c177602a5af0c",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -7243,6 +7519,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -7255,17 +7536,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1190
         ],
@@ -7285,7 +7568,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-495acab8f71c08fdcd06479f94d05a306843e4364dd55c6caf43ee13564175b2",
+      "id": "embed-aeb14b5c9349dc8335a5d4cf0f521fadbcc3b367754d3c8503d8763b19b92f8f",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -7297,6 +7580,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -7309,17 +7597,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1191
         ],
@@ -7339,7 +7629,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-a2432859ab608fc541b6aae32962ffca2d9a907f361bdd5e2f1a0e2febb37f19",
+      "id": "embed-9fdc1c67d46be61bbacb3ab1a8ce0fc508a9eee5f9f61b09d2ed52f201247699",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -7351,6 +7641,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -7363,17 +7658,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1192
         ],
@@ -7393,7 +7690,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-0199ec527686b9ab38f947eb06a990934bb42c7ecef3f66529638ea1a474dcdb",
+      "id": "embed-fb2dae7efebea09d3c1ac960a75e6c8c68f1b3086658c4fde450090cc1f4bf87",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -7405,6 +7702,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -7417,17 +7719,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1193
         ],
@@ -7447,7 +7751,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-861cd26dfb7860f9292b028aa0676ef2c57ed70ade5e2f323c392c5597fae566",
+      "id": "embed-a2cc567aaa3aaf9c4c960152e560dc4e0e1176cb69589c2b8c8fb88716b20b70",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -7459,6 +7763,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -7471,17 +7780,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1194
         ],
@@ -7501,7 +7812,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-8bbb872912e3319213a8558e448ff691657d3d7b46de9fd82999f5d7bd37c797",
+      "id": "embed-0b524c350914257ccc3e918d0c8577601669149032282eddebd6924b22d6fa51",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -7513,6 +7824,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -7525,17 +7841,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1195
         ],
@@ -7555,7 +7873,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-cfdae76415febeed29b736c58ec54c7b1dfc3672d4e183e91d7650700923a87a",
+      "id": "embed-bb4553b84bf282352981213aecf488330505bd25940d759e279c835ebef853ad",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -7567,6 +7885,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -7579,17 +7902,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1196
         ],
@@ -7609,7 +7934,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-0928f0ceed1ef041ba8e38257ce2af94d47acdecee4d22db5e94f8a4ce526283",
+      "id": "embed-472c9665f6fdb6d592c0cf2188ed457919198e897587ab6c5008dfb52c5bb2ec",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -7621,6 +7946,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -7633,17 +7963,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1197
         ],
@@ -7663,7 +7995,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-9637da663a40f0232dab3d43677e4dbd66cf6f4706298bef2a702dd55df0fd6a",
+      "id": "embed-08ef77ade5ca4353bedf81ac8cc3c8af9a0258798a24e7e1150070288399a7af",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -7675,6 +8007,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -7687,17 +8024,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1198
         ],
@@ -7717,7 +8056,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-9ad1800c1e587d77671d95acf9d48a414b63b7b5ad004586c4361f4def1b2e12",
+      "id": "embed-8bf5513f8134a032de697512e3581e907e2a865265ae31cc8c0a80679c118bbb",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -7729,6 +8068,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -7741,17 +8085,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1189
         ],
@@ -7771,7 +8117,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-29a6233dbee227ece0e22ff735e49be527d2bc2a31279d4bcb71b3aba952736a",
+      "id": "embed-aa7e0785b8e2d9d3f1abec36afec90bd219bbe289d0fe8385a5fdc1c509b6f85",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -7788,6 +8134,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -7800,17 +8151,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1199
         ],
@@ -7830,7 +8183,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-d5d04dba5891a7bd57e648e5011854112fa1ec52816ae089b3611ccc6635679b",
+      "id": "embed-406e404c7c45b076d29fd4584c218e9965c77ef9cf89bf9a70c8459049bd32fe",
       "reason": "standalone_caption",
       "relationships": [
         {
@@ -7847,6 +8200,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -7859,17 +8217,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "blk-66"
         ],
@@ -7889,7 +8249,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-ca8c4b2289ddcff123ab1ff4bba9591899d83b31fdb1684dd19334d7299fa3a1",
+      "id": "embed-280621da2e5805395a57cf74907b6ad25fe9bab500b0f005e4713274d78c57e3",
       "reason": "unresolved_canonical_evidence",
       "relationships": [
         {
@@ -7906,6 +8266,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -7957,17 +8322,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "figure-blk-66",
           1165,
@@ -8021,7 +8388,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-e1f930535b85a14138d50a44fdd023f5832f5d0abc46caf014ea06e586ad5db6",
+      "id": "embed-7de9f7944348dbd6d15e9b6c32cbcf11de0bbe188fc4941527f7f0c238128e29",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -8043,6 +8410,11 @@
           "kind": "section",
           "strength": "explicit",
           "target_id": "1158"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "blk-29"
         }
       ],
       "source": {
@@ -8055,17 +8427,19 @@
         "filename": "2212.14776v3.pdf",
         "heading_ids": [
           1158,
-          1152
+          1152,
+          "blk-29"
         ],
         "heading_path": [
           "arXiv:2212.14776v3 [cs.LG] 14 May 2023",
-          "1. Introduction"
+          "1. Introduction",
+          "1.3. Interpretability and Attention models"
         ],
         "page_refs": [
           3
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1201
         ],
@@ -8085,7 +8459,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-50cd105705706125dc83ad68d7af831d8b0e3f65105128655a7134155c6a0ba5",
+      "id": "embed-b7d11785f1e855c998c245e9d774ff6d0915c053165f772f57528c4e81d66cde",
       "reason": "standalone_caption",
       "relationships": [
         {
@@ -8119,7 +8493,7 @@
           4
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1207
         ],
@@ -8139,7 +8513,7 @@
     },
     {
       "content_sha256": "fae5ce0107a5e9e66a128e27c6744a96314284dd312af93559524fdeeb1350d2",
-      "id": "embed-4fee7ba980df226c1b763701659f629257abed1d9774f91fad1fa2d18adc3bed",
+      "id": "embed-61b604c64c18eee80fd332fc0ad5e4975865631abf065d5ab952c066f0429ba8",
       "reason": null,
       "relationships": [
         {
@@ -8173,7 +8547,7 @@
           4
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1208
         ],
@@ -8193,7 +8567,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-570ec6800a371eb73bc9f88e2ee3dad5909b9ab4fd6b11381ebd5cd7052ec112",
+      "id": "embed-64388051f88d4ff042860b1542651d3a20bf15a94a0f291b90dd24157b8cfe93",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -8237,7 +8611,7 @@
           4
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1210
         ],
@@ -8257,7 +8631,7 @@
     },
     {
       "content_sha256": "e422c6cb30b60cb3216990d82eacfad0ffb56a40a92b1c7e9275830ea761ef7f",
-      "id": "embed-7e2508ba20432104e54b18f24cb36ccbd30833642529952c8959b0b0b7ec6485",
+      "id": "embed-a663976ff4f0e3907d9a8378205fdc1c921016784d5c36f9c2f1d11be704831e",
       "reason": null,
       "relationships": [
         {
@@ -8298,7 +8672,7 @@
           5
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1223,
           1225,
@@ -8320,7 +8694,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-020459d8b052bad9eaf0f0da1ea1d03ba0de8f9357b2175af7e30b48af7011a4",
+      "id": "embed-7f33dca34c533e2212f5f7817f705e6eb0d3610d0e3fa2ac5cb0fbae73519b5d",
       "reason": "undecodable_source_glyphs",
       "relationships": [
         {
@@ -8361,7 +8735,7 @@
           6
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1236
         ],
@@ -8381,7 +8755,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-30a0b7c89f67dd1956dfb7e5683fe8635bf18acef2fa878fee410d63e87fa38f",
+      "id": "embed-a2c39929b62ca7731087bb90aac53434581a849a0dfa1c82d70160f99465a8b4",
       "reason": "undecodable_source_glyphs",
       "relationships": [
         {
@@ -8422,7 +8796,7 @@
           6
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1237
         ],
@@ -8442,7 +8816,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-eb63e931d76d3513a69dc49162da2892d934428303f47af4b80c8c19a7fe29e6",
+      "id": "embed-ab12dfd191fffb3a020b3f79c6536f643f5c2c3e67be888ee8a8e493c74f91e9",
       "reason": "undecodable_source_glyphs",
       "relationships": [
         {
@@ -8483,7 +8857,7 @@
           6
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1241
         ],
@@ -8503,7 +8877,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-8004e2813a1379d54ca337353fd29892b46f06174f4484565f0e0e3db6fc3e7d",
+      "id": "embed-8de22c210cb625cafe795173ac06f09d04d304799cfed10e14cafaab19dfb12e",
       "reason": "undecodable_source_glyphs",
       "relationships": [
         {
@@ -8544,7 +8918,7 @@
           6
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1242
         ],
@@ -8564,7 +8938,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-c80554de785984baa49b9e24c8d1c03010f1a24e0628249bb6a04ac9f89c0269",
+      "id": "embed-838029a89487d99be00ce007dbab6f1561a10cdafbab07cb8e813f0297244b4b",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -8598,7 +8972,7 @@
           7
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1252
         ],
@@ -8618,7 +8992,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-96d1842585dcb67c0008858bd881ec069266cf2895606b7fda3060e258da7530",
+      "id": "embed-f75e60fd2af5953a6809b8c6cb3b8f4a4856c3d5442dae0d2c0b647f1d4585e8",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -8652,7 +9026,7 @@
           7
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1257
         ],
@@ -8672,7 +9046,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-efebde9a730f488bd633f9430dc4651b9dd61d2663871e0d257a63fe2d336f35",
+      "id": "embed-91d1160df6fbb42fb5b19729d042c5ebbef9cf6cea18369dcaa50f7cb79ccbd9",
       "reason": "unresolved_canonical_evidence",
       "relationships": [
         {
@@ -8706,7 +9080,7 @@
           7
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1259
         ],
@@ -8726,7 +9100,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-0fc0fa9f02f02838c3a27bc9102919a6c819d4d96fbc06ca3280cef7ba8ff555",
+      "id": "embed-caba761dda64c6c27a49a65d8555bc31bf26eac47c98898f5c9c880ef249921c",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -8760,7 +9134,7 @@
           7
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1256
         ],
@@ -8780,7 +9154,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-c0af1863f8b2e05d8e1f99e419af223c4ccb0c2b66fababf5db99c6f4fc931e3",
+      "id": "embed-25bc6b3830650121c52aa72f8f6f19186a4aa3fc92e435f06948a2e905f081d9",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -8814,7 +9188,7 @@
           7
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1254
         ],
@@ -8834,7 +9208,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-863e29e3b6f81b495133355450735f4ea55ed676e1187b5097acc2ec1c061914",
+      "id": "embed-9a4419dcf7c36a06c19d6000855846a9afc4de7213e46ce6b9135266950479c8",
       "reason": "standalone_caption",
       "relationships": [
         {
@@ -8868,7 +9242,7 @@
           7
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1253
         ],
@@ -8888,7 +9262,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-7324ad7d081ccdf0e9f04c1e52dd316d0e31294b702944586a533656c40bc68c",
+      "id": "embed-66b395484ad7ce97cdf2a25c9b15b3a08569c48508957e7c7f4212637a220109",
       "reason": "unresolved_canonical_evidence",
       "relationships": [
         {
@@ -8922,7 +9296,7 @@
           7
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1265
         ],
@@ -8942,7 +9316,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-69c80fd2032eba5f64deb18e26671ff36f6f1d7d2db7182aa345981734c2a1b3",
+      "id": "embed-02c3c8d97ebc49ab23a475ca0db329316c0f07e38b657303b93e883579133397",
       "reason": "standalone_caption",
       "relationships": [
         {
@@ -8976,7 +9350,7 @@
           7
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1266
         ],
@@ -8996,7 +9370,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-bbd8a1dc785124df8f0afdda632dc3f0ee59e41bb9ada69a38a212a33a272682",
+      "id": "embed-5561eb6fab5ef5181dde5a4ab3630f1b148286de3373cea0c24ea7d771719ac8",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -9035,7 +9409,7 @@
           7
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1277
         ],
@@ -9055,7 +9429,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-069fa5b3993125f4fbc05a4716cb0d46184c019f82ed0ffc1f717142935c78c7",
+      "id": "embed-c14480866ecc7de97e5083d7a73f3052044bddc7d061804ed0569c809a4e4778",
       "reason": "standalone_caption",
       "relationships": [
         {
@@ -9094,7 +9468,7 @@
           7
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "blk-136"
         ],
@@ -9114,7 +9488,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-39b6d58c88f0db671790b0f2677d3edbddb3f50837f7ea049702307df68f83b3",
+      "id": "embed-91a85a1c45a57e26eecfa831d4eb32952349102d3e3497b63abdf0acf8b8e590",
       "reason": "unresolved_canonical_evidence",
       "relationships": [
         {
@@ -9157,7 +9531,7 @@
           7
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "figure-blk-136",
           1252,
@@ -9181,7 +9555,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-a4c509bb57e4b1d82f376974abc9392b67e7a108d64d8634e2a936f54b2b9c79",
+      "id": "embed-ee6d93b16ec8006175be6dbee72b5c01d3adb9bc13bca7e7ea64d39f5fa9d747",
       "reason": "unresolved_canonical_evidence",
       "relationships": [
         {
@@ -9237,7 +9611,7 @@
           8
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1285,
           1286,
@@ -9264,7 +9638,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-af94e5ec5969467d8f5fb8cea80a2c24c83baeade4e6c2c4add374c90bf2f9fd",
+      "id": "embed-392af727705c56eef5c540ae5dfb1aca5e06d00d36f7b8d63874fb696d3146fb",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -9305,7 +9679,7 @@
           8
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1294
         ],
@@ -9325,7 +9699,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-22045f1ff76474a58a273c6062b70fcd3680949a74b3731a4e848dec6403a09b",
+      "id": "embed-ce35db2aae228c4570e47b56afd40746e870ff99988b2ca708f6b52064098009",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -9366,7 +9740,7 @@
           8
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1286
         ],
@@ -9386,7 +9760,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-a3cbab3393fb86ddee31bf214bd754c59a7a01f1f141988cd2de1b8e9df1e9a0",
+      "id": "embed-9f454e2571fd1aac745830e2da4fc35535ac23aedc69db89794824f60f5d4936",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -9427,7 +9801,7 @@
           8
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1293
         ],
@@ -9447,7 +9821,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-f988f3b8b7bdf35a05787f48f038fb560632fbb3c8aa6c5d6c587720a0330b47",
+      "id": "embed-cea64bd5defa79e8e275d507bdd818397f5e02420f54506b261208104362cb1a",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -9488,7 +9862,7 @@
           8
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1292
         ],
@@ -9508,7 +9882,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-e0542c1a9e03dc385bfd257f156a95ea5d4529b4573b373cde96698a7a0e914c",
+      "id": "embed-338e5264358ce0d03c99b33029fc9627bbb36a76192e10a1cc254fbc8be7c430",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -9549,7 +9923,7 @@
           8
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1290
         ],
@@ -9569,7 +9943,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-6c675621d39fa987358ea96a0ad16d9601fe2de5d808b0b1a488d26676ec1057",
+      "id": "embed-0a758b15a34f5f83c47215168a8af2345779b7a91ff2561d99c5174d094231e0",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -9610,7 +9984,7 @@
           8
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1287
         ],
@@ -9630,7 +10004,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-66b87384f44f9285eded808c6bac5312db9e33589678f8fd226e19692a8f7177",
+      "id": "embed-f59c27c4fd69adb307a99201bfcba997cde155ba1caad2dc477a7b9f7153d04b",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -9671,7 +10045,7 @@
           8
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1289
         ],
@@ -9691,7 +10065,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-fbe6289b6a5b65e213775e7a0044ad948c0d7276ff125c09a6f76ef89e1f8899",
+      "id": "embed-ef42bbf18c343e79171fc08820e389bbeeef71f00c58f16d41e0b73c9ed6487d",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -9737,7 +10111,7 @@
           8
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1295
         ],
@@ -9757,7 +10131,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-9dfa7df02e17f6dde302a731e6113144a8e4372afdf051f78f95852e6c84dfee",
+      "id": "embed-437a88901e8228b2cc3a8ad3e9beaeba9643889f901e221eacda335c7446f728",
       "reason": "standalone_caption",
       "relationships": [
         {
@@ -9803,7 +10177,7 @@
           8
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "blk-152"
         ],
@@ -9823,7 +10197,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-bed3190a82a3e15befeb12b5779a37224ab118920246a88de360ab884a404fbd",
+      "id": "embed-3a55c0822fb3200e59c6ff966447bb116377f9fe364b72b732a751c533e27980",
       "reason": "unresolved_canonical_evidence",
       "relationships": [
         {
@@ -9878,7 +10252,7 @@
           9
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1305,
           1306,
@@ -9904,7 +10278,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-e287290fa0bcb523ab604982a54bcd0909b4124c2b48fe31df081c3ab64a2faa",
+      "id": "embed-fe9e4bb741de9c55462e8d6cb90efa54faa51717a01734a64c013914eafbe638",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -9945,7 +10319,7 @@
           9
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1312
         ],
@@ -9965,7 +10339,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-2cef682c861f9caf9b96a5d2fee73ad65c2c74ba9088ad2a948daecb77265850",
+      "id": "embed-f3d157046f5d5093ff4e66049ee05c81ebc47c572e8485cc219e58d3b1fef158",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -10006,7 +10380,7 @@
           9
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1306
         ],
@@ -10026,7 +10400,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-a64c036a7a17bac4b69c11a49be8fdedf6f50b43103d8a86a2fb544d15ff72c4",
+      "id": "embed-3796661d966868a062723bd93bd907f7e0e90438bf36cb284376f365eae3f4a3",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -10067,7 +10441,7 @@
           9
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1311
         ],
@@ -10087,7 +10461,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-51432a39f030e753906a89e3b61419a981ca0aa7650c72f3800ac35cc0019053",
+      "id": "embed-e351784eadf5a9d06fe002e01c4c22ebe663a0c6fa37c8da4654b5f54405ec0f",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -10128,7 +10502,7 @@
           9
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1310
         ],
@@ -10148,7 +10522,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-61a0c8500550e5e2fabb36eb2f1dbfe45378dac077982f5706dd58b7d95e5950",
+      "id": "embed-57f8c6e182be18173bcb93698464adc93e7e693afb2f27162c4c3e4943549f5e",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -10189,7 +10563,7 @@
           9
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1308
         ],
@@ -10209,7 +10583,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-56bd1882bf8127465dcee41fc406c16367928968a8d2cfc44322e6847a5e4db2",
+      "id": "embed-4fd55dc238cc4d2cb69be2850b50dcea5ad3f290b7d506785dbc4aa37ea132fd",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -10250,7 +10624,7 @@
           9
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1307
         ],
@@ -10270,7 +10644,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-0a0fdd8ac458e261fcd772527061953c198bfff78a9cfe2e2416836c2421ab6d",
+      "id": "embed-9437b44a569347bb949fda12108c13b68c601aef607e1733bd5c1c949fcd8083",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -10316,7 +10690,7 @@
           9
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1313
         ],
@@ -10336,7 +10710,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-cff4409b243e2d9e42d2c30687b487613963c93a923fe767c70123c8df1e6fa1",
+      "id": "embed-45fb9277e7bc95e68b3636a4734e51061ff76aa155a1a6b5f71168ff15a49e7e",
       "reason": "standalone_caption",
       "relationships": [
         {
@@ -10382,7 +10756,7 @@
           9
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "blk-168"
         ],
@@ -10402,7 +10776,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-bb1955d641737f3df9808a15245190dcb7855eb0b6e70d88b8cad8dfdd11ae51",
+      "id": "embed-c2d08e3b21da8f2511b84b78d77799826abaff2835d6229a713a8d7ae12ac9f4",
       "reason": "unresolved_canonical_evidence",
       "relationships": [
         {
@@ -10436,7 +10810,7 @@
           10
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1345
         ],
@@ -10456,7 +10830,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-2b1a9a7e12da6ac8015debfa64598115e90b5b4276d507d26d89f27598a68b07",
+      "id": "embed-f5b38211aeda164b3955e12a3370fa374f0fc1e879eab67953286462c911aaad",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -10495,7 +10869,7 @@
           10
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1365
         ],
@@ -10515,7 +10889,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-800875b63754dc8f5813efdb8c69a3e6c9aa2c182b27140d74ec2e1f5a9958f6",
+      "id": "embed-28e19159f28f84163baec1fdae549ca9ee4cb20eff83021e1ba9029792effea8",
       "reason": "standalone_caption",
       "relationships": [
         {
@@ -10554,7 +10928,7 @@
           10
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "blk-196"
         ],
@@ -10574,7 +10948,7 @@
     },
     {
       "content_sha256": "361c24eb3b8aca38389936f7b3a1b79bafedb5338fb0caf557e0611df725c3e7",
-      "id": "embed-ac9c68cbd03ae9986454509626400eb7a80fa56bffa13e498f54bbe540ce87e5",
+      "id": "embed-9543fbf82ebb96ca04f67310866d907a54ae4d734805cbea11b6d336310ae539",
       "reason": null,
       "relationships": [
         {
@@ -10608,7 +10982,7 @@
           11
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "table-474",
           1377,
@@ -10631,7 +11005,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-ff30b893dcff3e79bb8c0f6e5f1a10d882935414e83430926d748e74466a8ee4",
+      "id": "embed-cece94224bc3afbfbbb0d7d415fc109f4861a26d64ef6edf5248b5f8dfc2cdc3",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -10677,7 +11051,7 @@
           12
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1431
         ],
@@ -10697,7 +11071,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-dd8dba6ddd10682037f4eeffd7cfb72c36c8b6a78fb353604c92147d620466a9",
+      "id": "embed-41bd1f03442c813326fac3932c30e783e32b1028509c016a5d35f0b4b86ade34",
       "reason": "standalone_caption",
       "relationships": [
         {
@@ -10743,7 +11117,7 @@
           12
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "blk-231"
         ],
@@ -10763,7 +11137,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-7f95de0bfbf67b460884fa3ad323ee6d5b60ec8ad7fc65cbeb3aaec86a9b2902",
+      "id": "embed-5bb924a764ed566a4c62fd3fbabbd501b589572d8fd4644840c6be2405d2f54c",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -10819,7 +11193,7 @@
           12
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1434
         ],
@@ -10839,7 +11213,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-19bf11ed38d266df86b2ae43fe6c95077fd705653fbf3fc49f7a489ede8b9134",
+      "id": "embed-d5f64d532bb6ecb6a69bf96b01213ae8be7cd9acc7ee2bf4580cd993b4578c76",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -10885,7 +11259,7 @@
           13
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1440
         ],
@@ -10905,7 +11279,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-400b666560e60ef51e1e8d172e29ac80f1236087dce120c87358b460cb618d94",
+      "id": "embed-2ca5046a652a5aed4de64e4fbbfc9e64c32477a936dc73831c65ec1587305a39",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -10951,7 +11325,7 @@
           13
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1449
         ],
@@ -10971,7 +11345,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-ce9a9d0b8de528a48cf5b0c8f63cdd2c70c3d87244dc1aa217051f5f26126e6b",
+      "id": "embed-4a33d513b68da1fa83b993cc4e47df14722d63a05d66c1f8f171c000320e8545",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -11022,7 +11396,7 @@
           14
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1454
         ],
@@ -11042,7 +11416,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-9d5fb8f43cfc8a06c3d47b9d9b277c0a401ef7435b497b79b807ce4807822980",
+      "id": "embed-efd3fd54c157df7ddeec9cba17a63ac530343073dd06650967add4f29a7c9036",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -11098,7 +11472,7 @@
           17
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1480
         ],
@@ -11118,7 +11492,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-184a5cf66efd8e924f7226d48bc369a5c07ea6f4f31d4936a1029fc4f8161f81",
+      "id": "embed-4760cd652bbb9c84e5c72d505a28c3ce1541b17a21241f393c3341e42b868773",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -11157,7 +11531,7 @@
           17
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           114
         ],
@@ -11177,7 +11551,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-4dcf3a7bb5c4f0ba296379875c88d2f2b63b49d1a4b3bcbdb1387627e6703213",
+      "id": "embed-0c3b979ef788b0bd71278dff5a76926883e544d42951dc36139be1a87cb5f1a7",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -11221,7 +11595,7 @@
           17
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1132
         ],
@@ -11241,7 +11615,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-27c4b1d5d3fe10ccd5ff15dd194f689e49caafa8cb632a2a4e4617e6a31442b1",
+      "id": "embed-a8545fe9b630b7c82299fc48da09200ba14ee725fb030f1ad5257cd38f1cd8da",
       "reason": "standalone_caption",
       "relationships": [
         {
@@ -11280,7 +11654,7 @@
           17
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "blk-295"
         ],
@@ -11300,7 +11674,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-20168771317be4dc6dac454eb2d6d418c4334f6004ba6f260efe86d45d12e0fe",
+      "id": "embed-b8bd22fd66247f4aa4912cd0b0cb6bbfb235bb3d872d27be3500e24cea042af9",
       "reason": "unresolved_canonical_evidence",
       "relationships": [
         {
@@ -11340,7 +11714,7 @@
           17
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "figure-blk-295",
           114
@@ -11361,7 +11735,7 @@
     },
     {
       "content_sha256": "91cb8a248af5e8e7e97c4c5b053669c35234a523fc16817c124fcb4c83efb82f",
-      "id": "embed-90978a6010d322a91ce4c493f858e9e42c07572c62a7216e1148ce3e409944fa",
+      "id": "embed-b93b08bb10ed691a1f8f8a3d0909713b6574b990f0bd6d316e20a426e6196e27",
       "reason": null,
       "relationships": [
         {
@@ -11418,7 +11792,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1484,
           1485,
@@ -11449,7 +11823,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-9834c4630838a94c803267e556c20dfaa79e12e834c231d7e03f886b6502b603",
+      "id": "embed-cf3fc2e3f36a079eb0e5079cbf96a7fadf4cce1a6cbe152aa77bdbb1678e0d8b",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -11483,7 +11857,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1483
         ],
@@ -11503,7 +11877,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-705af56e00846e0adf2df80536c1cfc28ce780ff2f1d8a44a8e9f00530a361cd",
+      "id": "embed-4d81ee5d82cea521899baa64f765d523ff5766094cb9ad7493be4476d25fc11a",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -11537,7 +11911,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1485
         ],
@@ -11557,7 +11931,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-02d5416030bdc920b0a644988266523104b3bbaed35b8758a901ab2fe2bb0e39",
+      "id": "embed-9ab327bcf8a4690b30a8fa57c9503bd2df63630438e54704899ad55a7c03a917",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -11593,7 +11967,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1487
         ],
@@ -11613,7 +11987,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-ec718720aed3d442652d3edbf2d7734b5b4a29f19986f2a25a270e97acc46511",
+      "id": "embed-ab5445e2b9d01e80508e562c8eb6a171e034978238e90c85ba6ea66c3942ac4a",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -11657,7 +12031,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1492
         ],
@@ -11677,7 +12051,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-a1f0ffc06a5891bd21c8bea77203d1322e54ed9a024f5b52f0743b6d0cd436e7",
+      "id": "embed-11e600b63447ffee1b9bfdf37d41a7cffd023c11620d6813d4a5c910689db904",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -11716,7 +12090,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "blk-304"
         ],
@@ -11736,7 +12110,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-57013a83b8d791913188fdfef252f1b394791a59b33864bc55096aa5d69cec8b",
+      "id": "embed-e8f1c95ce9ceb0ecdfdf50524522dc3aab299d77c046420c9b2feda5f5da51eb",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -11775,7 +12149,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "blk-305"
         ],
@@ -11795,7 +12169,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-bde743b01e9dc7fa57bb8cfc8389f737b68f12602a848e556407358e9479aa04",
+      "id": "embed-0be564fb511db8da137a373a4e3dc7b87cba5774ba377dbec35c6d2f07c4ffea",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -11829,7 +12203,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1493
         ],
@@ -11849,7 +12223,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-c8dd7061471a28cab3756a2144c25dde22b066dd7ecccae735a12f934e3f9514",
+      "id": "embed-9bafb75529978b2b12de60011b24cebad22388fd0d4379a6bf8538b385434488",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -11883,7 +12257,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1495
         ],
@@ -11903,7 +12277,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-8242c8af2abf12be263d2a6cb29d26affe950a0b826962dd005ebc11a953afe6",
+      "id": "embed-808d88ff0c906d43f206a9e62a93ffa3b05cd5fa4c28c1717011adf680af1cfc",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -11939,7 +12313,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1491
         ],
@@ -11959,7 +12333,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-ea8d001a2b8acb98037bcf3316ccfda8d4bf17631b107ec4f645e0cb9ba00a00",
+      "id": "embed-d84a0c7ad667d8c28f181e579629b903a3a0f9e89179d6f7a054d6bd6c22842d",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -11995,7 +12369,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1489
         ],
@@ -12015,7 +12389,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-2d69417b183e8158eb98fba8d261180d9cc4eb422e49a3f45e08d5f82accf835",
+      "id": "embed-55f63a3371f4f97792005cf222a9a61b411b9ce6a54c5e3f8a1b0a04df9bbb06",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -12051,7 +12425,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1488
         ],
@@ -12071,7 +12445,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-3c49fc7a9a08b86a308c00caa7cbd7c8a3b07fc1f7dc27aecbd0fd7c3f0ba765",
+      "id": "embed-198635333f905056381431885bbd64632acfdc81475e58da7772a99f0a847c42",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -12110,7 +12484,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1497
         ],
@@ -12130,7 +12504,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-c93011910694bf4f890b4f53c3a7cf60e000b8e587a56295d90f36c5fdb7b47b",
+      "id": "embed-b63ce4510dd96a8176301aeb328117567fff4210c86ad41d427b1ee085c63341",
       "reason": "standalone_caption",
       "relationships": [
         {
@@ -12169,7 +12543,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "blk-312"
         ],
@@ -12189,7 +12563,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-946d08e5743f67442ff18d444be411a5ad099b5df119389d59a36a2d1ff009d3",
+      "id": "embed-1a4ec7bf2176df5aa87cd7b4c2df5fcf6738292f85ff38c3a0761bec794a7f80",
       "reason": "undecodable_source_glyphs",
       "relationships": [
         {
@@ -12223,7 +12597,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1502
         ],
@@ -12243,7 +12617,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-96bbd663756a884129e078a9210773428a8f91233065d1b68d9e14cf41a43a9f",
+      "id": "embed-668bdb99143e048a5b2bf9433c11fb071adbaa55e82b63611822d7f1dafadc74",
       "reason": "undecodable_source_glyphs",
       "relationships": [
         {
@@ -12277,7 +12651,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1500
         ],
@@ -12297,7 +12671,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-1d5a835b5669a5ebe3f39703c182641018b62433309da8203de2389a28862128",
+      "id": "embed-ba01589f0f86c64646c1e5996a673faf88313c1bfeca885c773c9d8b8cfd5e25",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -12336,7 +12710,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1503
         ],
@@ -12356,7 +12730,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-4813967e2c1c29bfcfc635a567d12e94af461b97045e2b6f16b5bcaf19876a34",
+      "id": "embed-26345d0a28e6de0c8abfd1b2fc3e04fab73ca2523fbfff451362963a0a5b3b13",
       "reason": "undecodable_source_glyphs",
       "relationships": [
         {
@@ -12390,7 +12764,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1510
         ],
@@ -12410,7 +12784,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-34c3a076b0ebd65f4b4567d8f41412bfe0c21d2abc31d3b35b4e313b6700bf89",
+      "id": "embed-bee5811b85ec8e5df6f301a64ce1ba9ce46eedb70b97dd50ed7d6274fcb73723",
       "reason": "undecodable_source_glyphs",
       "relationships": [
         {
@@ -12444,7 +12818,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1508
         ],
@@ -12464,7 +12838,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-31baa5c10b9eadd17804c0840942684446afe1e02982437842e787a848f07354",
+      "id": "embed-ec2242ad51f978fcc063c6fceaa4bf45d498c8ffdf2d4096ddcee22c681feb3e",
       "reason": "undecodable_source_glyphs",
       "relationships": [
         {
@@ -12498,7 +12872,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1515
         ],
@@ -12518,7 +12892,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-ac6daeb5861f43d3839467407ed8fed447ed6f1f036243864b92470dbe199d2f",
+      "id": "embed-4029f638139bc3cafd4ec356a0dc564b4b1e9f5adb225511a7d309ab962d3d1b",
       "reason": "undecodable_source_glyphs",
       "relationships": [
         {
@@ -12552,7 +12926,7 @@
           18
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1517
         ],
@@ -12572,7 +12946,7 @@
     },
     {
       "content_sha256": "60cc02856825ba1611b3187a30aea0fe739b343e0509e45f2f61d6d505cc66ec",
-      "id": "embed-da95ba630c2ecfb6f3024c863fd2f1042ba9c571ca286b542bff149c8c269d39",
+      "id": "embed-d597848e610057680ac48702239e04b2d64ecbc5ac69b4eba6a79d02a2145a19",
       "reason": null,
       "relationships": [
         {
@@ -12614,7 +12988,7 @@
           19
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "source-table-1531",
           1525,
@@ -12637,7 +13011,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-5c00c3c252e1e3b2aade68b226b26f392c03704471d334ed8597e13b5716fabe",
+      "id": "embed-0551e45086bc47749d2da86e17f0402e45ba2e8cf2d37aef599baed4d047f52b",
       "reason": "source_table_component",
       "relationships": [
         {
@@ -12671,7 +13045,7 @@
           19
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1525
         ],
@@ -12691,7 +13065,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-c93300c3a43504a23f4515e4f1e42e7b512d1123c7d47c743ac4a805ed478388",
+      "id": "embed-75ca30fd926227a5873348296b8f4915080a7d29421eb1b03b6b1c71d0db07cc",
       "reason": "source_table_component",
       "relationships": [
         {
@@ -12725,7 +13099,7 @@
           19
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1527
         ],
@@ -12745,7 +13119,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-cfa24277302ae6a978798ae582ee61d164cb2ea4630391bc30d665e4e81a9a79",
+      "id": "embed-7713194f346cfe5bf97a97e53c2578d749b8924832a77bd07f1222dcc0069f78",
       "reason": "source_table_component",
       "relationships": [
         {
@@ -12779,7 +13153,7 @@
           19
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1529
         ],
@@ -12799,7 +13173,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-5a480047e395b2376c8089df2f4ce6b726627d2463148312f7f11605467f4c85",
+      "id": "embed-0a68e1a1b593e30e6fba10eeddeb56b919758d050689c1ed285ed1481698ffa8",
       "reason": "standalone_caption",
       "relationships": [
         {
@@ -12833,7 +13207,7 @@
           19
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1531
         ],
@@ -12853,7 +13227,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-520a5f6ec37f3afee7324c8b544f1eb27dc6c051f00bf122bd938c90c9dfe820",
+      "id": "embed-82f60824284bffca8906de542e0b3bc89e01cb28dddd18898012656bdf9b7598",
       "reason": "source_figure_component",
       "relationships": [
         {
@@ -12887,7 +13261,7 @@
           19
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1535
         ],
@@ -12907,7 +13281,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-d9dcbbab78391d904f89e883fd18ab3d80a60cd03080f5722c30ac1e1f7b499c",
+      "id": "embed-e4a6bd428d6910ca1bf6cc9e7b07ac0f1ad2c8de55363656999c75950d62ec71",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -12941,7 +13315,7 @@
           19
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1540
         ],
@@ -12961,7 +13335,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-3e84ebd9e646228c254b6947c479ae794924708b60b3916740166f78df2ee6aa",
+      "id": "embed-d941c0a4dcf8726f46200b55659a6db5c3d48b00bb73a95b2960ea5b0af31db0",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -12995,7 +13369,7 @@
           19
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1539
         ],
@@ -13015,7 +13389,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-a5cb2ba754fca1dd09c6068d493811172b71bd3afc1a461a2e548e3b14780239",
+      "id": "embed-15e11070c7c0f5d41f55184ffe3684086c94669e433c714be54226f19c47d7ef",
       "reason": "source_figure_axis",
       "relationships": [
         {
@@ -13049,7 +13423,7 @@
           19
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1538
         ],
@@ -13069,7 +13443,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-81563f871e67739998f2056cb00c8e5da78d1b708c7fb93728d3fa3004044260",
+      "id": "embed-8e213646db1682507407d94b8ab324288d4f2bb59f2aec8318521ea63763f694",
       "reason": "standalone_caption",
       "relationships": [
         {
@@ -13103,7 +13477,7 @@
           19
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1544
         ],
@@ -13123,7 +13497,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-243fbe33e158b089cd47ac8ad70a027026ba93269549a330949ca5822321a985",
+      "id": "embed-b25bc13137e99723e68d2a4ab83a78687f018a992a403287719bee234123678e",
       "reason": "unresolved_canonical_evidence",
       "relationships": [
         {
@@ -13166,7 +13540,7 @@
           19
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "figure-1544",
           1535,
@@ -13190,7 +13564,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-f33c3c2cf7aaa0bf99ba330ef9f66975b183a4fdda80ebe25fd0df7f8ba42b81",
+      "id": "embed-34c5f4a1bcdfa5bbd2a2f501e5b63f5777af6437095a8318f3d8f71026b841ce",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -13234,7 +13608,7 @@
           20
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           1547
         ],
@@ -13254,7 +13628,7 @@
     },
     {
       "content_sha256": "d36d08951c6d830a90647a95a92e7639532ba592ad4bc66b3cdb2283a38f2912",
-      "id": "embed-96b45314f98d806c57b89691395496ba54c35e18e67f2bd38c77c0573ad9c9ba",
+      "id": "embed-c01adbd1a94a6f3ff1fe54f64ca9c7536ba957d955aa99f791ebca28b4527893",
       "reason": null,
       "relationships": [
         {
@@ -13293,7 +13667,7 @@
           20
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           59
         ],
@@ -13313,7 +13687,7 @@
     },
     {
       "content_sha256": "386095cf99016b021ca41487f7ae524c96ba59b578e15991a3ecd7f3811918cc",
-      "id": "embed-137736a74f083f52b1678b318d7ac504b6b15c2a4d81de97917b37e2feffc759",
+      "id": "embed-be2b49639b3f039b6dbc250211b7fe9064ab1ec28494eed7a780b89d2881fc42",
       "reason": null,
       "relationships": [
         {
@@ -13352,7 +13726,7 @@
           20
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           60
         ],
@@ -13372,7 +13746,7 @@
     },
     {
       "content_sha256": "d36d08951c6d830a90647a95a92e7639532ba592ad4bc66b3cdb2283a38f2912",
-      "id": "embed-e8bdd38a6584ba1bc25603a37ca5810ebe67dce6f0cc02fd714bbb9b117cb13e",
+      "id": "embed-76ab3cb11ca2c57972766a227e3a3596618e2e414683a5f936d21e5fe283da19",
       "reason": null,
       "relationships": [
         {
@@ -13411,7 +13785,7 @@
           20
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           61
         ],
@@ -13431,7 +13805,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-c3be789b844b702f7f92866e964c7d25c3f4868c5f783859643bacc2029b5234",
+      "id": "embed-ace3b6edfcb1bdcf2eff6325c6bc379d51929c3b713dc515c91a07686ea03e9f",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -13475,7 +13849,7 @@
           20
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           62
         ],
@@ -13495,7 +13869,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-8d58ece647c86fecb5ae90c4d2a548e53a8dae092316f716ee90cc96600545e5",
+      "id": "embed-5c02e421c61af8a9e1bd9be773987a78a828698b99a6f536d441c29d2bc03c02",
       "reason": "canonical_container",
       "relationships": [
         {
@@ -13544,7 +13918,7 @@
           20
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           4
         ],
@@ -13564,7 +13938,7 @@
     },
     {
       "content_sha256": "86f1680895699bd9eec4f6348832e7c4fddbc1cbc08bdfb2c8b487ab8593eb83",
-      "id": "embed-b6ea88635a99f41330e1a73714f5e1ab4d1e07ab5369d4c1da2647ad0f63c911",
+      "id": "embed-9945c86aea2197cda9094ec92298459e765bd911d3f6d81f4927cab23692b660",
       "reason": null,
       "relationships": [
         {
@@ -13603,7 +13977,7 @@
           20
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           65
         ],
@@ -13623,7 +13997,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-fd763a7b0572c5fec0e5bd72aa271d5c2aef30b89c7799b97a95e4cbc66caa24",
+      "id": "embed-8999277c0e9f89b7b7e4d2544fc96db31797d9eccd0414df7293d621ca0cd9d3",
       "reason": "grouped_source_fragment",
       "relationships": [
         {
@@ -13664,7 +14038,7 @@
           20
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           72
         ],
@@ -13684,7 +14058,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-4a1ba87cb86dd607c66b7dbb0979e50eedde0c61e6daad992329234bccfb64bd",
+      "id": "embed-cc86f29a6f451ec642b04e90acce486ce1e8f73c9762ba9a69e20e926fe9cc1f",
       "reason": "standalone_caption",
       "relationships": [
         {
@@ -13723,7 +14097,7 @@
           20
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           73
         ],
@@ -13743,7 +14117,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-283a58c809af44cf2885cd0697223dee4e2b6c29177661677e2e0d48d1438397",
+      "id": "embed-24f343044c9e845e00ef7a57078e99dccea4378eaec8e638866dd46f1e806e68",
       "reason": "unresolved_canonical_evidence",
       "relationships": [
         {
@@ -13783,7 +14157,7 @@
           20
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "figure-20-architecture",
           72
@@ -13804,7 +14178,7 @@
     },
     {
       "content_sha256": null,
-      "id": "embed-9c0781c12117bacb46e69ab45deb8a4322155489ed407bf57f9b6deecc36209b",
+      "id": "embed-582d6903a9fe16f0031b2fce1481aac80bb018a2c8aa7818fc7a1dae66c0a2c7",
       "reason": "standalone_caption",
       "relationships": [
         {
@@ -13843,7 +14217,7 @@
           20
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "blk-390"
         ],
@@ -13863,7 +14237,7 @@
     },
     {
       "content_sha256": "f64908fa41efc3531748d131cfcf5c3101df85f9e270a9c7f58900b50362cef8",
-      "id": "embed-dd2f77d4c7a51de2f097f3d54b3a35cb7d4493bc005a8a4204be9a51fa478c32",
+      "id": "embed-e0d51d3f8d994e0ed5706260a89ce993fd36f5ac8eff2e295374af63a46da23e",
       "reason": null,
       "relationships": [
         {
@@ -13897,7 +14271,7 @@
           22
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "table-884",
           1553,
@@ -13941,7 +14315,7 @@
     },
     {
       "content_sha256": "1ab8d650c5f8e49db3bd33a4babf06ba44f53fad353edb0a2f2aaabd31f495b2",
-      "id": "embed-9f104e445666d92f788b7d4ba91dc5f9820ee54a20bebb249550023e21de3892",
+      "id": "embed-19c28ab3f271ce0805f2ad0900bfed23d0f489898602d44611fa6676371be307",
       "reason": null,
       "relationships": [
         {
@@ -13975,7 +14349,7 @@
           23
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "table-929",
           1561,
@@ -14029,7 +14403,7 @@
     },
     {
       "content_sha256": "e78f891e3fa8635b388ae87c59abe711031ee54d0e75f5c1febdec901c27d8d6",
-      "id": "embed-afa74c5f6e8a168bd340b1cdbc1a8e66f94ac3b08a8e573656ea674175bc6095",
+      "id": "embed-8e80d6e6d13ee6ce1164799a66461f1efa9ff62c1fa70dfb5dfd3a64e40cb876",
       "reason": null,
       "relationships": [
         {
@@ -14063,7 +14437,7 @@
           23
         ],
         "part": 2,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "table-929",
           1561,
@@ -14117,7 +14491,7 @@
     },
     {
       "content_sha256": "52be228382b5bc6039916260c874bc50a15f2dee472bcc3a0404c88eebc54f70",
-      "id": "embed-82655eab48b0b2988d573008b82dc62e833de0a6e48bb3c4bc67aa3e41d85bc9",
+      "id": "embed-516654d778e8f3e632d5040b091d89687ebfce2f4e6c9bb35bfdbe902d3ab08f",
       "reason": null,
       "relationships": [
         {
@@ -14151,7 +14525,7 @@
           24
         ],
         "part": 1,
-        "published_version": "6f8e7889583d60d2",
+        "published_version": "f4eaf98de1c40ed4",
         "source_lineage_ids": [
           "table-961",
           1571,

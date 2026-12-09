@@ -5,6 +5,7 @@ import subprocess
 from hashlib import sha256
 from itertools import pairwise
 from pathlib import Path
+from statistics import median
 from xml.etree import ElementTree
 
 from phase1.publication.identity import publication_version
@@ -85,15 +86,21 @@ def _column_order(blocks, page_width):
     return [next(ordered) if b["id"] in members else b for b in blocks]
 
 
-def _promote_column_headings(blocks, pdf, number):
+def _promote_headings(blocks, pdf, number):
+    layout = read_page_layout(pdf, number)
+    if layout is None or not layout.rows:
+        return
+    all_heights = [span.height for row in layout.rows for span in row if span.height > 0]
+    if not all_heights:
+        return
+    page_median = median(all_heights)
+
+    # Numbered headings directly above body blocks
     candidates = [(heading, body, match) for heading, body in pairwise(blocks)
                   if (match := _HEADING.fullmatch(heading["content"]))
                   and abs(heading["bbox"][0] - body["bbox"][0]) <= 3
                   and 0 < heading["bbox"][1] - body["bbox"][3] < 30
                   and len(body["content"].split()) >= 12]
-    if not candidates:
-        return
-    layout = read_page_layout(pdf, number)
     for heading, body, match in candidates:
         rows = text_rows_in_box(layout, heading["bbox"])
         body_rows = text_rows_in_box(layout, body["bbox"])
@@ -103,6 +110,26 @@ def _promote_column_headings(blocks, pdf, number):
             heading.update(type="heading", level=min(6, 2 + match[1].count(".")),
                            heading_provenance="source_positioned_text")
             heading.pop("structural_unresolved_reason", None)
+
+    # Font-size-promoted unnumbered headings on any page (single or multi-column)
+    for block in blocks:
+        if block.get("type") == "heading":
+            continue
+        text = " ".join(block["content"].split())
+        words = text.split()
+        if not (1 <= len(words) <= 14) or _CAPTION.match(text):
+            continue
+        if re.search(r"[.!?]\s*$", text) or sum(ch.isalpha() for ch in text) < 3:
+            continue
+        rows = text_rows_in_box(layout, block["bbox"])
+        if not rows or len(rows) > 2:
+            continue
+        min_h = min(span.height for row in rows for span in row)
+        if min_h >= 1.15 * page_median:
+            match = _HEADING.fullmatch(text)
+            level = min(6, 2 + match[1].count(".")) if match else (1 if min_h >= 1.4 * page_median else 2)
+            block.update(type="heading", level=level, heading_provenance="source_positioned_text")
+            block.pop("structural_unresolved_reason", None)
 
 
 def extract_positioned_pdf(pdf: Path):
@@ -123,8 +150,8 @@ def extract_positioned_pdf(pdf: Path):
     for number, page in enumerate(pages, 1):
         extracted = list(_paragraphs(page, number))
         page_blocks = _column_order(extracted, float(page.attrib["width"]))
-        if page_blocks != extracted:
-            _promote_column_headings(page_blocks, pdf, number)
+        if page_blocks:
+            _promote_headings(page_blocks, pdf, number)
         if not page_blocks:
             issues.append({"kind": "missing_page", "page": number, "reason": "offline_pdf_text_layer_missing"})
         blocks.extend(page_blocks)

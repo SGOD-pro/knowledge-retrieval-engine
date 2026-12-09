@@ -333,7 +333,7 @@
     "status": "reviewed"
   },
   "binding_notes": {},
-  "build_ms_traced": 101.7,
+  "build_ms_traced": 98.5,
   "by_type": {
     "caption": {
       "excluded": 33,
@@ -437,9 +437,9 @@
   "model_calls": 0,
   "neighbor_section_transitions": 0,
   "offline_stub_requests": 19,
-  "peak_traced_bytes": 3709300,
+  "peak_traced_bytes": 3695496,
   "provider_tokens": null,
-  "recovery_ms": 15400.11,
+  "recovery_ms": 15675.91,
   "relationship_counts": {
     "caption_id": 13,
     "explicit_reference": 15,

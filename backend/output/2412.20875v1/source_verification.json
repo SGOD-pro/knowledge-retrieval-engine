@@ -1,31 +1,112 @@
 {
-  "pdf_sha256": "927420d4297edb4f6ff566961a14c98af54a458f44a9cdb9f587bb9079fa877e",
+  "contamination": [],
+  "coverage": {
+    "blocks": {
+      "container": 40,
+      "evidence": 217,
+      "excluded": 119,
+      "unresolved": 21
+    },
+    "missing_pages": [],
+    "phase1_status": "PARTIAL",
+    "phase1_unresolved": 16,
+    "phase2_pages": 22,
+    "phase2_status": "PARTIAL",
+    "phase2_unresolved": 37,
+    "phase2_unresolved_by_reason": {
+      "figure_description_missing_or_unbound": 16,
+      "formula_structure_unverified": 5,
+      "model_reported_unreadable": 16
+    },
+    "physical_pages": 22,
+    "unknown_page_block_ids": []
+  },
   "fixture_sha256": "2a8f5d2baabc471533ca3950226cacf5fbb3949c0d6802f3aff3935ce273e51c",
-  "source_checks_passed": 15,
-  "source_checks_total": 15,
+  "narrative_chunks": 47,
+  "pdf_sha256": "927420d4297edb4f6ff566961a14c98af54a458f44a9cdb9f587bb9079fa877e",
+  "provider": {
+    "billed_tokens": null,
+    "calls_by_kind": {
+      "image": 19
+    },
+    "live_requests": 0,
+    "metered_cost_usd": null,
+    "retry_attempts": 0,
+    "stub_requests": 19
+  },
+  "publication_sha256": "23ba2973e2e29757d53ca6454f3e06242630c33c8db7056d6ff760e5c527a7ed",
   "source_checks": {
     "p1 arXiv sidenote demoted": true,
     "p1 document title at level 1": true,
-    "p2 Figure 1 accuracy and GFLOPs axes": true,
-    "p2 Figure 2 attention maps, reduction, scores and router": true,
-    "p20 Figure 18 accuracy and throughput axes": true,
-    "p21 Figure 19 four timing panels": true,
-    "p6 Table 1 source grid, data rows and spans": true,
     "p14 Table 2 source grid, data rows and spans": true,
     "p15 Table 3 source grid, data rows and spans": true,
     "p15 Table 4 source grid, data rows and spans": true,
     "p16 Table 5 source grid, data rows and spans": true,
     "p19 Table 6 source grid, data rows and spans": true,
+    "p2 Figure 1 accuracy and GFLOPs axes": true,
+    "p2 Figure 2 attention maps, reduction, scores and router": true,
+    "p20 Figure 18 accuracy and throughput axes": true,
     "p20 Table 7 source grid, data rows and spans": true,
+    "p21 Figure 19 four timing panels": true,
     "p22 Table 8 source grid, data rows and spans": true,
-    "p22 Table 9 source grid, data rows and spans": true
+    "p22 Table 9 source grid, data rows and spans": true,
+    "p6 Table 1 source grid, data rows and spans": true
   },
+  "source_checks_passed": 15,
+  "source_checks_total": 15,
   "tables": [
     {
-      "number": 1,
-      "page": 6,
-      "passed": true,
       "expected_rows": 12,
+      "header_colspans": [
+        2,
+        2
+      ],
+      "header_rows": [
+        [
+          {
+            "colspan": 1,
+            "rowspan": 2,
+            "text": "Model"
+          },
+          {
+            "colspan": 1,
+            "rowspan": 2,
+            "text": "Configuration"
+          },
+          {
+            "colspan": 2,
+            "rowspan": 1,
+            "text": "C= 12.5%"
+          },
+          {
+            "colspan": 2,
+            "rowspan": 1,
+            "text": "C= 50%"
+          }
+        ],
+        [
+          {
+            "colspan": 1,
+            "rowspan": 1,
+            "text": "FLOPs (G)"
+          },
+          {
+            "colspan": 1,
+            "rowspan": 1,
+            "text": "Accuracy (%)"
+          },
+          {
+            "colspan": 1,
+            "rowspan": 1,
+            "text": "FLOPs (G)"
+          },
+          {
+            "colspan": 1,
+            "rowspan": 1,
+            "text": "Accuracy (%)"
+          }
+        ]
+      ],
       "headers": [
         "Model",
         "Configuration",
@@ -34,395 +115,352 @@
         "C= 50% FLOPs (G)",
         "C= 50% Accuracy (%)"
       ],
-      "header_rows": [
-        [
-          {
-            "text": "Model",
-            "colspan": 1,
-            "rowspan": 2
-          },
-          {
-            "text": "Configuration",
-            "colspan": 1,
-            "rowspan": 2
-          },
-          {
-            "text": "C= 12.5%",
-            "colspan": 2,
-            "rowspan": 1
-          },
-          {
-            "text": "C= 50%",
-            "colspan": 2,
-            "rowspan": 1
-          }
-        ],
-        [
-          {
-            "text": "FLOPs (G)",
-            "colspan": 1,
-            "rowspan": 1
-          },
-          {
-            "text": "Accuracy (%)",
-            "colspan": 1,
-            "rowspan": 1
-          },
-          {
-            "text": "FLOPs (G)",
-            "colspan": 1,
-            "rowspan": 1
-          },
-          {
-            "text": "Accuracy (%)",
-            "colspan": 1,
-            "rowspan": 1
-          }
-        ]
-      ],
+      "number": 1,
+      "page": 6,
+      "passed": true,
       "rows": [
         [
           {
-            "text": "DeiT-Tiny",
             "colspan": 1,
-            "rowspan": 3
+            "rowspan": 3,
+            "text": "DeiT-Tiny"
           },
           {
-            "text": "isoFLOP",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "isoFLOP"
           },
           {
-            "text": "0.75",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "0.75"
           },
           {
-            "text": "67.4",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "67.4"
           },
           {
-            "text": "0.95",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "0.95"
           },
           {
-            "text": "71.1",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "71.1"
           }
         ],
         [
           {
-            "text": "MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "MoD"
           },
           {
-            "text": "0.71",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "0.71"
           },
           {
-            "text": "67.52",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "67.52"
           },
           {
-            "text": "0.92",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "0.92"
           },
           {
-            "text": "69.78",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "69.78"
           }
         ],
         [
           {
-            "text": "A-MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "A-MoD"
           },
           {
-            "text": "0.71",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "0.71"
           },
           {
-            "text": "69.76",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "69.76"
           },
           {
-            "text": "0.92",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "0.92"
           },
           {
-            "text": "71.8",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "71.8"
           }
         ],
         [
           {
-            "text": "DeiT-Small",
             "colspan": 1,
-            "rowspan": 3
+            "rowspan": 3,
+            "text": "DeiT-Small"
           },
           {
-            "text": "isoFLOP",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "isoFLOP"
           },
           {
-            "text": "2.3",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "2.3"
           },
           {
-            "text": "73.53",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "73.53"
           },
           {
-            "text": "3.47",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "3.47"
           },
           {
-            "text": "78.04",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "78.04"
           }
         ],
         [
           {
-            "text": "MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "MoD"
           },
           {
-            "text": "2.6",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "2.6"
           },
           {
-            "text": "76.07",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "76.07"
           },
           {
-            "text": "3.42",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "3.42"
           },
           {
-            "text": "77.43",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "77.43"
           }
         ],
         [
           {
-            "text": "A-MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "A-MoD"
           },
           {
-            "text": "2.6",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "2.6"
           },
           {
-            "text": "76.98",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "76.98"
           },
           {
-            "text": "3.42",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "3.42"
           },
           {
-            "text": "78.66",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "78.66"
           }
         ],
         [
           {
-            "text": "ViT-Base",
             "colspan": 1,
-            "rowspan": 3
+            "rowspan": 3,
+            "text": "ViT-Base"
           },
           {
-            "text": "isoFLOP",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "isoFLOP"
           },
           {
-            "text": "8.8",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "8.8"
           },
           {
-            "text": "77.69",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "77.69"
           },
           {
-            "text": "13.21",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "13.21"
           },
           {
-            "text": "79.28",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "79.28"
           }
         ],
         [
           {
-            "text": "MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "MoD"
           },
           {
-            "text": "9.8",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "9.8"
           },
           {
-            "text": "78.49",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "78.49"
           },
           {
-            "text": "13.1",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "13.1"
           },
           {
-            "text": "79.5",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "79.5"
           }
         ],
         [
           {
-            "text": "A-MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "A-MoD"
           },
           {
-            "text": "9.8",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "9.8"
           },
           {
-            "text": "78.42",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "78.42"
           },
           {
-            "text": "13.1",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "13.1"
           },
           {
-            "text": "80.4",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "80.4"
           }
         ],
         [
           {
-            "text": "ViT-Large",
             "colspan": 1,
-            "rowspan": 3
+            "rowspan": 3,
+            "text": "ViT-Large"
           },
           {
-            "text": "isoFLOP",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "isoFLOP"
           },
           {
-            "text": "33.4",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "33.4"
           },
           {
-            "text": "77.64",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "77.64"
           },
           {
-            "text": "46.24",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "46.24"
           },
           {
-            "text": "80.28",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "80.28"
           }
         ],
         [
           {
-            "text": "MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "MoD"
           },
           {
-            "text": "34.5",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "34.5"
           },
           {
-            "text": "81.1",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "81.1"
           },
           {
-            "text": "45.92",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "45.92"
           },
           {
-            "text": "82.04",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "82.04"
           }
         ],
         [
           {
-            "text": "A-MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "A-MoD"
           },
           {
-            "text": "34.5",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "34.5"
           },
           {
-            "text": "81.37",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "81.37"
           },
           {
-            "text": "45.92",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "45.92"
           },
           {
-            "text": "82.82",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "82.82"
           }
         ]
       ],
@@ -431,10 +469,6 @@
         3,
         3,
         3
-      ],
-      "header_colspans": [
-        2,
-        2
       ],
       "source_ids": [
         218,
@@ -451,260 +485,261 @@
       ]
     },
     {
-      "number": 2,
-      "page": 14,
-      "passed": true,
       "expected_rows": 4,
+      "header_colspans": [],
+      "header_rows": null,
       "headers": [
         "Model",
         "Parameters (M)",
         "FLOPS (G)"
       ],
-      "header_rows": null,
+      "number": 2,
+      "page": 14,
+      "passed": true,
       "rows": [
         [
           {
-            "text": "DeiT-Tiny",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "DeiT-Tiny"
           },
           {
-            "text": "5.72",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "5.72"
           },
           {
-            "text": "1.26",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "1.26"
           }
         ],
         [
           {
-            "text": "DeiT-Small",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "DeiT-Small"
           },
           {
-            "text": "22.05",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "22.05"
           },
           {
-            "text": "4.61",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "4.61"
           }
         ],
         [
           {
-            "text": "ViT-Base",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "ViT-Base"
           },
           {
-            "text": "86.57",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "86.57"
           },
           {
-            "text": "17.58",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "17.58"
           }
         ],
         [
           {
-            "text": "ViT-Large",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "ViT-Large"
           },
           {
-            "text": "304.72",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "304.72"
           },
           {
-            "text": "191.21",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "191.21"
           }
         ]
       ],
       "rowspans": [],
-      "header_colspans": [],
       "source_ids": [
         60,
         61
       ]
     },
     {
-      "number": 3,
-      "page": 15,
-      "passed": true,
       "expected_rows": 8,
+      "header_colspans": [],
+      "header_rows": null,
       "headers": [
         "Model",
         "Configuration",
         "C = 50%",
         "C = 12.5%"
       ],
-      "header_rows": null,
+      "number": 3,
+      "page": 15,
+      "passed": true,
       "rows": [
         [
           {
-            "text": "DeiT-Tiny",
             "colspan": 1,
-            "rowspan": 2
+            "rowspan": 2,
+            "text": "DeiT-Tiny"
           },
           {
-            "text": "MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "MoD"
           },
           {
-            "text": "4.45",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "4.45"
           },
           {
-            "text": "0.42",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "0.42"
           }
         ],
         [
           {
-            "text": "A-MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "A-MoD"
           },
           {
-            "text": "52.6",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "52.6"
           },
           {
-            "text": "0.97",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "0.97"
           }
         ],
         [
           {
-            "text": "DeiT-Small",
             "colspan": 1,
-            "rowspan": 2
+            "rowspan": 2,
+            "text": "DeiT-Small"
           },
           {
-            "text": "MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "MoD"
           },
           {
-            "text": "0.23",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "0.23"
           },
           {
-            "text": "0.16",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "0.16"
           }
         ],
         [
           {
-            "text": "A-MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "A-MoD"
           },
           {
-            "text": "13.49",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "13.49"
           },
           {
-            "text": "0.35",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "0.35"
           }
         ],
         [
           {
-            "text": "ViT-Base",
             "colspan": 1,
-            "rowspan": 2
+            "rowspan": 2,
+            "text": "ViT-Base"
           },
           {
-            "text": "MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "MoD"
           },
           {
-            "text": "69.91",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "69.91"
           },
           {
-            "text": "62.25",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "62.25"
           }
         ],
         [
           {
-            "text": "A-MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "A-MoD"
           },
           {
-            "text": "78.88",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "78.88"
           },
           {
-            "text": "66.62",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "66.62"
           }
         ],
         [
           {
-            "text": "ViT-Large",
             "colspan": 1,
-            "rowspan": 2
+            "rowspan": 2,
+            "text": "ViT-Large"
           },
           {
-            "text": "MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "MoD"
           },
           {
-            "text": "0.43",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "0.43"
           },
           {
-            "text": "0.2",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "0.2"
           }
         ],
         [
           {
-            "text": "A-MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "A-MoD"
           },
           {
-            "text": "49.06",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "49.06"
           },
           {
-            "text": "6.03",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "6.03"
           }
         ]
       ],
@@ -714,7 +749,6 @@
         2,
         2
       ],
-      "header_colspans": [],
       "source_ids": [
         "blk-278",
         51,
@@ -724,10 +758,9 @@
       ]
     },
     {
-      "number": 4,
-      "page": 15,
-      "passed": true,
       "expected_rows": 12,
+      "header_colspans": [],
+      "header_rows": null,
       "headers": [
         "Model",
         "FLOPS (G)",
@@ -736,350 +769,352 @@
         "Flowers",
         "Pets"
       ],
-      "header_rows": null,
+      "number": 4,
+      "page": 15,
+      "passed": true,
       "rows": [
         [
           {
-            "text": "DeiT-Tiny",
             "colspan": 1,
-            "rowspan": 3
+            "rowspan": 3,
+            "text": "DeiT-Tiny"
           },
           {
-            "text": "0.746",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "0.746"
           },
           {
-            "text": "isoFLOP",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "isoFLOP"
           },
           {
-            "text": "85.09",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "85.09"
           },
           {
-            "text": "90.73",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "90.73"
           },
           {
-            "text": "85.3",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "85.3"
           }
         ],
         [
           {
-            "text": "0.709",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "0.709"
           },
           {
-            "text": "MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "MoD"
           },
           {
-            "text": "75.77",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "75.77"
           },
           {
-            "text": "81.39",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "81.39"
           },
           {
-            "text": "84.05",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "84.05"
           }
         ],
         [
           {
-            "text": "0.709",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "0.709"
           },
           {
-            "text": "A-MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "A-MoD"
           },
           {
-            "text": "78.32",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "78.32"
           },
           {
-            "text": "82.82",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "82.82"
           },
           {
-            "text": "84.68",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "84.68"
           }
         ],
         [
           {
-            "text": "DeiT-Small",
             "colspan": 1,
-            "rowspan": 3
+            "rowspan": 3,
+            "text": "DeiT-Small"
           },
           {
-            "text": "2.333",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "2.333"
           },
           {
-            "text": "isoFLOP",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "isoFLOP"
           },
           {
-            "text": "89.88",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "89.88"
           },
           {
-            "text": "90.97",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "90.97"
           },
           {
-            "text": "86.42",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "86.42"
           }
         ],
         [
           {
-            "text": "2.592",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "2.592"
           },
           {
-            "text": "MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "MoD"
           },
           {
-            "text": "85.36",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "85.36"
           },
           {
-            "text": "88.46",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "88.46"
           },
           {
-            "text": "86.04",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "86.04"
           }
         ],
         [
           {
-            "text": "2.591",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "2.591"
           },
           {
-            "text": "A-MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "A-MoD"
           },
           {
-            "text": "86.39",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "86.39"
           },
           {
-            "text": "89.44",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "89.44"
           },
           {
-            "text": "89.58",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "89.58"
           }
         ],
         [
           {
-            "text": "ViT-Base",
             "colspan": 1,
-            "rowspan": 3
+            "rowspan": 3,
+            "text": "ViT-Base"
           },
           {
-            "text": "8.849",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "8.849"
           },
           {
-            "text": "isoFLOP",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "isoFLOP"
           },
           {
-            "text": "91.57",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "91.57"
           },
           {
-            "text": "92.29",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "92.29"
           },
           {
-            "text": "88.98",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "88.98"
           }
         ],
         [
           {
-            "text": "9.876",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "9.876"
           },
           {
-            "text": "MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "MoD"
           },
           {
-            "text": "89.8",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "89.8"
           },
           {
-            "text": "92.87",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "92.87"
           },
           {
-            "text": "92.85",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "92.85"
           }
         ],
         [
           {
-            "text": "9.875",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "9.875"
           },
           {
-            "text": "A-MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "A-MoD"
           },
           {
-            "text": "89.26",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "89.26"
           },
           {
-            "text": "91.77",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "91.77"
           },
           {
-            "text": "92.61",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "92.61"
           }
         ],
         [
           {
-            "text": "ViT-Large",
             "colspan": 1,
-            "rowspan": 3
+            "rowspan": 3,
+            "text": "ViT-Large"
           },
           {
-            "text": "33.439",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "33.439"
           },
           {
-            "text": "isoFLOP",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "isoFLOP"
           },
           {
-            "text": "92.97",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "92.97"
           },
           {
-            "text": "97.7",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "97.7"
           },
           {
-            "text": "92.3",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "92.3"
           }
         ],
         [
           {
-            "text": "34.523",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "34.523"
           },
           {
-            "text": "MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "MoD"
           },
           {
-            "text": "90.87",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "90.87"
           },
           {
-            "text": "95.85",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "95.85"
           },
           {
-            "text": "89.1",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "89.1"
           }
         ],
         [
           {
-            "text": "34.52",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "34.52"
           },
           {
-            "text": "A-MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "A-MoD"
           },
           {
-            "text": "91.39",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "91.39"
           },
           {
-            "text": "96.66",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "96.66"
           },
           {
-            "text": "88.4",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "88.4"
           }
         ]
       ],
@@ -1089,7 +1124,6 @@
         3,
         3
       ],
-      "header_colspans": [],
       "source_ids": [
         "blk-283",
         362,
@@ -1105,10 +1139,9 @@
       ]
     },
     {
-      "number": 5,
-      "page": 16,
-      "passed": true,
       "expected_rows": 12,
+      "header_colspans": [],
+      "header_rows": null,
       "headers": [
         "Model",
         "FLOPS (G)",
@@ -1117,350 +1150,352 @@
         "Flowers",
         "Pets"
       ],
-      "header_rows": null,
+      "number": 5,
+      "page": 16,
+      "passed": true,
       "rows": [
         [
           {
-            "text": "DeiT-Tiny",
             "colspan": 1,
-            "rowspan": 3
+            "rowspan": 3,
+            "text": "DeiT-Tiny"
           },
           {
-            "text": "0.951",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "0.951"
           },
           {
-            "text": "isoFLOP",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "isoFLOP"
           },
           {
-            "text": "88.22",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "88.22"
           },
           {
-            "text": "93.42",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "93.42"
           },
           {
-            "text": "87.84",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "87.84"
           }
         ],
         [
           {
-            "text": "0.927",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "0.927"
           },
           {
-            "text": "MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "MoD"
           },
           {
-            "text": "83.98",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "83.98"
           },
           {
-            "text": "87.82",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "87.82"
           },
           {
-            "text": "86.94",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "86.94"
           }
         ],
         [
           {
-            "text": "0.927",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "0.927"
           },
           {
-            "text": "A-MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "A-MoD"
           },
           {
-            "text": "86.9",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "86.9"
           },
           {
-            "text": "89.75",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "89.75"
           },
           {
-            "text": "87.92",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "87.92"
           }
         ],
         [
           {
-            "text": "DeiT-Small",
             "colspan": 1,
-            "rowspan": 3
+            "rowspan": 3,
+            "text": "DeiT-Small"
           },
           {
-            "text": "3.47",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "3.47"
           },
           {
-            "text": "isoFLOP",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "isoFLOP"
           },
           {
-            "text": "91.97",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "91.97"
           },
           {
-            "text": "94.6",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "94.6"
           },
           {
-            "text": "87.84",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "87.84"
           }
         ],
         [
           {
-            "text": "3.42",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "3.42"
           },
           {
-            "text": "MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "MoD"
           },
           {
-            "text": "89.58",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "89.58"
           },
           {
-            "text": "91",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "91"
           },
           {
-            "text": "91.36",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "91.36"
           }
         ],
         [
           {
-            "text": "3.42",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "3.42"
           },
           {
-            "text": "A-MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "A-MoD"
           },
           {
-            "text": "90.10",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "90.10"
           },
           {
-            "text": "91.8",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "91.8"
           },
           {
-            "text": "92.12",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "92.12"
           }
         ],
         [
           {
-            "text": "ViT-Base",
             "colspan": 1,
-            "rowspan": 3
+            "rowspan": 3,
+            "text": "ViT-Base"
           },
           {
-            "text": "13.216",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "13.216"
           },
           {
-            "text": "isoFLOP",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "isoFLOP"
           },
           {
-            "text": "92.61",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "92.61"
           },
           {
-            "text": "96",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "96"
           },
           {
-            "text": "92.64",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "92.64"
           }
         ],
         [
           {
-            "text": "13.105",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "13.105"
           },
           {
-            "text": "MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "MoD"
           },
           {
-            "text": "91.18",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "91.18"
           },
           {
-            "text": "93.62",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "93.62"
           },
           {
-            "text": "92.72",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "92.72"
           }
         ],
         [
           {
-            "text": "13.104",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "13.104"
           },
           {
-            "text": "A-MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "A-MoD"
           },
           {
-            "text": "91.15",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "91.15"
           },
           {
-            "text": "93.08",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "93.08"
           },
           {
-            "text": "93.21",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "93.21"
           }
         ],
         [
           {
-            "text": "ViT-Large",
             "colspan": 1,
-            "rowspan": 3
+            "rowspan": 3,
+            "text": "ViT-Large"
           },
           {
-            "text": "46.241",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "46.241"
           },
           {
-            "text": "isoFLOP",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "isoFLOP"
           },
           {
-            "text": "93.17",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "93.17"
           },
           {
-            "text": "96.13",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "96.13"
           },
           {
-            "text": "92.8",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "92.8"
           }
         ],
         [
           {
-            "text": "45.927",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "45.927"
           },
           {
-            "text": "MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "MoD"
           },
           {
-            "text": "92",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "92"
           },
           {
-            "text": "95.69",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "95.69"
           },
           {
-            "text": "89.67",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "89.67"
           }
         ],
         [
           {
-            "text": "45.925",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "45.925"
           },
           {
-            "text": "A-MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "A-MoD"
           },
           {
-            "text": "91.95",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "91.95"
           },
           {
-            "text": "96.56",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "96.56"
           },
           {
-            "text": "90.37",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "90.37"
           }
         ]
       ],
@@ -1470,7 +1505,6 @@
         3,
         3
       ],
-      "header_colspans": [],
       "source_ids": [
         "blk-307",
         381,
@@ -1484,162 +1518,163 @@
       ]
     },
     {
-      "number": 6,
-      "page": 19,
-      "passed": true,
       "expected_rows": 8,
+      "header_colspans": [],
+      "header_rows": null,
       "headers": [
         "Model",
         "Method",
         "Top-1 Acc (%)",
         "FLOPs (G)"
       ],
-      "header_rows": null,
+      "number": 6,
+      "page": 19,
+      "passed": true,
       "rows": [
         [
           {
-            "text": "DeiT-T",
             "colspan": 1,
-            "rowspan": 4
+            "rowspan": 4,
+            "text": "DeiT-T"
           },
           {
-            "text": "A-MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "A-MoD"
           },
           {
-            "text": "71.8",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "71.8"
           },
           {
-            "text": "0.9",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "0.9"
           }
         ],
         [
           {
-            "text": "A-ViT",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "A-ViT"
           },
           {
-            "text": "71.0",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "71.0"
           },
           {
-            "text": "0.8",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "0.8"
           }
         ],
         [
           {
-            "text": "Dynamic ViT",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "Dynamic ViT"
           },
           {
-            "text": "70.9",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "70.9"
           },
           {
-            "text": "0.9",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "0.9"
           }
         ],
         [
           {
-            "text": "ToMe (with distillation)",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "ToMe (with distillation)"
           },
           {
-            "text": "71.69*",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "71.69*"
           },
           {
-            "text": "0.93",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "0.93"
           }
         ],
         [
           {
-            "text": "DeiT-S",
             "colspan": 1,
-            "rowspan": 4
+            "rowspan": 4,
+            "text": "DeiT-S"
           },
           {
-            "text": "A-MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "A-MoD"
           },
           {
-            "text": "78.66",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "78.66"
           },
           {
-            "text": "3.42",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "3.42"
           }
         ],
         [
           {
-            "text": "A-ViT",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "A-ViT"
           },
           {
-            "text": "78.6",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "78.6"
           },
           {
-            "text": "3.6",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "3.6"
           }
         ],
         [
           {
-            "text": "Dynamic ViT",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "Dynamic ViT"
           },
           {
-            "text": "78.3",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "78.3"
           },
           {
-            "text": "3.4",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "3.4"
           }
         ],
         [
           {
-            "text": "ToMe (with distillation)",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "ToMe (with distillation)"
           },
           {
-            "text": "79.68*",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "79.68*"
           },
           {
-            "text": "3.43",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "3.43"
           }
         ]
       ],
@@ -1647,7 +1682,6 @@
         4,
         4
       ],
-      "header_colspans": [],
       "source_ids": [
         "blk-381",
         443,
@@ -1657,138 +1691,139 @@
       ]
     },
     {
-      "number": 7,
-      "page": 20,
-      "passed": true,
       "expected_rows": 2,
+      "header_colspans": [],
+      "header_rows": null,
       "headers": [
         "Model",
         "FLOPs (G)",
         "Top-1 Accuracy (%)"
       ],
-      "header_rows": null,
+      "number": 7,
+      "page": 20,
+      "passed": true,
       "rows": [
         [
           {
-            "text": "DeiT-S Baseline",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "DeiT-S Baseline"
           },
           {
-            "text": "4.6",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "4.6"
           },
           {
-            "text": "79.6",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "79.6"
           }
         ],
         [
           {
-            "text": "A-MoD (C = 70%)",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "A-MoD (C = 70%)"
           },
           {
-            "text": "3.8",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "3.8"
           },
           {
-            "text": "79.63",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "79.63"
           }
         ]
       ],
       "rowspans": [],
-      "header_colspans": [],
       "source_ids": [
         "blk-395",
         460
       ]
     },
     {
-      "number": 8,
-      "page": 22,
-      "passed": true,
       "expected_rows": 4,
+      "header_colspans": [],
+      "header_rows": null,
       "headers": [
         "Model",
         "Training Epochs",
         "Method",
         "Accuracy (%)"
       ],
-      "header_rows": null,
+      "number": 8,
+      "page": 22,
+      "passed": true,
       "rows": [
         [
           {
-            "text": "DeiT-S",
             "colspan": 1,
-            "rowspan": 2
+            "rowspan": 2,
+            "text": "DeiT-S"
           },
           {
-            "text": "300",
             "colspan": 1,
-            "rowspan": 2
+            "rowspan": 2,
+            "text": "300"
           },
           {
-            "text": "A-MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "A-MoD"
           },
           {
-            "text": "76.63",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "76.63"
           }
         ],
         [
           {
-            "text": "MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "MoD"
           },
           {
-            "text": "75.90",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "75.90"
           }
         ],
         [
           {
-            "text": "ViT-Base",
             "colspan": 1,
-            "rowspan": 2
+            "rowspan": 2,
+            "text": "ViT-Base"
           },
           {
-            "text": "160",
             "colspan": 1,
-            "rowspan": 2
+            "rowspan": 2,
+            "text": "160"
           },
           {
-            "text": "A-MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "A-MoD"
           },
           {
-            "text": "73.66",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "73.66"
           }
         ],
         [
           {
-            "text": "MoD",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "MoD"
           },
           {
-            "text": "72.47",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "72.47"
           }
         ]
       ],
@@ -1798,7 +1833,6 @@
         2,
         2
       ],
-      "header_colspans": [],
       "source_ids": [
         472,
         475,
@@ -1807,125 +1841,92 @@
       ]
     },
     {
-      "number": 9,
-      "page": 22,
-      "passed": true,
       "expected_rows": 3,
+      "header_colspans": [],
+      "header_rows": null,
       "headers": [
         "Model",
         "MoD, C=50%",
         "A-MoD, C=50%",
         "Baseline"
       ],
-      "header_rows": null,
+      "number": 9,
+      "page": 22,
+      "passed": true,
       "rows": [
         [
           {
-            "text": "mAP",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "mAP"
           },
           {
-            "text": "39.6%",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "39.6%"
           },
           {
-            "text": "38.6%",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "38.6%"
           },
           {
-            "text": "39.9%",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "39.9%"
           }
         ],
         [
           {
-            "text": "FLOPs(G) (Total)",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "FLOPs(G) (Total)"
           },
           {
-            "text": "83.2",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "83.2"
           },
           {
-            "text": "83.2",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "83.2"
           },
           {
-            "text": "86.56",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "86.56"
           }
         ],
         [
           {
-            "text": "FLOPs(G) (Transformer Encoder/Decoder)",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "FLOPs(G) (Transformer Encoder/Decoder)"
           },
           {
-            "text": "7.747",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "7.747"
           },
           {
-            "text": "7.745",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "7.745"
           },
           {
-            "text": "10.745",
             "colspan": 1,
-            "rowspan": 1
+            "rowspan": 1,
+            "text": "10.745"
           }
         ]
       ],
       "rowspans": [],
-      "header_colspans": [],
       "source_ids": [
         480,
         482,
         484
       ]
     }
-  ],
-  "contamination": [],
-  "narrative_chunks": 47,
-  "coverage": {
-    "physical_pages": 22,
-    "phase2_pages": 22,
-    "missing_pages": [],
-    "blocks": {
-      "container": 40,
-      "evidence": 222,
-      "excluded": 119,
-      "unresolved": 16
-    },
-    "phase1_unresolved": 16,
-    "phase2_unresolved": 32,
-    "phase2_unresolved_by_reason": {
-      "model_reported_unreadable": 16,
-      "figure_description_missing_or_unbound": 16
-    },
-    "unknown_page_block_ids": [],
-    "phase1_status": "PARTIAL",
-    "phase2_status": "PARTIAL"
-  },
-  "provider": {
-    "live_requests": 0,
-    "stub_requests": 19,
-    "calls_by_kind": {
-      "image": 19
-    },
-    "retry_attempts": 0,
-    "billed_tokens": null,
-    "metered_cost_usd": null
-  },
-  "publication_sha256": "23ba2973e2e29757d53ca6454f3e06242630c33c8db7056d6ff760e5c527a7ed"
+  ]
 }

@@ -3,7 +3,6 @@
   "automated_failures": [],
   "automated_flags": {},
   "before": {
-    "build_ms_traced": 0.4,
     "by_type": {
       "dataset_schema": {
         "eligible": 1,
@@ -63,7 +62,7 @@
   "offline_stub_requests": 0,
   "peak_traced_bytes": 10522,
   "provider_tokens": null,
-  "recovery_ms": 0.21,
+  "recovery_ms": 0.41,
   "relationship_counts": {},
   "reproducible": true,
   "source_sha256": "2de945512ab7b3668c08374d4867c038341f31cd302dbf03504a742ddfff0ef2",

@@ -3,7 +3,7 @@
   "document_id": "pdf-cc6990e2e356ac3668cfe353",
   "filename": "Newsletter-NITI-SandhanOct-25.pdf",
   "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-  "published_version": "81cb3d48a92bc5c3",
+  "published_version": "7ff90f7cc7e58cbc",
   "document_status": "PARTIAL",
   "status": "PARTIAL",
   "total_pages": 8,
@@ -11,38 +11,14 @@
   "total_blocks": 137,
   "coverage": {
     "container": 0,
-    "evidence": 28,
+    "evidence": 69,
     "excluded": 0,
-    "unresolved": 109
+    "unresolved": 68
   },
   "unresolved": [
     {
       "kind": "extraction",
       "reason": "offline_visual_layout_unverified"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-1-1-1",
-      "page": 1,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-1-2-1",
-      "page": 1,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-1-3-1",
-      "page": 1,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-1-4-1",
-      "page": 1,
-      "reason": "offline_text_requires_layout_review"
     },
     {
       "kind": "paragraph",
@@ -58,19 +34,7 @@
     },
     {
       "kind": "paragraph",
-      "target_id": "local-1-5-1",
-      "page": 1,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
       "target_id": "local-1-6-1",
-      "page": 1,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-1-7-1",
       "page": 1,
       "reason": "offline_text_requires_layout_review"
     },
@@ -88,19 +52,7 @@
     },
     {
       "kind": "paragraph",
-      "target_id": "local-1-9-1",
-      "page": 1,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
       "target_id": "local-1-10-1",
-      "page": 1,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-1-11-1",
       "page": 1,
       "reason": "offline_text_requires_layout_review"
     },
@@ -180,24 +132,6 @@
       "kind": "paragraph",
       "target_id": "local-1-23-1",
       "page": 1,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-2-1-1",
-      "page": 2,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-2-1-2",
-      "page": 2,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-2-2-1",
-      "page": 2,
       "reason": "offline_text_requires_layout_review"
     },
     {
@@ -304,24 +238,6 @@
     },
     {
       "kind": "paragraph",
-      "target_id": "local-3-1-1",
-      "page": 3,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-3-2-1",
-      "page": 3,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-3-2-2",
-      "page": 3,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
       "target_id": "local-3-3-1",
       "page": 3,
       "reason": "offline_text_requires_layout_review"
@@ -335,18 +251,6 @@
     {
       "kind": "paragraph",
       "target_id": "local-3-5-1",
-      "page": 3,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-3-6-1",
-      "page": 3,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-3-6-2",
       "page": 3,
       "reason": "offline_text_requires_layout_review"
     },
@@ -382,24 +286,6 @@
     },
     {
       "kind": "paragraph",
-      "target_id": "local-4-1-1",
-      "page": 4,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-4-2-1",
-      "page": 4,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-4-2-2",
-      "page": 4,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
       "target_id": "local-4-3-4",
       "page": 4,
       "reason": "offline_text_requires_layout_review"
@@ -407,30 +293,6 @@
     {
       "kind": "paragraph",
       "target_id": "local-4-3-5",
-      "page": 4,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-4-4-1",
-      "page": 4,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-4-4-2",
-      "page": 4,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-4-5-1",
-      "page": 4,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-4-5-2",
       "page": 4,
       "reason": "offline_text_requires_layout_review"
     },
@@ -460,24 +322,6 @@
     },
     {
       "kind": "paragraph",
-      "target_id": "local-5-1-1",
-      "page": 5,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-5-2-1",
-      "page": 5,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-5-2-2",
-      "page": 5,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
       "target_id": "local-5-3-5",
       "page": 5,
       "reason": "offline_text_requires_layout_review"
@@ -485,18 +329,6 @@
     {
       "kind": "paragraph",
       "target_id": "local-5-4-1",
-      "page": 5,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-5-5-1",
-      "page": 5,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-5-5-2",
       "page": 5,
       "reason": "offline_text_requires_layout_review"
     },
@@ -510,12 +342,6 @@
       "kind": "paragraph",
       "target_id": "local-5-6-4",
       "page": 5,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-6-1-1",
-      "page": 6,
       "reason": "offline_text_requires_layout_review"
     },
     {
@@ -538,24 +364,6 @@
     },
     {
       "kind": "paragraph",
-      "target_id": "local-7-1-1",
-      "page": 7,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-7-2-1",
-      "page": 7,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-7-2-2",
-      "page": 7,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
       "target_id": "local-7-4-1",
       "page": 7,
       "reason": "offline_text_requires_layout_review"
@@ -569,18 +377,6 @@
     {
       "kind": "paragraph",
       "target_id": "local-7-5-1",
-      "page": 7,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-7-6-1",
-      "page": 7,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-7-6-2",
       "page": 7,
       "reason": "offline_text_requires_layout_review"
     },
@@ -616,55 +412,13 @@
     },
     {
       "kind": "paragraph",
-      "target_id": "local-8-1-1",
-      "page": 8,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-8-2-1",
-      "page": 8,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-8-2-2",
-      "page": 8,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
       "target_id": "local-8-3-2",
       "page": 8,
       "reason": "offline_text_requires_layout_review"
     },
     {
       "kind": "paragraph",
-      "target_id": "local-8-4-1",
-      "page": 8,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-8-4-2",
-      "page": 8,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
       "target_id": "local-8-5-1",
-      "page": 8,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-8-7-1",
-      "page": 8,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-8-7-2",
       "page": 8,
       "reason": "offline_text_requires_layout_review"
     },
@@ -679,7 +433,7 @@
     "local-1-1-1": {
       "id": "local-1-1-1",
       "page": 1,
-      "type": "paragraph",
+      "type": "heading",
       "content": "07 October 2025",
       "bbox": [
         452.237,
@@ -693,17 +447,17 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 1,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-1-2-1": {
       "id": "local-1-2-1",
       "page": 1,
-      "type": "paragraph",
+      "type": "heading",
       "content": "NITIसंधान",
       "bbox": [
         217.545,
@@ -717,17 +471,17 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 1,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 2,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-1-3-1": {
       "id": "local-1-3-1",
       "page": 1,
-      "type": "paragraph",
+      "type": "heading",
       "content": "Quarterly newsletter by Research and Networking (R&N) Division of NITI Aayog",
       "bbox": [
         142.214,
@@ -741,17 +495,17 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 3,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-1-4-1": {
       "id": "local-1-4-1",
       "page": 1,
-      "type": "paragraph",
+      "type": "heading",
       "content": "Message from Vice\nChairperson",
       "bbox": [
         119.764,
@@ -765,12 +519,12 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 1,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 4,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-1-4-2": {
       "id": "local-1-4-2",
@@ -791,7 +545,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 5,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -814,7 +568,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 6,
       "status": "evidence"
     },
@@ -837,7 +591,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 7,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -845,7 +599,7 @@
     "local-1-5-1": {
       "id": "local-1-5-1",
       "page": 1,
-      "type": "paragraph",
+      "type": "heading",
       "content": "About Research and Networking (R&N) Division",
       "bbox": [
         36.0,
@@ -859,12 +613,12 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 8,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-1-5-2": {
       "id": "local-1-5-2",
@@ -884,7 +638,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 9,
       "status": "evidence"
     },
@@ -907,7 +661,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 10,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -915,7 +669,7 @@
     "local-1-7-1": {
       "id": "local-1-7-1",
       "page": 1,
-      "type": "paragraph",
+      "type": "heading",
       "content": "From the desk of CEO",
       "bbox": [
         385.058,
@@ -929,12 +683,12 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 1,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 11,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-1-8-1": {
       "id": "local-1-8-1",
@@ -955,7 +709,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 12,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -978,7 +732,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 13,
       "status": "evidence"
     },
@@ -1001,7 +755,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 14,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1009,7 +763,7 @@
     "local-1-9-1": {
       "id": "local-1-9-1",
       "page": 1,
-      "type": "paragraph",
+      "type": "heading",
       "content": "NITI Spotlight: Ideas, Impact, Insights",
       "bbox": [
         303.73,
@@ -1023,12 +777,12 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 15,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-1-10-1": {
       "id": "local-1-10-1",
@@ -1049,7 +803,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 16,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1072,14 +826,14 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 17,
       "status": "evidence"
     },
     "local-1-11-1": {
       "id": "local-1-11-1",
       "page": 1,
-      "type": "paragraph",
+      "type": "heading",
       "content": "Research Publications this Quarter",
       "bbox": [
         36.0,
@@ -1093,12 +847,12 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 1,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 18,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-1-11-2": {
       "id": "local-1-11-2",
@@ -1119,7 +873,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 19,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1143,7 +897,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 20,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1167,7 +921,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 21,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1191,7 +945,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 22,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1215,7 +969,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 23,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1239,7 +993,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 24,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1263,7 +1017,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 25,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1287,7 +1041,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 26,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1311,7 +1065,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 27,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1335,7 +1089,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 28,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1359,7 +1113,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 29,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1383,7 +1137,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 30,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1407,7 +1161,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 31,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1415,7 +1169,7 @@
     "local-2-1-1": {
       "id": "local-2-1-1",
       "page": 2,
-      "type": "paragraph",
+      "type": "heading",
       "content": "Voice of our\nResearchers",
       "bbox": [
         36.0,
@@ -1429,17 +1183,17 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 1,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 32,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-2-1-2": {
       "id": "local-2-1-2",
       "page": 2,
-      "type": "paragraph",
+      "type": "heading",
       "content": "Unlocking a $200 Billion\nOpportunity: Electric Vehicles\nin India",
       "bbox": [
         41.669,
@@ -1453,17 +1207,17 @@
         "block": 2
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 33,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-2-2-1": {
       "id": "local-2-2-1",
       "page": 2,
-      "type": "paragraph",
+      "type": "heading",
       "content": "07 October 2025",
       "bbox": [
         452.237,
@@ -1477,12 +1231,12 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 34,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-2-3-1": {
       "id": "local-2-3-1",
@@ -1503,7 +1257,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 35,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1527,7 +1281,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 36,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1551,7 +1305,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 37,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1575,7 +1329,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 38,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1599,7 +1353,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 39,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1622,7 +1376,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 40,
       "status": "evidence"
     },
@@ -1645,7 +1399,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 41,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1669,7 +1423,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 42,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1693,7 +1447,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 43,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1717,7 +1471,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 44,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1741,7 +1495,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 45,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1765,7 +1519,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 46,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1789,7 +1543,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 47,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1813,7 +1567,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 48,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1836,7 +1590,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 49,
       "status": "evidence"
     },
@@ -1859,7 +1613,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 50,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1883,7 +1637,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 51,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1906,7 +1660,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 52,
       "status": "evidence"
     },
@@ -1928,7 +1682,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 53,
       "status": "evidence"
     },
@@ -1950,7 +1704,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 54,
       "status": "evidence"
     },
@@ -1973,7 +1727,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 55,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1997,7 +1751,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 56,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2005,7 +1759,7 @@
     "local-3-1-1": {
       "id": "local-3-1-1",
       "page": 3,
-      "type": "paragraph",
+      "type": "heading",
       "content": "07 October 2025",
       "bbox": [
         452.237,
@@ -2019,17 +1773,17 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 57,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-3-2-1": {
       "id": "local-3-2-1",
       "page": 3,
-      "type": "paragraph",
+      "type": "heading",
       "content": "Trade Watch Quarterly [October - December (Q3) FY25]",
       "bbox": [
         42.048,
@@ -2043,17 +1797,17 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 58,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-3-2-2": {
       "id": "local-3-2-2",
       "page": 3,
-      "type": "paragraph",
+      "type": "heading",
       "content": "Economics & Finance-I Division",
       "bbox": [
         42.048,
@@ -2067,12 +1821,12 @@
         "block": 2
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 59,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-3-3-1": {
       "id": "local-3-3-1",
@@ -2093,7 +1847,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 60,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2117,7 +1871,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 61,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2141,7 +1895,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 62,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2149,7 +1903,7 @@
     "local-3-6-1": {
       "id": "local-3-6-1",
       "page": 3,
-      "type": "paragraph",
+      "type": "heading",
       "content": "Harnessing Industrial Growth, Bridging Productivity and Output Gap",
       "bbox": [
         42.048,
@@ -2163,17 +1917,17 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 63,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-3-6-2": {
       "id": "local-3-6-2",
       "page": 3,
-      "type": "paragraph",
+      "type": "heading",
       "content": "Services and Economic Intelligence Unit Division",
       "bbox": [
         42.048,
@@ -2187,12 +1941,12 @@
         "block": 2
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 64,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-3-6-3": {
       "id": "local-3-6-3",
@@ -2213,7 +1967,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 65,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2237,7 +1991,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 66,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2261,7 +2015,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 67,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2285,7 +2039,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 68,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2308,7 +2062,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 69,
       "status": "evidence"
     },
@@ -2331,7 +2085,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 70,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2339,7 +2093,7 @@
     "local-4-1-1": {
       "id": "local-4-1-1",
       "page": 4,
-      "type": "paragraph",
+      "type": "heading",
       "content": "07 October 2025",
       "bbox": [
         452.237,
@@ -2353,17 +2107,17 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 71,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-4-2-1": {
       "id": "local-4-2-1",
       "page": 4,
-      "type": "paragraph",
+      "type": "heading",
       "content": "Rethinking Homestays: Navigating Policy Pathways",
       "bbox": [
         42.048,
@@ -2377,17 +2131,17 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 72,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-4-2-2": {
       "id": "local-4-2-2",
       "page": 4,
-      "type": "paragraph",
+      "type": "heading",
       "content": "Tourism and Culture Division",
       "bbox": [
         42.048,
@@ -2401,12 +2155,12 @@
         "block": 2
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 73,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-4-3-1": {
       "id": "local-4-3-1",
@@ -2426,7 +2180,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 74,
       "status": "evidence"
     },
@@ -2448,7 +2202,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 75,
       "status": "evidence"
     },
@@ -2470,7 +2224,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 76,
       "status": "evidence"
     },
@@ -2493,7 +2247,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 77,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2517,7 +2271,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 78,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2525,7 +2279,7 @@
     "local-4-4-1": {
       "id": "local-4-4-1",
       "page": 4,
-      "type": "paragraph",
+      "type": "heading",
       "content": "Chemical Industry: Powering India's\nparticipation in Global Value Chains",
       "bbox": [
         42.048,
@@ -2539,17 +2293,17 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 79,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-4-4-2": {
       "id": "local-4-4-2",
       "page": 4,
-      "type": "paragraph",
+      "type": "heading",
       "content": "Industry & Foreign Investment Division",
       "bbox": [
         42.048,
@@ -2563,17 +2317,17 @@
         "block": 2
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 80,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-4-5-1": {
       "id": "local-4-5-1",
       "page": 4,
-      "type": "paragraph",
+      "type": "heading",
       "content": "A Compendium on NITI-State\nWorkshop Series",
       "bbox": [
         309.685,
@@ -2587,17 +2341,17 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 81,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-4-5-2": {
       "id": "local-4-5-2",
       "page": 4,
-      "type": "paragraph",
+      "type": "heading",
       "content": "State Support Mission",
       "bbox": [
         309.685,
@@ -2611,12 +2365,12 @@
         "block": 2
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 82,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-4-6-1": {
       "id": "local-4-6-1",
@@ -2637,7 +2391,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 83,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2660,7 +2414,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 84,
       "status": "evidence"
     },
@@ -2682,7 +2436,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 85,
       "status": "evidence"
     },
@@ -2705,7 +2459,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 86,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2729,7 +2483,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 87,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2753,7 +2507,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 88,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2761,7 +2515,7 @@
     "local-5-1-1": {
       "id": "local-5-1-1",
       "page": 5,
-      "type": "paragraph",
+      "type": "heading",
       "content": "07 October 2025",
       "bbox": [
         452.237,
@@ -2775,17 +2529,17 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 89,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-5-2-1": {
       "id": "local-5-2-1",
       "page": 5,
-      "type": "paragraph",
+      "type": "heading",
       "content": "Your Data Genie for Effortless Research",
       "bbox": [
         42.048,
@@ -2799,17 +2553,17 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 90,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-5-2-2": {
       "id": "local-5-2-2",
       "page": 5,
-      "type": "paragraph",
+      "type": "heading",
       "content": "National Data and Analytics Platform Initiative",
       "bbox": [
         42.048,
@@ -2823,12 +2577,12 @@
         "block": 2
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 91,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-5-3-1": {
       "id": "local-5-3-1",
@@ -2848,7 +2602,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 92,
       "status": "evidence"
     },
@@ -2870,7 +2624,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 93,
       "status": "evidence"
     },
@@ -2892,7 +2646,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 94,
       "status": "evidence"
     },
@@ -2914,7 +2668,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 95,
       "status": "evidence"
     },
@@ -2937,7 +2691,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 96,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2961,7 +2715,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 97,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2969,7 +2723,7 @@
     "local-5-5-1": {
       "id": "local-5-5-1",
       "page": 5,
-      "type": "paragraph",
+      "type": "heading",
       "content": "Strategies and Pathways for Accelerating Growth in Pulses towards the Goal of\nAtmanirbharta",
       "bbox": [
         42.048,
@@ -2983,17 +2737,17 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 98,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-5-5-2": {
       "id": "local-5-5-2",
       "page": 5,
-      "type": "paragraph",
+      "type": "heading",
       "content": "Agriculture Technology Division",
       "bbox": [
         42.048,
@@ -3007,12 +2761,12 @@
         "block": 2
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 99,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-5-6-1": {
       "id": "local-5-6-1",
@@ -3032,7 +2786,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 100,
       "status": "evidence"
     },
@@ -3054,7 +2808,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 101,
       "status": "evidence"
     },
@@ -3077,7 +2831,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 102,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3101,7 +2855,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 103,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3109,7 +2863,7 @@
     "local-6-1-1": {
       "id": "local-6-1-1",
       "page": 6,
-      "type": "paragraph",
+      "type": "heading",
       "content": "07 October 2025",
       "bbox": [
         452.237,
@@ -3123,12 +2877,12 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 104,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-6-2-1": {
       "id": "local-6-2-1",
@@ -3149,7 +2903,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 105,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3173,7 +2927,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 106,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3196,7 +2950,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 107,
       "status": "evidence"
     },
@@ -3219,7 +2973,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 108,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3227,7 +2981,7 @@
     "local-7-1-1": {
       "id": "local-7-1-1",
       "page": 7,
-      "type": "paragraph",
+      "type": "heading",
       "content": "07 October 2025",
       "bbox": [
         452.237,
@@ -3241,17 +2995,17 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 109,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-7-2-1": {
       "id": "local-7-2-1",
       "page": 7,
-      "type": "paragraph",
+      "type": "heading",
       "content": "India Voluntary National Review 2025",
       "bbox": [
         42.048,
@@ -3265,17 +3019,17 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 110,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-7-2-2": {
       "id": "local-7-2-2",
       "page": 7,
-      "type": "paragraph",
+      "type": "heading",
       "content": "Sustainable Development Goals Division",
       "bbox": [
         42.048,
@@ -3289,12 +3043,12 @@
         "block": 2
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 111,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-7-4-1": {
       "id": "local-7-4-1",
@@ -3315,7 +3069,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 112,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3338,7 +3092,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 113,
       "status": "evidence"
     },
@@ -3361,7 +3115,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 114,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3385,7 +3139,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 115,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3393,7 +3147,7 @@
     "local-7-6-1": {
       "id": "local-7-6-1",
       "page": 7,
-      "type": "paragraph",
+      "type": "heading",
       "content": "India Electric Mobility Index (IEMI) 2024",
       "bbox": [
         42.048,
@@ -3407,17 +3161,17 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 116,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-7-6-2": {
       "id": "local-7-6-2",
       "page": 7,
-      "type": "paragraph",
+      "type": "heading",
       "content": "e-Mobility Division",
       "bbox": [
         42.048,
@@ -3431,12 +3185,12 @@
         "block": 2
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 117,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-7-7-1": {
       "id": "local-7-7-1",
@@ -3457,7 +3211,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 118,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3481,7 +3235,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 119,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3505,7 +3259,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 120,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3529,7 +3283,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 121,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3553,7 +3307,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 122,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3561,7 +3315,7 @@
     "local-8-1-1": {
       "id": "local-8-1-1",
       "page": 8,
-      "type": "paragraph",
+      "type": "heading",
       "content": "07 October 2025",
       "bbox": [
         452.237,
@@ -3575,17 +3329,17 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 123,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-8-2-1": {
       "id": "local-8-2-1",
       "page": 8,
-      "type": "paragraph",
+      "type": "heading",
       "content": "A Roadmap for Strengthening State S&T Council",
       "bbox": [
         42.013,
@@ -3599,17 +3353,17 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 124,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-8-2-2": {
       "id": "local-8-2-2",
       "page": 8,
-      "type": "paragraph",
+      "type": "heading",
       "content": "Science & Technology Division",
       "bbox": [
         42.013,
@@ -3623,12 +3377,12 @@
         "block": 2
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 125,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-8-3-1": {
       "id": "local-8-3-1",
@@ -3648,7 +3402,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 126,
       "status": "evidence"
     },
@@ -3671,7 +3425,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 127,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3679,7 +3433,7 @@
     "local-8-4-1": {
       "id": "local-8-4-1",
       "page": 8,
-      "type": "paragraph",
+      "type": "heading",
       "content": "Stories of Change - Aspirational Districts and Blocks",
       "bbox": [
         42.048,
@@ -3693,17 +3447,17 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 128,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-8-4-2": {
       "id": "local-8-4-2",
       "page": 8,
-      "type": "paragraph",
+      "type": "heading",
       "content": "Aspirational Districts/ Blocks Programme",
       "bbox": [
         42.048,
@@ -3717,12 +3471,12 @@
         "block": 2
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 129,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-8-5-1": {
       "id": "local-8-5-1",
@@ -3743,7 +3497,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 130,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3766,14 +3520,14 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 131,
       "status": "evidence"
     },
     "local-8-7-1": {
       "id": "local-8-7-1",
       "page": 8,
-      "type": "paragraph",
+      "type": "heading",
       "content": "AI for Viksit Bharat - The Opportunity for Accelerated Economic Growth",
       "bbox": [
         42.048,
@@ -3787,17 +3541,17 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 132,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-8-7-2": {
       "id": "local-8-7-2",
       "page": 8,
-      "type": "paragraph",
+      "type": "heading",
       "content": "Frontier Tech Hub Initiative",
       "bbox": [
         42.048,
@@ -3811,12 +3565,12 @@
         "block": 2
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 133,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-8-8-1": {
       "id": "local-8-8-1",
@@ -3836,7 +3590,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 134,
       "status": "evidence"
     },
@@ -3858,7 +3612,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 135,
       "status": "evidence"
     },
@@ -3880,7 +3634,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 136,
       "status": "evidence"
     },
@@ -3903,152 +3657,584 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
+      "published_version": "7ff90f7cc7e58cbc",
       "sequence": 137,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
     }
   },
-  "sections": [],
-  "root_block_ids": [
-    "local-1-1-1",
-    "local-1-2-1",
-    "local-1-3-1",
-    "local-1-4-1",
-    "local-1-4-2",
-    "local-1-4-3",
-    "local-1-4-4",
-    "local-1-5-1",
-    "local-1-5-2",
-    "local-1-6-1",
-    "local-1-7-1",
-    "local-1-8-1",
-    "local-1-8-2",
-    "local-1-8-3",
-    "local-1-9-1",
-    "local-1-10-1",
-    "local-1-10-2",
-    "local-1-11-1",
-    "local-1-11-2",
-    "local-1-12-1",
-    "local-1-13-1",
-    "local-1-14-1",
-    "local-1-15-1",
-    "local-1-16-1",
-    "local-1-17-1",
-    "local-1-18-1",
-    "local-1-19-1",
-    "local-1-20-1",
-    "local-1-21-1",
-    "local-1-22-1",
-    "local-1-23-1",
-    "local-2-1-1",
-    "local-2-1-2",
-    "local-2-2-1",
-    "local-2-3-1",
-    "local-2-4-1",
-    "local-2-4-2",
-    "local-2-4-3",
-    "local-2-5-1",
-    "local-2-5-2",
-    "local-2-6-1",
-    "local-2-6-2",
-    "local-2-7-1",
-    "local-2-7-2",
-    "local-2-8-1",
-    "local-2-8-2",
-    "local-2-9-1",
-    "local-2-10-1",
-    "local-2-11-1",
-    "local-2-12-1",
-    "local-2-13-1",
-    "local-2-14-1",
-    "local-2-14-2",
-    "local-2-14-3",
-    "local-2-15-1",
-    "local-2-15-2",
-    "local-3-1-1",
-    "local-3-2-1",
-    "local-3-2-2",
-    "local-3-3-1",
-    "local-3-4-1",
-    "local-3-5-1",
-    "local-3-6-1",
-    "local-3-6-2",
-    "local-3-6-3",
-    "local-3-7-1",
-    "local-3-8-1",
-    "local-3-8-2",
-    "local-3-9-1",
-    "local-3-10-1",
-    "local-4-1-1",
-    "local-4-2-1",
-    "local-4-2-2",
-    "local-4-3-1",
-    "local-4-3-2",
-    "local-4-3-3",
-    "local-4-3-4",
-    "local-4-3-5",
-    "local-4-4-1",
-    "local-4-4-2",
-    "local-4-5-1",
-    "local-4-5-2",
-    "local-4-6-1",
-    "local-4-7-1",
-    "local-4-7-2",
-    "local-4-8-1",
-    "local-4-9-1",
-    "local-4-10-1",
-    "local-5-1-1",
-    "local-5-2-1",
-    "local-5-2-2",
-    "local-5-3-1",
-    "local-5-3-2",
-    "local-5-3-3",
-    "local-5-3-4",
-    "local-5-3-5",
-    "local-5-4-1",
-    "local-5-5-1",
-    "local-5-5-2",
-    "local-5-6-1",
-    "local-5-6-2",
-    "local-5-6-3",
-    "local-5-6-4",
-    "local-6-1-1",
-    "local-6-2-1",
-    "local-6-2-2",
-    "local-6-3-1",
-    "local-6-4-1",
-    "local-7-1-1",
-    "local-7-2-1",
-    "local-7-2-2",
-    "local-7-4-1",
-    "local-7-3-1",
-    "local-7-3-2",
-    "local-7-5-1",
-    "local-7-6-1",
-    "local-7-6-2",
-    "local-7-7-1",
-    "local-7-8-1",
-    "local-7-9-1",
-    "local-7-10-1",
-    "local-7-11-1",
-    "local-8-1-1",
-    "local-8-2-1",
-    "local-8-2-2",
-    "local-8-3-1",
-    "local-8-3-2",
-    "local-8-4-1",
-    "local-8-4-2",
-    "local-8-5-1",
-    "local-8-6-1",
-    "local-8-7-1",
-    "local-8-7-2",
-    "local-8-8-1",
-    "local-8-8-2",
-    "local-8-8-3",
-    "local-8-8-4"
+  "sections": [
+    {
+      "id": "local-1-1-1",
+      "level": 2,
+      "parent_id": null,
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        1
+      ]
+    },
+    {
+      "id": "local-1-2-1",
+      "level": 1,
+      "parent_id": null,
+      "block_ids": [],
+      "child_ids": [
+        "local-1-3-1"
+      ],
+      "page_refs": [
+        1
+      ]
+    },
+    {
+      "id": "local-1-3-1",
+      "level": 2,
+      "parent_id": "local-1-2-1",
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        1
+      ]
+    },
+    {
+      "id": "local-1-4-1",
+      "level": 1,
+      "parent_id": null,
+      "block_ids": [
+        "local-1-4-2",
+        "local-1-4-3",
+        "local-1-4-4"
+      ],
+      "child_ids": [
+        "local-1-5-1"
+      ],
+      "page_refs": [
+        1
+      ]
+    },
+    {
+      "id": "local-1-5-1",
+      "level": 2,
+      "parent_id": "local-1-4-1",
+      "block_ids": [
+        "local-1-5-2",
+        "local-1-6-1"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        1
+      ]
+    },
+    {
+      "id": "local-1-7-1",
+      "level": 1,
+      "parent_id": null,
+      "block_ids": [
+        "local-1-8-1",
+        "local-1-8-2",
+        "local-1-8-3"
+      ],
+      "child_ids": [
+        "local-1-9-1"
+      ],
+      "page_refs": [
+        1
+      ]
+    },
+    {
+      "id": "local-1-9-1",
+      "level": 2,
+      "parent_id": "local-1-7-1",
+      "block_ids": [
+        "local-1-10-1",
+        "local-1-10-2"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        1
+      ]
+    },
+    {
+      "id": "local-1-11-1",
+      "level": 1,
+      "parent_id": null,
+      "block_ids": [
+        "local-1-11-2",
+        "local-1-12-1",
+        "local-1-13-1",
+        "local-1-14-1",
+        "local-1-15-1",
+        "local-1-16-1",
+        "local-1-17-1",
+        "local-1-18-1",
+        "local-1-19-1",
+        "local-1-20-1",
+        "local-1-21-1",
+        "local-1-22-1",
+        "local-1-23-1"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        1
+      ]
+    },
+    {
+      "id": "local-2-1-1",
+      "level": 1,
+      "parent_id": null,
+      "block_ids": [],
+      "child_ids": [
+        "local-2-1-2",
+        "local-2-2-1",
+        "local-3-1-1",
+        "local-3-2-1",
+        "local-3-2-2",
+        "local-3-6-1",
+        "local-3-6-2",
+        "local-4-1-1",
+        "local-4-2-1",
+        "local-4-2-2",
+        "local-4-4-1",
+        "local-4-4-2",
+        "local-4-5-1",
+        "local-4-5-2",
+        "local-5-1-1",
+        "local-5-2-1",
+        "local-5-2-2",
+        "local-5-5-1",
+        "local-5-5-2",
+        "local-6-1-1",
+        "local-7-1-1",
+        "local-7-2-1",
+        "local-7-2-2",
+        "local-7-6-1",
+        "local-7-6-2",
+        "local-8-1-1",
+        "local-8-2-1",
+        "local-8-2-2",
+        "local-8-4-1",
+        "local-8-4-2",
+        "local-8-7-1",
+        "local-8-7-2"
+      ],
+      "page_refs": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "local-2-1-2",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        2
+      ]
+    },
+    {
+      "id": "local-2-2-1",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [
+        "local-2-3-1",
+        "local-2-4-1",
+        "local-2-4-2",
+        "local-2-4-3",
+        "local-2-5-1",
+        "local-2-5-2",
+        "local-2-6-1",
+        "local-2-6-2",
+        "local-2-7-1",
+        "local-2-7-2",
+        "local-2-8-1",
+        "local-2-8-2",
+        "local-2-9-1",
+        "local-2-10-1",
+        "local-2-11-1",
+        "local-2-12-1",
+        "local-2-13-1",
+        "local-2-14-1",
+        "local-2-14-2",
+        "local-2-14-3",
+        "local-2-15-1",
+        "local-2-15-2"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        2
+      ]
+    },
+    {
+      "id": "local-3-1-1",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        3
+      ]
+    },
+    {
+      "id": "local-3-2-1",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        3
+      ]
+    },
+    {
+      "id": "local-3-2-2",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [
+        "local-3-3-1",
+        "local-3-4-1",
+        "local-3-5-1"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        3
+      ]
+    },
+    {
+      "id": "local-3-6-1",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        3
+      ]
+    },
+    {
+      "id": "local-3-6-2",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [
+        "local-3-6-3",
+        "local-3-7-1",
+        "local-3-8-1",
+        "local-3-8-2",
+        "local-3-9-1",
+        "local-3-10-1"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        3
+      ]
+    },
+    {
+      "id": "local-4-1-1",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        4
+      ]
+    },
+    {
+      "id": "local-4-2-1",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        4
+      ]
+    },
+    {
+      "id": "local-4-2-2",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [
+        "local-4-3-1",
+        "local-4-3-2",
+        "local-4-3-3",
+        "local-4-3-4",
+        "local-4-3-5"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        4
+      ]
+    },
+    {
+      "id": "local-4-4-1",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        4
+      ]
+    },
+    {
+      "id": "local-4-4-2",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        4
+      ]
+    },
+    {
+      "id": "local-4-5-1",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        4
+      ]
+    },
+    {
+      "id": "local-4-5-2",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [
+        "local-4-6-1",
+        "local-4-7-1",
+        "local-4-7-2",
+        "local-4-8-1",
+        "local-4-9-1",
+        "local-4-10-1"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        4
+      ]
+    },
+    {
+      "id": "local-5-1-1",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        5
+      ]
+    },
+    {
+      "id": "local-5-2-1",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        5
+      ]
+    },
+    {
+      "id": "local-5-2-2",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [
+        "local-5-3-1",
+        "local-5-3-2",
+        "local-5-3-3",
+        "local-5-3-4",
+        "local-5-3-5",
+        "local-5-4-1"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        5
+      ]
+    },
+    {
+      "id": "local-5-5-1",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        5
+      ]
+    },
+    {
+      "id": "local-5-5-2",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [
+        "local-5-6-1",
+        "local-5-6-2",
+        "local-5-6-3",
+        "local-5-6-4"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        5
+      ]
+    },
+    {
+      "id": "local-6-1-1",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [
+        "local-6-2-1",
+        "local-6-2-2",
+        "local-6-3-1",
+        "local-6-4-1"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        6
+      ]
+    },
+    {
+      "id": "local-7-1-1",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        7
+      ]
+    },
+    {
+      "id": "local-7-2-1",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        7
+      ]
+    },
+    {
+      "id": "local-7-2-2",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [
+        "local-7-4-1",
+        "local-7-3-1",
+        "local-7-3-2",
+        "local-7-5-1"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        7
+      ]
+    },
+    {
+      "id": "local-7-6-1",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        7
+      ]
+    },
+    {
+      "id": "local-7-6-2",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [
+        "local-7-7-1",
+        "local-7-8-1",
+        "local-7-9-1",
+        "local-7-10-1",
+        "local-7-11-1"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        7
+      ]
+    },
+    {
+      "id": "local-8-1-1",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        8
+      ]
+    },
+    {
+      "id": "local-8-2-1",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        8
+      ]
+    },
+    {
+      "id": "local-8-2-2",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [
+        "local-8-3-1",
+        "local-8-3-2"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        8
+      ]
+    },
+    {
+      "id": "local-8-4-1",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        8
+      ]
+    },
+    {
+      "id": "local-8-4-2",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [
+        "local-8-5-1",
+        "local-8-6-1"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        8
+      ]
+    },
+    {
+      "id": "local-8-7-1",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        8
+      ]
+    },
+    {
+      "id": "local-8-7-2",
+      "level": 2,
+      "parent_id": "local-2-1-1",
+      "block_ids": [
+        "local-8-8-1",
+        "local-8-8-2",
+        "local-8-8-3",
+        "local-8-8-4"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        8
+      ]
+    }
   ],
+  "root_block_ids": [],
   "pages": [
     {
       "page": 1,
@@ -4231,12 +4417,16 @@
   "unknown_page_block_ids": [],
   "chunks": [
     {
-      "id": "chunk-cf747feb17931493bcddd33a",
+      "id": "chunk-b3cecd6cc9b22df8a9618bb1",
       "type": "narrative",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "7ff90f7cc7e58cbc",
+      "heading_ids": [
+        "local-1-4-1"
+      ],
+      "heading_path": [
+        "Message from Vice\nChairperson"
+      ],
       "page_refs": [
         1
       ],
@@ -4253,15 +4443,21 @@
       "token_upper_bound": 470,
       "overlap_token_upper_bound": 0,
       "previous_chunk_id": null,
-      "next_chunk_id": "chunk-d14996c431e8d8ea4b4d69b4"
+      "next_chunk_id": "chunk-9d8e515bbf538e0d4a94575e"
     },
     {
-      "id": "chunk-d14996c431e8d8ea4b4d69b4",
+      "id": "chunk-9d8e515bbf538e0d4a94575e",
       "type": "narrative",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "7ff90f7cc7e58cbc",
+      "heading_ids": [
+        "local-1-4-1",
+        "local-1-5-1"
+      ],
+      "heading_path": [
+        "Message from Vice\nChairperson",
+        "About Research and Networking (R&N) Division"
+      ],
       "page_refs": [
         1
       ],
@@ -4277,16 +4473,20 @@
       ],
       "token_upper_bound": 835,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-cf747feb17931493bcddd33a",
-      "next_chunk_id": "chunk-adc2019cd773e11056ac8422"
+      "previous_chunk_id": "chunk-b3cecd6cc9b22df8a9618bb1",
+      "next_chunk_id": "chunk-ea51bc58e7d9ff771cc517c8"
     },
     {
-      "id": "chunk-adc2019cd773e11056ac8422",
+      "id": "chunk-ea51bc58e7d9ff771cc517c8",
       "type": "narrative",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "7ff90f7cc7e58cbc",
+      "heading_ids": [
+        "local-1-7-1"
+      ],
+      "heading_path": [
+        "From the desk of CEO"
+      ],
       "page_refs": [
         1
       ],
@@ -4302,16 +4502,22 @@
       ],
       "token_upper_bound": 426,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-d14996c431e8d8ea4b4d69b4",
-      "next_chunk_id": "chunk-e03d4ce21d4a50bafabda982"
+      "previous_chunk_id": "chunk-9d8e515bbf538e0d4a94575e",
+      "next_chunk_id": "chunk-7d78d697519110819d0b9db0"
     },
     {
-      "id": "chunk-e03d4ce21d4a50bafabda982",
+      "id": "chunk-7d78d697519110819d0b9db0",
       "type": "narrative",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "7ff90f7cc7e58cbc",
+      "heading_ids": [
+        "local-1-7-1",
+        "local-1-9-1"
+      ],
+      "heading_path": [
+        "From the desk of CEO",
+        "NITI Spotlight: Ideas, Impact, Insights"
+      ],
       "page_refs": [
         1
       ],
@@ -4327,16 +4533,22 @@
       ],
       "token_upper_bound": 427,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-adc2019cd773e11056ac8422",
-      "next_chunk_id": "chunk-35d71cb70577151d65eeeaf4"
+      "previous_chunk_id": "chunk-ea51bc58e7d9ff771cc517c8",
+      "next_chunk_id": "chunk-cb330ea82b9bdf7a0af6dcb1"
     },
     {
-      "id": "chunk-35d71cb70577151d65eeeaf4",
+      "id": "chunk-cb330ea82b9bdf7a0af6dcb1",
       "type": "narrative",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "7ff90f7cc7e58cbc",
+      "heading_ids": [
+        "local-2-1-1",
+        "local-2-2-1"
+      ],
+      "heading_path": [
+        "Voice of our\nResearchers",
+        "07 October 2025"
+      ],
       "page_refs": [
         2
       ],
@@ -4352,16 +4564,22 @@
       ],
       "token_upper_bound": 83,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-e03d4ce21d4a50bafabda982",
-      "next_chunk_id": "chunk-3ef785911880edcd904e5e3a"
+      "previous_chunk_id": "chunk-7d78d697519110819d0b9db0",
+      "next_chunk_id": "chunk-043c022ce3d0e6373def0be7"
     },
     {
-      "id": "chunk-3ef785911880edcd904e5e3a",
+      "id": "chunk-043c022ce3d0e6373def0be7",
       "type": "narrative",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "7ff90f7cc7e58cbc",
+      "heading_ids": [
+        "local-2-1-1",
+        "local-2-2-1"
+      ],
+      "heading_path": [
+        "Voice of our\nResearchers",
+        "07 October 2025"
+      ],
       "page_refs": [
         2
       ],
@@ -4377,16 +4595,22 @@
       ],
       "token_upper_bound": 521,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-35d71cb70577151d65eeeaf4",
-      "next_chunk_id": "chunk-05f33b46a946e97436250e8b"
+      "previous_chunk_id": "chunk-cb330ea82b9bdf7a0af6dcb1",
+      "next_chunk_id": "chunk-fd3a0fc5b871f2e830b633a8"
     },
     {
-      "id": "chunk-05f33b46a946e97436250e8b",
+      "id": "chunk-fd3a0fc5b871f2e830b633a8",
       "type": "narrative",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "7ff90f7cc7e58cbc",
+      "heading_ids": [
+        "local-2-1-1",
+        "local-2-2-1"
+      ],
+      "heading_path": [
+        "Voice of our\nResearchers",
+        "07 October 2025"
+      ],
       "page_refs": [
         2
       ],
@@ -4414,16 +4638,22 @@
       ],
       "token_upper_bound": 1424,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-3ef785911880edcd904e5e3a",
-      "next_chunk_id": "chunk-7b97e1b7479d74a60d9f39c9"
+      "previous_chunk_id": "chunk-043c022ce3d0e6373def0be7",
+      "next_chunk_id": "chunk-a277c5aea6c61c9a2af59249"
     },
     {
-      "id": "chunk-7b97e1b7479d74a60d9f39c9",
+      "id": "chunk-a277c5aea6c61c9a2af59249",
       "type": "narrative",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "7ff90f7cc7e58cbc",
+      "heading_ids": [
+        "local-2-1-1",
+        "local-3-6-2"
+      ],
+      "heading_path": [
+        "Voice of our\nResearchers",
+        "Services and Economic Intelligence Unit Division"
+      ],
       "page_refs": [
         3
       ],
@@ -4439,16 +4669,22 @@
       ],
       "token_upper_bound": 517,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-05f33b46a946e97436250e8b",
-      "next_chunk_id": "chunk-a834f18ec0c1ab8e0ea700bf"
+      "previous_chunk_id": "chunk-fd3a0fc5b871f2e830b633a8",
+      "next_chunk_id": "chunk-d317c6e0de496bb3d0fd3d03"
     },
     {
-      "id": "chunk-a834f18ec0c1ab8e0ea700bf",
+      "id": "chunk-d317c6e0de496bb3d0fd3d03",
       "type": "narrative",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "7ff90f7cc7e58cbc",
+      "heading_ids": [
+        "local-2-1-1",
+        "local-4-2-2"
+      ],
+      "heading_path": [
+        "Voice of our\nResearchers",
+        "Tourism and Culture Division"
+      ],
       "page_refs": [
         4
       ],
@@ -4476,16 +4712,22 @@
       ],
       "token_upper_bound": 1212,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-7b97e1b7479d74a60d9f39c9",
-      "next_chunk_id": "chunk-ebe0b8eb89c1256278a5b095"
+      "previous_chunk_id": "chunk-a277c5aea6c61c9a2af59249",
+      "next_chunk_id": "chunk-5aafd7b2c227231ae9523905"
     },
     {
-      "id": "chunk-ebe0b8eb89c1256278a5b095",
+      "id": "chunk-5aafd7b2c227231ae9523905",
       "type": "narrative",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "7ff90f7cc7e58cbc",
+      "heading_ids": [
+        "local-2-1-1",
+        "local-4-5-2"
+      ],
+      "heading_path": [
+        "Voice of our\nResearchers",
+        "State Support Mission"
+      ],
       "page_refs": [
         4
       ],
@@ -4507,16 +4749,22 @@
       ],
       "token_upper_bound": 564,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-a834f18ec0c1ab8e0ea700bf",
-      "next_chunk_id": "chunk-8184c7864501fa0fbe80d17f"
+      "previous_chunk_id": "chunk-d317c6e0de496bb3d0fd3d03",
+      "next_chunk_id": "chunk-f91fe88aeabb300ace7d783d"
     },
     {
-      "id": "chunk-8184c7864501fa0fbe80d17f",
+      "id": "chunk-f91fe88aeabb300ace7d783d",
       "type": "narrative",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "7ff90f7cc7e58cbc",
+      "heading_ids": [
+        "local-2-1-1",
+        "local-5-2-2"
+      ],
+      "heading_path": [
+        "Voice of our\nResearchers",
+        "National Data and Analytics Platform Initiative"
+      ],
       "page_refs": [
         5
       ],
@@ -4544,16 +4792,22 @@
       ],
       "token_upper_bound": 1614,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-ebe0b8eb89c1256278a5b095",
-      "next_chunk_id": "chunk-4bdf11d27c927283395aab15"
+      "previous_chunk_id": "chunk-5aafd7b2c227231ae9523905",
+      "next_chunk_id": "chunk-a21b1dd233d140f45072e98b"
     },
     {
-      "id": "chunk-4bdf11d27c927283395aab15",
+      "id": "chunk-a21b1dd233d140f45072e98b",
       "type": "narrative",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "7ff90f7cc7e58cbc",
+      "heading_ids": [
+        "local-2-1-1",
+        "local-5-2-2"
+      ],
+      "heading_path": [
+        "Voice of our\nResearchers",
+        "National Data and Analytics Platform Initiative"
+      ],
       "page_refs": [
         5
       ],
@@ -4575,16 +4829,22 @@
       ],
       "token_upper_bound": 635,
       "overlap_token_upper_bound": 191,
-      "previous_chunk_id": "chunk-8184c7864501fa0fbe80d17f",
-      "next_chunk_id": "chunk-29ab881dda498b559deeee98"
+      "previous_chunk_id": "chunk-f91fe88aeabb300ace7d783d",
+      "next_chunk_id": "chunk-9e339549fb899edf3aead88e"
     },
     {
-      "id": "chunk-29ab881dda498b559deeee98",
+      "id": "chunk-9e339549fb899edf3aead88e",
       "type": "narrative",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "7ff90f7cc7e58cbc",
+      "heading_ids": [
+        "local-2-1-1",
+        "local-5-5-2"
+      ],
+      "heading_path": [
+        "Voice of our\nResearchers",
+        "Agriculture Technology Division"
+      ],
       "page_refs": [
         5
       ],
@@ -4606,16 +4866,22 @@
       ],
       "token_upper_bound": 1036,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-4bdf11d27c927283395aab15",
-      "next_chunk_id": "chunk-35a40dda8836bfbddb5359af"
+      "previous_chunk_id": "chunk-a21b1dd233d140f45072e98b",
+      "next_chunk_id": "chunk-d4993949f5ae32cf3d2fe442"
     },
     {
-      "id": "chunk-35a40dda8836bfbddb5359af",
+      "id": "chunk-d4993949f5ae32cf3d2fe442",
       "type": "narrative",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "7ff90f7cc7e58cbc",
+      "heading_ids": [
+        "local-2-1-1",
+        "local-6-1-1"
+      ],
+      "heading_path": [
+        "Voice of our\nResearchers",
+        "07 October 2025"
+      ],
       "page_refs": [
         6
       ],
@@ -4631,16 +4897,22 @@
       ],
       "token_upper_bound": 664,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-29ab881dda498b559deeee98",
-      "next_chunk_id": "chunk-77811d161513776ff9af1030"
+      "previous_chunk_id": "chunk-9e339549fb899edf3aead88e",
+      "next_chunk_id": "chunk-da8cc480bb4face7988486eb"
     },
     {
-      "id": "chunk-77811d161513776ff9af1030",
+      "id": "chunk-da8cc480bb4face7988486eb",
       "type": "narrative",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "7ff90f7cc7e58cbc",
+      "heading_ids": [
+        "local-2-1-1",
+        "local-7-2-2"
+      ],
+      "heading_path": [
+        "Voice of our\nResearchers",
+        "Sustainable Development Goals Division"
+      ],
       "page_refs": [
         7
       ],
@@ -4656,16 +4928,22 @@
       ],
       "token_upper_bound": 415,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-35a40dda8836bfbddb5359af",
-      "next_chunk_id": "chunk-3135a7d4f21cc31f3fb3a12f"
+      "previous_chunk_id": "chunk-d4993949f5ae32cf3d2fe442",
+      "next_chunk_id": "chunk-da934ea8d7a545f40fc42aec"
     },
     {
-      "id": "chunk-3135a7d4f21cc31f3fb3a12f",
+      "id": "chunk-da934ea8d7a545f40fc42aec",
       "type": "narrative",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "7ff90f7cc7e58cbc",
+      "heading_ids": [
+        "local-2-1-1",
+        "local-8-2-2"
+      ],
+      "heading_path": [
+        "Voice of our\nResearchers",
+        "Science & Technology Division"
+      ],
       "page_refs": [
         8
       ],
@@ -4681,16 +4959,22 @@
       ],
       "token_upper_bound": 571,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-77811d161513776ff9af1030",
-      "next_chunk_id": "chunk-13037334da06534dd6a3d21d"
+      "previous_chunk_id": "chunk-da8cc480bb4face7988486eb",
+      "next_chunk_id": "chunk-9c0b66df6007315138bf50c6"
     },
     {
-      "id": "chunk-13037334da06534dd6a3d21d",
+      "id": "chunk-9c0b66df6007315138bf50c6",
       "type": "narrative",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "7ff90f7cc7e58cbc",
+      "heading_ids": [
+        "local-2-1-1",
+        "local-8-4-2"
+      ],
+      "heading_path": [
+        "Voice of our\nResearchers",
+        "Aspirational Districts/ Blocks Programme"
+      ],
       "page_refs": [
         8
       ],
@@ -4706,16 +4990,22 @@
       ],
       "token_upper_bound": 347,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-3135a7d4f21cc31f3fb3a12f",
-      "next_chunk_id": "chunk-a882a6e5f0cc3fd56964ac0b"
+      "previous_chunk_id": "chunk-da934ea8d7a545f40fc42aec",
+      "next_chunk_id": "chunk-03bc7f6bd5b1100fa2c85d02"
     },
     {
-      "id": "chunk-a882a6e5f0cc3fd56964ac0b",
+      "id": "chunk-03bc7f6bd5b1100fa2c85d02",
       "type": "narrative",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
-      "published_version": "81cb3d48a92bc5c3",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "7ff90f7cc7e58cbc",
+      "heading_ids": [
+        "local-2-1-1",
+        "local-8-7-2"
+      ],
+      "heading_path": [
+        "Voice of our\nResearchers",
+        "Frontier Tech Hub Initiative"
+      ],
       "page_refs": [
         8
       ],
@@ -4743,7 +5033,7 @@
       ],
       "token_upper_bound": 1195,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-13037334da06534dd6a3d21d",
+      "previous_chunk_id": "chunk-9c0b66df6007315138bf50c6",
       "next_chunk_id": null
     }
   ],
@@ -4755,6 +5045,6 @@
   },
   "inputs": {
     "markdown_sha256": "0980c0328ca9260bcb3bcb48deea1b91c4364871fa72688e55ff09f0a18f8e5d",
-    "blocks_sha256": "df20888d33164d81ad81ecdf1baab8a22e5f0c7541312c131b64a9ee30a2a26f"
+    "blocks_sha256": "1dc695ec08c772c13b699f628eea949fa5d42fe31547a5ab0637838c89bb5710"
   }
 }

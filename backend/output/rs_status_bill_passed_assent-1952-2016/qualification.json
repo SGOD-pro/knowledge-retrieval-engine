@@ -3,7 +3,6 @@
   "automated_failures": [],
   "automated_flags": {},
   "before": {
-    "build_ms_traced": 5.5,
     "by_type": {
       "dataset_schema": {
         "eligible": 1,
@@ -29,7 +28,7 @@
     "status": "reviewed"
   },
   "binding_notes": {},
-  "build_ms_traced": 5.6,
+  "build_ms_traced": 5.7,
   "by_type": {
     "dataset_schema": {
       "eligible": 1,
@@ -63,7 +62,7 @@
   "offline_stub_requests": 0,
   "peak_traced_bytes": 805577,
   "provider_tokens": null,
-  "recovery_ms": 3.57,
+  "recovery_ms": 3.93,
   "relationship_counts": {},
   "reproducible": true,
   "source_sha256": "a9b8fd3a378e6b8c18775dca8fd1753f437f7fc7379cbf8c93cb9aaee855dc8e",

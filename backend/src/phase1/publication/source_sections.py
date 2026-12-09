@@ -46,7 +46,15 @@ def restore_source_sections(blocks, page_layout):
         rows = text_rows_in_box(layout, block["bbox"])
         if not rows or layout is None:
             continue
-        if numbered and not appendix and not _is_heading_row(rows[0]):
+        is_subsection_list = (
+            block["type"] == "list item"
+            and numbered is not None
+            and "." in numbered[1]
+            and len(rows) == 1
+            and not text.endswith(".")
+            and _glyphs(text) == _glyphs("".join(span.text for span in rows[0]))
+        )
+        if numbered and not appendix and not is_subsection_list and not _is_heading_row(rows[0]):
             continue
         if block["type"] == "heading":
             if _glyphs(text) == _glyphs("".join(span.text for row in rows for span in row)):

@@ -64,3 +64,26 @@ def test_offline_column_heading_owns_the_right_column_continuation():
                         if block["content"].startswith("capture long-range dependencies"))
     section, = (row for row in doc["sections"] if row["id"] == heading["id"])
     assert continuation in section["block_ids"]
+
+
+def test_offline_single_column_font_promoted_headings_and_subsection_lists():
+    from phase1.extraction.offline_pdf import extract_positioned_pdf
+    from phase1.publication.source_sections import restore_source_sections
+    from phase1.repair.structure.layout import read_page_layout
+
+    newsletter = next((Path(__file__).resolve().parents[3] / "data").rglob("Newsletter-NITI-SandhanOct-25.pdf"))
+    _, publication = extract_positioned_pdf(newsletter)
+    ndap = next(b for b in publication["blocks"]
+                if b["page"] == 5 and b["content"] == "National Data and Analytics Platform Initiative")
+    assert ndap["type"] == "heading"
+    assert "structural_unresolved_reason" not in ndap
+
+    p2304 = next((Path(__file__).resolve().parents[3] / "data").rglob("2304.10557v6.pdf"))
+    restored = restore_source_sections(
+        [{"id": "blk-8", "type": "list item", "page": 2,
+          "content": "1.1 Input data format: sets or sequences of tokens",
+          "bbox": [56.693, 657.705, 295.696, 671.962]}],
+        lambda page: read_page_layout(p2304, page),
+    )
+    assert restored[0]["type"] == "heading"
+    assert restored[0]["level"] == 3

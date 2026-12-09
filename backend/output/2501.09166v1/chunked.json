@@ -3,7 +3,7 @@
   "document_id": "pdf-d5a727f2d0b04269389630b6",
   "filename": "2501.09166v1.pdf",
   "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-  "published_version": "aa7524b70f22e115",
+  "published_version": "a9d98d2e13a41d02",
   "document_status": "PARTIAL",
   "status": "PARTIAL",
   "total_pages": 13,
@@ -11,9 +11,9 @@
   "total_blocks": 144,
   "coverage": {
     "container": 0,
-    "evidence": 35,
+    "evidence": 41,
     "excluded": 0,
-    "unresolved": 109
+    "unresolved": 103
   },
   "unresolved": [
     {
@@ -64,12 +64,6 @@
     },
     {
       "kind": "paragraph",
-      "target_id": "local-1-2-1",
-      "page": 1,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
       "target_id": "local-1-2-2",
       "page": 1,
       "reason": "offline_text_requires_layout_review"
@@ -90,12 +84,6 @@
       "kind": "paragraph",
       "target_id": "local-1-4-1",
       "page": 1,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-2-2-1",
-      "page": 2,
       "reason": "offline_text_requires_layout_review"
     },
     {
@@ -125,12 +113,6 @@
     {
       "kind": "paragraph",
       "target_id": "local-3-1-1",
-      "page": 3,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-3-2-1",
       "page": 3,
       "reason": "offline_text_requires_layout_review"
     },
@@ -203,12 +185,6 @@
     {
       "kind": "paragraph",
       "target_id": "local-5-1-2",
-      "page": 5,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-5-3-1",
       "page": 5,
       "reason": "offline_text_requires_layout_review"
     },
@@ -598,12 +574,6 @@
     },
     {
       "kind": "paragraph",
-      "target_id": "local-8-14-1",
-      "page": 8,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
       "target_id": "local-8-14-2",
       "page": 8,
       "reason": "offline_text_requires_layout_review"
@@ -629,12 +599,6 @@
     {
       "kind": "paragraph",
       "target_id": "local-9-1-6",
-      "page": 9,
-      "reason": "offline_text_requires_layout_review"
-    },
-    {
-      "kind": "paragraph",
-      "target_id": "local-9-2-1",
       "page": 9,
       "reason": "offline_text_requires_layout_review"
     },
@@ -695,7 +659,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 1,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -719,7 +683,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 2,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -743,7 +707,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 3,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -767,7 +731,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 4,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -791,7 +755,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 5,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -814,7 +778,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 6,
       "status": "evidence"
     },
@@ -836,7 +800,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 7,
       "status": "evidence"
     },
@@ -858,7 +822,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 8,
       "status": "evidence"
     },
@@ -881,7 +845,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 9,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -905,7 +869,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 10,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -913,7 +877,7 @@
     "local-1-2-1": {
       "id": "local-1-2-1",
       "page": 1,
-      "type": "paragraph",
+      "type": "heading",
       "content": "1. Context: Social Learning and Retention",
       "bbox": [
         90.0,
@@ -927,12 +891,12 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 11,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-1-2-2": {
       "id": "local-1-2-2",
@@ -953,7 +917,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 12,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -977,7 +941,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 13,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1001,7 +965,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 14,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1025,7 +989,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 15,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1048,7 +1012,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 16,
       "status": "evidence"
     },
@@ -1070,14 +1034,14 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 17,
       "status": "evidence"
     },
     "local-2-2-1": {
       "id": "local-2-2-1",
       "page": 2,
-      "type": "paragraph",
+      "type": "heading",
       "content": "2. Why Transformers (GPTs) Lack Intrinsic Retention\nMechanisms",
       "bbox": [
         90.0,
@@ -1091,12 +1055,12 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 18,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-2-2-2": {
       "id": "local-2-2-2",
@@ -1117,7 +1081,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 19,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1141,7 +1105,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 20,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1164,7 +1128,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 21,
       "status": "evidence"
     },
@@ -1187,7 +1151,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 22,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1211,7 +1175,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 23,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1235,7 +1199,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 24,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1243,7 +1207,7 @@
     "local-3-2-1": {
       "id": "local-3-2-1",
       "page": 3,
-      "type": "paragraph",
+      "type": "heading",
       "content": "3. Necessary Adjustments for Incorporating a Retention\nMechanism in GPT Architectures",
       "bbox": [
         90.0,
@@ -1257,12 +1221,12 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 25,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-3-2-2": {
       "id": "local-3-2-2",
@@ -1282,7 +1246,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 26,
       "status": "evidence"
     },
@@ -1305,7 +1269,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 27,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1329,7 +1293,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 28,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1353,7 +1317,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 29,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1377,7 +1341,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 30,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1401,7 +1365,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 31,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1425,7 +1389,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 32,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1449,7 +1413,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 33,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1473,7 +1437,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 34,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1497,7 +1461,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 35,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1521,7 +1485,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 36,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1545,7 +1509,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 37,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1568,7 +1532,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 38,
       "status": "evidence"
     },
@@ -1591,7 +1555,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 39,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1614,7 +1578,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 40,
       "status": "evidence"
     },
@@ -1636,7 +1600,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 41,
       "status": "evidence"
     },
@@ -1658,14 +1622,14 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 42,
       "status": "evidence"
     },
     "local-5-3-1": {
       "id": "local-5-3-1",
       "page": 5,
-      "type": "paragraph",
+      "type": "heading",
       "content": "4. A Conceptual Sketch and Mathematical Design",
       "bbox": [
         90.0,
@@ -1679,12 +1643,12 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 43,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-5-3-2": {
       "id": "local-5-3-2",
@@ -1704,7 +1668,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 44,
       "status": "evidence"
     },
@@ -1727,7 +1691,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 45,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1751,7 +1715,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 46,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1775,7 +1739,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 47,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1799,7 +1763,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 48,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1823,7 +1787,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 49,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1846,7 +1810,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 50,
       "status": "evidence"
     },
@@ -1869,7 +1833,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 51,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1893,7 +1857,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 52,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1917,7 +1881,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 53,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1941,7 +1905,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 54,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1965,7 +1929,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 55,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -1989,7 +1953,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 56,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2013,7 +1977,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 57,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2037,7 +2001,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 58,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2060,7 +2024,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 59,
       "status": "evidence"
     },
@@ -2083,7 +2047,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 60,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2107,7 +2071,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 61,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2131,7 +2095,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 62,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2154,7 +2118,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 63,
       "status": "evidence"
     },
@@ -2177,7 +2141,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 64,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2201,7 +2165,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 65,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2225,7 +2189,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 66,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2248,7 +2212,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 67,
       "status": "evidence"
     },
@@ -2271,7 +2235,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 68,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2295,7 +2259,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 69,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2319,7 +2283,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 70,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2343,7 +2307,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 71,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2367,7 +2331,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 72,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2391,7 +2355,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 73,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2415,7 +2379,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 74,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2439,7 +2403,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 75,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2462,7 +2426,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 76,
       "status": "evidence"
     },
@@ -2485,7 +2449,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 77,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2509,7 +2473,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 78,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2533,7 +2497,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 79,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2556,7 +2520,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 80,
       "status": "evidence"
     },
@@ -2579,7 +2543,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 81,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2603,7 +2567,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 82,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2627,7 +2591,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 83,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2651,7 +2615,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 84,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2674,7 +2638,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 85,
       "status": "evidence"
     },
@@ -2697,7 +2661,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 86,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2721,7 +2685,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 87,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2745,7 +2709,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 88,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2769,7 +2733,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 89,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2793,7 +2757,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 90,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2817,7 +2781,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 91,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2841,7 +2805,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 92,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2865,7 +2829,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 93,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2889,7 +2853,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 94,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2912,7 +2876,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 95,
       "status": "evidence"
     },
@@ -2935,7 +2899,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 96,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2959,7 +2923,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 97,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -2983,7 +2947,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 98,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3007,7 +2971,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 99,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3030,7 +2994,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 100,
       "status": "evidence"
     },
@@ -3053,7 +3017,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 101,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3077,7 +3041,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 102,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3101,7 +3065,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 103,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3125,7 +3089,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 104,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3148,7 +3112,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 105,
       "status": "evidence"
     },
@@ -3171,7 +3135,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 106,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3195,7 +3159,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 107,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3219,7 +3183,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 108,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3243,7 +3207,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 109,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3267,7 +3231,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 110,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3291,7 +3255,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 111,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3315,7 +3279,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 112,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3339,7 +3303,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 113,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3363,7 +3327,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 114,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3387,7 +3351,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 115,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3411,7 +3375,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 116,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3435,7 +3399,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 117,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3459,7 +3423,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 118,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3482,14 +3446,14 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 119,
       "status": "evidence"
     },
     "local-8-14-1": {
       "id": "local-8-14-1",
       "page": 8,
-      "type": "paragraph",
+      "type": "heading",
       "content": "5. Considerations",
       "bbox": [
         90.0,
@@ -3503,12 +3467,12 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 120,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-8-14-2": {
       "id": "local-8-14-2",
@@ -3529,7 +3493,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 121,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3553,7 +3517,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 122,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3576,7 +3540,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 123,
       "status": "evidence"
     },
@@ -3599,7 +3563,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 124,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3622,7 +3586,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 125,
       "status": "evidence"
     },
@@ -3645,7 +3609,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 126,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3668,7 +3632,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 127,
       "status": "evidence"
     },
@@ -3691,7 +3655,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 128,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3714,14 +3678,14 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 129,
       "status": "evidence"
     },
     "local-9-2-1": {
       "id": "local-9-2-1",
       "page": 9,
-      "type": "paragraph",
+      "type": "heading",
       "content": "6. Conclusion and Practical Implications",
       "bbox": [
         90.0,
@@ -3735,12 +3699,12 @@
         "block": 1
       },
       "text_provenance": "pdf_text_layer",
-      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 130,
-      "status": "unresolved",
-      "reason": "offline_text_requires_layout_review"
+      "status": "evidence"
     },
     "local-9-2-2": {
       "id": "local-9-2-2",
@@ -3760,7 +3724,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 131,
       "status": "evidence"
     },
@@ -3783,7 +3747,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 132,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3807,7 +3771,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 133,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3830,7 +3794,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 134,
       "status": "evidence"
     },
@@ -3852,7 +3816,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 135,
       "status": "evidence"
     },
@@ -3874,7 +3838,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 136,
       "status": "evidence"
     },
@@ -3896,7 +3860,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 137,
       "status": "evidence"
     },
@@ -3919,7 +3883,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 138,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -3942,7 +3906,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 139,
       "status": "evidence"
     },
@@ -3964,7 +3928,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 140,
       "status": "evidence"
     },
@@ -3986,7 +3950,7 @@
       },
       "text_provenance": "pdf_text_layer",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 141,
       "status": "evidence"
     },
@@ -4009,7 +3973,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 142,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -4033,7 +3997,7 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 143,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
@@ -4057,13 +4021,220 @@
       "text_provenance": "pdf_text_layer",
       "structural_unresolved_reason": "offline_text_requires_layout_review",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "sequence": 144,
       "status": "unresolved",
       "reason": "offline_text_requires_layout_review"
     }
   },
-  "sections": [],
+  "sections": [
+    {
+      "id": "local-1-2-1",
+      "level": 2,
+      "parent_id": null,
+      "block_ids": [
+        "local-1-2-2",
+        "local-1-2-3",
+        "local-1-3-1",
+        "local-1-4-1",
+        "local-2-1-1",
+        "local-2-1-2"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "local-2-2-1",
+      "level": 2,
+      "parent_id": null,
+      "block_ids": [
+        "local-2-2-2",
+        "local-2-2-3",
+        "local-2-2-4",
+        "local-2-2-5",
+        "local-2-2-6",
+        "local-3-1-1"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "local-3-2-1",
+      "level": 2,
+      "parent_id": null,
+      "block_ids": [
+        "local-3-2-2",
+        "local-3-2-3",
+        "local-3-2-4",
+        "local-3-2-5",
+        "local-4-1-1",
+        "local-4-1-2",
+        "local-4-2-1",
+        "local-4-3-1",
+        "local-4-3-2",
+        "local-4-3-3",
+        "local-4-4-1",
+        "local-4-5-1",
+        "local-5-1-1",
+        "local-5-1-2",
+        "local-5-2-1",
+        "local-5-2-2",
+        "local-5-2-3"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "local-5-3-1",
+      "level": 2,
+      "parent_id": null,
+      "block_ids": [
+        "local-5-3-2",
+        "local-5-3-3",
+        "local-5-3-4",
+        "local-5-3-5",
+        "local-5-3-6",
+        "local-5-3-7",
+        "local-5-4-1",
+        "local-6-1-1",
+        "local-6-1-2",
+        "local-6-1-3",
+        "local-6-2-1",
+        "local-6-2-2",
+        "local-6-3-1",
+        "local-6-4-1",
+        "local-6-5-1",
+        "local-6-5-2",
+        "local-6-5-3",
+        "local-6-5-4",
+        "local-6-5-5",
+        "local-6-5-6",
+        "local-6-5-7",
+        "local-6-5-8",
+        "local-6-5-9",
+        "local-6-5-10",
+        "local-6-5-11",
+        "local-6-5-12",
+        "local-6-5-13",
+        "local-7-1-1",
+        "local-7-1-2",
+        "local-7-1-3",
+        "local-7-1-4",
+        "local-7-1-5",
+        "local-7-2-1",
+        "local-7-3-1",
+        "local-7-3-2",
+        "local-7-3-3",
+        "local-7-3-4",
+        "local-7-3-5",
+        "local-7-3-6",
+        "local-7-3-7",
+        "local-7-3-8",
+        "local-7-4-1",
+        "local-7-5-1",
+        "local-7-5-2",
+        "local-7-5-3",
+        "local-7-5-4",
+        "local-7-5-5",
+        "local-7-5-6",
+        "local-7-6-1",
+        "local-7-6-2",
+        "local-7-7-1",
+        "local-7-8-1",
+        "local-7-9-1",
+        "local-8-1-1",
+        "local-8-1-2",
+        "local-8-1-3",
+        "local-8-1-4",
+        "local-8-1-5",
+        "local-8-1-6",
+        "local-8-2-1",
+        "local-8-3-1",
+        "local-8-4-1",
+        "local-8-4-2",
+        "local-8-4-3",
+        "local-8-4-4",
+        "local-8-5-1",
+        "local-8-6-1",
+        "local-8-7-1",
+        "local-8-8-1",
+        "local-8-8-2",
+        "local-8-9-1",
+        "local-8-10-1",
+        "local-8-11-1",
+        "local-8-12-1",
+        "local-8-12-2",
+        "local-8-13-1"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "local-8-14-1",
+      "level": 2,
+      "parent_id": null,
+      "block_ids": [
+        "local-8-14-2",
+        "local-8-14-3",
+        "local-9-1-1",
+        "local-9-1-2",
+        "local-9-1-3",
+        "local-9-1-4",
+        "local-9-1-5",
+        "local-9-1-6",
+        "local-9-1-7"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "local-9-2-1",
+      "level": 2,
+      "parent_id": null,
+      "block_ids": [
+        "local-9-2-2",
+        "local-9-2-3",
+        "local-10-1-1",
+        "local-10-1-2",
+        "local-10-1-3",
+        "local-10-1-4",
+        "local-10-1-5",
+        "local-10-1-6",
+        "local-11-1-1",
+        "local-11-1-2",
+        "local-11-1-3",
+        "local-12-1-1",
+        "local-12-1-2",
+        "local-13-1-1"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    }
+  ],
   "root_block_ids": [
     "local-1-1-1",
     "local-1-1-2",
@@ -4074,141 +4245,7 @@
     "local-1-1-7",
     "local-1-1-8",
     "local-1-1-9",
-    "local-1-1-10",
-    "local-1-2-1",
-    "local-1-2-2",
-    "local-1-2-3",
-    "local-1-3-1",
-    "local-1-4-1",
-    "local-2-1-1",
-    "local-2-1-2",
-    "local-2-2-1",
-    "local-2-2-2",
-    "local-2-2-3",
-    "local-2-2-4",
-    "local-2-2-5",
-    "local-2-2-6",
-    "local-3-1-1",
-    "local-3-2-1",
-    "local-3-2-2",
-    "local-3-2-3",
-    "local-3-2-4",
-    "local-3-2-5",
-    "local-4-1-1",
-    "local-4-1-2",
-    "local-4-2-1",
-    "local-4-3-1",
-    "local-4-3-2",
-    "local-4-3-3",
-    "local-4-4-1",
-    "local-4-5-1",
-    "local-5-1-1",
-    "local-5-1-2",
-    "local-5-2-1",
-    "local-5-2-2",
-    "local-5-2-3",
-    "local-5-3-1",
-    "local-5-3-2",
-    "local-5-3-3",
-    "local-5-3-4",
-    "local-5-3-5",
-    "local-5-3-6",
-    "local-5-3-7",
-    "local-5-4-1",
-    "local-6-1-1",
-    "local-6-1-2",
-    "local-6-1-3",
-    "local-6-2-1",
-    "local-6-2-2",
-    "local-6-3-1",
-    "local-6-4-1",
-    "local-6-5-1",
-    "local-6-5-2",
-    "local-6-5-3",
-    "local-6-5-4",
-    "local-6-5-5",
-    "local-6-5-6",
-    "local-6-5-7",
-    "local-6-5-8",
-    "local-6-5-9",
-    "local-6-5-10",
-    "local-6-5-11",
-    "local-6-5-12",
-    "local-6-5-13",
-    "local-7-1-1",
-    "local-7-1-2",
-    "local-7-1-3",
-    "local-7-1-4",
-    "local-7-1-5",
-    "local-7-2-1",
-    "local-7-3-1",
-    "local-7-3-2",
-    "local-7-3-3",
-    "local-7-3-4",
-    "local-7-3-5",
-    "local-7-3-6",
-    "local-7-3-7",
-    "local-7-3-8",
-    "local-7-4-1",
-    "local-7-5-1",
-    "local-7-5-2",
-    "local-7-5-3",
-    "local-7-5-4",
-    "local-7-5-5",
-    "local-7-5-6",
-    "local-7-6-1",
-    "local-7-6-2",
-    "local-7-7-1",
-    "local-7-8-1",
-    "local-7-9-1",
-    "local-8-1-1",
-    "local-8-1-2",
-    "local-8-1-3",
-    "local-8-1-4",
-    "local-8-1-5",
-    "local-8-1-6",
-    "local-8-2-1",
-    "local-8-3-1",
-    "local-8-4-1",
-    "local-8-4-2",
-    "local-8-4-3",
-    "local-8-4-4",
-    "local-8-5-1",
-    "local-8-6-1",
-    "local-8-7-1",
-    "local-8-8-1",
-    "local-8-8-2",
-    "local-8-9-1",
-    "local-8-10-1",
-    "local-8-11-1",
-    "local-8-12-1",
-    "local-8-12-2",
-    "local-8-13-1",
-    "local-8-14-1",
-    "local-8-14-2",
-    "local-8-14-3",
-    "local-9-1-1",
-    "local-9-1-2",
-    "local-9-1-3",
-    "local-9-1-4",
-    "local-9-1-5",
-    "local-9-1-6",
-    "local-9-1-7",
-    "local-9-2-1",
-    "local-9-2-2",
-    "local-9-2-3",
-    "local-10-1-1",
-    "local-10-1-2",
-    "local-10-1-3",
-    "local-10-1-4",
-    "local-10-1-5",
-    "local-10-1-6",
-    "local-11-1-1",
-    "local-11-1-2",
-    "local-11-1-3",
-    "local-12-1-1",
-    "local-12-1-2",
-    "local-13-1-1"
+    "local-1-1-10"
   ],
   "pages": [
     {
@@ -4424,10 +4461,10 @@
   "unknown_page_block_ids": [],
   "chunks": [
     {
-      "id": "chunk-355fc800d394d6d352ab55e2",
+      "id": "chunk-c547da51ffffeea959f585b4",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
+      "published_version": "a9d98d2e13a41d02",
       "heading_ids": [],
       "heading_path": [],
       "page_refs": [
@@ -4458,15 +4495,19 @@
       "token_upper_bound": 1639,
       "overlap_token_upper_bound": 0,
       "previous_chunk_id": null,
-      "next_chunk_id": "chunk-3e859ed04b482236b3825b98"
+      "next_chunk_id": "chunk-d2f22308d9dea915bc947005"
     },
     {
-      "id": "chunk-3e859ed04b482236b3825b98",
+      "id": "chunk-d2f22308d9dea915bc947005",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-1-2-1"
+      ],
+      "heading_path": [
+        "1. Context: Social Learning and Retention"
+      ],
       "page_refs": [
         2
       ],
@@ -4488,16 +4529,20 @@
       ],
       "token_upper_bound": 1190,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-355fc800d394d6d352ab55e2",
-      "next_chunk_id": "chunk-1950765f24654b9d0a135ac5"
+      "previous_chunk_id": "chunk-c547da51ffffeea959f585b4",
+      "next_chunk_id": "chunk-df0600a9ddea97406c953277"
     },
     {
-      "id": "chunk-1950765f24654b9d0a135ac5",
+      "id": "chunk-df0600a9ddea97406c953277",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-2-2-1"
+      ],
+      "heading_path": [
+        "2. Why Transformers (GPTs) Lack Intrinsic Retention\nMechanisms"
+      ],
       "page_refs": [
         2
       ],
@@ -4513,16 +4558,20 @@
       ],
       "token_upper_bound": 900,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-3e859ed04b482236b3825b98",
-      "next_chunk_id": "chunk-671e6cd68114b479af7144e1"
+      "previous_chunk_id": "chunk-d2f22308d9dea915bc947005",
+      "next_chunk_id": "chunk-957ab0744fc0a8309bb28e36"
     },
     {
-      "id": "chunk-671e6cd68114b479af7144e1",
+      "id": "chunk-957ab0744fc0a8309bb28e36",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-3-2-1"
+      ],
+      "heading_path": [
+        "3. Necessary Adjustments for Incorporating a Retention\nMechanism in GPT Architectures"
+      ],
       "page_refs": [
         3
       ],
@@ -4538,16 +4587,20 @@
       ],
       "token_upper_bound": 801,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-1950765f24654b9d0a135ac5",
-      "next_chunk_id": "chunk-27a5a2c175233b7209c4f635"
+      "previous_chunk_id": "chunk-df0600a9ddea97406c953277",
+      "next_chunk_id": "chunk-8befa65b14eaa979e73a75ee"
     },
     {
-      "id": "chunk-27a5a2c175233b7209c4f635",
+      "id": "chunk-8befa65b14eaa979e73a75ee",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-3-2-1"
+      ],
+      "heading_path": [
+        "3. Necessary Adjustments for Incorporating a Retention\nMechanism in GPT Architectures"
+      ],
       "page_refs": [
         5
       ],
@@ -4563,16 +4616,20 @@
       ],
       "token_upper_bound": 264,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-671e6cd68114b479af7144e1",
-      "next_chunk_id": "chunk-64e5b86cc436ea17d4d75c1b"
+      "previous_chunk_id": "chunk-957ab0744fc0a8309bb28e36",
+      "next_chunk_id": "chunk-e2615e03dbb33dfe5568796e"
     },
     {
-      "id": "chunk-64e5b86cc436ea17d4d75c1b",
+      "id": "chunk-e2615e03dbb33dfe5568796e",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-3-2-1"
+      ],
+      "heading_path": [
+        "3. Necessary Adjustments for Incorporating a Retention\nMechanism in GPT Architectures"
+      ],
       "page_refs": [
         5
       ],
@@ -4600,16 +4657,20 @@
       ],
       "token_upper_bound": 1942,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-27a5a2c175233b7209c4f635",
-      "next_chunk_id": "chunk-ef535ceb3c1859d4220806d4"
+      "previous_chunk_id": "chunk-8befa65b14eaa979e73a75ee",
+      "next_chunk_id": "chunk-2642452df50bea116eed8398"
     },
     {
-      "id": "chunk-ef535ceb3c1859d4220806d4",
+      "id": "chunk-2642452df50bea116eed8398",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-5-3-1"
+      ],
+      "heading_path": [
+        "4. A Conceptual Sketch and Mathematical Design"
+      ],
       "page_refs": [
         5
       ],
@@ -4625,16 +4686,20 @@
       ],
       "token_upper_bound": 192,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-64e5b86cc436ea17d4d75c1b",
-      "next_chunk_id": "chunk-0ba565552bbfa163e32c6091"
+      "previous_chunk_id": "chunk-e2615e03dbb33dfe5568796e",
+      "next_chunk_id": "chunk-80fcc0c30cfa76b2d57859f9"
     },
     {
-      "id": "chunk-0ba565552bbfa163e32c6091",
+      "id": "chunk-80fcc0c30cfa76b2d57859f9",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-5-3-1"
+      ],
+      "heading_path": [
+        "4. A Conceptual Sketch and Mathematical Design"
+      ],
       "page_refs": [
         5
       ],
@@ -4650,16 +4715,20 @@
       ],
       "token_upper_bound": 86,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-ef535ceb3c1859d4220806d4",
-      "next_chunk_id": "chunk-0bca74de340c9c2ff99d9b6f"
+      "previous_chunk_id": "chunk-2642452df50bea116eed8398",
+      "next_chunk_id": "chunk-1cba214390fc598c1551940f"
     },
     {
-      "id": "chunk-0bca74de340c9c2ff99d9b6f",
+      "id": "chunk-1cba214390fc598c1551940f",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-5-3-1"
+      ],
+      "heading_path": [
+        "4. A Conceptual Sketch and Mathematical Design"
+      ],
       "page_refs": [
         6
       ],
@@ -4675,16 +4744,20 @@
       ],
       "token_upper_bound": 121,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-0ba565552bbfa163e32c6091",
-      "next_chunk_id": "chunk-eea50595fe0ed099ff488b99"
+      "previous_chunk_id": "chunk-80fcc0c30cfa76b2d57859f9",
+      "next_chunk_id": "chunk-62c69aab73ea1688908407b1"
     },
     {
-      "id": "chunk-eea50595fe0ed099ff488b99",
+      "id": "chunk-62c69aab73ea1688908407b1",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-5-3-1"
+      ],
+      "heading_path": [
+        "4. A Conceptual Sketch and Mathematical Design"
+      ],
       "page_refs": [
         6
       ],
@@ -4700,16 +4773,20 @@
       ],
       "token_upper_bound": 112,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-0bca74de340c9c2ff99d9b6f",
-      "next_chunk_id": "chunk-5123013793265d8c6b04700b"
+      "previous_chunk_id": "chunk-1cba214390fc598c1551940f",
+      "next_chunk_id": "chunk-85e29d584662ed50e4171094"
     },
     {
-      "id": "chunk-5123013793265d8c6b04700b",
+      "id": "chunk-85e29d584662ed50e4171094",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-5-3-1"
+      ],
+      "heading_path": [
+        "4. A Conceptual Sketch and Mathematical Design"
+      ],
       "page_refs": [
         6
       ],
@@ -4725,16 +4802,20 @@
       ],
       "token_upper_bound": 161,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-eea50595fe0ed099ff488b99",
-      "next_chunk_id": "chunk-dbd87b33b2a2391941f32d13"
+      "previous_chunk_id": "chunk-62c69aab73ea1688908407b1",
+      "next_chunk_id": "chunk-8b559fb17c152ee827134081"
     },
     {
-      "id": "chunk-dbd87b33b2a2391941f32d13",
+      "id": "chunk-8b559fb17c152ee827134081",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-5-3-1"
+      ],
+      "heading_path": [
+        "4. A Conceptual Sketch and Mathematical Design"
+      ],
       "page_refs": [
         7
       ],
@@ -4750,16 +4831,20 @@
       ],
       "token_upper_bound": 117,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-5123013793265d8c6b04700b",
-      "next_chunk_id": "chunk-a902bd6db7f9490aba62d154"
+      "previous_chunk_id": "chunk-85e29d584662ed50e4171094",
+      "next_chunk_id": "chunk-6af4158c83bb6493dd776c0d"
     },
     {
-      "id": "chunk-a902bd6db7f9490aba62d154",
+      "id": "chunk-6af4158c83bb6493dd776c0d",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-5-3-1"
+      ],
+      "heading_path": [
+        "4. A Conceptual Sketch and Mathematical Design"
+      ],
       "page_refs": [
         7
       ],
@@ -4775,16 +4860,20 @@
       ],
       "token_upper_bound": 192,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-dbd87b33b2a2391941f32d13",
-      "next_chunk_id": "chunk-20fb1fa459e41861635fb549"
+      "previous_chunk_id": "chunk-8b559fb17c152ee827134081",
+      "next_chunk_id": "chunk-0ef06d1323b6a828dda195d0"
     },
     {
-      "id": "chunk-20fb1fa459e41861635fb549",
+      "id": "chunk-0ef06d1323b6a828dda195d0",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-5-3-1"
+      ],
+      "heading_path": [
+        "4. A Conceptual Sketch and Mathematical Design"
+      ],
       "page_refs": [
         7
       ],
@@ -4800,16 +4889,20 @@
       ],
       "token_upper_bound": 124,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-a902bd6db7f9490aba62d154",
-      "next_chunk_id": "chunk-38d9b8fb462c76d0fab679d7"
+      "previous_chunk_id": "chunk-6af4158c83bb6493dd776c0d",
+      "next_chunk_id": "chunk-3185456602ad631cf63a8ecf"
     },
     {
-      "id": "chunk-38d9b8fb462c76d0fab679d7",
+      "id": "chunk-3185456602ad631cf63a8ecf",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-5-3-1"
+      ],
+      "heading_path": [
+        "4. A Conceptual Sketch and Mathematical Design"
+      ],
       "page_refs": [
         7
       ],
@@ -4825,16 +4918,20 @@
       ],
       "token_upper_bound": 132,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-20fb1fa459e41861635fb549",
-      "next_chunk_id": "chunk-40a17e09555783aa14430532"
+      "previous_chunk_id": "chunk-0ef06d1323b6a828dda195d0",
+      "next_chunk_id": "chunk-172c34f9d2f0ae1899a562ff"
     },
     {
-      "id": "chunk-40a17e09555783aa14430532",
+      "id": "chunk-172c34f9d2f0ae1899a562ff",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-5-3-1"
+      ],
+      "heading_path": [
+        "4. A Conceptual Sketch and Mathematical Design"
+      ],
       "page_refs": [
         8
       ],
@@ -4850,16 +4947,20 @@
       ],
       "token_upper_bound": 68,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-38d9b8fb462c76d0fab679d7",
-      "next_chunk_id": "chunk-d10133e7848c295285e1aad4"
+      "previous_chunk_id": "chunk-3185456602ad631cf63a8ecf",
+      "next_chunk_id": "chunk-16b2df91a2e3eab12fa8ce10"
     },
     {
-      "id": "chunk-d10133e7848c295285e1aad4",
+      "id": "chunk-16b2df91a2e3eab12fa8ce10",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-5-3-1"
+      ],
+      "heading_path": [
+        "4. A Conceptual Sketch and Mathematical Design"
+      ],
       "page_refs": [
         8
       ],
@@ -4875,16 +4976,20 @@
       ],
       "token_upper_bound": 115,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-40a17e09555783aa14430532",
-      "next_chunk_id": "chunk-d353314f32268ad8a288ec15"
+      "previous_chunk_id": "chunk-172c34f9d2f0ae1899a562ff",
+      "next_chunk_id": "chunk-1c3803779f5a670d304fdec8"
     },
     {
-      "id": "chunk-d353314f32268ad8a288ec15",
+      "id": "chunk-1c3803779f5a670d304fdec8",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-5-3-1"
+      ],
+      "heading_path": [
+        "4. A Conceptual Sketch and Mathematical Design"
+      ],
       "page_refs": [
         8
       ],
@@ -4900,16 +5005,20 @@
       ],
       "token_upper_bound": 128,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-d10133e7848c295285e1aad4",
-      "next_chunk_id": "chunk-7ab3e4fbba84756118f88f88"
+      "previous_chunk_id": "chunk-16b2df91a2e3eab12fa8ce10",
+      "next_chunk_id": "chunk-1bb456f13023da746cfe08d4"
     },
     {
-      "id": "chunk-7ab3e4fbba84756118f88f88",
+      "id": "chunk-1bb456f13023da746cfe08d4",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-8-14-1"
+      ],
+      "heading_path": [
+        "5. Considerations"
+      ],
       "page_refs": [
         9
       ],
@@ -4925,16 +5034,20 @@
       ],
       "token_upper_bound": 106,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-d353314f32268ad8a288ec15",
-      "next_chunk_id": "chunk-368fb5b74f9cd917ed78364f"
+      "previous_chunk_id": "chunk-1c3803779f5a670d304fdec8",
+      "next_chunk_id": "chunk-c6833433ce83d57aa2d4edd9"
     },
     {
-      "id": "chunk-368fb5b74f9cd917ed78364f",
+      "id": "chunk-c6833433ce83d57aa2d4edd9",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-8-14-1"
+      ],
+      "heading_path": [
+        "5. Considerations"
+      ],
       "page_refs": [
         9
       ],
@@ -4950,16 +5063,20 @@
       ],
       "token_upper_bound": 398,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-7ab3e4fbba84756118f88f88",
-      "next_chunk_id": "chunk-4a193bace15d89d19306e56a"
+      "previous_chunk_id": "chunk-1bb456f13023da746cfe08d4",
+      "next_chunk_id": "chunk-6c98ed0cadbf59e39461cf04"
     },
     {
-      "id": "chunk-4a193bace15d89d19306e56a",
+      "id": "chunk-6c98ed0cadbf59e39461cf04",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-8-14-1"
+      ],
+      "heading_path": [
+        "5. Considerations"
+      ],
       "page_refs": [
         9
       ],
@@ -4975,16 +5092,20 @@
       ],
       "token_upper_bound": 450,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-368fb5b74f9cd917ed78364f",
-      "next_chunk_id": "chunk-e398acc335611ea265f8f7d1"
+      "previous_chunk_id": "chunk-c6833433ce83d57aa2d4edd9",
+      "next_chunk_id": "chunk-ad26b547e0067ffae407bde5"
     },
     {
-      "id": "chunk-e398acc335611ea265f8f7d1",
+      "id": "chunk-ad26b547e0067ffae407bde5",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-8-14-1"
+      ],
+      "heading_path": [
+        "5. Considerations"
+      ],
       "page_refs": [
         9
       ],
@@ -5000,16 +5121,20 @@
       ],
       "token_upper_bound": 937,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-4a193bace15d89d19306e56a",
-      "next_chunk_id": "chunk-41d3f7688edf3df8bd972866"
+      "previous_chunk_id": "chunk-6c98ed0cadbf59e39461cf04",
+      "next_chunk_id": "chunk-fe12cbbd0542b8317ab1e4f3"
     },
     {
-      "id": "chunk-41d3f7688edf3df8bd972866",
+      "id": "chunk-fe12cbbd0542b8317ab1e4f3",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-9-2-1"
+      ],
+      "heading_path": [
+        "6. Conclusion and Practical Implications"
+      ],
       "page_refs": [
         9
       ],
@@ -5025,16 +5150,20 @@
       ],
       "token_upper_bound": 420,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-e398acc335611ea265f8f7d1",
-      "next_chunk_id": "chunk-49222b185a7f14312ff6034f"
+      "previous_chunk_id": "chunk-ad26b547e0067ffae407bde5",
+      "next_chunk_id": "chunk-8cf1ce76fed0da266877bd2a"
     },
     {
-      "id": "chunk-49222b185a7f14312ff6034f",
+      "id": "chunk-8cf1ce76fed0da266877bd2a",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-9-2-1"
+      ],
+      "heading_path": [
+        "6. Conclusion and Practical Implications"
+      ],
       "page_refs": [
         10
       ],
@@ -5056,16 +5185,20 @@
       ],
       "token_upper_bound": 1490,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-41d3f7688edf3df8bd972866",
-      "next_chunk_id": "chunk-594be2275d6b0115dd02cc54"
+      "previous_chunk_id": "chunk-fe12cbbd0542b8317ab1e4f3",
+      "next_chunk_id": "chunk-6c611c0d91bb7b0c2332f6ee"
     },
     {
-      "id": "chunk-594be2275d6b0115dd02cc54",
+      "id": "chunk-6c611c0d91bb7b0c2332f6ee",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-9-2-1"
+      ],
+      "heading_path": [
+        "6. Conclusion and Practical Implications"
+      ],
       "page_refs": [
         10
       ],
@@ -5087,16 +5220,20 @@
       ],
       "token_upper_bound": 1477,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-49222b185a7f14312ff6034f",
-      "next_chunk_id": "chunk-47233b00d63800cc79a87008"
+      "previous_chunk_id": "chunk-8cf1ce76fed0da266877bd2a",
+      "next_chunk_id": "chunk-81a20c930c9ac10bf61b4563"
     },
     {
-      "id": "chunk-47233b00d63800cc79a87008",
+      "id": "chunk-81a20c930c9ac10bf61b4563",
       "type": "narrative",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
-      "published_version": "aa7524b70f22e115",
-      "heading_ids": [],
-      "heading_path": [],
+      "published_version": "a9d98d2e13a41d02",
+      "heading_ids": [
+        "local-9-2-1"
+      ],
+      "heading_path": [
+        "6. Conclusion and Practical Implications"
+      ],
       "page_refs": [
         11
       ],
@@ -5124,7 +5261,7 @@
       ],
       "token_upper_bound": 1976,
       "overlap_token_upper_bound": 0,
-      "previous_chunk_id": "chunk-594be2275d6b0115dd02cc54",
+      "previous_chunk_id": "chunk-6c611c0d91bb7b0c2332f6ee",
       "next_chunk_id": null
     }
   ],
@@ -5136,6 +5273,6 @@
   },
   "inputs": {
     "markdown_sha256": "68119616c46a1a09243d262b14d02458096bd01f9e0b467d886954a36e6b6470",
-    "blocks_sha256": "acdec8a11684db67e23c2b8a90f2f609cd2b7d8d0fa8a813e0776d3c618c92a4"
+    "blocks_sha256": "19e3877812520788f102989c5e29324aa72565ab799437a592fb6bdda7087674"
   }
 }
