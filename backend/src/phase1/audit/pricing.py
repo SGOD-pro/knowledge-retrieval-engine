@@ -44,6 +44,12 @@ RATE_CARD: dict[tuple[str, str], ModelRate] = {
         input_per_million=Decimal("0.06"),
         output_per_million=Decimal("0.24"),
     ),
+    ("amazon.titan-embed-text-v2:0", "ap-south-1"): ModelRate(
+        model_id="amazon.titan-embed-text-v2:0",
+        region="ap-south-1",
+        input_per_million=Decimal("0.02"),
+        output_per_million=Decimal("0"),
+    ),
 }
 
 

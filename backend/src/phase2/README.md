@@ -11,6 +11,7 @@ Run from the backend directory.
 ```sh
 PYTHONPATH=src uv run python src/phase2/doc-chunking.py --help
 PYTHONPATH=src uv run python -m phase2.embedding.preparation.cli --help
+PYTHONPATH=src uv run python -m phase2.embedding.qualification --help
 ```
 
 The direct `src/phase2/doc-chunking.py` script remains the documented batch
@@ -18,5 +19,8 @@ command. `python -m phase2.embedding_inputs` delegates to the current CLI
 for older qualification notes and saved invocations. Code and mocks use the
 owning package paths.
 
-Actual model calls, indexing, and the Knowledge Map belong to later features.
-The builder has no dependency on a model provider, database, or index.
+`embedding.titan.TitanEmbeddingClient`, `embedding.cache.EmbeddingCache`, and
+`embedding.qualification.qualify_titan_embeddings` implement bounded Amazon
+Titan Text Embeddings V2 (`amazon.titan-embed-text-v2:0`, 1024 dimensions,
+normalized cosine vectors) for pinned approved inputs. Indexing and the
+Workspace Knowledge Map belong to later features.
