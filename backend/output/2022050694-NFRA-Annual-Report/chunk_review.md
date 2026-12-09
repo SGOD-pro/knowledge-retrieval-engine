@@ -2,27 +2,36 @@
 
 Source SHA-256: `36acf49354cfa968bc51b8406761506367c430a2be999d3e88bdf9315113dce7`
 
-Recovery: local positioned PDF text recovery with partial layout coverage. Canonical status: **PARTIAL**.
+Recovery: native ODL Lambda extraction (hybrid=True, save_images=False, deterministic repair). Canonical status: **PARTIAL**.
 
-Eligible inputs: 29. Excluded inputs: 1627.
-Narrative bytes covered: 8951 of 8951. Overlap: 0.00%.
+Eligible inputs: 81. Excluded inputs: 82.
+Narrative bytes covered: 76231 of 76231. Overlap: 1.12%.
 Missing text-layer pages: 2, 4, 28, 30, 32, 50, 51.
 
 | Eligible type | Inputs |
 |---|---:|
-| narrative | 29 |
-| paragraph | 0 |
+| caption | 0 |
+| heading | 0 |
+| image | 0 |
+| list | 0 |
+| narrative | 70 |
+| table | 11 |
 
 ## Unresolved evidence
 
-- offline_pdf_text_layer_missing: 7
-- offline_text_requires_layout_review: 1627
-- offline_visual_layout_unverified: 1
+- deterministic_only_unresolved: 28
+- figure_description_missing_or_unbound: 25
+- figure_not_aligned_to_markdown: 25
+- heading_alignment_missing: 1
+- incomplete_page_coverage: 1
 
 ## Review flags
 
-- less_than_100_new_narrative_bytes: 2
-- tiny_body_under_120_bytes: 2
+- ends_at_interior_non_sentence_boundary: 2
+- less_than_100_new_narrative_bytes: 9
+- source_paragraph_ends_without_sentence_punctuation: 26
+- starts_inside_sentence_boundary_candidate: 2
+- tiny_body_under_120_bytes: 13
 
 Open [canonical chunks](chunked.json), [prepared inputs](embedding_inputs.json), and [qualification details](qualification.json) for exact offsets, payloads, and before/after counts.
 The review requires manual chunk approval before embedding generation.
