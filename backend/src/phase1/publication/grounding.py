@@ -1,5 +1,6 @@
 """Apply source-backed evidence repairs to both fresh and replayed PDFs."""
 
+from dataclasses import replace
 from functools import cache
 from hashlib import sha256
 
@@ -7,13 +8,17 @@ from phase1.publication.coverage import annotate_blocks
 from phase1.publication.identity import canonical_headings, publication_version
 from phase1.publication.source_displays import recover_numbered_displays
 from phase1.publication.source_sections import restore_source_sections
+from phase1.publication.source_tables import recover_source_tables
 from phase1.publication.source_visuals import bind_source_figures
 from phase1.repair.structure.layout import read_page_layout
+from phase1.repair.structure.positioned_tables import rule_collector
+from pypdf import PdfReader
 
 
 def ground_source_blocks(blocks, page_layout):
     blocks = bind_source_figures(blocks, page_layout)
     blocks = restore_source_sections(blocks, page_layout)
+    blocks = recover_source_tables(blocks, page_layout)
     return recover_numbered_displays(blocks, page_layout)
 
 
@@ -25,8 +30,18 @@ def ground_publication(markdown, publication, pdf):
         raise ValueError("Source PDF filename does not match the publication")
 
     @cache
+    def reader():
+        return PdfReader(pdf)
+
+    @cache
     def page_layout(page):
-        return read_page_layout(pdf, page) if page is not None else None
+        layout = read_page_layout(pdf, page) if page is not None else None
+        if layout is None or not any("=" in span.text for row in layout.rows for span in row):
+            return layout
+        pdf_page = reader().pages[page - 1]
+        rules, visit = rule_collector(float(pdf_page.mediabox.top), min_width=3)
+        pdf_page.extract_text(visitor_operand_before=visit)
+        return replace(layout, math_rules=tuple(rule for rule in rules if rule[2] - rule[0] < 40))
 
     figures = publication.get("figures") or {}
     source_version = publication["source_version"]

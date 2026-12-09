@@ -2,34 +2,37 @@
   "artifact_origin": "versioned native extraction replayed against the original PDF",
   "automated_failures": [],
   "automated_flags": {
-    "embed-202180729f5ed775115c9a9959ad6c79d2e8cc17a9c85b60472e77f803b7dcad": [
+    "embed-005dca59e7c4dfd988381ce3bef8545e11efdbd149c12eae245f3e9454d30811": [
       "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-2057b1fb13d9290e9d7423f60e6fc0350a2b56ae54831d984db43d8174d835b4": [
+    "embed-37b2f9d2d49656b60963dcfffaf91c60bdf0992ca9afe758b8efdb529d82398e": [
       "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-264fc12d6945cb4a640d90e94773c5fb3a1806ef0858985456631dabee2544a9": [
+    "embed-496f10bdcf4874753b1e0cc37a021616db4db34c9c7d05d6829c00415ef43c21": [
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-555463698c9d4937b8403a85c5327d821eeb10fd8d60d746a65a39b731ec11ca": [
+      "source_paragraph_ends_without_sentence_punctuation"
+    ],
+    "embed-7ff23caba4876d48a323c13d3a5c8168ca4ffea449f32bd8e3a8e72ba40b86fa": [
       "source_paragraph_ends_without_sentence_punctuation",
       "tiny_body_under_120_bytes",
       "less_than_100_new_narrative_bytes"
     ],
-    "embed-3a489a47371f2bd7fbff636560eb5669c043fb77c4938e45a456524aa7a325e0": [
+    "embed-814dcf3b152896345304106befab850fc55b4ba26df6e184ea381a805b35ead4": [
+      "formula_has_no_explicit_surrounding_prose"
+    ],
+    "embed-b1f370cd139247d121f42067968750eb0b29ec2a57f1ebffbcc7fba6b826d3a1": [
       "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-42f372de53d593ec5c1f5a40c556c4102d86e78584e8d7c534b1c370d7f4ae35": [
-      "source_paragraph_ends_without_sentence_punctuation"
-    ],
-    "embed-54a018c54f60cbea22b5608bddebac17bbd4612ffd562d3c96b88b09de451cf0": [
-      "source_paragraph_ends_without_sentence_punctuation"
-    ],
-    "embed-6ddbb747c86b8266dc62e807c7df085292781a3c99b10ad8d17f3931e7bab17a": [
+    "embed-d71cd905a448f771df2e0367ffc011d479e16918d1614131399de38f65aeded8": [
       "tiny_body_under_120_bytes",
       "less_than_100_new_narrative_bytes"
     ],
-    "embed-8e5d822e4bf813d882042ac437289deac836d1f93dd298e3f8002831c8f392a5": [
+    "embed-e71b42fef611ae6ed5891450eba63f9f5c0e8a2825a33cf2fbcb0acc66d06c50": [
       "source_paragraph_ends_without_sentence_punctuation"
     ],
-    "embed-e86496ee6d198e669c4cd03921b5caa27a416d9038a7e1e3d03d37df02a4cb5f": [
+    "embed-f040bc08d7ec6a8488a38c78a4f5476be1cd6d6c64b89081b05ec071cdef5ae0": [
       "source_paragraph_ends_without_sentence_punctuation"
     ]
   },
@@ -100,7 +103,7 @@
     "status": "reviewed"
   },
   "binding_notes": {},
-  "build_ms_traced": 62.9,
+  "build_ms_traced": 58.0,
   "by_type": {
     "caption": {
       "excluded": 10,
@@ -114,10 +117,10 @@
       "utf8_bytes": 346
     },
     "formula": {
-      "eligible": 1,
-      "excluded": 3,
+      "eligible": 2,
+      "excluded": 2,
       "max_input_bytes": 242,
-      "utf8_bytes": 242
+      "utf8_bytes": 413
     },
     "image": {
       "excluded": 3,
@@ -141,15 +144,15 @@
     },
     "table": {
       "eligible": 4,
-      "max_input_bytes": 1872,
-      "utf8_bytes": 4463
+      "max_input_bytes": 2207,
+      "utf8_bytes": 5708
     }
   },
   "canonical_issue_counts": {
-    "formula_structure_unverified": 3,
+    "formula_structure_unverified": 2,
     "visual_description_unverified": 4
   },
-  "canonical_issues": 7,
+  "canonical_issues": 6,
   "canonical_status": "PARTIAL",
   "coverage": {
     "canonical_narrative_bytes": 33285,
@@ -159,11 +162,11 @@
     "missing_narrative_bytes": 0
   },
   "document": "1706.03762v7.pdf",
-  "eligible_inputs": 44,
-  "excluded_inputs": 39,
+  "eligible_inputs": 45,
+  "excluded_inputs": 38,
   "exclusion_reasons": {
     "canonical_container": 16,
-    "formula_structure_unverified": 3,
+    "formula_structure_unverified": 2,
     "source_display_component": 4,
     "source_figure_component": 2,
     "standalone_caption": 10,
@@ -171,7 +174,7 @@
   },
   "exclusions": {
     "canonical_container": 16,
-    "formula_structure_unverified": 3,
+    "formula_structure_unverified": 2,
     "source_display_component": 4,
     "source_figure_component": 2,
     "standalone_caption": 10,
@@ -179,28 +182,29 @@
   },
   "file": "1706.03762v7.pdf",
   "flag_counts": {
+    "formula_has_no_explicit_surrounding_prose": 1,
     "less_than_100_new_narrative_bytes": 2,
     "source_paragraph_ends_without_sentence_punctuation": 8,
     "tiny_body_under_120_bytes": 2
   },
   "integrity": "upstream_digests_verified",
-  "manifest_sha256": "71da529445797f1d5ebeb23191ff4ec399d7a09439cf1b102385a1788ea02aa1",
-  "max_input_bytes": 2071,
+  "manifest_sha256": "110930b30a30115507f37d87c56b7611803304393ac381b28df4cbf30eb9a088",
+  "max_input_bytes": 2207,
   "missing_pages": [],
   "model_calls": 0,
   "neighbor_section_transitions": 0,
   "offline_stub_requests": 0,
-  "peak_traced_bytes": 2069910,
+  "peak_traced_bytes": 1965838,
   "provider_tokens": null,
-  "recovery_ms": 272.76,
+  "recovery_ms": 431.69,
   "relationship_counts": {
-    "caption_id": 1,
-    "explicit_reference": 3,
+    "caption_id": 2,
+    "explicit_reference": 4,
     "next_chunk_id": 15,
     "parent_id": 12,
     "previous_chunk_id": 15,
     "referred_to_by": 1,
-    "section": 120
+    "section": 124
   },
   "reproducible": true,
   "source_sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
@@ -229,10 +233,10 @@
     },
     {
       "block_id": "237",
-      "canonical_rows": 6,
-      "header_entries": 0,
+      "canonical_rows": 12,
+      "header_entries": 3,
       "merged_cell_attributes_checked": 0,
-      "rows": 6
+      "rows": 12
     }
   ]
 }

@@ -3,6 +3,8 @@
 import re
 from statistics import median
 
+from phase1.repair.structure.math_layout import recover_fraction
+
 _NUMBER = re.compile(r"\(([A-Z]?[0-9]+(?:\.[0-9]+)*)\)")
 
 
@@ -61,14 +63,19 @@ def recover_numbered_displays(blocks, page_layout):
     for index, block in enumerate(blocks):
         if block.get("page") is not None and block.get("bbox"):
             by_page.setdefault(block["page"], []).append((index, block))
-    existing = {str(block["id"]) for block in blocks}
+    existing = {str(block["id"]): block for block in blocks}
     insertions = {}
     for page, rows in by_page.items():
         if (layout := page_layout(page)) is None:
             continue
         for label, tag, spans in _display_rows(layout):
             ident = f"display-{page}-{label}-{round(tag.y * 100)}"
+            recovered = recover_fraction(layout, tag, spans)
             if ident in existing:
+                if recovered:
+                    existing[ident].update(content=recovered, formula_provenance="source_vector_fraction")
+                    if existing[ident].get("reason") == "formula_structure_unverified":
+                        existing[ident].pop("reason")
                 continue
             bbox = _box([*spans, tag], layout.height)
             contained = [(index, block) for index, block in rows
@@ -87,7 +94,8 @@ def recover_numbered_displays(blocks, page_layout):
             )
             insertions.setdefault(anchor, []).append({
                 "id": ident, "type": "formula", "page": page, "bbox": bbox, "label": label,
-                "content": _render(spans, bbox[0]), "formula_provenance": "source_positioned_glyphs",
+                "content": recovered or _render(spans, bbox[0]),
+                "formula_provenance": "source_vector_fraction" if recovered else "source_positioned_glyphs",
                 "locator": {"page": page, "bbox": bbox},
                 "source_block_ids": [block["id"] for _, block in contained],
                 "source_fragments": [{"text": span.text, "bbox": _box([span], layout.height)}

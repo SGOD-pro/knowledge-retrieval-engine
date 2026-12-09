@@ -2,13 +2,13 @@
   "artifact_origin": "local positioned PDF text recovery with partial layout coverage",
   "automated_failures": [],
   "automated_flags": {
-    "embed-1b11f369c4ad46f8da6106833d0c12075ef908785f0c42d931a6b7ed966e9078": [
+    "embed-14f3e3fc14e043dc5e7f0b124690b930dc50672b7e407138964dd1c90d74913b": [
       "tiny_body_under_120_bytes"
     ],
-    "embed-b0051220c1243c2ad1b197738efc3f2422ff64fc9a144ae74dc3e6f4d13141b0": [
+    "embed-64de1d3ca1fae7a0bdfc8bdff75deec3bb52718f9227a0f762ff4a9f6d16c531": [
       "tiny_body_under_120_bytes"
     ],
-    "embed-b3c8d47ddcd58b5c05e4b4c8fdcd2129a8adc19883af80c099b8acbfb4e93a93": [
+    "embed-bc47817d20f41b105c0787fc0290224fd52a3f52ff701f72f58677bfa2167e54": [
       "tiny_body_under_120_bytes"
     ]
   },
@@ -16,12 +16,12 @@
     "status": "missing_canonical_fixture"
   },
   "binding_notes": {},
-  "build_ms_traced": 97.6,
+  "build_ms_traced": 148.3,
   "by_type": {
     "narrative": {
-      "eligible": 36,
+      "eligible": 35,
       "max_input_bytes": 1755,
-      "utf8_bytes": 23747
+      "utf8_bytes": 23731
     },
     "paragraph": {
       "excluded": 817,
@@ -43,7 +43,7 @@
     "missing_narrative_bytes": 0
   },
   "document": "2203.14263v1.pdf",
-  "eligible_inputs": 36,
+  "eligible_inputs": 35,
   "excluded_inputs": 817,
   "exclusion_reasons": {
     "unresolved_canonical_evidence": 817
@@ -56,18 +56,18 @@
     "tiny_body_under_120_bytes": 3
   },
   "integrity": "upstream_digests_verified",
-  "manifest_sha256": "04d9043f1f6cb12f624395b03e5beed8c524e01f9956aa14f65c69e28884b557",
+  "manifest_sha256": "6926491167e32c18f0b283d851fec1b42f630d7db088172af511e2e998cd2d48",
   "max_input_bytes": 1755,
   "missing_pages": [],
   "model_calls": 0,
   "neighbor_section_transitions": 0,
   "offline_stub_requests": 0,
-  "peak_traced_bytes": 6118982,
+  "peak_traced_bytes": 6116563,
   "provider_tokens": null,
-  "recovery_ms": 170.06,
+  "recovery_ms": 191.07,
   "relationship_counts": {
-    "next_chunk_id": 35,
-    "previous_chunk_id": 35
+    "next_chunk_id": 34,
+    "previous_chunk_id": 34
   },
   "reproducible": true,
   "source_sha256": "526187ff6d7cea6acb3dbc106e28aad2a34724a49bdae1b0c9b3069728d171d9",

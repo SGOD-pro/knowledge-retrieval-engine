@@ -6,16 +6,6 @@ arXiv:2501.05730v1 [cs.LG] 10 Jan 2025
 
 Abstract
 
-capture long-range dependencies, while traditional Recur-
-rent Neural Networks (RNNs) (Hochreiter, 1997; Chung
-et al., 2014) do not support parallel training and are prone
-to exploding or vanishing gradients. In contrast, the self-
-attention (SA) (Vaswani, 2017) mechanism overcomes these
-limitations and has demonstrated superior performance
-across various domains (Dai et al., 2019; Dosovitskiy, 2020;
-Brown et al., 2020), including natural language processing
-(NLP), computer vision (CV), and time-series analysis.
-
 The self-attention (SA) mechanism has demon-
 strated superior performance across various do-
 mains, yet it suffers from substantial complexity
@@ -48,6 +38,26 @@ the element-wise attention circumvents the per-
 formance degradation factors present in these ap-
 proaches and achieves performance comparable
 to SA in both causal and non-causal forms.
+
+1. Introduction
+
+Traditional deep learning methods have significant limita-
+tions: Convolutional Neural Networks (CNNs) struggle to
+
+1
+College of Information Science and Engineering, North-
+eastern University, China. Correspondence to: Guoxin Feng
+<2172064@stu.neu.edu.cn>.
+
+capture long-range dependencies, while traditional Recur-
+rent Neural Networks (RNNs) (Hochreiter, 1997; Chung
+et al., 2014) do not support parallel training and are prone
+to exploding or vanishing gradients. In contrast, the self-
+attention (SA) (Vaswani, 2017) mechanism overcomes these
+limitations and has demonstrated superior performance
+across various domains (Dai et al., 2019; Dosovitskiy, 2020;
+Brown et al., 2020), including natural language processing
+(NLP), computer vision (CV), and time-series analysis.
 
 Despite its superior performance, SA incurs significant com-
 plexity in both training and inference. During inference, the
@@ -86,16 +96,6 @@ efficient parallel training while retaining the low-cost infer-
 ence characteristic in traditional RNNs. However, linear
 RNNs generally exhibit inferior performance compared to
 
-1. Introduction
-
-Traditional deep learning methods have significant limita-
-tions: Convolutional Neural Networks (CNNs) struggle to
-
-1
-College of Information Science and Engineering, North-
-eastern University, China. Correspondence to: Guoxin Feng
-<2172064@stu.neu.edu.cn>.
-
 1
 
 Element-wise Attention Is All You Need
@@ -115,6 +115,53 @@ tion factors similar to those in RNNs, and require complex
 implementations to maintain efficiency during training and
 inference. None of the three categories of work has yet
 succeeded in breaking the “impossible triangle”.
+
+Research (Arora et al., 2024) has demonstrated that the Tay-
+lor polynomial can preserve the spikiness introduced by the
+
+(q i k ⊤ ) 2
+
+j
+exponential function (exp(q i k j ⊤ ) = 1 + q i k j ⊤ +
++
+2
+t
+· · · ), leading to the training complexity of O(LD ) and the
+inference complexity of O(D t ), where t denotes the highest
+order of the polynomial. Notably, the exponential complex-
+ity with respect to the feature dimension D arises from the
+dot-product operation, which is the standard operation for
+computing similarity in traditional attention mechanisms.
+We propose that, by replacing the dot-product operation with
+element-wise operation, the incredible efficiency (a train-
+ing complexity of O(tLD) and an inference complexity of
+O(tD)) can be achieved. And the proposed element-wise
+attention avoids the aforementioned performance degrada-
+tion factors. Specifically, we use the element-wise squared
+Euclidean distance to measure the similarity between query
+and key elements at an arbitrary channel c. Then, the Soft-
+max function converts the similarity scores into attention
+weights. The quadratic complexity term exp(q ic k jc ) intro-
+duced by the Softmax function is approximated using a
+Taylor polynomial.
+
+We conducted extensive experiments to compare the
+element-wise attention with SA, and the results demonstrate
+that the element-wise attention simultaneously achieves low-
+cost inference, efficient long-sequence training, and SA-
+comparable performance. In performance comparisons, the
+element-wise attention achieves results comparable to self-
+attention in both causal and non-causal forms on time series
+datasets, particularly when high-order Taylor polynomials
+are applied. During training, the element-wise attention
+demonstrates higher training efficiency than SA in terms of
+memory usage and throughput. And this advantage becomes
+more pronounced as the sequence length increases. During
+inference, the element-wise attention can be reformulated as
+recurrent neural networks, resulting in inference costs that
+remain constant with respect to the sequence length and are
+minimally impacted by variations in batch size. In contrast,
+SA relies on KV-caching, leading to inference costs that
 
 scale with sequence length and are significantly affected by
 changes in batch size.
@@ -148,35 +195,6 @@ q i1
 ∈ R D .
 k j1 , . . . , k jD
 
-Research (Arora et al., 2024) has demonstrated that the Tay-
-lor polynomial can preserve the spikiness introduced by the
-
-(q i k ⊤ ) 2
-
-j
-exponential function (exp(q i k j ⊤ ) = 1 + q i k j ⊤ +
-+
-2
-t
-· · · ), leading to the training complexity of O(LD ) and the
-inference complexity of O(D t ), where t denotes the highest
-order of the polynomial. Notably, the exponential complex-
-ity with respect to the feature dimension D arises from the
-dot-product operation, which is the standard operation for
-computing similarity in traditional attention mechanisms.
-We propose that, by replacing the dot-product operation with
-element-wise operation, the incredible efficiency (a train-
-ing complexity of O(tLD) and an inference complexity of
-O(tD)) can be achieved. And the proposed element-wise
-attention avoids the aforementioned performance degrada-
-tion factors. Specifically, we use the element-wise squared
-Euclidean distance to measure the similarity between query
-and key elements at an arbitrary channel c. Then, the Soft-
-max function converts the similarity scores into attention
-weights. The quadratic complexity term exp(q ic k jc ) intro-
-duced by the Softmax function is approximated using a
-Taylor polynomial.
-
 3. Element-wise Attention
 
 In section 3.1, we formalize the full version of Element-wise
@@ -191,24 +209,6 @@ section 3.4, EA and EA-series are compared with various
 methods.
 
 3.1. EA
-
-We conducted extensive experiments to compare the
-element-wise attention with SA, and the results demonstrate
-that the element-wise attention simultaneously achieves low-
-cost inference, efficient long-sequence training, and SA-
-comparable performance. In performance comparisons, the
-element-wise attention achieves results comparable to self-
-attention in both causal and non-causal forms on time series
-datasets, particularly when high-order Taylor polynomials
-are applied. During training, the element-wise attention
-demonstrates higher training efficiency than SA in terms of
-memory usage and throughput. And this advantage becomes
-more pronounced as the sequence length increases. During
-inference, the element-wise attention can be reformulated as
-recurrent neural networks, resulting in inference costs that
-remain constant with respect to the sequence length and are
-minimally impacted by variations in batch size. In contrast,
-SA relies on KV-caching, leading to inference costs that
 
 In this section, we introduce the full version of EA. Figure
 1 illustrates the computation process of EA.
@@ -301,8 +301,6 @@ e 2q i k j using a Taylor polynomial:
 
 3.2. EA-series
 
-e 2q i k j =
-
 EA construct a feature tensor to meticulously mobilizes the
 value elements, but it introduces significant complexity. To
 reduce the complexity and facilitate efficient training and
@@ -314,15 +312,17 @@ derivation process is outlined below.
 X
 (2q i k j ) n
 
-n=0
-
-n!
-
-= 1 + 2q i k j +
-
 2 2 2 2
 q k + · · · (4)
 2! i j
+
+e 2q i k j =
+
+= 1 + 2q i k j +
+
+n!
+
+n=0
 
 Substituting this polynomial into equation 3, we can obtain
 the EA-series with only linear complexity:
@@ -382,12 +382,6 @@ Num
 Num
 Den
 
-q
-#
-q
-#
-q
-
 =
 =
 =
@@ -398,6 +392,11 @@ Den * v . unsqueeze (1)
 Num . sum (2) . unsqueeze ( -2)
 Den . sum (2) . unsqueeze ( -2)
 
+# denominator ,
+# numerator ,
+#
+#
+
 L,
 L,
 L,
@@ -416,11 +415,6 @@ D]
 
 # [ BS , t , L , D ]
 
-# denominator ,
-# numerator ,
-#
-#
-
 [ BS ,
 [ BS ,
 [ BS ,
@@ -441,8 +435,11 @@ D]
 D]
 D]
 
-Figure 3. An illustration of e x alongside its second- and sixth-order
-Taylor polynomials.
+q
+#
+q
+#
+q
 
 = q . unsqueeze (1)
 # [ BS , 1 , L , D ]
@@ -453,26 +450,11 @@ Taylor polynomials.
 = q * taylor_coeff
 # [ BS , t , L , D ]
 
-typically remain within a restricted range near the origin
-due to initialization and normalization techniques.
-
 output = torch . sum ( q * Num , dim =1) / torch . sum ( q * Den , dim =1)
 return output
 # [ BS , L , D ]
 
 Figure 2. PyTorch implementation of EA-series.
-
-3.3. Causal EA-series
-
-Attention mechanisms have two forms: causal and non-
-causal. In non-causal attention, each token can attend to all
-tokens within the sequence. Equation 5 is the non-causal
-EA-series. Conversely, causal attention allows each token
-to attend only to preceding and current tokens, excluding
-subsequent tokens. Large language models (LLMs) typi-
-cally use causal attention. The causal EA-series is formally
-defined in equation 6 and can be implemented by replacing
-the sum() in figure 2 with cumsum().
 
 �i
 h
@@ -493,19 +475,19 @@ P L
 
 j=1
 
-P L
-
-=
-
 h
 
-2
+i
 
 2
 
 2
 
 2
+
+2
+
+P L
 
 e −k j v j + 2q i k j e −k j v j + 2 2! q i 2 k j 2 e −k j v j + · · ·
 i
@@ -522,9 +504,9 @@ j
 j=1
 2!
 
-i
-
 j=1
+
+=
 
 P L
 2
@@ -544,40 +526,9 @@ P L
 
 (5)
 
-P i
-2
-−k j 2
-v j + 2q i j=1 k j e −k j v j + · · ·
-j=1 e
-P i
-P i
-2
-−k j 2
-+ 2q i j=1 k j e −k j + · · ·
-j=1 e
-
-P i
-
-y i =
-
 Despite showing the complex form, the EA-series can be
 efficiently implemented using the broadcast mechanism in
 PyTorch. The PyTorch implementation is shown in figure 2.
-
-(6)
-
-The causal EA-series can be trained in parallel with linear
-complexity. When it comes to inference, the causal EA-
-series can be rewritten as recurrent neural networks:
-�
-�
-2 2
-2 t−1
-constant = 1, 2, , . . . ,
-∈ R t
-(7)
-2!
-(t − 1)!
 
 t-th order Taylor polynomial There are two considerations
 when selecting a t-th order Taylor polynomial. Firstly, the
@@ -594,6 +545,55 @@ alongside its second- and sixth-order Taylor polynomials.
 Near the origin, the errors are minimal and decrease as addi-
 tional terms are incorporated. Errors at points far from the
 origin are not problematic, because intermediate variables
+
+Figure 3. An illustration of e x alongside its second- and sixth-order
+Taylor polynomials.
+
+typically remain within a restricted range near the origin
+due to initialization and normalization techniques.
+
+3.3. Causal EA-series
+
+Attention mechanisms have two forms: causal and non-
+causal. In non-causal attention, each token can attend to all
+tokens within the sequence. Equation 5 is the non-causal
+EA-series. Conversely, causal attention allows each token
+to attend only to preceding and current tokens, excluding
+subsequent tokens. Large language models (LLMs) typi-
+cally use causal attention. The causal EA-series is formally
+defined in equation 6 and can be implemented by replacing
+the sum() in figure 2 with cumsum().
+
+P i
+2
+−k j 2
+v j + 2q i j=1 k j e −k j v j + · · ·
+j=1 e
+P i
+P i
+2
+−k j 2
++ 2q i j=1 k j e −k j + · · ·
+j=1 e
+
+P i
+
+y i =
+
+(6)
+
+The causal EA-series can be trained in parallel with linear
+complexity. When it comes to inference, the causal EA-
+series can be rewritten as recurrent neural networks:
+�
+�
+2 2
+2 t−1
+constant = 1, 2, , . . . ,
+∈ R t
+(7)
+2!
+(t − 1)!
 
 s 0 = 0 ∈ R D×t
 
@@ -645,13 +645,9 @@ num = sum [s i Q i constant] ∈ R D
 
 D
 
-(15)
-
 den = sum [z i Q i constant] ∈ R
 
-Table 1. EA-series compares with typical attention mechanisms in
-terms of computational and memory complexity during training,
-and inference complexity.
+(15)
 
 num
 (16)
@@ -669,13 +665,70 @@ are updated at each step while maintaining constant dimen-
 sions, ensuring that the inference cost remains independent
 of sequence length.
 
+3.4. Relation to and Differences from Previous Methods
+
+Table 1 compares the EA-series with typical attention mech-
+anisms from various perspectives, including computational
+and memory complexity during training, and inference com-
+plexity. Generally, the sequence length L is much greater
+than the feature dimension D, and D is significantly larger
+than the highest order t in the Taylor polynomial. The EA-
+series demonstrates reduced memory complexity and the
+lowest computational and inference complexity. Detailed
+comparisons with specific methods are provided below:
+
+SA In SA, each token vector of dimension D is divided into
+H heads, where each head is a sub-vector containing D/H
+channels. The output at each head is computed as follows,
+with the scaling factor omitted for simplicity:
+
+q i k j T
+v j
+j=1 e
+P L
+q i k j T
+j=1 e
+
+P L
+
+y i =
+
+(17)
+
+Four key comparisons can be made. (1) The SA uses dot-
+product operations to compute the similarity, while the EA
+uses element-wise squared Euclidean distance. (2) The SA
+generates a total of H head-level feature maps, while the EA
+generates D channel-level feature maps, allowing for more
+comprehensive interactions between tokens. (3) The expo-
+nential function introduces “spikiness” which contributes
+much to attention’s effectiveness, while the exponential
+function incurs significant complexity. We use a Taylor
+polynomial to approximate the exponential function, pre-
+serving its effectiveness while reducing complexity. (4)
+During inference, SA caches all previous keys and values,
+causing its inference cost to scale with sequence length.
+Conversely, the EA-series achieves constant inference com-
+plexity with respect to the sequence length, enabling effi-
+cient long-sequence inference.
+
+LA As shown in equation 18, Linear Attention (LA) ap-
+proximates the exp(q i k j T ) in SA with kernels φ(q i ) · φ(k j T ),
+thereby achieving linear training complexity and constant
+
+Table 1. EA-series compares with typical attention mechanisms in
+terms of computational and memory complexity during training,
+and inference complexity.
+
 C OMPUTATIONAL
 
 I NFERENCE
 
-SA
-LA
-AFT
+M EMORY
+
+2
+
+2
 
 O(L D)
 O(LD 2 )
@@ -689,13 +742,19 @@ O(LD)
 O(D 2 )
 O(LD)
 
-EA- SERIES
+SA
+LA
+AFT
 
 O(tLD)
 
 O(tLD)
 
 O(tD)
+
+EA- SERIES
+
+inference complexity with respect to the sequence length.
 
 P L
 T
@@ -711,16 +770,6 @@ j=1 φ(q i )φ(k j )
 P L
 
 y i =
-
-Table 1 compares the EA-series with typical attention mech-
-anisms from various perspectives, including computational
-and memory complexity during training, and inference com-
-plexity. Generally, the sequence length L is much greater
-than the feature dimension D, and D is significantly larger
-than the highest order t in the Taylor polynomial. The EA-
-series demonstrates reduced memory complexity and the
-lowest computational and inference complexity. Detailed
-comparisons with specific methods are provided below:
 
 (18)
 
@@ -746,56 +795,11 @@ y i = P L
 k j +w ij
 j=1 e
 
-SA In SA, each token vector of dimension D is divided into
-H heads, where each head is a sub-vector containing D/H
-channels. The output at each head is computed as follows,
-with the scaling factor omitted for simplicity:
-
-P L
-
-y i =
-
-2
-
-inference complexity with respect to the sequence length.
-
-3.4. Relation to and Differences from Previous Methods
-
-q i k j T
-v j
-j=1 e
-P L
-q i k j T
-j=1 e
-
-M EMORY
-
-2
-
-(17)
-
 Both EA and AFT use element-wise operations. Compar-
 ing equation 19 with equation 2, the key difference is that
 AFT computes attention weights using the position-bias-
 corrected k, while EA computes attention weights based on
 the similarity between q and k.
-
-Four key comparisons can be made. (1) The SA uses dot-
-product operations to compute the similarity, while the EA
-uses element-wise squared Euclidean distance. (2) The SA
-generates a total of H head-level feature maps, while the EA
-generates D channel-level feature maps, allowing for more
-comprehensive interactions between tokens. (3) The expo-
-nential function introduces “spikiness” which contributes
-much to attention’s effectiveness, while the exponential
-function incurs significant complexity. We use a Taylor
-polynomial to approximate the exponential function, pre-
-serving its effectiveness while reducing complexity. (4)
-During inference, SA caches all previous keys and values,
-causing its inference cost to scale with sequence length.
-Conversely, the EA-series achieves constant inference com-
-plexity with respect to the sequence length, enabling effi-
-cient long-sequence inference.
 
 RNNs Four key comparisons can be made. (1) Traditional
 RNNs cannot be trained in parallel, resulting in low train-
@@ -814,10 +818,6 @@ Although the autoregressive abilities of RNNs are compa-
 rable to those of causal attention mechanisms, RNNs lack
 the global interaction abilities in non-causal attention mech-
 
-LA As shown in equation 18, Linear Attention (LA) ap-
-proximates the exp(q i k j T ) in SA with kernels φ(q i ) · φ(k j T ),
-thereby achieving linear training complexity and constant
-
 5
 
 Element-wise Attention Is All You Need
@@ -828,17 +828,9 @@ EA-series can be reformulated as recurrent neural networks
 during inference, achieving an O(tD) inference cost, which
 approaches the O(D) inference cost of RNNs.
 
-Table 2. The characteristics of multivariate time series classifica-
-tion datasets, including the number of time series, the length of
-each time series and the number of labels.
-
 Hedgehog Hedgehog (Zhang et al., 2024) approximates the
 exponential function in SA using a Taylor polynomial as
 follows:
-
-# OF SERIES
-L ENGTH OF SERIES
-# OF LABELS
 
 (q i k j T ) 2
 + ···
@@ -850,6 +842,53 @@ imental results show that the approximation preserves key
 properties of the exponential function, such as ”spikiness”
 and monotonicity.
 
+T
+
+e q i k j = 1 + q i k j T +
+
+Due to the dot-product operations in SA, approximating
+exp(q i k j T ) introduces exponential complexity with respect
+to the feature dimension D. Specifically, using a t-order
+Taylor polynomial to approximate exp(q i k j T ) results in a
+training complexity of O(LD t ). This implies that employ-
+ing high-order Taylor polynomials significantly increases
+complexity. In contrast, the EA-series, which relies on
+element-wise operations, achieves a training complexity of
+O(tLD), allowing to incorporate sufficient Taylor terms to
+ensure the effectiveness while maintaining low complexity.
+
+4. Experiment
+
+Section 4.1 evaluates the performance of EA-2, EA-6, and
+SA in both causal and non-causal forms, where ”2” and ”6”
+indicate the highest order in the Taylor polynomial. Section
+4.2 analyzes their training efficiency based on memory us-
+age, the BS-L curves, and throughput. Section 4.3 compares
+their inference cost, focusing on memory usage and latency.
+
+4.1. Performance Comparisons
+
+We compare the performance of EA-2, EA-6, and SA in both
+non-causal and causal forms. The models are constructed
+using standard Transformer blocks, where Post-Layer Nor-
+malization (Post-LN) (Lei Ba et al., 2016) is used; absolute
+positional embedding (Devlin et al., 2019), which is de-
+signed based on the sampling times of the data, is used to
+incorporate temporal information. To enable direct com-
+parisons between EA-2, EA-6, and SA, we modify only
+the attention mechanisms within the models while keeping
+all other components unchanged. The implementation fol-
+lows the Time Series Library repository (Wu et al., 2023),
+adhering to its data processing procedures and the speci-
+fied training, validation, and test splits. To ensure fairness,
+all models are trained under identical conditions, and the
+optimal model is selected based on performance on the val-
+idation set. Full implementation details are provided on
+
+Table 2. The characteristics of multivariate time series classifica-
+tion datasets, including the number of time series, the length of
+each time series and the number of labels.
+
 JAP
 
 SCP1
@@ -857,6 +896,10 @@ SCP1
 SCP2
 
 UWG
+
+# OF SERIES
+L ENGTH OF SERIES
+# OF LABELS
 
 12
 29
@@ -874,27 +917,8 @@ UWG
 315
 8
 
-T
-
-e q i k j = 1 + q i k j T +
-
 Table 3. Multivariate time series classification results. Bolded val-
 ues indicate the best results.
-
-EA-2
-EA-6
-SA
-
-Due to the dot-product operations in SA, approximating
-exp(q i k j T ) introduces exponential complexity with respect
-to the feature dimension D. Specifically, using a t-order
-Taylor polynomial to approximate exp(q i k j T ) results in a
-training complexity of O(LD t ). This implies that employ-
-ing high-order Taylor polynomials significantly increases
-complexity. In contrast, the EA-series, which relies on
-element-wise operations, achieves a training complexity of
-O(tLD), allowing to incorporate sufficient Taylor terms to
-ensure the effectiveness while maintaining low complexity.
 
 JAP
 
@@ -903,6 +927,10 @@ SCP1
 SCP2
 
 UWG
+
+EA-2
+EA-6
+SA
 
 0.957
 0.973
@@ -945,34 +973,6 @@ racy indicates better performance. The results show that
 the EA-series underperforms with few Taylor terms. With
 a sufficient number of terms, the EA-series demonstrates
 strong performance, surpassing that of SA.
-
-4. Experiment
-
-Section 4.1 evaluates the performance of EA-2, EA-6, and
-SA in both causal and non-causal forms, where ”2” and ”6”
-indicate the highest order in the Taylor polynomial. Section
-4.2 analyzes their training efficiency based on memory us-
-age, the BS-L curves, and throughput. Section 4.3 compares
-their inference cost, focusing on memory usage and latency.
-
-4.1. Performance Comparisons
-
-We compare the performance of EA-2, EA-6, and SA in both
-non-causal and causal forms. The models are constructed
-using standard Transformer blocks, where Post-Layer Nor-
-malization (Post-LN) (Lei Ba et al., 2016) is used; absolute
-positional embedding (Devlin et al., 2019), which is de-
-signed based on the sampling times of the data, is used to
-incorporate temporal information. To enable direct com-
-parisons between EA-2, EA-6, and SA, we modify only
-the attention mechanisms within the models while keeping
-all other components unchanged. The implementation fol-
-lows the Time Series Library repository (Wu et al., 2023),
-adhering to its data processing procedures and the speci-
-fied training, validation, and test splits. To ensure fairness,
-all models are trained under identical conditions, and the
-optimal model is selected based on performance on the val-
-idation set. Full implementation details are provided on
 
 Causal form In causal attention mechanisms, each token
 attends only to preceding and current tokens. Consequently,
@@ -1105,28 +1105,7 @@ underperforms with few Taylor terms. As more terms are
 incorporated, the EA series exhibits superior performance,
 outperforming the SA.
 
-size (BS) and sequence length (L). In figure 4(b), the solid
-curves, referred to as the BS-L curves, depict the maximum
-sequence lengths the models can handle on the GPU for var-
-ious BS. Clearly, BS and L have an inverse relationship: as
-the sequence length increases, the batch size that fits on the
-GPU decreases. The dashed curves are inverse proportional
-curves. The product of BS and L, representing the number
-of tokens processed per step, remains constant along each
-dashed curve.
-
 4.2. Training Cost
-
-Key observations from the figure are as follows. (1) The
-EA-series can process more tokens per step than SA due to
-the lower memory usage of EA-series, making EA-series
-advantageous for processing large datasets. (2) The BS-L
-curves of the EA-series closely align with the dashed curves,
-whereas that of SA deviates downward from the dashed
-curve as the sequence length increases. This implies that
-the total number of tokens SA can process decreases as
-sequence length increases, leading to reduced efficiency in
-long-sequence modeling.
 
 In this section, we compare the training cost of EA-2, EA-6,
 and SA. All models use the BERT-base (Devlin et al., 2019)
@@ -1145,6 +1124,31 @@ usage of SA grows exponentially due to its quadratic mem-
 ory complexity. Overall, the EA-series requires substantially
 less memory than SA for long-sequence modeling.
 
+BS-L Curve Maximizing GPU memory utilization is im-
+portant for model training. For a given model and GPU,
+memory utilization is primarily influenced by the batch
+
+size (BS) and sequence length (L). In figure 4(b), the solid
+curves, referred to as the BS-L curves, depict the maximum
+sequence lengths the models can handle on the GPU for var-
+ious BS. Clearly, BS and L have an inverse relationship: as
+the sequence length increases, the batch size that fits on the
+GPU decreases. The dashed curves are inverse proportional
+curves. The product of BS and L, representing the number
+of tokens processed per step, remains constant along each
+dashed curve.
+
+Key observations from the figure are as follows. (1) The
+EA-series can process more tokens per step than SA due to
+the lower memory usage of EA-series, making EA-series
+advantageous for processing large datasets. (2) The BS-L
+curves of the EA-series closely align with the dashed curves,
+whereas that of SA deviates downward from the dashed
+curve as the sequence length increases. This implies that
+the total number of tokens SA can process decreases as
+sequence length increases, leading to reduced efficiency in
+long-sequence modeling.
+
 Throughput Throughput refers to the amount of data a
 model can process within a given time frame, typically
 measured in tokens per second (tps). Figure 4(c) presents
@@ -1153,10 +1157,6 @@ Key observations from the figure are as follows. (1) The
 EA-series achieves significantly higher throughput than SA.
 (2) The EA-series maintains high throughput, while SA’s
 throughput decreases notably with longer sequences.
-
-BS-L Curve Maximizing GPU memory utilization is im-
-portant for model training. For a given model and GPU,
-memory utilization is primarily influenced by the batch
 
 7
 
@@ -1169,18 +1169,6 @@ Element-wise Attention Is All You Need
 Figure 5. Inference cost of EA-2, EA-6, and SA. Specifically, (a) illustrates their memory usage, and (b) presents their latency.
 
 4.3. Inference Cost
-
-constant with respect to the sequence length, resulting in a
-fixed generation time per token. In contrast, the cache size
-of the SA grows with the sequence length, leading to pro-
-gressively longer generation time for subsequent tokens. (2)
-The latency of the EA-series is minimally affected by batch
-size changes, whereas the latency of the SA is significantly
-influenced. This is because the EA-series maintains a small
-cache size even with large batch sizes, resulting in minimal
-variation in computation time. In contrast, the SA has a
-large cache size, and increasing the batch size significantly
-increases computation time.
 
 In this section, we compare the inference cost of EA-2, EA-
 6, and SA in terms of memory usage and latency. All models
@@ -1196,6 +1184,29 @@ EA-6 containing more terms than EA-2; EA-series achieves
 significantly better inference efficiency than SA. Detailed
 comparisons are presented below.
 
+Memory Figure 5(a) illustrates the memory usage of the
+models under varying batch sizes and sequence lengths. The
+memory usage of SA increases linearly with both sequence
+length and batch size. In contrast, the memory usage of EA-
+series remains constant with respect to the sequence length,
+because the size of the caches s i , z i ∈ R D×t is independent
+of the sequence length; the memory usage of EA-series is
+minimally affected by changes in batch size, because the
+size of the caches remains negligible compared to the model
+parameters, even for large batch sizes.
+
+constant with respect to the sequence length, resulting in a
+fixed generation time per token. In contrast, the cache size
+of the SA grows with the sequence length, leading to pro-
+gressively longer generation time for subsequent tokens. (2)
+The latency of the EA-series is minimally affected by batch
+size changes, whereas the latency of the SA is significantly
+influenced. This is because the EA-series maintains a small
+cache size even with large batch sizes, resulting in minimal
+variation in computation time. In contrast, the SA has a
+large cache size, and increasing the batch size significantly
+increases computation time.
+
 5. Conclusion
 
 In this work, we propose an element-wise attention mecha-
@@ -1208,17 +1219,6 @@ incredible efficiency (a training complexity of O(tLD) and
 an inference complexity of O(tD). The proposed model
 offers a foundation for the next-generation architecture and
 may have significant impact across various domains.
-
-Memory Figure 5(a) illustrates the memory usage of the
-models under varying batch sizes and sequence lengths. The
-memory usage of SA increases linearly with both sequence
-length and batch size. In contrast, the memory usage of EA-
-series remains constant with respect to the sequence length,
-because the size of the caches s i , z i ∈ R D×t is independent
-of the sequence length; the memory usage of EA-series is
-minimally affected by changes in batch size, because the
-size of the caches remains negligible compared to the model
-parameters, even for large batch sizes.
 
 Latency Figure 5(b) illustrates the latency of the models
 under varying batch sizes and sequence lengths. Key ob-
@@ -1233,21 +1233,10 @@ Element-wise Attention Is All You Need
 
 Impact Statement
 
-the North American Chapter of the Association for Com-
-putational Linguistics: Human Language Technologies,
-Volume 1 (Long and Short Papers), pp. 4171–4186, Min-
-neapolis, Minnesota, June 2019. Association for Compu-
-tational Linguistics. doi: 10.18653/v1/N19-1423. URL
-https://aclanthology.org/N19-1423/.
-
 This paper presents work whose goal is to advance the field
 of Machine Learning. There are many potential societal
 consequences of our work, none which we feel must be
 specifically highlighted here.
-
-Dosovitskiy, A. An image is worth 16x16 words: Trans-
-formers for image recognition at scale. arXiv preprint
-arXiv:2010.11929, 2020.
 
 References
 
@@ -1262,6 +1251,55 @@ Learning Research, pp. 1763–1840. PMLR, 21–27 Jul
 2024. URL https://proceedings.mlr.press/
 v235/arora24a.html.
 
+Bagnall, A., Dau, H. A., Lines, J., Flynn, M., Large, J.,
+Bostrom, A., Southam, P., and Keogh, E. The uea mul-
+tivariate time series classification archive, 2018. arXiv
+preprint arXiv:1811.00075, 2018.
+
+Banerjee, K., Gupta, R. R., Vyas, K., Mishra, B., et al.
+Exploring alternatives to softmax function. arXiv preprint
+arXiv:2011.11538, 2020.
+
+Bradbury, J., Merity, S., Xiong, C., and Socher, R. Quasi-
+recurrent neural networks. In International Conference
+on Learning Representations, 2017.
+
+Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J. D.,
+Dhariwal, P., Neelakantan, A., Shyam, P., Sastry, G.,
+Askell, A., et al. Language models are few-shot learners.
+Advances in neural information processing systems, 33:
+1877–1901, 2020.
+
+Chung, J., Gulcehre, C., Cho, K., and Bengio, Y. Empirical
+evaluation of gated recurrent neural networks on sequence
+modeling. arXiv preprint arXiv:1412.3555, 2014.
+
+Dai, Z., Yang, Z., Yang, Y., Carbonell, J., Le, Q., and
+Salakhutdinov, R. Transformer-XL: Attentive language
+models beyond a fixed-length context. In Korhonen,
+A., Traum, D., and Màrquez, L. (eds.), Proceedings
+of the 57th Annual Meeting of the Association for
+Computational Linguistics, pp. 2978–2988, Florence,
+Italy, July 2019. Association for Computational Lin-
+guistics. doi: 10.18653/v1/P19-1285. URL https:
+//aclanthology.org/P19-1285/.
+
+Devlin, J., Chang, M.-W., Lee, K., and Toutanova, K. BERT:
+Pre-training of deep bidirectional transformers for lan-
+guage understanding. In Burstein, J., Doran, C., and
+Solorio, T. (eds.), Proceedings of the 2019 Conference of
+
+the North American Chapter of the Association for Com-
+putational Linguistics: Human Language Technologies,
+Volume 1 (Long and Short Papers), pp. 4171–4186, Min-
+neapolis, Minnesota, June 2019. Association for Compu-
+tational Linguistics. doi: 10.18653/v1/N19-1423. URL
+https://aclanthology.org/N19-1423/.
+
+Dosovitskiy, A. An image is worth 16x16 words: Trans-
+formers for image recognition at scale. arXiv preprint
+arXiv:2010.11929, 2020.
+
 Fu, D. Y., Dao, T., Saab, K. K., Thomas, A. W., Rudra, A.,
 and Re, C. Hungry hungry hippos: Towards language
 modeling with state space models. In The Eleventh Inter-
@@ -1275,35 +1313,16 @@ Gu, A., Goel, K., and Ré, C. Efficiently modeling long
 sequences with structured state spaces. arXiv preprint
 arXiv:2111.00396, 2021.
 
-Bagnall, A., Dau, H. A., Lines, J., Flynn, M., Large, J.,
-Bostrom, A., Southam, P., and Keogh, E. The uea mul-
-tivariate time series classification archive, 2018. arXiv
-preprint arXiv:1811.00075, 2018.
-
 Hochreiter, S. Long short-term memory. Neural Computa-
 tion MIT-Press, 1997.
-
-Banerjee, K., Gupta, R. R., Vyas, K., Mishra, B., et al.
-Exploring alternatives to softmax function. arXiv preprint
-arXiv:2011.11538, 2020.
 
 Katharopoulos, A., Vyas, A., Pappas, N., and Fleuret, F.
 Transformers are rnns: Fast autoregressive transformers
 with linear attention. In International conference on ma-
 chine learning, pp. 5156–5165. PMLR, 2020.
 
-Bradbury, J., Merity, S., Xiong, C., and Socher, R. Quasi-
-recurrent neural networks. In International Conference
-on Learning Representations, 2017.
-
 Lei Ba, J., Kiros, J. R., and Hinton, G. E. Layer normaliza-
 tion. ArXiv e-prints, pp. arXiv–1607, 2016.
-
-Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J. D.,
-Dhariwal, P., Neelakantan, A., Shyam, P., Sastry, G.,
-Askell, A., et al. Language models are few-shot learners.
-Advances in neural information processing systems, 33:
-1877–1901, 2020.
 
 Orvieto, A., Smith, S. L., Gu, A., Fernando, A., Gulcehre,
 C., Pascanu, R., and De, S. Resurrecting recurrent neu-
@@ -1311,25 +1330,11 @@ ral networks for long sequences. In Proceedings of
 the 40th International Conference on Machine Learning,
 ICML’23. JMLR.org, 2023.
 
-Chung, J., Gulcehre, C., Cho, K., and Bengio, Y. Empirical
-evaluation of gated recurrent neural networks on sequence
-modeling. arXiv preprint arXiv:1412.3555, 2014.
-
 Parnichkun, R. N., Massaroli, S., Moro, A., Smith, J. T.,
 Hasani, R., Lechner, M., An, Q., Ré, C., Asama, H.,
 Ermon, S., et al. State-free inference of state-space
 models: The transfer function approach. arXiv preprint
 arXiv:2405.06147, 2024.
-
-Dai, Z., Yang, Z., Yang, Y., Carbonell, J., Le, Q., and
-Salakhutdinov, R. Transformer-XL: Attentive language
-models beyond a fixed-length context. In Korhonen,
-A., Traum, D., and Màrquez, L. (eds.), Proceedings
-of the 57th Annual Meeting of the Association for
-Computational Linguistics, pp. 2978–2988, Florence,
-Italy, July 2019. Association for Computational Lin-
-guistics. doi: 10.18653/v1/P19-1285. URL https:
-//aclanthology.org/P19-1285/.
 
 Peng, B., Alcaide, E., Anthony, Q., Albalak, A., Arcadinho,
 S., Biderman, S., Cao, H., Cheng, X., Chung, M., Der-
@@ -1342,11 +1347,6 @@ for the transformer era. In Bouamor, H., Pino, J., and
 Bali, K. (eds.), Findings of the Association for Computa-
 tional Linguistics: EMNLP 2023, pp. 14048–14077, Sin-
 gapore, December 2023. Association for Computational
-
-Devlin, J., Chang, M.-W., Lee, K., and Toutanova, K. BERT:
-Pre-training of deep bidirectional transformers for lan-
-guage understanding. In Burstein, J., Doran, C., and
-Solorio, T. (eds.), Proceedings of the 2019 Conference of
 
 9
 

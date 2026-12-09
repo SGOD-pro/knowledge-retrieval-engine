@@ -495,6 +495,8 @@ India Voluntary National Review 2025
 
 Sustainable Development Goals Division
 
+SDG Goal Wise Performance
+
 India’s Third Voluntary National Review 2025,
 prepared by NITI Aayog, showcases the country’s
 progress towards the UN Sustainable Development
@@ -526,8 +528,6 @@ investment, and inclusive policy
 Scan this QR
 to access full
 measures.
-
-SDG Goal Wise Performance
 
 report
 

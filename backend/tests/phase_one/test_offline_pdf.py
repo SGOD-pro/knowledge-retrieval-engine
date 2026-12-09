@@ -38,3 +38,29 @@ def test_offline_architecture_labels_and_captions_are_withheld_from_narrative():
         assert blocks[ident]["structural_unresolved_reason"] == "offline_text_requires_layout_review"
     assert all(row.get("structural_unresolved_reason")
                for row in blocks.values() if row["content"].startswith(("Figure 2:", "Figure 11:")))
+
+
+def test_offline_pdf_reads_left_column_before_the_right_continuation():
+    from phase1.extraction.offline_pdf import extract_positioned_pdf
+
+    pdf = next((Path(__file__).resolve().parents[3] / "data").rglob("2501.05730v1.pdf"))
+    _, publication = extract_positioned_pdf(pdf)
+    first_page = [block["content"] for block in publication["blocks"] if block["page"] == 1]
+    introduction = first_page.index("1. Introduction")
+    continuation = next(i for i, text in enumerate(first_page) if text.startswith("capture long-range dependencies"))
+    abstract = next(i for i, text in enumerate(first_page) if text.startswith("The self-attention (SA) mechanism"))
+    assert abstract < introduction < continuation
+
+
+def test_offline_column_heading_owns_the_right_column_continuation():
+    from phase1.extraction.offline_pdf import extract_positioned_pdf
+    from phase2.chunking.service import ContextAwareChunker
+
+    pdf = next((Path(__file__).resolve().parents[3] / "data").rglob("2501.05730v1.pdf"))
+    markdown, publication = extract_positioned_pdf(pdf)
+    doc = ContextAwareChunker().chunk(markdown, publication)
+    heading = next(block for block in doc["blocks"].values() if block["content"] == "1. Introduction")
+    continuation = next(block["id"] for block in doc["blocks"].values()
+                        if block["content"].startswith("capture long-range dependencies"))
+    section, = (row for row in doc["sections"] if row["id"] == heading["id"])
+    assert continuation in section["block_ids"]

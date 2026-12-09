@@ -98,7 +98,7 @@ def read_source(extraction: ODLExtractionResult, source_pdf: Path | None) -> Rep
             from pypdf import PdfReader as _PdfReader
             _reader = _PdfReader(str(source_pdf), strict=False)
             for p_idx, p_obj in enumerate(_reader.pages, start=1):
-                rules, visit = rule_collector(float(p_obj.mediabox.top))
+                rules, visit = rule_collector(float(p_obj.mediabox.top), min_width=3)
                 independent_page_texts[p_idx] = p_obj.extract_text(visitor_operand_before=visit) or ""
                 page_rules[p_idx] = tuple(rules)
         except Exception:
@@ -117,9 +117,11 @@ def read_source(extraction: ODLExtractionResult, source_pdf: Path | None) -> Rep
             return None
         if page not in source_layouts:
             layout = read_page_layout(source_pdf, page)
-            source_layouts[page] = replace(layout, horizontal_rules=page_rules[page]) if (
-                layout is not None and page_rules.get(page)
-            ) else layout
+            source_layouts[page] = replace(
+                layout,
+                horizontal_rules=tuple(rule for rule in page_rules[page] if rule[2] - rule[0] >= 40),
+                math_rules=tuple(rule for rule in page_rules[page] if rule[2] - rule[0] < 40),
+            ) if layout is not None and page_rules.get(page) else layout
         return source_layouts[page]
 
     active = list(_active_lines(lines))

@@ -233,21 +233,21 @@ the number of columns in K and V remains the same.
 
 K = W K × F ,
 
+= W V × F .
+
+V
+
+(1)
+
 dk ×nf
 
 dk ×df
 
 df ×nf
 
-V
-
 dv ×nf
 
-= W V × F .
-
 dv ×df
-
-(1)
 
 df ×nf
 
@@ -256,8 +256,6 @@ weighted average of the value vectors in V . The weights
 used to produce this output are obtained via an attention
 scoring and alignment step. The query q and the keys
 matrix K are used to calculate the vector of attention scores
-
-3
 
 e = [e 1 , . . . , e n f ] ∈ R n f . This is done via the score function
 score () , as illustrated in (2).
@@ -305,22 +303,22 @@ weights a = [a 1 , . . . , a n f ] ∈ R n f is used to produce the
 context vector c ∈ R d v by calculating a weighted average of
 the columns of the values matrix V , as shown in (4).
 
-c =
-
-dv ×1
-
 n f
 X
 
-l=1
-
 a l × v l .
 
-1×1
+c =
 
 (4)
 
 dv ×1
+
+dv ×1
+
+1×1
+
+l=1
 
 As illustrated in Fig. 1, the context vector is then used in
 the output model to create the output ŷ . This output model
@@ -330,13 +328,13 @@ input the context vector c , as shown in (5).
 
 ŷ = softmax ( W c × c + b c ),
 
+(5)
+
 dy ×1
 
 dy ×dv
 
 dv ×1
-
-(5)
 
 dy ×1
 
@@ -360,6 +358,8 @@ in both situations, since the attention mechanism does not
 inherently depend on the organization of the feature vectors.
 This characteristic makes attention easy to implement in a
 wide variety of models in different domains.
+
+3
 
 Another domain where attention can be applied is audio
 processing [24], [25]. Acoustic sequences can be represented
@@ -504,22 +504,6 @@ Notation.
 Symbol
 F
 
-K
-
-V
-
-W K
-
-W V
-
-q
-
-c
-
-e
-
-a
-
 Description
 Matrix of size d f × n f containing the feature vectors
 f 1 , . . . , f n f ∈ R d f as columns. These feature vectors
@@ -545,6 +529,22 @@ tion weights.
 Attention weights vector of size d n f containing the at-
 tention weights a 1 , . . . , a n f ∈ R 1 . These are the weights
 used in the calculation of the context vector.
+
+K
+
+V
+
+W K
+
+W V
+
+q
+
+c
+
+e
+
+a
 
 orthogonal dimensions of an attention model. An attention
 model can consist of a combination of techniques taken
@@ -630,48 +630,6 @@ Module 1
 
 Fig. 5. An illustration of interactive co-attention.
 
-score ( q , k l ) = w T × act (W 1 × q + W 2 × k l + b ), (6)
-
-dw ×dq
-
-dq ×1
-
-dw ×dk
-
-dk ×1 dw ×1
-
-where act () is a non-linear activation function, and w ∈
-R d w , W 1 ∈ R d w ×d q , W 2 ∈ R d w ×d k , and b ∈ R d w are
-trainable weights matrices, for which d w is a predefined
-dimension of the weight matrices. A variant of this score
-function adapted to be calculated without a query for the
-application at hand can be seen in (7).
-
-(1)
-(0)
-e l = w (1)T × act ( W (1) × k l
-
-1×dw
-
-¯
-
-(2)
-
-(1)
-
-(0)
-
-(2)
-
-1×1
-
-Attention
-Module 2
-
-Mean
-
-(1)
-
 (2)
 
 and d f represent, respectively, the dimension of the feature
@@ -691,7 +649,49 @@ without the use of a query (Attention Module 1 in Fig. 4). In
 this attention mechanism. The general form of the regular
 additive score function can be seen in (6).
 
+score ( q , k l ) = w T × act (W 1 × q + W 2 × k l + b ), (6)
+
+dq ×1 dk ×1
+
+dw ×dq
+
+dq ×1
+
+dw ×dk
+
+dk ×1 dw ×1
+
+¯
+
+(2)
+
+(1)
+
+(0)
+
 1×dw
+
+where act () is a non-linear activation function, and w ∈
+R d w , W 1 ∈ R d w ×d q , W 2 ∈ R d w ×d k , and b ∈ R d w are
+trainable weights matrices, for which d w is a predefined
+dimension of the weight matrices. A variant of this score
+function adapted to be calculated without a query for the
+application at hand can be seen in (7).
+
+Attention
+Module 2
+
+Mean
+
+(1)
+
+(2)
+
+(1)
+(0)
+e l = w (1)T × act ( W (1) × k l
+
+(1)
 
 Mean
 
@@ -699,7 +699,7 @@ Mean
 
 Fig. 4. An illustration of alternating co-attention.
 
-dq ×1 dk ×1
++ b
 
 (2)
 
@@ -718,6 +718,10 @@ Module 1
 (1)
 
 (1)
+
+),
+
+(7)
 
 (1)
 dw ×d
@@ -728,17 +732,13 @@ d
 ×1
 k
 
-(1)
-
-+ b
-
-(1)
-
-),
-
-(7)
-
 dw ×1
+
+1×dw
+
+1×1
+
+(1)
 
 where w (1) ∈ R d w , W (1) ∈ R d w ×d k , and b (1) ∈ R d w are
 (1)
@@ -782,11 +782,11 @@ situation, but an additive function is used in [32].
 
 (2)
 
-e l
-
 (2)
 
 = score ( c (0) , k l
+
+e l
 
 ).
 
@@ -815,11 +815,11 @@ similar as before.
 
 (1)
 
-e l
-
 (1)
 
 = score ( c (2) , k l
+
+e l
 
 ).
 
@@ -849,72 +849,22 @@ queries. The calculation of the average keys are provided in
 in (11). Any score function can be used in this case, but an
 additive score function is used in [34].
 
+(1)
+
+(2)
+
 n
 
-k̄
-
-(1)
-
-(1)
-d
-×1
-k
-
-(1)
-
-e l
-
-1×1
-
-=
-
-(1)
+n
 
 f
 1 X
 
-n
+f
+1 X
 
 (1)
 k l ,
-
-k̄
-
-(1)
-n f l=1 d (1) ×1
-k
-
-(1)
-
-= score ( k̄ (2) , k l
-
-(2)
-
-(2)
-d
-×1
-k
-
-(2)
-
-), e l
-
-(2)
-(1)
-d
-×1 d
-×1
-k
-k
-
-1×1
-
-=
-
-(2)
-
-f
-1 X
 
 (2)
 k l ;
@@ -922,13 +872,59 @@ k l ;
 n f l=1 d (2) ×1
 k
 
+(1)
+
 (2)
 
-= score ( k̄ (1) , k l
+k̄
+
+=
+
+k̄
+
+=
 
 (10)
 
+(1)
+n f l=1 d (1) ×1
+k
+
+(1)
+d
+×1
+k
+
+(2)
+d
+×1
+k
+
+(1)
+
+(1)
+
+(2)
+
+(2)
+
+= score ( k̄ (2) , k l
+
+= score ( k̄ (1) , k l
+
+e l
+
+), e l
+
 ). (11)
+
+(2)
+(1)
+d
+×1 d
+×1
+k
+k
 
 (1)
 (2)
@@ -937,6 +933,10 @@ d
 ×1
 k
 k
+
+1×1
+
+1×1
 
 From the attention scores, attention weights are created via
 an alignment function, and are used to produce the context
@@ -958,47 +958,64 @@ two feature matrices at the same time, as shown in Fig. 6. We
 
 d k ×n f
 
+and
+∈ R
+that are obtained by linearly transforming
+K ∈ R
+(1)
+(2)
+the feature matrices F (1) and F (2) , where d k and d k are
+prespecified dimensions of the keys. The idea is to use the
+keys matrix from one input as the query for calculating
+attention on the other input. However, since K (1) and K (2)
+have completely different dimensions, an affinity matrix
+(2)
+(1)
+A ∈ R n f ×n f is calculated that is used to essentially
+translate one keys matrix to the space of the other keys.
+In [32], A is calculated as shown in (12).
+
 T
 
 = act ( K (1)
 
-A
-
-(1)
-(1)
-×d
-n
-k
-f
-
-(2)
-(1)
-×n
-n
-f
-f
-
-(1)
-
 × W A × K (2) ),
 
-d
-
-(2)
-(1)
-×d
-k
-k
-
-d
+A
 
 (12)
 
+(1)
+(1)
+×d
+n
+k
+f
+
+(2)
+(1)
+×n
+n
+f
+f
+
+(2)
+(1)
+×d
+k
+k
+
 (2)
 (2)
 ×n
 f
 k
+
+d
+
+d
+
+(1)
 
 (2)
 
@@ -1014,23 +1031,23 @@ element A i,j of the matrix A .
 
 (1)
 
+(2)
+
 T
 A i,j = w A
 × concat (k i , k j , k i
-
-1×1
-
-1×3dk
-
-dk ×1 dk ×1 dk ×1
-
-(2)
 
 ◦ k j ),
 
 (13)
 
+dk ×1 dk ×1 dk ×1
+
 dk ×1
+
+1×1
+
+1×3dk
 
 where w A ∈ R 3d k denotes a trainable vector of weights,
 concat () denotes vector concatenation, and ◦ denotes
@@ -1056,10 +1073,6 @@ e (1) = w 1 × act ( W 2 × K (2) × A T + W 1 × K (1) ); (14)
 1×n
 f
 
-1×dw
-
-dw ×d
-
 (1)
 (1) (1)
 (1)
@@ -1081,13 +1094,15 @@ f
 f
 k
 
+dw ×d
+
+1×dw
+
 e (2) = w 2 × act ( W 1 × K (1) × A + W 2 × K (2) ), (15)
 
 (2)
 1×n
 f
-
-1×dw
 
 (2)
 
@@ -1118,29 +1133,6 @@ d k ×n f
 
 (1)
 
-and
-∈ R
-that are obtained by linearly transforming
-K ∈ R
-(1)
-(2)
-the feature matrices F (1) and F (2) , where d k and d k are
-prespecified dimensions of the keys. The idea is to use the
-keys matrix from one input as the query for calculating
-attention on the other input. However, since K (1) and K (2)
-have completely different dimensions, an affinity matrix
-(2)
-(1)
-A ∈ R n f ×n f is calculated that is used to essentially
-translate one keys matrix to the space of the other keys.
-In [32], A is calculated as shown in (12).
-
-start by evaluating the keys matrices K
-
-(1)
-
-(1)
-
 (1) (1)
 (2)
 (2) (2)
@@ -1163,6 +1155,14 @@ k
 k
 f
 
+start by evaluating the keys matrices K
+
+(1)
+
+(1)
+
+1×dw
+
 (1)
 
 where w 1 ∈ R d w , w 2 ∈ R d w , W 1 ∈ R d w ×d k , and
@@ -1184,37 +1184,37 @@ attention score, as shown in (16).
 
 (1)
 
-e i
+(2)
 
-1×1
+e i
 
 =
 
-(2)
-
 max A i,j ,
 
-j=1,...,n
-
 e j
-
-(2)
-1×1
-f
-
-1×1
 
 =
 
 max A i,j .
 
-i=1,...,n
+(16)
+
+(2)
+1×1
+f
 
 (1)
 1×1
 f
 
-(16)
+1×1
+
+j=1,...,n
+
+1×1
+
+i=1,...,n
 
 Next, the attention scores are used to calculate attention
 weights using an alignment function, so that two context
@@ -1252,11 +1252,11 @@ l
 
 F l = [f 1 l , . . . , f n l l ] ∈ R d f ×n f , and F r = [f 1 r , . . . , f n r rf ] ∈
 
-r
-
-r
-
 f
+
+r
+
+r
 
 R d f ×n f , for the target phrase words, left context words,
 and right context words, respectively, where d tf , d lf , and
@@ -1275,8 +1275,6 @@ vector, and how to incorporate the information from the left
 and right context into that vector. [36] proposes to use the
 rotatory attention mechanism for this purpose.
 
-7
-
 Firstly, a single target phrase representation is created
 by using a pooling layer that takes the average over the
 columns of F t , as shown in (17).
@@ -1289,9 +1287,9 @@ f i .
 n f i=1 dt ×1
 dt ×1
 
-f
-
 (17)
+
+f
 
 f
 
@@ -1322,13 +1320,13 @@ matrix. Next, the scores are calculated using (18).
 
 e li = score ( r t , k i l ).
 
-1×1
-
 (18)
 
 l
 dt
 f ×1 d k ×1
+
+1×1
 
 For the score function, [36] proposes to use an activated
 general score function [34] with a tanh activation function.
@@ -1353,6 +1351,63 @@ R d k and value vectors v 1 t , . . . , v n t t ∈ R d v are extracted
 f
 
 t
+
+from the target phrase feature vectors f 1 t , . . . , f n t t ∈ R d f ,
+
+f
+
+similarly as before, using a linear transformation, where d tk
+and d tv are the dimensions of the key and value vectors,
+
+respectively. Note, again, that the original feature vectors as
+keys and values in [36]. The attention scores for the left-
+aware target representation are then calculated using (19).
+
+e l i t = score ( r l , k i t ).
+
+(19)
+
+dlv ×1 dt
+k ×1
+
+1×1
+
+The attention scores can be combined with an alignment
+function and the corresponding value vectors to produce
+t
+the context vector r l t ∈ R d v . For this attention calculation,
+[34] proposes to use the same score and alignment functions
+as before. The right-aware target representation r r t can be
+calculated in a similar manner. Finally, to obtain the full
+representation vector r that is used to determine the clas-
+sification, the vectors r l , r r , r l t , and r r t are concatenated
+together, as shown in (20).
+
+= concat ( r l , r r , r l t , r r t ).
+
+r
+
+(20)
+
+t
+t
+(dlv +dr
+v +d v +d v )×1
+
+t
+t
+dlv ×1 dr
+v ×1 d v ×1 d v ×1
+
+To summarize, rotatory attention uses the target phrase
+to compute new representations for the left and right context
+using attention, and then uses these left and right repre-
+sentations to calculate new representations for the target
+phrase. The first step is designed to capture the words
+in the left and right contexts that are most important to
+the target phrase. The second step is there to capture the
+
+7
 
 most important information in the actual target phrase itself.
 Essentially, the mechanism rotates attention between the
@@ -1387,12 +1442,9 @@ rotatory attention is proposed in [43] for sentiment analysis,
 where the mechanism is extended by repeating the attention
 rotation to iteratively further improve the representations.
 
-from the target phrase feature vectors f 1 t , . . . , f n t t ∈ R d f ,
-
 3.1.2
 
-similarly as before, using a linear transformation, where d tk
-and d tv are the dimensions of the key and value vectors,
+Feature Levels
 
 The previously discussed attention mechanisms process
 data at a single level. We refer to these attention techniques
@@ -1413,58 +1465,6 @@ from a word-level attention module.
 To begin with, a feature model (consisting of, for ex-
 ample, word embeddings and RNNs) is used to encode
 the input sentence into both a character-level feature ma-
-
-f
-
-respectively. Note, again, that the original feature vectors as
-keys and values in [36]. The attention scores for the left-
-aware target representation are then calculated using (19).
-
-e l i t = score ( r l , k i t ).
-
-1×1
-
-dlv ×1 dt
-k ×1
-
-(19)
-
-The attention scores can be combined with an alignment
-function and the corresponding value vectors to produce
-t
-the context vector r l t ∈ R d v . For this attention calculation,
-[34] proposes to use the same score and alignment functions
-as before. The right-aware target representation r r t can be
-calculated in a similar manner. Finally, to obtain the full
-representation vector r that is used to determine the clas-
-sification, the vectors r l , r r , r l t , and r r t are concatenated
-together, as shown in (20).
-
-r
-
-t
-t
-(dlv +dr
-v +d v +d v )×1
-
-= concat ( r l , r r , r l t , r r t ).
-
-t
-t
-dlv ×1 dr
-v ×1 d v ×1 d v ×1
-
-(20)
-
-To summarize, rotatory attention uses the target phrase
-to compute new representations for the left and right context
-using attention, and then uses these left and right repre-
-sentations to calculate new representations for the target
-phrase. The first step is designed to capture the words
-in the left and right contexts that are most important to
-the target phrase. The second step is there to capture the
-
-Feature Levels
 
 (c)
 
@@ -1665,6 +1665,8 @@ of every transformed word embedding, as shown in (21).
 
 x (t i ) = W e i × x (e i ) + b e i ,
 
+(21)
+
 dt ×1
 
 dt ×de
@@ -1672,31 +1674,29 @@ dt ×de
 de ×1
 i
 
-i
-
-(21)
-
 dt ×1
+
+i
 
 where W e i ∈ R d t ×d ei , and b e i ∈ R d t are trainable,
 embedding-specific weights matrices. The final embedding
 x (e) ∈ R d t is a weighted average of the previously calcu-
 lated transformed representations, as shown in (22).
 
-x (e) =
-
-dt ×1
-
 E
 X
 
-a i × x (t i ) .
+x (e) =
 
-i=1 1×1
+a i × x (t i ) .
 
 (22)
 
 dt ×1
+
+dt ×1
+
+i=1 1×1
 
 (e)
 
@@ -1798,11 +1798,11 @@ more clearly illustrate the relation between a key and query.
 
 e l = score ( q , k l ).
 
-1×1
-
 (23)
 
 dq ×1 dk ×1
+
+1×1
 
 Due to their simplicity, the most popular choices for the
 score function are the concatenate score function [3] and the
@@ -1841,8 +1841,6 @@ can also be implemented [55]. These scoring methods are
 summarized under the similarity score function which is
 represented by the similarity () function.
 
-10
-
 There typically is no common usage across domains
 regarding score functions. The choice of score function for
 a particular task is most often based on empirical experi-
@@ -1863,22 +1861,22 @@ e the attention weight a l . These attention weights can then
 be used to create the context vector c by taking a weighted
 average of the value vectors v 1 , . . . , v n f :
 
-c =
-
-dv ×1
-
 n f
 X
 
-l=1
-
 a l × v l .
 
-1×1
+c =
 
 (24)
 
 dv ×1
+
+dv ×1
+
+1×1
+
+l=1
 
 The most popular alignment method to calculate these
 weights is a simple softmax function, as depicted in (25).
@@ -1922,15 +1920,17 @@ context vector is simply defined as follows:
 
 c = v m .
 
-dv ×1
-
 (26)
+
+dv ×1
 
 dv ×1
 
 Hard alignment is typically more efficient at inference
 compared to soft alignment. On the other hand, the main
 disadvantage of hard attention is that, due to the stochastic
+
+10
 
 alignment of attention, the training of the model cannot
 be done via the regular backpropagation method. Instead,
@@ -1970,17 +1970,17 @@ actually predict the location of interest in the sequence:
 
 p = S × sigmoid (w p T × tanh ( W p × q )),
 
+(28)
+
+dp ×dq
+
+dq ×1
+
 1×1
 
 1×1
 
 1×dp
-
-dp ×dq
-
-(28)
-
-dq ×1
 
 where S ∈ R 1 is the length of the input sequence, and
 w p ∈ R d p and W p ∈ R d p ×d q are both trainable weights
@@ -1989,17 +1989,17 @@ sure that p is in the range [0, S] . Additionally, in [4], it is
 recommended to add an additional term to the alignment
 function to favor alignment around p :
 
-a l = align ( e l ; e ) exp (−
-
-1×1
-
-1×1 nf ×1
-
 (l − p) 2 )
 ),
 2σ 2
 
+a l = align ( e l ; e ) exp (−
+
 (29)
+
+1×1 nf ×1
+
+1×1
 
 where σ ∈ R 1 is empirically set equal to D
 2 according to
@@ -2021,8 +2021,6 @@ In [60], both soft and hard attention are used in a graph
 attention model for multi-agent game abstraction. Similarly,
 in [61], both global and local alignment are used for review
 rating predictions. Reinforced alignment has been employed
-
-11
 
 in combination with a co-attention structure in [62] for the
 task of aspect sentiment classification. In [63], reinforced
@@ -2048,22 +2046,22 @@ the element-wise multiplications ( ◦ ) of the value vectors
 v 1 , . . . , v n f ∈ R d v and the corresponding attention weight
 vectors a 1 , . . . , a n f ∈ R d v , as follows:
 
-c =
-
-dv ×1
-
 n f
 X
 
-l=1
-
 a l ◦ v l .
 
-dv ×1
+c =
 
 (30)
 
 dv ×1
+
+dv ×1
+
+dv ×1
+
+l=1
 
 However, since one needs to create attention weight vectors,
 this technique requires adjusted attention score and weight
@@ -2104,9 +2102,9 @@ j=1 exp (e j,i )
 
 a l,i = align (e l,i ;
 
-1×1
-
 (32)
+
+1×1
 
 where e l,i represents the i th element of score vector e l ,
 and a l,i is the i th element of the attention weights vector
@@ -2123,6 +2121,8 @@ used in a model for answer selection in community question
 answering. In [67], the U-net model for medical image seg-
 mentation is extended with a multi-dimensional attention
 mechanism. Similarly, in [68], the Transformer model is
+
+11
 
 extended with the multi-dimensional attention mechanism
 for the task of dialogue response generation. In [69], multi-
@@ -2178,15 +2178,15 @@ vector a vector of constants or removing it entirely:
 
 score (k l ) = w T × act ( W × k l + b ).
 
-dk ×1
+(33)
 
-1×dw
+dk ×1
 
 dw ×dk
 
-(33)
-
 dk ×1 dw ×1
+
+1×dw
 
 Additionally, one can also interpret self-attention as learning
 the query along the way, meaning that the query can be
@@ -2195,16 +2195,14 @@ dot-product score function may take the following form:
 
 score (k l ) = q T × k l ,
 
-dk ×1
-
 (34)
+
+dk ×1
 
 1×dk dk ×1
 
 where q ∈ R d k is a trainable vector of weights. One could
 also interpret vector b ∈ R d w as the query in (33). Another
-
-12
 
 use of self-attention is to uncover the relations between
 the feature vectors f 1 , . . . , f n f . These relations can then
@@ -2220,11 +2218,11 @@ R d q ×n f , which can be obtained as follows:
 
 Q = W Q × F .
 
+(35)
+
 dq ×nf
 
 dq ×df
-
-(35)
 
 df ×nf
 
@@ -2257,9 +2255,9 @@ self-attention context vectors [71], as presented in (36).
 
 f ( new ) = c ,
 
-df ×1
-
 (36)
+
+df ×1
 
 df ×1
 
@@ -2269,11 +2267,11 @@ vectors with an additional normalization layer [13]:
 
 f ( new ) = Normalize (f ( old ) + c ),
 
-df ×1
-
-df ×1
-
 (37)
+
+df ×1
+
+df ×1
 
 df ×1
 
@@ -2289,6 +2287,8 @@ As such, self-attention has been extensively explored in
 many different fields in both Transformer-based architec-
 tures and other types of models. For example, in [73], self-
 attention is explored for image recognition tasks, and results
+
+12
 
 indicate that the technique may have substantial advantages
 with regards to robustness and generalization. In [74], self-
@@ -2350,40 +2350,40 @@ keys, and values for the j th head are defined as follows:
 
 (j)
 
-q (j) = W q
-
-dq ×1
-
 (j)
+
+q (j) = W q
 
 K (j) = W K × F ,
 
 × q ,
 
+dq ×1
+
 dq ×dq
 
 dq ×1
 
-V
-
-(j)
-
-dv ×nf
-
 dk ×nf
-
-(j)
-= W V ×
-
-dv ×df
-
-F .
 
 dk ×df
 
 df ×nf
 
 (38)
+
+(j)
+= W V ×
+
+(j)
+
+V
+
+F .
+
+dv ×nf
+
+dv ×df
 
 df ×nf
 
@@ -2424,10 +2424,6 @@ Model
 Query
 Model
 
-Fig. 10. An example illustration of multi-hop attention. Solid arrows
-represent the base multi-hop model structure, while dotted arrows rep-
-resent optional connections.
-
 learn to focus on different parts of the inputs, allowing
 the model to attend to more information. For example,
 when training a machine translation model, one attention
@@ -2445,43 +2441,29 @@ of attention weights a (j) = [a 1 , . . . , a n f ] ∈ R n f . As can
 be expected, each attention model produces its own context
 vector c (j) ∈ R d v , as follows:
 
-is similar to a literal question. As such, one can interpret
-the transformed queries as asking the same question in a
-different manner or from a different perspective, similarly
-to the queries in multi-head attention. The query that was
-previously denoted by q is now referred to as the initial
-query, and is denoted by q (0) . At hop s , the current query
-q (s) is transformed into a new query representation q (s+1) ,
-possibly using the current context vector c (s) as another
-input, and some transformation function transform () :
-
-q (s+1) = transform (q (s) , c (s) ).
-
 n f
 
-c (j) =
+(j)
 
-dv ×1
+(j)
 
 X
 
-l=1
-
-dq ×1
-
-(j)
-
-a l
-
-1×1
-
-(j)
+c (j) =
 
 × v l .
+
+a l
 
 (39)
 
 dv ×1
+
+dv ×1
+
+1×1
+
+l=1
 
 The goal is still to create a single context vector as output
 of the attention model. As such, the context vectors pro-
@@ -2495,13 +2477,13 @@ to d v , so that the context vector dimension is unchanged.
 
 c = W O × concat (c (1) , ..., c (d) ).
 
+(40)
+
 dc ×1
 
 dc ×dv d
 
 dv ×1
-
-(40)
 
 dv ×1
 
@@ -2529,9 +2511,27 @@ to iteratively transform the query, and use the query to
 transform the context vector, such that the model can extract
 different information in each step. Remember that a query
 
-dq ×1
+Fig. 10. An example illustration of multi-hop attention. Solid arrows
+represent the base multi-hop model structure, while dotted arrows rep-
+resent optional connections.
+
+is similar to a literal question. As such, one can interpret
+the transformed queries as asking the same question in a
+different manner or from a different perspective, similarly
+to the queries in multi-head attention. The query that was
+previously denoted by q is now referred to as the initial
+query, and is denoted by q (0) . At hop s , the current query
+q (s) is transformed into a new query representation q (s+1) ,
+possibly using the current context vector c (s) as another
+input, and some transformation function transform () :
+
+q (s+1) = transform (q (s) , c (s) ).
 
 (41)
+
+dq ×1
+
+dq ×1
 
 dv ×1
 
@@ -2565,19 +2565,19 @@ vectors v 1 , . . . , v n f ∈ R d v extracted from F .
 
 (s)
 
+= score ( concat (q (s+1) , c (s) ), k l ).
+
 e l
 
-1×1
-
-= score ( concat (q (s+1) , c (s) ), k l ).
+(42)
 
 dq ×1
 
 dv ×1
 
-(42)
-
 dk ×1
+
+1×1
 
 An alignment function and the value vectors are then used
 to produce the next context vector c (s+1) . One must note
@@ -2639,13 +2639,13 @@ multiplicative score function is used for this purpose:
 
 e c,l = q c T × k l ,
 
-1×1
-
-1×dk
-
 (43)
 
 dk ×1
+
+1×1
+
+1×dk
 
 where e c,l ∈ R 1 is the attention score for vector l in capsule
 c , and q c ∈ R d k is a trainable query for capsule c , for
@@ -2734,13 +2734,13 @@ multiplying the context vector c c by the probability p c :
 
 r c = p c × c c .
 
-dv ×1
-
-1×1
-
 (45)
 
 dv ×1
+
+dv ×1
+
+1×1
 
 The capsule representation is used when training the model.
 First of all, the model is trained to predict the probabilities
@@ -2778,8 +2778,6 @@ every Transformer model makes use of both multi-head
 and multi-hop attention. The Transformer model has been
 extensively explored in various domains. For example, in
 [94], a Transformer model is implemented for image cap-
-
-15
 
 tioning. In [95], Transformers are explored for medical im-
 age segmentation. In [96], a Transformer model is used for
@@ -2843,6 +2841,8 @@ categories (see Fig. 3) as orthogonal dimensions of a model.
 The structure of a model can be analyzed by determining
 which mechanism a model uses for each category. Table 3
 provides an overview of attention models found in the liter-
+
+15
 
 ature with a corresponding analysis based on the attention
 mechanisms the models implement.
@@ -3248,8 +3248,6 @@ is available. Yet, conversely, attention weights may only be
 used to obtain plausible explanations for why certain parts
 of the data are focused on, rather than concluding that those
 
-17
-
 parts are significant to the problem [121]. However, one
 should still be cautious as the viability of such approaches
 can depend on the model architecture [122].
@@ -3314,6 +3312,8 @@ actual human attention behaviour [117], [119]. As new data
 sets are released, future research may focus on developing
 attention models that can incorporate those types of data.
 
+17
+
 While attention is intuitively easy to understand, there
 still is a substantial lack of theoretical support for attention.
 As such, we expect more theoretical studies to additionally
@@ -3328,32 +3328,6 @@ will still receive significant attention in the time to come.
 R EFERENCES
 
 [1]
-
-[2]
-
-[3]
-
-[4]
-
-[5]
-
-[6]
-
-[7]
-
-[8]
-
-[9]
-
-[10]
-
-[11]
-
-[12]
-
-[13]
-
-[14]
 
 H. Larochelle and G. E. Hinton, “Learning to combine foveal
 glimpses with a third-order Boltzmann machine,” in 24th Annual
@@ -3416,6 +3390,32 @@ K. Cho, B. van Merriënboer, D. Bahdanau, and Y. Bengio, “On
 the properties of neural machine translation: Encoder–decoder
 approaches,” in 8th Workshop on Syntax, Semantics and Structure
 in Statistical Translation (SSST 2014). ACL, 2014, pp. 103–111.
+
+[2]
+
+[3]
+
+[4]
+
+[5]
+
+[6]
+
+[7]
+
+[8]
+
+[9]
+
+[10]
+
+[11]
+
+[12]
+
+[13]
+
+[14]
 
 18
 

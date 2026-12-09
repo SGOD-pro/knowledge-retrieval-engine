@@ -13,7 +13,7 @@ from phase1.repair.structure.layout import (
 )
 
 
-def rule_collector(page_height):
+def rule_collector(page_height, *, min_width=40):
     """Collect stroked, horizontal source rules in Poppler's top-down coordinates."""
     rules = []
     segment = []
@@ -28,7 +28,7 @@ def rule_collector(page_height):
                 segment[:] = [point]
             elif segment:
                 left, right = sorted((segment[0][0], point[0]))
-                if abs(segment[0][1] - point[1]) < .25 and right - left >= 40:
+                if abs(segment[0][1] - point[1]) < .25 and right - left >= min_width:
                     pending.append((left, point[1], right))
                 segment[:] = [point]
         elif operator in (b"S", b"s", b"B", b"B*", b"b", b"b*"):

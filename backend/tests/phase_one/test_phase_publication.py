@@ -519,3 +519,51 @@ def test_positioned_appendix_heading_does_not_inherit_previous_appendix():
     restored, = restore_source_sections([block], lambda _: layout)
     assert restored["level"] == 2
     assert restored["heading_provenance"] == "source_positioned_text"
+
+
+@pytest.mark.parametrize(("stem", "page", "caption_id", "row_count", "first_cell"), [
+    ("1706.03762v7", 10, "blk-149", 12, "Vinyals & Kaiser el al. (2014) [37]"),
+    ("2212.14776v3", 19, "1531", 10, "SM-0"),
+])
+def test_grounded_replay_recovers_physical_table_rows(stem, page, caption_id, row_count, first_cell):
+    from phase1.publication.grounding import ground_source_blocks
+    from phase1.repair.structure.layout import read_page_layout
+
+    root = Path(__file__).resolve().parents[3]
+    pdf = next((root / "data").rglob(f"{stem}.pdf"))
+    layout = read_page_layout(pdf, page)
+    frozen = subprocess.check_output(
+        ["git", "show", f"975d4b7:backend/output/{stem}/blocks.json"], cwd=root,
+    )
+    blocks = json.loads(frozen)["blocks"]
+    grounded = ground_source_blocks([block for block in blocks if block["page"] == page], lambda _: layout)
+    table, = (block for block in grounded
+              if block["type"] == "table" and str(block.get("caption_id")) == caption_id)
+    assert table["grid_verified"]
+    assert len(table["rows"]) == row_count
+    assert table["rows"][0][0]["text"] == first_cell
+    if stem.startswith("2212"):
+        assert [cell["text"] for cell in table["rows"][0][-5:]] == ["98.89", "77.80", "2.407", "0.242", "0.677"]
+        assert {str(block["id"]) for block in grounded if block.get("exclusion_reason") == "source_table_component"} >= {
+            "1525", "1527", "1529",
+        }
+
+
+def test_source_replay_recovers_fraction_and_radical_from_original_vector_rules(tmp_path):
+    from main import replay_document
+
+    root = Path(__file__).resolve().parents[3]
+    name = "1706.03762v7"
+    pdf = next((root / "data").rglob(f"{name}.pdf"))
+    fixture = tmp_path / "frozen"
+    fixture.mkdir()
+    for file in ("repaired.md", "blocks.json", "chunked.json"):
+        (fixture / file).write_bytes(subprocess.check_output(
+            ["git", "show", f"975d4b7:backend/output/{name}/{file}"], cwd=root,
+        ))
+    replay_document(fixture, tmp_path / "replayed", source_pdf=pdf)
+    doc = json.loads((tmp_path / "replayed" / "chunked.json").read_bytes())
+    display = doc["blocks"]["display-4-1-47402"]
+    assert display["status"] == "evidence"
+    assert r"\frac{QK^{T}}{\sqrt{d_{k}}}" in display["content"]
+    assert len(display["source_fragments"]) >= 10

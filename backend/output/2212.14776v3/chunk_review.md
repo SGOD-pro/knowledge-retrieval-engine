@@ -4,8 +4,8 @@ Source SHA-256: `bce22600474513c61b8c47701d19275bb465dae909f1ede1598521dcf0ba57d
 
 Recovery: versioned native extraction replayed against the original PDF. Canonical status: **PARTIAL**.
 
-Eligible inputs: 73. Excluded inputs: 123.
-Narrative bytes covered: 43895 of 43895. Overlap: 1.77%.
+Eligible inputs: 74. Excluded inputs: 127.
+Narrative bytes covered: 43179 of 43179. Overlap: 1.63%.
 Missing text-layer pages: none.
 
 | Eligible type | Inputs |
@@ -19,7 +19,7 @@ Missing text-layer pages: none.
 | list item | 0 |
 | narrative | 61 |
 | paragraph | 0 |
-| table | 10 |
+| table | 11 |
 | text block | 0 |
 
 ## Unresolved evidence

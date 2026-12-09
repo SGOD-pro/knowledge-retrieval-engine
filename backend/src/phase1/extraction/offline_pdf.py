@@ -3,14 +3,17 @@
 import re
 import subprocess
 from hashlib import sha256
+from itertools import pairwise
 from pathlib import Path
 from xml.etree import ElementTree
 
 from phase1.publication.identity import publication_version
+from phase1.repair.structure.layout import read_page_layout, text_rows_in_box
 
 _NS = {"pdf": "http://www.w3.org/1999/xhtml"}
 _PROSE = re.compile(r"[^\W\d_]{3,}")
-_CAPTION = re.compile(r"^\s*(?:fig(?:ure)?\.?|table)\s+[A-Z]?\d[\w.]*\s*[:.]", re.I)
+_HEADING = re.compile(r"^(\d+(?:\.\d+)*)\.? +[A-Z][^.!?\n]{2,85}$")
+_CAPTION = re.compile(r"^\s*(?:fig(?:ure)?\.?|table)\s+[A-Z]?\d[\w.]*\s*[:.]", re.IGNORECASE)
 _INVALID_XML = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]")
 
 
@@ -52,6 +55,56 @@ def _paragraphs(page, number):
             yield block
 
 
+
+def _column_order(blocks, page_width):
+    """Keep Poppler order unless two nonoverlapping body columns share a vertical band."""
+    midpoint = page_width / 2
+    left = [b for b in blocks if b["bbox"][2] <= midpoint]
+    right = [b for b in blocks if b["bbox"][0] >= midpoint]
+    wide = [[b for b in side if b["bbox"][2] - b["bbox"][0] >= page_width * .28
+             and b["bbox"][3] - b["bbox"][1] >= 18] for side in (left, right)]
+    if not all(len(side) >= 2 for side in wide):
+        return blocks
+    if min(b["bbox"][0] for b in wide[1]) - max(b["bbox"][2] for b in wide[0]) < 8:
+        return blocks
+    top = min(max(b["bbox"][3] for b in side) for side in wide)
+    bottom = max(min(b["bbox"][1] for b in side) for side in wide)
+    if top - bottom < 30:
+        return blocks
+    # Include short headings but leave titles, marginalia and running footers in place.
+    left_edge = min(b["bbox"][0] for b in wide[0])
+    right_edge = max(b["bbox"][2] for b in wide[1])
+    sides = [[b for b in side if b["bbox"][3] >= bottom and b["bbox"][1] <= top + 20
+              and left_edge - 2 <= b["bbox"][0] < b["bbox"][2] <= right_edge + 2]
+             for side in (left, right)]
+    members = {b["id"] for side in sides for b in side}
+    if any(b["id"] not in members and b["bbox"][0] < midpoint < b["bbox"][2]
+           and b["bbox"][3] > bottom and b["bbox"][1] < top for b in blocks):
+        return blocks
+    ordered = iter(b for side in sides for b in sorted(side, key=lambda b: -b["bbox"][3]))
+    return [next(ordered) if b["id"] in members else b for b in blocks]
+
+
+def _promote_column_headings(blocks, pdf, number):
+    candidates = [(heading, body, match) for heading, body in pairwise(blocks)
+                  if (match := _HEADING.fullmatch(heading["content"]))
+                  and abs(heading["bbox"][0] - body["bbox"][0]) <= 3
+                  and 0 < heading["bbox"][1] - body["bbox"][3] < 30
+                  and len(body["content"].split()) >= 12]
+    if not candidates:
+        return
+    layout = read_page_layout(pdf, number)
+    for heading, body, match in candidates:
+        rows = text_rows_in_box(layout, heading["bbox"])
+        body_rows = text_rows_in_box(layout, body["bbox"])
+        if (len(rows) == 1 and " ".join(span.text for span in rows[0]) == heading["content"]
+                and body_rows and min(span.height for span in rows[0])
+                >= 1.15 * max(span.height for span in body_rows[0])):
+            heading.update(type="heading", level=min(6, 2 + match[1].count(".")),
+                           heading_provenance="source_positioned_text")
+            heading.pop("structural_unresolved_reason", None)
+
+
 def extract_positioned_pdf(pdf: Path):
     """Extract positioned text locally. OCR, graphics and grid fidelity remain unqualified."""
     source_hash = sha256(pdf.read_bytes()).hexdigest()
@@ -68,7 +121,10 @@ def extract_positioned_pdf(pdf: Path):
     blocks = []
     issues = [{"kind": "extraction", "reason": "offline_visual_layout_unverified"}]
     for number, page in enumerate(pages, 1):
-        page_blocks = list(_paragraphs(page, number))
+        extracted = list(_paragraphs(page, number))
+        page_blocks = _column_order(extracted, float(page.attrib["width"]))
+        if page_blocks != extracted:
+            _promote_column_headings(page_blocks, pdf, number)
         if not page_blocks:
             issues.append({"kind": "missing_page", "page": number, "reason": "offline_pdf_text_layer_missing"})
         blocks.extend(page_blocks)

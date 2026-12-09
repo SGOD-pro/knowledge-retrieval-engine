@@ -1,0 +1,244 @@
+{
+  "status": "approval_required",
+  "actual_requests": 0,
+  "actual_input_tokens": 0,
+  "actual_output_tokens": 0,
+  "estimated_requests": 7,
+  "estimated_input_tokens": 24668,
+  "maximum_output_tokens": 2176,
+  "planning_cost_usd": "0.002369412",
+  "estimated_rates_usd_per_million": {
+    "input": "0.071",
+    "output": "0.284"
+  },
+  "plans": {
+    "1706.03762v7": {
+      "source_version": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "model": "apac.amazon.nova-lite-v1:0",
+      "prompt_version": "pdf-source-qualification-v1",
+      "requests": [
+        {
+          "regions": [
+            {
+              "region": {
+                "target_id": "228",
+                "page": 9,
+                "bbox": [
+                  108.0,
+                  407.628,
+                  508.737,
+                  662.327
+                ],
+                "kind": "table"
+              },
+              "crop_sha256": "1fcc781d4fcb5b4377bcd660e7ac242ba430eec5c57f9edae5536b09def58d45",
+              "cache_key": "5782ce01065a829bc563de9cda526aedd50ccd9b40c68996f0be3472920f61f7",
+              "crop_width": 851,
+              "crop_height": 547,
+              "dpi": 150
+            }
+          ],
+          "estimated_input_tokens": 3515,
+          "max_output_tokens": 512
+        }
+      ],
+      "duplicates_avoided": 0,
+      "cache_hits": 0,
+      "deferred_ids": []
+    },
+    "2304.10557v6": {
+      "source_version": "ad6e0372551b5050e1dda8b30af5b5d9b5ee1e98b61e67f550eeea9e03a0fe6b",
+      "model": "apac.amazon.nova-lite-v1:0",
+      "prompt_version": "pdf-source-qualification-v1",
+      "requests": [
+        {
+          "regions": [
+            {
+              "region": {
+                "target_id": "display-3-1-17896",
+                "page": 3,
+                "bbox": [
+                  166.51,
+                  592.877083,
+                  275.41161,
+                  623.423817
+                ],
+                "kind": "formula"
+              },
+              "crop_sha256": "8406606f7e576b6d569885a667c78be24b27455971d2e369c8ea7cf5d8e1bea4",
+              "cache_key": "7c790a33b1b2a90808c2d07234490a048388075874fcb5516d9661b39040b1f5",
+              "crop_width": 244,
+              "crop_height": 80,
+              "dpi": 150
+            }
+          ],
+          "estimated_input_tokens": 3529,
+          "max_output_tokens": 192
+        }
+      ],
+      "duplicates_avoided": 0,
+      "cache_hits": 0,
+      "deferred_ids": []
+    },
+    "2212.14776v3": {
+      "source_version": "bce22600474513c61b8c47701d19275bb465dae909f1ede1598521dcf0ba57da",
+      "model": "apac.amazon.nova-lite-v1:0",
+      "prompt_version": "pdf-source-qualification-v1",
+      "requests": [
+        {
+          "regions": [
+            {
+              "region": {
+                "target_id": "figure-blk-66",
+                "page": 3,
+                "bbox": [
+                  108.309,
+                  601.78,
+                  492.855,
+                  692.032
+                ],
+                "kind": "figure"
+              },
+              "crop_sha256": "22697299e32af06424ec539c6bda850cb524f8785297ab94c0b4ceb9461555e1",
+              "cache_key": "f56b7f9505713d9e681ca076d9689b99a586895c843f9263b2bbaecd4ab0def6",
+              "crop_width": 658,
+              "crop_height": 168,
+              "dpi": 120
+            }
+          ],
+          "estimated_input_tokens": 3525,
+          "max_output_tokens": 256
+        }
+      ],
+      "duplicates_avoided": 0,
+      "cache_hits": 0,
+      "deferred_ids": []
+    },
+    "2412.20875v1": {
+      "source_version": "927420d4297edb4f6ff566961a14c98af54a458f44a9cdb9f587bb9079fa877e",
+      "model": "apac.amazon.nova-lite-v1:0",
+      "prompt_version": "pdf-source-qualification-v1",
+      "requests": [
+        {
+          "regions": [
+            {
+              "region": {
+                "target_id": "display-5-4-26699",
+                "page": 5,
+                "bbox": [
+                  256.159,
+                  504.92008300000003,
+                  355.84161,
+                  535.548817
+                ],
+                "kind": "formula"
+              },
+              "crop_sha256": "32c25afa8a69ac060a606d7ac0f0f868e4c2d8e42b6c7d2807c00febca5dfa6d",
+              "cache_key": "10ca9261d8c9c2a1fb789d5445e6f1aeb4b6e2813a42e74ee421bf34dc1a1c2e",
+              "crop_width": 225,
+              "crop_height": 81,
+              "dpi": 150
+            }
+          ],
+          "estimated_input_tokens": 3529,
+          "max_output_tokens": 192
+        },
+        {
+          "regions": [
+            {
+              "region": {
+                "target_id": "figure-blk-168",
+                "page": 8,
+                "bbox": [
+                  116.516,
+                  447.586,
+                  495.485,
+                  555.27
+                ],
+                "kind": "figure"
+              },
+              "crop_sha256": "39cd2726842e1c8ecc50e7f97825ec31700724ed11318a944a28bdd24882779b",
+              "cache_key": "6d1879b1116684fe8787453bc848791bde57808b8b06fa6713bac603dead917e",
+              "crop_width": 648,
+              "crop_height": 197,
+              "dpi": 120
+            }
+          ],
+          "estimated_input_tokens": 3526,
+          "max_output_tokens": 256
+        }
+      ],
+      "duplicates_avoided": 0,
+      "cache_hits": 0,
+      "deferred_ids": []
+    },
+    "CR640_20026D3C6848957549C28BC67D580FE05683": {
+      "source_version": "25d54c02812204fa7e5c678103ad187e53b3ba32efec61fb016bf615d074e090",
+      "model": "apac.amazon.nova-lite-v1:0",
+      "prompt_version": "pdf-source-qualification-v1",
+      "requests": [
+        {
+          "regions": [
+            {
+              "region": {
+                "target_id": "cover-text",
+                "page": 1,
+                "bbox": [
+                  50,
+                  100,
+                  435,
+                  620
+                ],
+                "kind": "ocr"
+              },
+              "crop_sha256": "74d737474626341bec159805d53802db312c60a4557562415f1b4459388ca295",
+              "cache_key": "c500ffabf0cb87a63333b663e0e52bbd7131a43a2f67a59edb57c56af04d0991",
+              "crop_width": 819,
+              "crop_height": 1101,
+              "dpi": 150
+            }
+          ],
+          "estimated_input_tokens": 3522,
+          "max_output_tokens": 384
+        }
+      ],
+      "duplicates_avoided": 0,
+      "cache_hits": 0,
+      "deferred_ids": []
+    },
+    "National-Strategy-for-Artificial-Intelligence": {
+      "source_version": "da5404dbb584c8956aae707dfcfe324dc1df11a179bc8288af0e898f4e37dcc5",
+      "model": "apac.amazon.nova-lite-v1:0",
+      "prompt_version": "pdf-source-qualification-v1",
+      "requests": [
+        {
+          "regions": [
+            {
+              "region": {
+                "target_id": "cover-text",
+                "page": 1,
+                "bbox": [
+                  50,
+                  12,
+                  470,
+                  343
+                ],
+                "kind": "ocr"
+              },
+              "crop_sha256": "7f8e3205e86e64492ddbf1c796b26f5fb957ec371b9f6cbeb91746360d2d8963",
+              "cache_key": "8d1a11a007c49e13500d0af99ce999d8bf7a702ea8af8f6357b66558af81d001",
+              "crop_width": 892,
+              "crop_height": 706,
+              "dpi": 150
+            }
+          ],
+          "estimated_input_tokens": 3522,
+          "max_output_tokens": 384
+        }
+      ],
+      "duplicates_avoided": 0,
+      "cache_hits": 0,
+      "deferred_ids": []
+    }
+  }
+}

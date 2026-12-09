@@ -4,18 +4,18 @@ Source SHA-256: `4eafc24abe305dd84a859a95e19456a5f3527003ab41bd17abda7de657cccb4
 
 Recovery: local positioned PDF text recovery with partial layout coverage. Canonical status: **PARTIAL**.
 
-Eligible inputs: 23. Excluded inputs: 266.
+Eligible inputs: 26. Excluded inputs: 262.
 Narrative bytes covered: 13183 of 13183. Overlap: 0.00%.
 Missing text-layer pages: none.
 
 | Eligible type | Inputs |
 |---|---:|
-| narrative | 23 |
+| narrative | 26 |
 | paragraph | 0 |
 
 ## Unresolved evidence
 
-- offline_text_requires_layout_review: 266
+- offline_text_requires_layout_review: 262
 - offline_visual_layout_unverified: 1
 
 ## Review flags
