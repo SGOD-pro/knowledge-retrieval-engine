@@ -417,3 +417,26 @@ The package layout for the existing pipeline is documented under
 for the original module mapping and the
 [cleanup verification](../docs/reviews/2026-12-09-phase-package-cleanup.md)
 for the current compatibility commands and frozen output comparison.
+
+## Post-refactor decisions and deferred enhancements
+
+Phase 2 (embedding preparation, indexing, and dataset registration) and the Workspace Knowledge Map remain the immediate priority. The items below are **proposed or deferred enhancements**, not implemented capabilities, and do not replace the core five-phase roadmap above.
+
+### After Phase 2 (planned, not implemented)
+
+- Dynamic multi-image batching for unresolved PDF regions (extending beyond the current bounded qualification batch).
+- Strict typed JSON responses with exact region ID matching.
+- Reject missing, duplicate, and unknown IDs at response parsing boundaries.
+- Retry only failed regions and cache independently verified results.
+- Strengthen OCR, formula, table, and figure semantic verification.
+- Benchmark token usage, cost, accuracy, and latency against individual calls.
+- Evaluate provider prompt caching only when beneficial; avoid growing chat history.
+- Test extraction generalization on unseen PDFs.
+
+### Later roadmap (deferred, not implemented)
+
+- JSON, standalone image, and video ingestion.
+- Lightweight section hierarchy, pagination, metadata filtering, and direct small-passage retrieval.
+- Central phase-wise orchestration.
+- Verified cross-document relationships.
+- Slack, Jira, and enterprise chat integrations with workspace permissions and human approval before external AI replies.
