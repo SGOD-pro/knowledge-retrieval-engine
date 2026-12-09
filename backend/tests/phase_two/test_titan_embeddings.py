@@ -138,21 +138,21 @@ def test_dedup_workspace_cache_partial_failure_and_acceptance_checks():
         verified, execute=True, workspace_id="ws-a", cache=cache, budget=_BUDGET,
         client_factory=lambda: TitanEmbeddingClient(bedrock, config=TitanEmbeddingConfig(min_interval_s=0.0)),
     )
-    assert r1.calls_attempted == 15
+    assert r1.calls_attempted == 16  # 15 primary + 1 fresh repeatability probe bypassing cache
     assert r1.validation_passed == 15
     assert r1.acceptance_checks["vector_integrity"] == "PASS"
-    assert r1.acceptance_checks["repeatability"] == "PASS"
+    assert r1.acceptance_checks["repeatability"].startswith("PASS")
     assert r1.acceptance_checks["semantic_similarity"].startswith("PASS")
     assert r1.acceptance_checks["unrelated_separation"].startswith("PASS")
     assert Decimal(r1.confirmed_cost_usd) > Decimal(0)
 
-    # Cache hit on repeat in same workspace
+    # Cache hit on repeat in same workspace; only fresh repeatability probe calls provider
     r2 = qualify_titan_embeddings(
         verified, execute=True, workspace_id="ws-a", cache=cache, budget=_BUDGET,
         client_factory=lambda: TitanEmbeddingClient(_FakeInvokeModelBedrock(handler), config=TitanEmbeddingConfig(min_interval_s=0.0)),
     )
     assert r2.cache_hits == 15
-    assert r2.calls_attempted == 0
+    assert r2.calls_attempted == 1
 
     # Different workspace is isolated
     k_a = embedding_cache_key(workspace_id="ws-a", model_id="m", dimensions=1024, normalize=True, content_sha256="c", source_version="v1")
@@ -181,3 +181,27 @@ def test_dedup_workspace_cache_partial_failure_and_acceptance_checks():
         client_factory=lambda: TitanEmbeddingClient(_FakeInvokeModelBedrock(handler), config=TitanEmbeddingConfig(min_interval_s=0.0)),
     )
     assert r_bgt.failed_count == 2
+
+
+def test_repeatability_drift_and_cli_nonzero_exit_on_failed_checks(monkeypatch):
+    specs = load_approved_specs(MANIFEST)
+    verified = verify_approved_inputs(specs, OUTPUT_DIR)
+
+    # Probe returns drifted vector on 2nd call -> repeatability FAIL
+    def drifted_handler(call, body):
+        vec = _semantic_vec(0.8 if call == 2 else 0.1)
+        return _body_response({"embedding": vec, "inputTextTokenCount": 20})
+
+    r_drift = qualify_titan_embeddings(
+        verified[:1], execute=True, workspace_id="ws-drift", budget=_BUDGET,
+        client_factory=lambda: TitanEmbeddingClient(_FakeInvokeModelBedrock(drifted_handler), config=TitanEmbeddingConfig(min_interval_s=0.0)),
+    )
+    assert r_drift.acceptance_checks["repeatability"].startswith("FAIL")
+    assert r_drift.acceptance_checks["semantic_similarity"].startswith("FAIL")
+
+    # CLI returns 1 when --execute fails mandatory acceptance checks
+    monkeypatch.setattr(
+        "phase2.embedding.qualification.qualify_titan_embeddings",
+        lambda *a, **kw: r_drift,
+    )
+    assert cli_main(["--manifest", str(MANIFEST), "--output-dir", str(OUTPUT_DIR), "--execute"]) == 1

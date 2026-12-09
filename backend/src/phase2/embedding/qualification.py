@@ -25,6 +25,15 @@ from phase2.embedding.titan import (
     validate_embedding_vector,
 )
 
+# Explicit approved input IDs for independent semantic acceptance checks
+_ATTENTION_FORMULA_ID = "embed-814dcf3b152896345304106befab850fc55b4ba26df6e184ea381a805b35ead4"  # 1706 p4 display-4-1-47402
+_ATTENTION_NARRATIVE_ID = "embed-4e3be9d364170d810fb39aef6f441a3f4e15f3d2afa7aef5e0e50849d9ec3ac1"  # 2501.09166v1 p1
+_UNRELATED_SURVEY_ID = "embed-732e468303f807c9fb4b9499b60d1e3a1e4f0fa0e7162177baa0dbb798f2dbb3"  # survay.csv
+
+_REPEATABILITY_MIN_COSINE = 0.9999
+_SEMANTIC_MIN_COSINE = 0.25
+_SEPARATION_MIN_DELTA = 0.10
+
 
 @dataclass(frozen=True, slots=True)
 class ApprovedEmbeddingSpec:
@@ -279,7 +288,7 @@ def qualify_titan_embeddings(
             group_outcomes[key] = (res, vec)
 
     items: list[TitanItemResult] = []
-    vectors_by_doc: dict[tuple[str, str], tuple[float, ...]] = {}
+    vectors_by_id: dict[str, tuple[float, ...]] = {}
     for item in verified_inputs:
         key = embedding_cache_key(
             workspace_id=workspace_id, model_id=cfg.model_id, dimensions=cfg.dimensions,
@@ -298,26 +307,75 @@ def qualify_titan_embeddings(
                 vector_norm=base_res.vector_norm, reason=base_res.reason,
             ))
         if vec is not None:
-            vectors_by_doc[(item.spec.document, item.spec.type)] = vec
+            vectors_by_id[item.spec.input_id] = vec
 
     latencies = [r.latency_ms for r in group_outcomes.values() for r in (r[0],) if r.attempts > 0]
     calls_att = sum(r[0].attempts for r in group_outcomes.values())
+    retries_tot = sum(r[0].retries for r in group_outcomes.values())
     unc_calls = sum(r[0].uncertain_calls for r in group_outcomes.values())
     conf_cost_tot = sum((Decimal(r[0].confirmed_cost_usd) for r in group_outcomes.values()), Decimal(0))
     max_cost_tot = sum((Decimal(r[0].max_possible_cost_usd) for r in group_outcomes.values() if r[0].max_possible_cost_usd is not None), Decimal(0))
     act_in = sum(r[0].actual_input_tokens for r in group_outcomes.values() if r[0].actual_input_tokens is not None) if calls_att > 0 and unc_calls == 0 else None
 
+    # Bounded fresh repeatability probe bypassing cache, accounted within the same budget
+    repeat_status = "UNMEASURED"
+    if execute and client is not None and verified_inputs:
+        probe = next((v for v in verified_inputs if v.spec.input_id in vectors_by_id), None)
+        if probe is None:
+            repeat_status = "FAIL (no_probe_vector)"
+        else:
+            probe_tokens: list[int | None] = []
+
+            def probe_before(_idx: int) -> Callable[[int | None, bool], None]:
+                if pricing is None:
+                    raise BudgetExceeded(f"Unknown rate for model={cfg.model_id} region={cfg.region}")
+                ticket = active_ledger._reserve(scope, pricing.usage(probe.reserved_tokens, 0))
+
+                def finish(in_tok: int | None, failed: bool) -> None:
+                    probe_tokens.append(in_tok)
+                    actual = pricing.usage(in_tok, 0) if in_tok is not None else None
+                    active_ledger._settle(scope, ticket, actual)
+
+                return finish
+
+            try:
+                probe_res = client.embed(probe.text, deadline=deadline, before_attempt=probe_before)
+                probe_cos = cosine_similarity(vectors_by_id[probe.spec.input_id], probe_res.vector)
+                repeat_status = f"PASS (cos={probe_cos:.6f})" if probe_cos >= _REPEATABILITY_MIN_COSINE else f"FAIL (cos={probe_cos:.6f})"
+            except (TitanEmbeddingError, BudgetExceeded, ValueError) as exc:
+                repeat_status = f"FAIL ({exc})"
+            probe_unc = sum(1 for t in probe_tokens if t is None)
+            probe_in = sum(t for t in probe_tokens if t is not None)
+            probe_conf = calculate_token_cost_usd(probe_in, 0, rate) or Decimal(0)
+            probe_unc_unit = calculate_token_cost_usd(probe.reserved_tokens, 0, rate) or Decimal(0)
+            calls_att += len(probe_tokens)
+            retries_tot += max(0, len(probe_tokens) - 1)
+            unc_calls += probe_unc
+            conf_cost_tot += probe_conf
+            max_cost_tot += probe_conf + probe_unc_unit * probe_unc
+            if act_in is not None and probe_unc == 0:
+                act_in += probe_in
+            else:
+                act_in = None
+
     checks = {
         "vector_integrity": "PASS" if execute and all(r.status in ("embedded", "cached") and r.vector_norm is not None for r in items) else ("UNMEASURED" if not execute else "FAIL"),
-        "repeatability": "PASS" if execute and len(active_cache.keys()) == len(dedup_groups) else "UNMEASURED",
-        "semantic_similarity": "UNMEASURED",
-        "unrelated_separation": "UNMEASURED",
+        "repeatability": repeat_status,
+        "semantic_similarity": "UNMEASURED" if not execute else "FAIL (missing_vector)",
+        "unrelated_separation": "UNMEASURED" if not execute else "FAIL (missing_vector)",
     }
-    if ("1706.03762v7", "formula") in vectors_by_doc and ("2501.09166v1", "narrative") in vectors_by_doc and ("survay", "dataset_schema") in vectors_by_doc:
-        sim_attn = cosine_similarity(vectors_by_doc[("1706.03762v7", "formula")], vectors_by_doc[("2501.09166v1", "narrative")])
-        sim_unrel = cosine_similarity(vectors_by_doc[("1706.03762v7", "formula")], vectors_by_doc[("survay", "dataset_schema")])
-        checks["semantic_similarity"] = f"PASS ({sim_attn:.4f})" if sim_attn > sim_unrel else f"FAIL ({sim_attn:.4f} <= {sim_unrel:.4f})"
-        checks["unrelated_separation"] = f"PASS (delta={sim_attn - sim_unrel:.4f})" if sim_attn > sim_unrel else f"FAIL (delta={sim_attn - sim_unrel:.4f})"
+    if _ATTENTION_FORMULA_ID in vectors_by_id and _ATTENTION_NARRATIVE_ID in vectors_by_id and _UNRELATED_SURVEY_ID in vectors_by_id:
+        sim_attn = cosine_similarity(vectors_by_id[_ATTENTION_FORMULA_ID], vectors_by_id[_ATTENTION_NARRATIVE_ID])
+        sim_unrel = cosine_similarity(vectors_by_id[_ATTENTION_FORMULA_ID], vectors_by_id[_UNRELATED_SURVEY_ID])
+        delta = sim_attn - sim_unrel
+        checks["semantic_similarity"] = (
+            f"PASS ({sim_attn:.4f})" if sim_attn >= _SEMANTIC_MIN_COSINE and sim_attn > sim_unrel
+            else f"FAIL ({sim_attn:.4f} vs unrel={sim_unrel:.4f})"
+        )
+        checks["unrelated_separation"] = (
+            f"PASS (delta={delta:.4f})" if delta >= _SEPARATION_MIN_DELTA
+            else f"FAIL (delta={delta:.4f} < {_SEPARATION_MIN_DELTA})"
+        )
 
     return TitanQualificationReport(
         executed=execute, model_id=cfg.model_id, region=cfg.region, dimensions=cfg.dimensions,
@@ -325,7 +383,7 @@ def qualify_titan_embeddings(
         total_inputs=len(verified_inputs), unique_inputs=len(dedup_groups),
         deduplicated_inputs=len(verified_inputs) - len(dedup_groups),
         cache_hits=sum(1 for i in items if i.status == "cached"),
-        calls_attempted=calls_att, retries=sum(r[0].retries for r in group_outcomes.values()),
+        calls_attempted=calls_att, retries=retries_tot,
         uncertain_calls=unc_calls,
         validation_passed=sum(1 for i in items if i.status in ("embedded", "cached")),
         failed_count=sum(1 for i in items if i.status == "failed"),
@@ -371,6 +429,9 @@ def main(argv: list[str] | None = None) -> int:
         "p50_latency_ms": report.p50_latency_ms, "p95_latency_ms": report.p95_latency_ms,
         "acceptance_checks": report.acceptance_checks,
     }, indent=2))
+    if args.execute:
+        if report.failed_count > 0 or not all(v.startswith("PASS") for v in report.acceptance_checks.values()):
+            return 1
     return 0
 
 
