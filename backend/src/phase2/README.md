@@ -31,9 +31,9 @@ handlers, with no CLI or `argparse` dependencies in `src/phase2`.
 - `phase2.indexing`: Qdrant-backed dense vector indexing (`QdrantDenseIndexStore`,
   `index_document`, `index_workspace`, `remove_document_from_index`,
   `search_dense_index`) under `contracts.py`, `store.py`, and `service.py`, with
-  workspace isolation, deterministic `(workspace_id, document, input_id)` point
-  IDs preserving deduplicated records, stale-version cleanup, and atomic
-  `dense_index_manifest.json` publication.
+  workspace isolation, generation-scoped `uuid5(workspace_id:document:input_id:generation)`
+  point IDs, atomic `active_generations.json` publication switching, stale
+  generation cleanup, and `dense_index_manifest.json` publication.
 
 ## Evaluation tooling
 

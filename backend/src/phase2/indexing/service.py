@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import time
+import uuid
 from dataclasses import asdict
 from hashlib import sha256
 from pathlib import Path
@@ -29,6 +30,7 @@ def _load_validated_document_records(
     workspace_id: str,
     cache: EmbeddingCache,
     cfg: DenseIndexConfig,
+    generation_id: str,
 ) -> tuple[dict[str, Any], list[DenseIndexRecord], dict[str, list[float]]]:
     readiness_path = doc_dir / "embedding_readiness.json"
     payloads_path = doc_dir / "embedding_payloads.json"
@@ -103,7 +105,7 @@ def _load_validated_document_records(
             vectors_by_key[expected_key] = list(validated)
 
         records.append(DenseIndexRecord(
-            point_id=deterministic_point_id(workspace_id, doc_dir.name, iid),
+            point_id=deterministic_point_id(workspace_id, doc_dir.name, iid, generation_id),
             workspace_id=workspace_id,
             document=doc_dir.name,
             input_id=iid,
@@ -121,6 +123,7 @@ def _load_validated_document_records(
             model_id=cfg.model_id,
             dimensions=cfg.dimensions,
             normalize=cfg.normalize,
+            index_generation=generation_id,
         ))
 
     return readiness, records, vectors_by_key
@@ -135,11 +138,12 @@ def index_document(
     config: DenseIndexConfig | None = None,
     index_state_dir: Path | None = None,
 ) -> DocumentIndexResult:
-    """Idempotently publish a document's verified embedding vectors into the dense index."""
+    """Atomically publish a new generation of verified vectors without exposing unpublished data."""
     cfg = config or DenseIndexConfig()
     t0 = time.perf_counter()
+    generation_id = uuid.uuid4().hex[:16]
     readiness, records, vectors_by_key = _load_validated_document_records(
-        doc_dir, workspace_id=workspace_id, cache=cache, cfg=cfg,
+        doc_dir, workspace_id=workspace_id, cache=cache, cfg=cfg, generation_id=generation_id,
     )
     rej_cnt = int(readiness.get("rejected_count", 0))
     unres_cnt = int(readiness.get("genuine_unresolved_count", 0))
@@ -147,45 +151,54 @@ def index_document(
     src_ver = records[0].source_version if records else ""
     pub_ver = records[0].published_version if records else ""
 
-    active_ids = {r.point_id for r in records}
-    store.upsert_records(cfg, records, vectors_by_key)
-    deleted_stale = store.delete_stale_points(cfg, workspace_id, doc_dir.name, active_ids)
+    with store.document_lock(workspace_id, doc_dir.name):
+        # 1. Stage new generation into Qdrant while previous active generation remains intact.
+        store.upsert_records(cfg, records, vectors_by_key)
+        stored_points = store.list_document_points(
+            cfg, workspace_id, doc_dir.name, index_generation=generation_id,
+        )
+        if len(stored_points) != len(records):
+            raise RuntimeError(f"Dense index verification mismatch for {doc_dir.name}: {len(stored_points)} != {len(records)}")
 
-    stored_points = store.list_document_points(cfg, workspace_id, doc_dir.name)
-    if len(stored_points) != len(records):
-        raise RuntimeError(f"Dense index verification mismatch for {doc_dir.name}: {len(stored_points)} != {len(records)}")
+        # 2. Atomically flip active generation so readers only ever see complete generations.
+        store.activate_generation(workspace_id, doc_dir.name, generation_id)
 
-    if not records:
-        status: DenseIndexStatus = "UNAVAILABLE"
-    elif readiness.get("readiness_status") == "READY" and rej_cnt == 0 and unres_cnt == 0 and fail_cnt == 0:
-        status = "INDEXED"
-    else:
-        status = "PARTIAL"
+        if not records:
+            status: DenseIndexStatus = "UNAVAILABLE"
+        elif readiness.get("readiness_status") == "READY" and rej_cnt == 0 and unres_cnt == 0 and fail_cnt == 0:
+            status = "INDEXED"
+        else:
+            status = "PARTIAL"
 
-    digest_payload = [
-        {"point_id": r.point_id, "input_id": r.input_id, "payload_sha256": r.payload_sha256, "source_version": r.source_version}
-        for r in records
-    ]
-    index_sha = sha256(json.dumps(digest_payload, sort_keys=True).encode("utf-8")).hexdigest()
-    result = DocumentIndexResult(
-        document=doc_dir.name,
-        workspace_id=workspace_id,
-        status=status,
-        indexed_count=len(records),
-        unique_vectors_count=len(vectors_by_key),
-        deduplicated_count=max(0, len(records) - len(vectors_by_key)),
-        excluded_rejected_count=rej_cnt,
-        excluded_unresolved_count=unres_cnt,
-        excluded_failed_count=fail_cnt,
-        deleted_stale_count=deleted_stale,
-        source_version=src_ver,
-        published_version=pub_ver,
-        index_sha256=index_sha,
-        build_ms=round((time.perf_counter() - t0) * 1000.0, 3),
-    )
-    if index_state_dir is not None:
-        atomic_write_json(index_state_dir / doc_dir.name / "dense_index_manifest.json", asdict(result))
-    return result
+        digest_payload = [
+            {"point_id": r.point_id, "input_id": r.input_id, "payload_sha256": r.payload_sha256, "source_version": r.source_version}
+            for r in records
+        ]
+        index_sha = sha256(json.dumps(digest_payload, sort_keys=True).encode("utf-8")).hexdigest()
+
+        # 3. Clean up superseded generations after atomic activation.
+        deleted_stale = store.delete_stale_generations(cfg, workspace_id, doc_dir.name, generation_id)
+
+        result = DocumentIndexResult(
+            document=doc_dir.name,
+            workspace_id=workspace_id,
+            status=status,
+            indexed_count=len(records),
+            unique_vectors_count=len(vectors_by_key),
+            deduplicated_count=max(0, len(records) - len(vectors_by_key)),
+            excluded_rejected_count=rej_cnt,
+            excluded_unresolved_count=unres_cnt,
+            excluded_failed_count=fail_cnt,
+            deleted_stale_count=deleted_stale,
+            source_version=src_ver,
+            published_version=pub_ver,
+            index_sha256=index_sha,
+            build_ms=round((time.perf_counter() - t0) * 1000.0, 3),
+            index_generation=generation_id,
+        )
+        if index_state_dir is not None:
+            atomic_write_json(index_state_dir / doc_dir.name / "dense_index_manifest.json", asdict(result))
+        return result
 
 
 def index_workspace(
@@ -237,13 +250,15 @@ def remove_document_from_index(
     config: DenseIndexConfig | None = None,
     index_state_dir: Path | None = None,
 ) -> int:
-    """Delete all dense index points and local manifest for a removed source document."""
+    """Atomically deactivate and delete all dense index points and manifest for a removed source."""
     cfg = config or DenseIndexConfig()
-    deleted = store.delete_document(cfg, workspace_id, document)
-    if index_state_dir is not None:
-        manifest_path = index_state_dir / document / "dense_index_manifest.json"
-        manifest_path.unlink(missing_ok=True)
-    return deleted
+    with store.document_lock(workspace_id, document):
+        store.deactivate_document(workspace_id, document)
+        deleted = store.delete_document(cfg, workspace_id, document)
+        if index_state_dir is not None:
+            manifest_path = index_state_dir / document / "dense_index_manifest.json"
+            manifest_path.unlink(missing_ok=True)
+        return deleted
 
 
 def search_dense_index(

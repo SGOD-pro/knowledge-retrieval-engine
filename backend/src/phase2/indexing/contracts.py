@@ -44,6 +44,7 @@ class DenseIndexRecord:
     model_id: str
     dimensions: int
     normalize: bool
+    index_generation: str = ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -63,6 +64,7 @@ class DenseIndexSearchHit:
     heading_path: tuple[str, ...]
     page_refs: tuple[int, ...]
     text: str
+    index_generation: str = ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -83,6 +85,7 @@ class DocumentIndexResult:
     published_version: str
     index_sha256: str | None
     build_ms: float
+    index_generation: str = ""
     reason: str | None = None
 
 

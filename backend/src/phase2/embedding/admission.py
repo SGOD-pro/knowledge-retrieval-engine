@@ -24,6 +24,9 @@ STRUCTURAL_EXCLUSION_REASONS = frozenset({
     "source_display_component",
     "source_figure_component",
     "source_figure_axis",
+    "source_table_component",
+    "source_list_consumed_by_repair",
+    "grouped_source_fragment",
 })
 
 
