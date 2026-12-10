@@ -137,9 +137,11 @@ class EmbeddingRecordOutcome:
     actual_input_tokens: int | None = None
     attempts: int = 0
     retries: int = 0
+    throttled_calls: int = 0
     uncertain_calls: int = 0
     confirmed_cost_usd: str = "0"
     reason: str | None = None
+    request_id: str | None = None
 
     @property
     def content_sha256(self) -> str:
@@ -184,6 +186,7 @@ class DocumentEmbeddingResult:
     rejection_reasons: dict[str, int]
     unresolved_reasons: dict[str, int]
     records: tuple[EmbeddingRecordOutcome, ...]
+    throttled_calls: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -220,3 +223,4 @@ class WorkspaceEmbeddingReport:
     confirmed_cost_usd: str
     max_possible_cost_usd: str
     by_type: dict[str, dict[str, int]]
+    throttled_calls: int = 0

@@ -67,6 +67,7 @@ def build_document_result(
     req_cnt = sum(1 for g in group_results.values() if g.status == "planned")
     att_cnt = sum(g.attempts for g in group_results.values())
     ret_cnt = sum(g.retries for g in group_results.values())
+    thr_cnt = sum(g.throttled_calls for g in group_results.values())
     unc_cnt = sum(g.uncertain_calls for g in group_results.values())
     est_tot = sum(g.estimated_tokens for g in group_results.values())
     res_tot = sum(g.reserved_tokens for g in group_results.values())
@@ -109,7 +110,7 @@ def build_document_result(
         pending_review_count=admission.pending_review_count,
         embedded_count=emb_cnt, cached_count=cac_cnt, failed_count=fai_cnt,
         deduplicated_count=deduplicated_count, required_calls=req_cnt, calls_attempted=att_cnt,
-        retries=ret_cnt, uncertain_calls=unc_cnt, estimated_tokens=est_tot,
+        retries=ret_cnt, throttled_calls=thr_cnt, uncertain_calls=unc_cnt, estimated_tokens=est_tot,
         reserved_tokens=res_tot, actual_input_tokens=act_tot,
         confirmed_cost_usd=str(conf_cost), max_possible_cost_usd=str(max_cost),
         by_type=dict(admission.by_type), admission_reasons=dict(admission.admission_reasons),
@@ -160,6 +161,7 @@ def build_workspace_report(
         cache_hits=sum(r.cached_count for r in results),
         required_calls=sum(r.required_calls for r in results),
         calls_attempted=tot_att, retries=sum(r.retries for r in results),
+        throttled_calls=sum(r.throttled_calls for r in results),
         uncertain_calls=tot_unc,
         estimated_tokens=sum(r.estimated_tokens for r in results),
         reserved_tokens=sum(r.reserved_tokens for r in results),

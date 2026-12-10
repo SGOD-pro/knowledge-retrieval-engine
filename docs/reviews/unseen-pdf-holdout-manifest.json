@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "frozen_at": "2026-12-10",
+  "purpose": "Unseen PDF holdout corpus frozen prior to extraction or embedding execution",
+  "holdout_data_dir": "data/holdout",
+  "holdout_output_dir": "backend/holdout_output",
+  "evaluation_criteria": {
+    "narrative_fidelity": "Reading order preserved without cross-column interleaving or dropped paragraphs",
+    "formula_and_table_preservation": "Display equations, inline math references, and table headers/cells preserved without structural corruption",
+    "figure_and_caption_association": "Figures paired with captions and multi-column/infographic text recovered cleanly",
+    "admission_and_rejection_precision": "Zero false-positive admissions of corrupted or empty fragments; valid numeric/financial headings preserved",
+    "embedding_readiness_truthfulness": "READY only when all admitted inputs are embedded and zero rejected or genuine unresolved items remain"
+  },
+  "documents": [
+    {
+      "document_id": "2106.09685",
+      "source_url": "https://arxiv.org/abs/2106.09685",
+      "download_url": "https://arxiv.org/pdf/2106.09685.pdf",
+      "local_path": "data/holdout/2106.09685.pdf",
+      "status": "acquired",
+      "bytes": 1609513,
+      "sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+      "total_pages": 26,
+      "representative_pages": [1, 3, 4, 8],
+      "expected_evidence_types": ["narrative", "formula", "table", "figure"],
+      "expected_focus": "Two-column academic ML paper (LoRA) with reparameterization equations, architecture diagram, and hyperparameter/benchmark tables"
+    },
+    {
+      "document_id": "who_tb_2024_factsheet",
+      "source_url": "https://www.who.int/publications/m/item/global-tuberculosis-report-2024-factsheet",
+      "download_url": "https://cdn.who.int/media/docs/default-source/global-tuberculosis-report-2024/global-tb-report-2024_factsheet.pdf?sfvrsn=fee1c310_4&download=true",
+      "local_path": "data/holdout/who_tb_2024_factsheet.pdf",
+      "status": "acquired",
+      "bytes": 12552984,
+      "sha256": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "total_pages": 2,
+      "representative_pages": [1, 2],
+      "expected_evidence_types": ["narrative", "table", "figure"],
+      "expected_focus": "Dense multi-panel public health infographic factsheet with key numeric indicators, charts, and callout boxes"
+    },
+    {
+      "document_id": "microsoft_ar25",
+      "source_url": "https://www.microsoft.com/investor/reports/ar25/download-center/index.html",
+      "local_path": null,
+      "status": "blocked_http_403",
+      "error": "Automated curl fetch returned HTTP 403 from microsoft.com",
+      "representative_pages": [],
+      "expected_evidence_types": ["narrative", "table"],
+      "expected_focus": "Corporate annual report / financial statements (requires manual browser download or alternate SEC EDGAR filing)"
+    },
+    {
+      "document_id": "nasa_19650048403",
+      "source_url": "https://ntrs.nasa.gov/citations/19650048403",
+      "api_url": "https://ntrs.nasa.gov/api/citations/19650048403",
+      "local_path": null,
+      "status": "unavailable_no_pdf_download",
+      "error": "NTRS citation metadata reports downloadsAvailable=false and downloads=[]",
+      "representative_pages": [],
+      "expected_evidence_types": ["narrative", "figure"],
+      "expected_focus": "Historical scanned technical report (requires alternate NTRS citation with downloadsAvailable=true)"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Amazon Titan Text Embeddings V2 client with strict vector validation and bounded retries."""
+"""Amazon Titan Text Embeddings V2 client with quota pacing, cooldown, circuit breaker, and validation."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import random
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
-from threading import Lock, Semaphore
+from threading import Event, Lock, Semaphore
 from typing import Any, Literal
 
 from aws.infra import AWSClient
@@ -23,13 +23,19 @@ TITAN_V2_DIMENSIONS = 1024
 TITAN_V2_MAX_INPUT_TOKENS = 8192
 TITAN_V2_MAX_INPUT_CHARS = 50_000
 
+AttemptOutcome = Literal["ok", "throttled", "uncertain"]
+
 
 class TitanEmbeddingError(RuntimeError):
     """Raised when Titan embedding invocation or vector validation fails."""
 
 
 class TitanEmbeddingThrottled(TitanEmbeddingError):
-    """Raised when Bedrock throttling persists through allowed retries."""
+    """Raised when Bedrock throttling persists or the circuit breaker is open."""
+
+
+class TitanEmbeddingCancelled(TitanEmbeddingError):
+    """Raised when cooperative cancellation is requested."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -40,8 +46,20 @@ class TitanEmbeddingConfig:
     metric: Literal["cosine"] = "cosine"
     region: str = settings.AWS_REGION
     max_attempts: int = 4
-    max_concurrent: int = 4
+    max_concurrent: int = 2
+    requests_per_minute: float | None = 120.0
     min_interval_s: float = 0.05
+    base_backoff_s: float = 0.5
+    max_backoff_s: float = 8.0
+    throttle_cooldown_s: float = 2.0
+    circuit_breaker_threshold: int = 6
+    circuit_breaker_cooldown_s: float = 15.0
+
+    @property
+    def effective_min_interval_s(self) -> float:
+        if self.requests_per_minute is not None and self.requests_per_minute > 0:
+            return max(self.min_interval_s, 60.0 / self.requests_per_minute)
+        return max(0.0, self.min_interval_s)
 
 
 @dataclass(frozen=True, slots=True)
@@ -51,6 +69,8 @@ class TitanEmbeddingVector:
     latency_ms: float
     attempts: int
     usage_status: Literal["reported", "missing"]
+    throttled_attempts: int = 0
+    request_id: str | None = None
 
 
 def validate_embedding_vector(
@@ -109,24 +129,70 @@ class TitanEmbeddingClient:
         self._sem = Semaphore(max(1, self.config.max_concurrent))
         self._pace_lock = Lock()
         self._next_allowed = 0.0
+        self._cooldown_until = 0.0
+        self._consecutive_throttles = 0
+        self._circuit_open_until = 0.0
 
-    def _acquire_slot(self) -> None:
-        self._sem.acquire()
+    @property
+    def circuit_open(self) -> bool:
+        with self._pace_lock:
+            return time.monotonic() < self._circuit_open_until
+
+    def _sleep_checked(self, duration_s: float, *, deadline: float | None, cancel_event: Event | None, reason: str) -> None:
+        if duration_s <= 0:
+            return
+        if deadline is not None and time.perf_counter() + duration_s >= deadline:
+            raise TitanEmbeddingError(f"Embedding deadline exceeded {reason}")
+        if cancel_event is not None:
+            if cancel_event.wait(timeout=duration_s):
+                raise TitanEmbeddingCancelled("Embedding cancelled")
+        else:
+            time.sleep(duration_s)
+
+    def _acquire_slot(self, *, deadline: float | None, cancel_event: Event | None) -> None:
+        interval = self.config.effective_min_interval_s
         while True:
+            if cancel_event is not None and cancel_event.is_set():
+                raise TitanEmbeddingCancelled("Embedding cancelled")
+            if deadline is not None and time.perf_counter() >= deadline:
+                raise TitanEmbeddingError("Embedding deadline exceeded")
             with self._pace_lock:
                 now = time.monotonic()
-                wait_s = self._next_allowed - now
+                if now < self._circuit_open_until:
+                    raise TitanEmbeddingThrottled("Titan circuit breaker open after sustained throttling")
+                target = max(self._next_allowed, self._cooldown_until)
+                wait_s = target - now
                 if wait_s <= 0:
-                    self._next_allowed = now + self.config.min_interval_s
-                    return
-            time.sleep(wait_s)
+                    self._next_allowed = now + interval
+                    break
+            self._sleep_checked(wait_s, deadline=deadline, cancel_event=cancel_event, reason="waiting for rate-limit capacity")
+
+        while not self._sem.acquire(timeout=0.05):
+            if cancel_event is not None and cancel_event.is_set():
+                raise TitanEmbeddingCancelled("Embedding cancelled")
+            if deadline is not None and time.perf_counter() >= deadline:
+                raise TitanEmbeddingError("Embedding deadline exceeded waiting for concurrency slot")
+
+    def _record_throttle(self) -> None:
+        with self._pace_lock:
+            now = time.monotonic()
+            self._consecutive_throttles += 1
+            self._cooldown_until = max(self._cooldown_until, now + self.config.throttle_cooldown_s)
+            if self._consecutive_throttles >= max(1, self.config.circuit_breaker_threshold):
+                self._circuit_open_until = max(self._circuit_open_until, now + self.config.circuit_breaker_cooldown_s)
+
+    def _record_success(self) -> None:
+        with self._pace_lock:
+            self._consecutive_throttles = 0
+            self._circuit_open_until = 0.0
 
     def embed(
         self,
         text: str,
         *,
         deadline: float | None = None,
-        before_attempt: Callable[[int], Callable[[int | None, bool], None]] | None = None,
+        cancel_event: Event | None = None,
+        before_attempt: Callable[[int], Callable[[int | None, AttemptOutcome | bool], None]] | None = None,
     ) -> TitanEmbeddingVector:
         if not text or not text.strip():
             raise ValueError("Input text must not be empty")
@@ -139,16 +205,16 @@ class TitanEmbeddingClient:
             "normalize": self.config.normalize,
         })
         started = time.perf_counter()
-        delay = 0.0
+        throttled_attempts = 0
 
         for attempt in range(self.config.max_attempts):
-            if deadline is not None and time.perf_counter() >= deadline:
-                raise TitanEmbeddingError("Embedding deadline exceeded")
-            self._acquire_slot()
+            self._acquire_slot(deadline=deadline, cancel_event=cancel_event)
+            delay = 0.0
             try:
                 finish_attempt = before_attempt(attempt) if before_attempt is not None else None
                 input_tokens: int | None = None
-                failed = True
+                request_id: str | None = None
+                outcome: AttemptOutcome = "uncertain"
                 try:
                     response = self._bedrock.invoke_model(
                         modelId=self.config.model_id,
@@ -156,6 +222,8 @@ class TitanEmbeddingClient:
                         accept="application/json",
                         body=body,
                     )
+                    if isinstance(response, dict):
+                        request_id = response.get("ResponseMetadata", {}).get("RequestId")
                     raw_body = response.get("body") if isinstance(response, dict) else None
                     if raw_body is None:
                         raise TitanEmbeddingError("Bedrock returned empty invoke_model body")
@@ -171,10 +239,16 @@ class TitanEmbeddingClient:
                         expected_dimensions=self.config.dimensions,
                         normalize=self.config.normalize,
                     )
-                    failed = False
+                    outcome = "ok"
+                    self._record_success()
+                except ClientError as exc:
+                    code = exc.response.get("Error", {}).get("Code", "")
+                    if code in {"ThrottlingException", "TooManyRequestsException"}:
+                        outcome = "throttled"
+                    raise
                 finally:
                     if finish_attempt is not None:
-                        finish_attempt(input_tokens, failed)
+                        finish_attempt(input_tokens, outcome)
 
                 return TitanEmbeddingVector(
                     vector=vector,
@@ -182,21 +256,26 @@ class TitanEmbeddingClient:
                     latency_ms=(time.perf_counter() - started) * 1000.0,
                     attempts=attempt + 1,
                     usage_status="reported" if input_tokens is not None else "missing",
+                    throttled_attempts=throttled_attempts,
+                    request_id=request_id,
                 )
             except (BotoCoreError, ClientError, json.JSONDecodeError, UnicodeDecodeError) as exc:
                 code = exc.response.get("Error", {}).get("Code", "") if isinstance(exc, ClientError) else ""
                 is_throttle = code in {"ThrottlingException", "TooManyRequestsException"}
+                if is_throttle:
+                    throttled_attempts += 1
+                    self._record_throttle()
                 retryable = is_throttle or code == "ServiceUnavailableException" or isinstance(exc, BotoCoreError)
                 if retryable and attempt + 1 < self.config.max_attempts:
-                    delay = 0.5 * (2 ** attempt) + random.uniform(0.0, 0.25)
-                    if deadline is not None and time.perf_counter() + delay >= deadline:
-                        raise TitanEmbeddingThrottled("Embedding deadline exceeded during retry backoff") from exc
+                    raw_delay = min(self.config.max_backoff_s, self.config.base_backoff_s * (2 ** attempt))
+                    delay = raw_delay + random.uniform(0.0, min(0.5, raw_delay * 0.25))
                     logger.warning("titan.embed.retry attempt=%d code=%s delay=%.2fs", attempt + 1, code or type(exc).__name__, delay)
                 else:
                     err_cls = TitanEmbeddingThrottled if is_throttle else TitanEmbeddingError
                     raise err_cls(f"Titan embedding failed: {exc}") from exc
             finally:
                 self._sem.release()
-            time.sleep(delay)
+
+            self._sleep_checked(delay, deadline=deadline, cancel_event=cancel_event, reason="during retry backoff")
 
         raise TitanEmbeddingError("Titan embedding retries exhausted")

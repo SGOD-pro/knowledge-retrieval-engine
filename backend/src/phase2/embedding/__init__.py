@@ -21,6 +21,7 @@ from phase2.embedding.contracts import (
 from phase2.embedding.titan import (
     TITAN_V2_DIMENSIONS,
     TITAN_V2_MODEL_ID,
+    TitanEmbeddingCancelled,
     TitanEmbeddingClient,
     TitanEmbeddingConfig,
     TitanEmbeddingError,

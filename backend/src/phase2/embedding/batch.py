@@ -8,6 +8,7 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from pathlib import Path
+from threading import Event
 from typing import Any
 
 from aws.payroll import BudgetExceeded, Pricing, Scope, Usage, UsageLedger
@@ -32,6 +33,8 @@ from phase2.embedding.contracts import (
 from phase2.embedding.persistence import persist_cache_for_execution, publish_document_artifacts
 from phase2.embedding.readiness import build_document_result, build_workspace_report
 from phase2.embedding.titan import (
+    AttemptOutcome,
+    TitanEmbeddingCancelled,
     TitanEmbeddingClient,
     TitanEmbeddingConfig,
     TitanEmbeddingError,
@@ -67,6 +70,7 @@ def _execute_dedup_group(
     pricing: Pricing | None,
     rate: Any,
     deadline: float,
+    cancel_event: Event | None,
 ) -> tuple[str, EmbeddingRecordOutcome]:
     primary, tier = pairs[0]
     text = primary["text"]
@@ -96,24 +100,30 @@ def _execute_dedup_group(
             status="planned", estimated_tokens=est, reserved_tokens=res,
         )
 
-    attempt_tokens: list[int | None] = []
+    attempt_outcomes: list[tuple[int | None, AttemptOutcome | bool]] = []
 
-    def before_attempt(_idx: int) -> Callable[[int | None, bool], None]:
+    def before_attempt(_idx: int) -> Callable[[int | None, AttemptOutcome | bool], None]:
         if pricing is None:
             raise BudgetExceeded(f"Unknown rate for model={cfg.model_id} region={cfg.region}")
         ticket = active_ledger._reserve(scope, pricing.usage(res, 0))
 
-        def finish(in_tok: int | None, _failed: bool) -> None:
-            attempt_tokens.append(in_tok)
-            actual = pricing.usage(in_tok, 0) if in_tok is not None else None
+        def finish(in_tok: int | None, outcome: AttemptOutcome | bool) -> None:
+            attempt_outcomes.append((in_tok, outcome))
+            if outcome == "throttled":
+                actual = pricing.usage(0, 0)
+            elif outcome in ("ok", False) and in_tok is not None:
+                actual = pricing.usage(in_tok, 0)
+            else:
+                actual = None
             active_ledger._settle(scope, ticket, actual)
 
         return finish
 
     try:
-        vec_res = active_client.embed(text, deadline=deadline, before_attempt=before_attempt)
-        unc = sum(1 for t in attempt_tokens if t is None)
-        conf_in = sum(t for t in attempt_tokens if t is not None)
+        vec_res = active_client.embed(text, deadline=deadline, cancel_event=cancel_event, before_attempt=before_attempt)
+        thr = sum(1 for _, o in attempt_outcomes if o == "throttled")
+        unc = sum(1 for t, o in attempt_outcomes if o != "throttled" and (o == "uncertain" or o is True or t is None))
+        conf_in = sum(t for t, o in attempt_outcomes if o in ("ok", False) and t is not None)
         conf_cost = calculate_token_cost_usd(conf_in, 0, rate) or Decimal(0)
         active_cache.put(EmbeddingCacheEntry(
             cache_key=key, workspace_id=workspace_id, model_id=cfg.model_id,
@@ -127,21 +137,23 @@ def _execute_dedup_group(
             source_version=sver, cache_key=key,
             status="embedded", estimated_tokens=est, reserved_tokens=res,
             actual_input_tokens=conf_in if unc == 0 else None,
-            attempts=len(attempt_tokens), retries=max(0, len(attempt_tokens) - 1),
-            uncertain_calls=unc, confirmed_cost_usd=str(conf_cost),
+            attempts=len(attempt_outcomes), retries=max(0, len(attempt_outcomes) - 1),
+            throttled_calls=thr, uncertain_calls=unc, confirmed_cost_usd=str(conf_cost),
+            request_id=vec_res.request_id,
         )
     except (TitanEmbeddingError, BudgetExceeded, ValueError) as exc:
-        unc = sum(1 for t in attempt_tokens if t is None)
-        conf_in = sum(t for t in attempt_tokens if t is not None)
+        thr = sum(1 for _, o in attempt_outcomes if o == "throttled")
+        unc = sum(1 for t, o in attempt_outcomes if o != "throttled" and (o == "uncertain" or o is True or t is None))
+        conf_in = sum(t for t, o in attempt_outcomes if o in ("ok", False) and t is not None)
         conf_cost = calculate_token_cost_usd(conf_in, 0, rate) or Decimal(0)
         return key, EmbeddingRecordOutcome(
             input_id=primary["id"], type=primary["type"], admission_tier=tier,
             original_content_sha256=orig_csha, payload_sha256=csha, sanitized=was_sanitized,
             source_version=sver, cache_key=key,
             status="failed", estimated_tokens=est, reserved_tokens=res,
-            actual_input_tokens=conf_in if attempt_tokens and unc == 0 else None,
-            attempts=len(attempt_tokens), retries=max(0, len(attempt_tokens) - 1),
-            uncertain_calls=unc, confirmed_cost_usd=str(conf_cost), reason=str(exc),
+            actual_input_tokens=conf_in if attempt_outcomes and unc == 0 else None,
+            attempts=len(attempt_outcomes), retries=max(0, len(attempt_outcomes) - 1),
+            throttled_calls=thr, uncertain_calls=unc, confirmed_cost_usd=str(conf_cost), reason=str(exc),
         )
 
 
@@ -160,8 +172,9 @@ def embed_document(
     ledger: UsageLedger | None = None,
     doc_budget: Usage | None = None,
     readiness_dir: Path | None = None,
-    max_workers: int = 4,
+    max_workers: int = 2,
     timeout_s: float = 120.0,
+    cancel_event: Event | None = None,
 ) -> DocumentEmbeddingResult:
     """Orchestrate bounded, idempotent embedding generation for a single document."""
     cfg = config or TitanEmbeddingConfig()
@@ -204,7 +217,7 @@ def embed_document(
                     kv[0], kv[1], workspace_id=workspace_id, cfg=cfg, execute=execute,
                     active_cache=active_cache, active_client=active_client,
                     active_ledger=active_ledger, scope=scope, pricing=pricing,
-                    rate=rate, deadline=deadline,
+                    rate=rate, deadline=deadline, cancel_event=cancel_event,
                 ),
                 dedup.items(),
             ):
@@ -258,11 +271,13 @@ def embed_workspace(
     client: TitanEmbeddingClient | None = None,
     cache: EmbeddingCache | None = None,
     cache_path: Path | None = None,
+    ledger: UsageLedger | None = None,
     workspace_budget: Usage | None = None,
     doc_budget: Usage | None = None,
     readiness_dir: Path | None = None,
-    max_workers: int = 4,
+    max_workers: int = 2,
     timeout_s: float = 120.0,
+    cancel_event: Event | None = None,
 ) -> WorkspaceEmbeddingReport:
     """Orchestrate bounded batch embedding generation across all documents in output_dir."""
     cfg = config or TitanEmbeddingConfig()
@@ -271,20 +286,22 @@ def embed_workspace(
             if b is None or b.calls <= 0 or b.input_tokens <= 0 or b.cost_usd <= 0:
                 raise ValueError(f"Explicit positive {name} is required for live execution")
 
-    active_ledger = UsageLedger()
-    if workspace_budget is not None:
+    active_ledger = ledger if ledger is not None else UsageLedger()
+    if workspace_budget is not None and ledger is None:
         active_ledger.configure_global(workspace_budget)
     active_cache = cache if cache is not None else EmbeddingCache()
     active_client = client if client is not None else (TitanEmbeddingClient(config=cfg) if execute else None)
 
     doc_dirs = sorted(p.parent for p in output_dir.glob("*/embedding_inputs.json"))
-    results = [
-        embed_document(
+    results: list[DocumentEmbeddingResult] = []
+    for d in doc_dirs:
+        if cancel_event is not None and cancel_event.is_set():
+            break
+        results.append(embed_document(
             d, workspace_id=workspace_id, gate=gate, require_manual_gate=require_manual_gate,
             execute=execute, config=cfg, client=active_client, cache=active_cache,
             cache_path=cache_path, ledger=active_ledger, doc_budget=doc_budget,
             readiness_dir=readiness_dir, max_workers=max_workers, timeout_s=timeout_s,
-        )
-        for d in doc_dirs
-    ]
+            cancel_event=cancel_event,
+        ))
     return build_workspace_report(execute=execute, workspace_id=workspace_id, cfg=cfg, results=results)
