@@ -58,8 +58,10 @@ def test_corrupted_inherited_headings_sanitized_and_hashes_recomputed(tmp_path):
             if r["id"] == rec.input_id
         )
         if "fjiksVZ" in cache_item["text"]:
-            # Sanitized hash differs from contaminated original hash
-            assert rec.content_sha256 != cache_item["content_sha256"]
+            # Sanitized payload_sha256 differs from preserved original_content_sha256
+            assert rec.original_content_sha256 == cache_item["content_sha256"]
+            assert rec.payload_sha256 != rec.original_content_sha256
+            assert rec.sanitized is True
 
 
 def test_unseen_document_with_real_source_provenance_without_manual_manifest(tmp_path):
@@ -82,18 +84,21 @@ def test_unseen_document_with_real_source_provenance_without_manual_manifest(tmp
     assert res.readiness_status == "READY"
     assert cache_path.exists()
     assert (readiness_dir / "2501.09166v1" / "embedding_readiness.json").exists()
+    assert (readiness_dir / "2501.09166v1" / "embedding_payloads.json").exists()
 
 
-def test_durable_persistence_required_and_rejected_blocks_ready(tmp_path, monkeypatch):
+def test_durable_persistence_required_before_provider_calls(tmp_path, monkeypatch):
     readiness_dir = tmp_path / "readiness"
-    c = TitanEmbeddingClient(_FakeInvokeModel(lambda _c, _b: _ok_body(20)), config=TitanEmbeddingConfig(min_interval_s=0.0))
+    fake = _FakeInvokeModel(lambda _c, _b: _ok_body(20))
+    c = TitanEmbeddingClient(fake, config=TitanEmbeddingConfig(min_interval_s=0.0))
 
-    # Missing cache_path blocks readiness publication
+    # Missing cache_path must fail BEFORE any provider call
     with pytest.raises(ValueError, match="cache_path is required"):
         embed_document(
             OUTPUT_DIR / "survay", workspace_id="ws-nopersist", gate=None, execute=True,
             client=c, cache=EmbeddingCache(), cache_path=None, doc_budget=_DOC_BUDGET, readiness_dir=readiness_dir,
         )
+    assert fake.calls == 0
     assert not (readiness_dir / "survay" / "embedding_readiness.json").exists()
 
     # Interrupted cache.save blocks readiness publication
@@ -107,6 +112,58 @@ def test_durable_persistence_required_and_rejected_blocks_ready(tmp_path, monkey
             client=c, cache=EmbeddingCache(), cache_path=tmp_path / "c.json", doc_budget=_DOC_BUDGET, readiness_dir=readiness_dir,
         )
     assert not (readiness_dir / "survay" / "embedding_readiness.json").exists()
+
+
+def test_stale_approvals_strict_manual_gate_and_partial_recovery(tmp_path):
+    gate = ApprovedInputGate.from_manifest(MANIFEST)
+    sample_id = next(iter(r.input_id for r in gate.approved_by_id.values() if r.document == "sample"))
+
+    for field, val, match in (
+        ("published_version", "stale-pub", "stale_published_version_approval"),
+        ("source_version", "stale-src", "stale_source_version_approval"),
+        ("content_sha256", "0" * 64, "stale_content_approval"),
+        ("manifest_sha256", "0" * 64, "stale_manifest_approval"),
+    ):
+        stale_gate = ApprovedInputGate(
+            approved_by_id={sample_id: replace(gate.approved_by_id[sample_id], **{field: val})},
+            excluded_failed_ids=gate.excluded_failed_ids,
+            excluded_reasons=gate.excluded_reasons,
+        )
+        with pytest.raises(ValueError, match=match):
+            embed_document(OUTPUT_DIR / "sample", workspace_id="ws", gate=stale_gate, execute=False)
+
+    # Strict manual gating keeps unpinned eligible inputs in pending_review
+    rep_manual = embed_workspace(
+        OUTPUT_DIR, workspace_id="qualification", gate=gate, require_manual_gate=True, execute=False,
+    )
+    assert rep_manual.source_verified_inputs == 15
+    assert rep_manual.auto_admitted_inputs == 0
+    assert rep_manual.pending_review_inputs > 1000
+
+    # Partial failure recovery
+    doc_dir = OUTPUT_DIR / "1706.03762v7"
+    cache = EmbeddingCache()
+    cache_path = tmp_path / "resume.json"
+    c1 = TitanEmbeddingClient(
+        _FakeInvokeModel(lambda call, _b: {"body": io.BytesIO(b"bad")} if call == 2 else _ok_body(30)),
+        config=TitanEmbeddingConfig(min_interval_s=0.0),
+    )
+    r1 = embed_document(
+        doc_dir, workspace_id="ws-rec", gate=gate, require_manual_gate=True, execute=True,
+        client=c1, cache=cache, cache_path=cache_path, doc_budget=_DOC_BUDGET, readiness_dir=tmp_path,
+    )
+    assert r1.embedded_count == 2
+    assert r1.failed_count == 1
+    assert r1.readiness_status == "PARTIAL"
+
+    c2 = TitanEmbeddingClient(_FakeInvokeModel(lambda _c, _b: _ok_body(30)), config=TitanEmbeddingConfig(min_interval_s=0.0))
+    r2 = embed_document(
+        doc_dir, workspace_id="ws-rec", gate=gate, require_manual_gate=True, execute=True,
+        client=c2, cache=EmbeddingCache.load(cache_path), cache_path=cache_path, doc_budget=_DOC_BUDGET, readiness_dir=tmp_path,
+    )
+    assert r2.cached_count == 2
+    assert r2.embedded_count == 1
+    assert r2.calls_attempted == 1
 
 
 def test_rejected_evidence_prevents_ready_status(tmp_path):

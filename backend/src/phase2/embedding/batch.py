@@ -130,12 +130,13 @@ def _is_corrupted_heading(heading: str) -> bool:
     return bool(_MATH_ONLY_HEADING_RE.fullmatch(s))
 
 
-def _sanitize_admitted_record(rec: dict[str, Any]) -> tuple[str, str, list[str]]:
-    """Strip corrupted inherited heading lines while preserving source identity and recomputing hash."""
+def _sanitize_admitted_record(rec: dict[str, Any]) -> tuple[str, str, list[str], bool]:
+    """Strip corrupted inherited heading lines without touching body evidence."""
     text = str(rec.get("text", ""))
+    orig_sha = str(rec["content_sha256"])
     hpath = [str(h) for h in (rec.get("source", {}).get("heading_path") or [])]
     if not hpath or not any(_is_corrupted_heading(h) for h in hpath):
-        return text, str(rec["content_sha256"]), hpath
+        return text, orig_sha, hpath, False
 
     clean_hp = [h for h in hpath if not _is_corrupted_heading(h)]
     prefix = "\n".join(hpath)
@@ -143,10 +144,19 @@ def _sanitize_admitted_record(rec: dict[str, Any]) -> tuple[str, str, list[str]]
         body = text[len(prefix):].lstrip("\n ")
         new_text = ("\n".join(clean_hp) + "\n\n" + body).strip() if clean_hp else body
     else:
-        lines = [ln for ln in text.splitlines() if not _is_corrupted_heading(ln)]
-        new_text = "\n".join(lines).strip()
+        corrupted_set = {h.strip() for h in hpath if _is_corrupted_heading(h)}
+        lines = text.splitlines()
+        idx = 0
+        while idx < len(lines) and (not lines[idx].strip() or lines[idx].strip() in corrupted_set or lines[idx].strip() in hpath):
+            if lines[idx].strip() in corrupted_set:
+                idx += 1
+                continue
+            break
+        new_text = "\n".join(lines[idx:]).strip() if idx > 0 else text
+    if not new_text:
+        return text, orig_sha, hpath, False
     new_sha = sha256(new_text.encode("utf-8")).hexdigest()
-    return new_text, new_sha, clean_hp
+    return new_text, new_sha, clean_hp, (new_sha != orig_sha)
 
 
 def _body_without_heading_prefix(rec: dict[str, Any]) -> str:
@@ -211,7 +221,9 @@ class EmbeddingRecordOutcome:
     input_id: str
     type: str
     admission_tier: str  # "source_verified" | "auto_admitted"
-    content_sha256: str
+    original_content_sha256: str
+    payload_sha256: str
+    sanitized: bool
     source_version: str
     cache_key: str
     status: str  # "embedded" | "cached" | "failed" | "planned"
@@ -223,6 +235,10 @@ class EmbeddingRecordOutcome:
     uncertain_calls: int = 0
     confirmed_cost_usd: str = "0"
     reason: str | None = None
+
+    @property
+    def content_sha256(self) -> str:
+        return self.payload_sha256
 
 
 @dataclass(frozen=True, slots=True)
@@ -343,6 +359,8 @@ def embed_document(
     cfg = config or TitanEmbeddingConfig()
     if execute and (doc_budget is None or doc_budget.calls <= 0 or doc_budget.input_tokens <= 0 or doc_budget.cost_usd <= 0):
         raise ValueError("Explicit positive doc_budget is required for live execution")
+    if execute and readiness_dir is not None and cache_path is None:
+        raise ValueError("cache_path is required to publish embedding readiness")
 
     manifest_sha, eligible, unresolved = _load_verified_document_inputs(doc_dir)
     by_type: dict[str, dict[str, int]] = defaultdict(
@@ -404,7 +422,12 @@ def embed_document(
                 raise ValueError(f"stale_source_version_approval:{rid}")
             if str(src.get("published_version", "")) != pin.published_version:
                 raise ValueError(f"stale_published_version_approval:{rid}")
-            admitted_pairs.append((rec, "source_verified"))
+            admitted_rec = {
+                **rec,
+                "original_content_sha256": csha,
+                "sanitized": False,
+            }
+            admitted_pairs.append((admitted_rec, "source_verified"))
             source_verified_cnt += 1
             by_type[tp]["source_verified"] += 1
             admission_reasons["source_verified"] += 1
@@ -422,11 +445,13 @@ def embed_document(
             by_type[tp]["pending_review"] += 1
             continue
 
-        sanitized_text, sanitized_sha, clean_hp = _sanitize_admitted_record(rec)
+        sanitized_text, sanitized_sha, clean_hp, was_sanitized = _sanitize_admitted_record(rec)
         admitted_rec = {
             **rec,
             "text": sanitized_text,
             "content_sha256": sanitized_sha,
+            "original_content_sha256": csha,
+            "sanitized": was_sanitized,
             "source": {**rec.get("source", {}), "heading_path": clean_hp},
         }
         admitted_pairs.append((admitted_rec, "auto_admitted"))
@@ -459,6 +484,8 @@ def embed_document(
         primary, tier = pairs[0]
         text = primary["text"]
         csha = primary["content_sha256"]
+        orig_csha = primary.get("original_content_sha256", csha)
+        was_sanitized = bool(primary.get("sanitized", False))
         sver = str(primary.get("source", {}).get("source_version", ""))
         utf8_bytes = len(text.encode("utf-8"))
         est = max(1, math.ceil(utf8_bytes / 4))
@@ -469,14 +496,16 @@ def embed_document(
             validate_embedding_vector(list(cached.vector), expected_dimensions=cfg.dimensions, normalize=cfg.normalize)
             return key, EmbeddingRecordOutcome(
                 input_id=primary["id"], type=primary["type"], admission_tier=tier,
-                content_sha256=csha, source_version=sver, cache_key=key,
+                original_content_sha256=orig_csha, payload_sha256=csha, sanitized=was_sanitized,
+                source_version=sver, cache_key=key,
                 status="cached", estimated_tokens=est, reserved_tokens=0,
             )
 
         if not execute or active_client is None:
             return key, EmbeddingRecordOutcome(
                 input_id=primary["id"], type=primary["type"], admission_tier=tier,
-                content_sha256=csha, source_version=sver, cache_key=key,
+                original_content_sha256=orig_csha, payload_sha256=csha, sanitized=was_sanitized,
+                source_version=sver, cache_key=key,
                 status="planned", estimated_tokens=est, reserved_tokens=res,
             )
 
@@ -507,7 +536,8 @@ def embed_document(
             ))
             return key, EmbeddingRecordOutcome(
                 input_id=primary["id"], type=primary["type"], admission_tier=tier,
-                content_sha256=csha, source_version=sver, cache_key=key,
+                original_content_sha256=orig_csha, payload_sha256=csha, sanitized=was_sanitized,
+                source_version=sver, cache_key=key,
                 status="embedded", estimated_tokens=est, reserved_tokens=res,
                 actual_input_tokens=conf_in if unc == 0 else None,
                 attempts=len(attempt_tokens), retries=max(0, len(attempt_tokens) - 1),
@@ -519,7 +549,8 @@ def embed_document(
             conf_cost = calculate_token_cost_usd(conf_in, 0, rate) or Decimal(0)
             return key, EmbeddingRecordOutcome(
                 input_id=primary["id"], type=primary["type"], admission_tier=tier,
-                content_sha256=csha, source_version=sver, cache_key=key,
+                original_content_sha256=orig_csha, payload_sha256=csha, sanitized=was_sanitized,
+                source_version=sver, cache_key=key,
                 status="failed", estimated_tokens=est, reserved_tokens=res,
                 actual_input_tokens=conf_in if attempt_tokens and unc == 0 else None,
                 attempts=len(attempt_tokens), retries=max(0, len(attempt_tokens) - 1),
@@ -544,7 +575,9 @@ def embed_document(
         else:
             outcomes.append(EmbeddingRecordOutcome(
                 input_id=rec["id"], type=rec["type"], admission_tier=tier,
-                content_sha256=rec["content_sha256"], source_version=sver, cache_key=key,
+                original_content_sha256=rec.get("original_content_sha256", rec["content_sha256"]),
+                payload_sha256=rec["content_sha256"], sanitized=bool(rec.get("sanitized", False)),
+                source_version=sver, cache_key=key,
                 status="cached" if base.status in ("embedded", "cached") else base.status,
                 estimated_tokens=base.estimated_tokens, reserved_tokens=0, reason=base.reason,
             ))
@@ -608,6 +641,23 @@ def embed_document(
         records=tuple(outcomes),
     )
     if readiness_dir is not None and execute:
+        payloads = [
+            {
+                "input_id": rec["id"],
+                "type": rec["type"],
+                "admission_tier": tier,
+                "original_content_sha256": rec.get("original_content_sha256", rec["content_sha256"]),
+                "payload_sha256": rec["content_sha256"],
+                "sanitized": bool(rec.get("sanitized", False)),
+                "source_version": rec.get("source", {}).get("source_version"),
+                "published_version": rec.get("source", {}).get("published_version"),
+                "heading_path": rec.get("source", {}).get("heading_path", []),
+                "page_refs": rec.get("source", {}).get("page_refs", []),
+                "text": rec["text"],
+            }
+            for rec, tier in admitted_pairs
+        ]
+        _atomic_write_json(readiness_dir / doc_dir.name / "embedding_payloads.json", payloads)
         _atomic_write_json(readiness_dir / doc_dir.name / "embedding_readiness.json", asdict(res_obj))
     return res_obj
 
