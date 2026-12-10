@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import asdict, dataclass
 from hashlib import sha256
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from threading import Lock
 
 
@@ -80,4 +82,15 @@ class EmbeddingCache:
         path.parent.mkdir(parents=True, exist_ok=True)
         with self._lock:
             payload = {k: asdict(v) for k, v in self._entries.items()}
-        path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+        serialized = json.dumps(payload, indent=2)
+        tmp_path: Path | None = None
+        try:
+            with NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, prefix=f".{path.name}.", delete=False) as tmp:
+                tmp_path = Path(tmp.name)
+                tmp.write(serialized)
+                tmp.flush()
+                os.fsync(tmp.fileno())
+            os.replace(tmp_path, path)
+        finally:
+            if tmp_path is not None and tmp_path.exists():
+                tmp_path.unlink(missing_ok=True)

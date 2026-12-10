@@ -44,6 +44,7 @@ class ApprovedEmbeddingSpec:
     source_version: str
     manifest_sha256: str
     utf8_bytes: int
+    published_version: str = ""
 
 
 @dataclass(frozen=True, slots=True)

@@ -13,7 +13,8 @@
       "content_sha256": "7e9cd1ac04adbe0bda246de1e7a2da7035b19bbf668de5f960d459f764d39225",
       "source_version": "d5a727f2d0b04269389630b6687f7fa4e123b55f5e8a24726cab46df0aed9283",
       "manifest_sha256": "6d11d1e08f9513ef05d85845e6cc2eba1765372b143b3cf79f78586132776dfc",
-      "utf8_bytes": 97
+      "utf8_bytes": 97,
+      "published_version": "32618596c17f0a13"
     },
     {
       "document": "SEC-Form-10Q",
@@ -22,7 +23,8 @@
       "content_sha256": "d20d890a4087547c1bd0abb9781becfb84caea7f87db4bde8ddb2d001d85dcd6",
       "source_version": "3518726963892d32ec11a876a5dfa44810cd557d577b91eae28fccad29962505",
       "manifest_sha256": "e7ffd7ed4f1e3282f9e3853c578aa352f7fd7c7154cdcc8ff1c2cca1bb19c789",
-      "utf8_bytes": 2052
+      "utf8_bytes": 2052,
+      "published_version": "9da3d4260f21870c"
     },
     {
       "document": "Newsletter-NITI-SandhanOct-25",
@@ -31,7 +33,8 @@
       "content_sha256": "0129913fcb4fce6b9ac182aa25cbae233244bab25d5fca605f467645ddd7f68d",
       "source_version": "cc6990e2e356ac3668cfe353bf1d52d0f78ceb4fdfff3e537595ea768f1960b9",
       "manifest_sha256": "6afa13dca1a36de5415c6e6abf6623e96f6d885ce51dc5d1ebb0692c739a2109",
-      "utf8_bytes": 1725
+      "utf8_bytes": 1725,
+      "published_version": "9902943f59c0ccf2"
     },
     {
       "document": "2501.05730v1",
@@ -40,7 +43,8 @@
       "content_sha256": "9ec5c3777e16b4641891e8fde5beb58a5a6eb196f0a6e1864d6adf093c5ffad8",
       "source_version": "4eafc24abe305dd84a859a95e19456a5f3527003ab41bd17abda7de657cccb48",
       "manifest_sha256": "2361d6067bf4ce9e06f076fcead85180495c9bd8f828ed7306ff231da6be30d2",
-      "utf8_bytes": 61
+      "utf8_bytes": 61,
+      "published_version": "3543ffea2d63ab3f"
     },
     {
       "document": "2304.10557v6",
@@ -49,7 +53,8 @@
       "content_sha256": "df07062f111427d9453785bdbc225e47f3e3d13406aa5da0959496417779c1be",
       "source_version": "3afdef12-68ec-5aa2-903b-39e01c7fc2c4",
       "manifest_sha256": "815507df1319f9d309fdd05ba1838c4ae0ed443067b51d9747649de208fb3f7a",
-      "utf8_bytes": 230
+      "utf8_bytes": 230,
+      "published_version": "086519e4528a13fa"
     },
     {
       "document": "1706.03762v7",
@@ -58,7 +63,8 @@
       "content_sha256": "bcb8845c8f76e873eb403890174c8506b5c415ad04c4a5b3b6213bbab737c0c7",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
       "manifest_sha256": "110930b30a30115507f37d87c56b7611803304393ac381b28df4cbf30eb9a088",
-      "utf8_bytes": 2207
+      "utf8_bytes": 2207,
+      "published_version": "678017b5b457c284"
     },
     {
       "document": "2212.14776v3",
@@ -67,7 +73,8 @@
       "content_sha256": "60cc02856825ba1611b3187a30aea0fe739b343e0509e45f2f61d6d505cc66ec",
       "source_version": "98890697-c6b0-58e3-92e4-5bb5cbe6707e",
       "manifest_sha256": "00ec9f283e41ed1e2034118f41d1e73fa4f3b89b84a0ff32adba895d3d0b1a82",
-      "utf8_bytes": 3716
+      "utf8_bytes": 3716,
+      "published_version": "f4eaf98de1c40ed4"
     },
     {
       "document": "1706.03762v7",
@@ -76,7 +83,8 @@
       "content_sha256": "35ea88e7cc4b5437e8e8785b25023caf365f7ce7c8c540ad065ff2f336190d23",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
       "manifest_sha256": "110930b30a30115507f37d87c56b7611803304393ac381b28df4cbf30eb9a088",
-      "utf8_bytes": 171
+      "utf8_bytes": 171,
+      "published_version": "678017b5b457c284"
     },
     {
       "document": "1706.03762v7",
@@ -85,7 +93,8 @@
       "content_sha256": "1d9a24f61c6a73db03f2e4fef012fe105f9f3a6173ed9eacc2f68a3089188abf",
       "source_version": "7bf697c9-8729-5175-bb1d-9024a6c5671d",
       "manifest_sha256": "110930b30a30115507f37d87c56b7611803304393ac381b28df4cbf30eb9a088",
-      "utf8_bytes": 242
+      "utf8_bytes": 242,
+      "published_version": "678017b5b457c284"
     },
     {
       "document": "2412.20875v1",
@@ -94,7 +103,8 @@
       "content_sha256": "7ec084110c3a459683c1300815f699a6cb4d3ec7e489158045b86a45adece9a0",
       "source_version": "08741261-f667-5d3f-b010-ef96fd49f5a7",
       "manifest_sha256": "8d39221626632437397833c7143f998d6393f487bb11f6e552727dbc8b339f49",
-      "utf8_bytes": 276
+      "utf8_bytes": 276,
+      "published_version": "a18684e0041670eb"
     },
     {
       "document": "2412.20875v1",
@@ -103,7 +113,8 @@
       "content_sha256": "dd9a9c56c22f886548be3c72ba2a8bf60691536df7b7792da85e1a06e2ca2c7c",
       "source_version": "08741261-f667-5d3f-b010-ef96fd49f5a7",
       "manifest_sha256": "8d39221626632437397833c7143f998d6393f487bb11f6e552727dbc8b339f49",
-      "utf8_bytes": 408
+      "utf8_bytes": 408,
+      "published_version": "a18684e0041670eb"
     },
     {
       "document": "sample",
@@ -112,7 +123,8 @@
       "content_sha256": "7614ddf31906889ee765624b61679e1be5e78df5e95dac343b50468fef238461",
       "source_version": "79a4b6793d16c89fb18e1d56a67cf7e9d9cee15533892cdfcc6b8dc30217e2ec",
       "manifest_sha256": "b4e13def48a1615eb7908e88b77b17aac46c2a34e4329677ebc58a4da47025d0",
-      "utf8_bytes": 81
+      "utf8_bytes": 81,
+      "published_version": "a73c8783cbfc009f"
     },
     {
       "document": "MO_Post_2024_25",
@@ -121,7 +133,8 @@
       "content_sha256": "d61f1821118b8a6055bd8b30aa3e1030c15ec9fbb7c9c97a5d725fbb57d269a3",
       "source_version": "2de945512ab7b3668c08374d4867c038341f31cd302dbf03504a742ddfff0ef2",
       "manifest_sha256": "4e434769d412bbd5cac60558c4b8cb6309f08573d5e7f72c912d7ad4f1677b37",
-      "utf8_bytes": 146
+      "utf8_bytes": 146,
+      "published_version": "dd8ab2bd8ddb64d8"
     },
     {
       "document": "NFHS_5_India_Districts_Factsheet_Data",
@@ -130,7 +143,8 @@
       "content_sha256": "00e46d842b6f327c9f18b8918b5fd8ac3733c00625360c617a215b10421871e9",
       "source_version": "e482b990d74eb46b5ce5a6e10606b745a914d4b1b57838c1c6149e80ec8ad498",
       "manifest_sha256": "d18d6bca5e4db9b4892964258fe14632ba4949b3d6eed15ac4792745f0f9d105",
-      "utf8_bytes": 4093
+      "utf8_bytes": 4093,
+      "published_version": "9aadae7cfb718387"
     },
     {
       "document": "survay",
@@ -139,23 +153,30 @@
       "content_sha256": "205180e8609b53c5058cf223584074a50d50d650cb3a3196b530df77c3a1fce8",
       "source_version": "c594749d471468e74d533974097dcd372553f05dc5f4e5798f71b4f073a64569",
       "manifest_sha256": "ff857602a102a05f9c0b6cbc4d5943c337b45a447dae3e2205b1a28ef4aec4f5",
-      "utf8_bytes": 320
+      "utf8_bytes": 320,
+      "published_version": "f1bbde8db6ec69c1"
     }
   ],
   "excluded_failed_inputs": [
     {
       "document": "2203.14263v1",
       "anchor": "231",
+      "input_id": "embed-40137e39b89d19ea96965dd359403d56e307e2a6a014afbb13df380653bace7e",
+      "content_sha256": "474307fdff0d1036ef9672b31eedb04f7d220db4c4fefdfa87ec046b8d9c2986",
       "reason": "sparse_fragment_table"
     },
     {
       "document": "2103.16775v1",
       "anchor": "1218",
+      "input_id": "embed-18e929884b5703238d610fdd77d8c5220ac6dd41d155620f5911ddefa86883c6",
+      "content_sha256": "b685ae4e4e741b42a1c7f6a8ef02d5c595cf98ff2939b692a773f1727de03f09",
       "reason": "math_variable_in_heading_path"
     },
     {
       "document": "2022050694-NFRA-Annual-Report",
       "anchor": "208",
+      "input_id": "embed-37a2de3b148235fbbf0a45ad2eaa08341a5e981272512438004cf4a12cb3e7ee",
+      "content_sha256": "91a74f333edd1d19f6046b4e1dd83ebccfc531cde0af3f5340b7edf1429c746c",
       "reason": "garbled_krutidev_heading_path"
     }
   ]

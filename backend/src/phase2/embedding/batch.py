@@ -5,13 +5,17 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
+import re
 import time
+from collections import Counter, defaultdict
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
 from decimal import Decimal
 from hashlib import sha256
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from typing import Any, Literal
 
 from aws.payroll import BudgetExceeded, Pricing, Scope, Usage, UsageLedger
@@ -26,22 +30,93 @@ from phase2.embedding.titan import (
 
 ReadinessStatus = Literal["READY", "PARTIAL", "NOT_READY", "DRY_RUN"]
 
+_GARBLED_KRUTIDEV_RE = re.compile(r"(?:fjiksVZ|rFkk|र्वषय|वािष\s*क)")
+_MATH_ONLY_HEADING_RE = re.compile(r"^[\W\d_ℎ𝑡𝑥𝑦𝑧𝑖𝑗𝑘𝑛𝑚𝛼𝛽𝛾𝜆𝜎]+$")
+
+
+def _atomic_write_json(path: Path, payload: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    serialized = json.dumps(payload, indent=2)
+    tmp_path: Path | None = None
+    try:
+        with NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, prefix=f".{path.name}.", delete=False) as tmp:
+            tmp_path = Path(tmp.name)
+            tmp.write(serialized)
+            tmp.flush()
+            os.fsync(tmp.fileno())
+        os.replace(tmp_path, path)
+    finally:
+        if tmp_path is not None and tmp_path.exists():
+            tmp_path.unlink(missing_ok=True)
+
+
+@dataclass(frozen=True, slots=True)
+class ApprovedApprovalRecord:
+    document: str
+    input_id: str
+    type: str
+    content_sha256: str
+    source_version: str
+    published_version: str
+    manifest_sha256: str
+
 
 @dataclass(frozen=True, slots=True)
 class ApprovedInputGate:
-    """Explicit semantic approval gate separating structurally eligible from approved inputs."""
+    """Explicit semantic approval gate binding exact IDs, content hashes, versions, and rejected IDs."""
 
-    approved_ids: frozenset[str]
-    excluded_failed_ids: frozenset[str] = frozenset()
+    approved_by_id: dict[str, ApprovedApprovalRecord]
+    excluded_failed_ids: frozenset[str]
+    excluded_reasons: dict[str, str]
+
+    @property
+    def approved_ids(self) -> frozenset[str]:
+        return frozenset(self.approved_by_id)
 
     @classmethod
     def from_manifest(cls, manifest_path: Path) -> ApprovedInputGate:
         raw = json.loads(manifest_path.read_text(encoding="utf-8"))
-        approved = frozenset(row["input_id"] for row in raw.get("approved_inputs", []))
-        failed = frozenset(
-            row["input_id"] for row in raw.get("excluded_failed_inputs", []) if row.get("input_id")
+        approved: dict[str, ApprovedApprovalRecord] = {}
+        for row in raw.get("approved_inputs", []):
+            rec = ApprovedApprovalRecord(
+                document=str(row["document"]),
+                input_id=str(row["input_id"]),
+                type=str(row["type"]),
+                content_sha256=str(row["content_sha256"]),
+                source_version=str(row["source_version"]),
+                published_version=str(row["published_version"]),
+                manifest_sha256=str(row["manifest_sha256"]),
+            )
+            approved[rec.input_id] = rec
+        failed_ids: set[str] = set()
+        failed_reasons: dict[str, str] = {}
+        for row in raw.get("excluded_failed_inputs", []):
+            iid = row.get("input_id")
+            if not iid:
+                raise ValueError(f"Unresolved rejected input without input_id: {row}")
+            failed_ids.add(str(iid))
+            failed_reasons[str(iid)] = str(row.get("reason", "manually_rejected"))
+        return cls(
+            approved_by_id=approved,
+            excluded_failed_ids=frozenset(failed_ids),
+            excluded_reasons=failed_reasons,
         )
-        return cls(approved_ids=approved, excluded_failed_ids=failed)
+
+
+def _policy_rejection_reason(rec: dict[str, Any]) -> str | None:
+    """Deterministic screening for known semantic defects in unapproved structurally eligible inputs."""
+    hpath = rec.get("source", {}).get("heading_path") or []
+    joined_hp = " ".join(str(x) for x in hpath)
+    if _GARBLED_KRUTIDEV_RE.search(joined_hp):
+        return "policy_garbled_heading_path"
+    if hpath and _MATH_ONLY_HEADING_RE.fullmatch(str(hpath[-1]).strip()):
+        return "policy_math_variable_heading_path"
+    if rec.get("type") == "table":
+        text = rec.get("text", "")
+        non_empty_cells = [c for c in re.findall(r'"text":"([^"]*)"', text) if c.strip()]
+        if '"text":' in text and len(non_empty_cells) < 2:
+            return "policy_sparse_fragment_table"
+    return None
 
 
 @dataclass(frozen=True, slots=True)
@@ -74,10 +149,13 @@ class DocumentEmbeddingResult:
     structurally_eligible_count: int
     excluded_count: int
     approved_count: int
-    unapproved_count: int
+    rejected_count: int
+    unresolved_count: int
+    pending_review_count: int
     embedded_count: int
     cached_count: int
     failed_count: int
+    deduplicated_count: int
     required_calls: int
     calls_attempted: int
     retries: int
@@ -87,6 +165,9 @@ class DocumentEmbeddingResult:
     actual_input_tokens: int | None
     confirmed_cost_usd: str
     max_possible_cost_usd: str
+    by_type: dict[str, dict[str, int]]
+    rejection_reasons: dict[str, int]
+    unresolved_reasons: dict[str, int]
     records: tuple[EmbeddingRecordOutcome, ...]
 
 
@@ -104,7 +185,10 @@ class WorkspaceEmbeddingReport:
     structurally_eligible_inputs: int
     excluded_inputs: int
     approved_inputs: int
-    unapproved_inputs: int
+    rejected_inputs: int
+    unresolved_inputs: int
+    pending_review_inputs: int
+    deduplicated_inputs: int
     cache_hits: int
     required_calls: int
     calls_attempted: int
@@ -115,21 +199,28 @@ class WorkspaceEmbeddingReport:
     actual_input_tokens: int | None
     confirmed_cost_usd: str
     max_possible_cost_usd: str
+    by_type: dict[str, dict[str, int]]
 
 
-def _load_verified_document_inputs(doc_dir: Path) -> tuple[str, list[dict[str, Any]], int]:
-    raw_bytes = (doc_dir / "embedding_inputs.json").read_bytes()
+def _load_verified_document_inputs(doc_dir: Path) -> tuple[str, list[dict[str, Any]], list[dict[str, Any]]]:
+    emb_path = doc_dir / "embedding_inputs.json"
+    qual_path = doc_dir / "qualification.json"
+    if not emb_path.is_file() or not qual_path.is_file():
+        raise ValueError(f"missing_upstream_artifacts:{doc_dir.name}")
+    raw_bytes = emb_path.read_bytes()
     manifest_sha = sha256(raw_bytes).hexdigest()
+    q_data = json.loads(qual_path.read_text(encoding="utf-8"))
+    if q_data.get("manifest_sha256") != manifest_sha:
+        raise ValueError(f"qualification_manifest_mismatch:{doc_dir.name}")
     e_data = json.loads(raw_bytes)
     ca = e_data.get("canonical_artifact", {})
     chunked_path = doc_dir / "chunked.json"
-    if chunked_path.exists() and ca.get("sha256"):
-        if sha256(chunked_path.read_bytes()).hexdigest() != ca.get("sha256"):
-            raise ValueError(f"canonical_artifact_digest_mismatch:{doc_dir.name}")
+    if not chunked_path.is_file() or sha256(chunked_path.read_bytes()).hexdigest() != ca.get("sha256"):
+        raise ValueError(f"canonical_artifact_digest_mismatch:{doc_dir.name}")
     inputs = e_data.get("inputs", [])
     eligible = [r for r in inputs if r.get("status") == "eligible"]
-    excluded = len(inputs) - len(eligible)
-    return manifest_sha, eligible, excluded
+    unresolved = [r for r in inputs if r.get("status") != "eligible"]
+    return manifest_sha, eligible, unresolved
 
 
 def embed_document(
@@ -142,6 +233,7 @@ def embed_document(
     config: TitanEmbeddingConfig | None = None,
     client: TitanEmbeddingClient | None = None,
     cache: EmbeddingCache | None = None,
+    cache_path: Path | None = None,
     ledger: UsageLedger | None = None,
     doc_budget: Usage | None = None,
     readiness_dir: Path | None = None,
@@ -153,20 +245,55 @@ def embed_document(
     if execute and (doc_budget is None or doc_budget.calls <= 0 or doc_budget.input_tokens <= 0 or doc_budget.cost_usd <= 0):
         raise ValueError("Explicit positive doc_budget is required for live execution")
 
-    manifest_sha, eligible, excluded_count = _load_verified_document_inputs(doc_dir)
+    manifest_sha, eligible, unresolved = _load_verified_document_inputs(doc_dir)
+    by_type: dict[str, dict[str, int]] = defaultdict(lambda: {"approved": 0, "rejected": 0, "unresolved": 0, "pending_review": 0})
+    rejection_reasons: Counter[str] = Counter()
+    unresolved_reasons: Counter[str] = Counter()
+
+    for rec in unresolved:
+        tp = str(rec.get("type", "unknown"))
+        by_type[tp]["unresolved"] += 1
+        unresolved_reasons[str(rec.get("reason") or "unresolved_upstream")] += 1
+
     approved_records: list[dict[str, Any]] = []
-    unapproved_count = 0
+    rejected_count = 0
+    pending_review_count = 0
+
     for rec in eligible:
         rid = str(rec["id"])
-        if gate is not None:
-            if rid in gate.approved_ids and rid not in gate.excluded_failed_ids:
-                approved_records.append(rec)
-            else:
-                unapproved_count += 1
-        elif approve_all_eligible:
+        tp = str(rec.get("type", "unknown"))
+        if gate is not None and rid in gate.excluded_failed_ids:
+            rejected_count += 1
+            by_type[tp]["rejected"] += 1
+            rejection_reasons[gate.excluded_reasons.get(rid, "manually_rejected")] += 1
+            continue
+        if gate is not None and rid in gate.approved_by_id:
+            pin = gate.approved_by_id[rid]
+            if pin.document != doc_dir.name:
+                raise ValueError(f"approval_document_mismatch:{rid}")
+            if pin.manifest_sha256 != manifest_sha:
+                raise ValueError(f"stale_manifest_approval:{rid}")
+            if rec.get("content_sha256") != pin.content_sha256:
+                raise ValueError(f"stale_content_approval:{rid}")
+            src = rec.get("source", {})
+            if str(src.get("source_version", "")) != pin.source_version:
+                raise ValueError(f"stale_source_version_approval:{rid}")
+            if str(src.get("published_version", "")) != pin.published_version:
+                raise ValueError(f"stale_published_version_approval:{rid}")
             approved_records.append(rec)
+            by_type[tp]["approved"] += 1
+            continue
+        if (policy_reason := _policy_rejection_reason(rec)) is not None:
+            rejected_count += 1
+            by_type[tp]["rejected"] += 1
+            rejection_reasons[policy_reason] += 1
+            continue
+        if approve_all_eligible and gate is None:
+            approved_records.append(rec)
+            by_type[tp]["approved"] += 1
         else:
-            unapproved_count += 1
+            pending_review_count += 1
+            by_type[tp]["pending_review"] += 1
 
     active_cache = cache if cache is not None else EmbeddingCache()
     active_ledger = ledger if ledger is not None else UsageLedger()
@@ -286,6 +413,7 @@ def embed_document(
     emb_cnt = sum(1 for o in outcomes if o.status == "embedded")
     cac_cnt = sum(1 for o in outcomes if o.status == "cached")
     fai_cnt = sum(1 for o in outcomes if o.status == "failed")
+    dedup_cnt = max(0, len(approved_records) - len(dedup))
     req_cnt = sum(1 for g in group_results.values() if g.status == "planned")
     att_cnt = sum(g.attempts for g in group_results.values())
     ret_cnt = sum(g.retries for g in group_results.values())
@@ -300,9 +428,12 @@ def embed_document(
         else conf_cost + sum(((calculate_token_cost_usd(g.reserved_tokens, 0, rate) or Decimal(0)) * g.uncertain_calls for g in group_results.values()), Decimal(0))
     )
 
+    if execute and cache_path is not None and emb_cnt > 0:
+        active_cache.save(cache_path)
+
     if not execute:
         readiness: ReadinessStatus = "DRY_RUN"
-    elif approved_records and (emb_cnt + cac_cnt) == len(approved_records) and fai_cnt == 0 and unapproved_count == 0:
+    elif approved_records and (emb_cnt + cac_cnt) == len(approved_records) and fai_cnt == 0 and pending_review_count == 0 and rejected_count == 0:
         readiness = "READY"
     elif (emb_cnt + cac_cnt) > 0:
         readiness = "PARTIAL"
@@ -313,18 +444,19 @@ def embed_document(
         document=doc_dir.name, workspace_id=workspace_id, model_id=cfg.model_id,
         dimensions=cfg.dimensions, normalize=cfg.normalize, manifest_sha256=manifest_sha,
         readiness_status=readiness, structurally_eligible_count=len(eligible),
-        excluded_count=excluded_count, approved_count=len(approved_records),
-        unapproved_count=unapproved_count, embedded_count=emb_cnt, cached_count=cac_cnt,
-        failed_count=fai_cnt, required_calls=req_cnt, calls_attempted=att_cnt,
-        retries=ret_cnt, uncertain_calls=unc_cnt, estimated_tokens=est_tot,
-        reserved_tokens=res_tot, actual_input_tokens=act_tot,
-        confirmed_cost_usd=str(conf_cost), max_possible_cost_usd=str(max_cost),
+        excluded_count=len(unresolved), approved_count=len(approved_records),
+        rejected_count=rejected_count, unresolved_count=len(unresolved),
+        pending_review_count=pending_review_count, embedded_count=emb_cnt,
+        cached_count=cac_cnt, failed_count=fai_cnt, deduplicated_count=dedup_cnt,
+        required_calls=req_cnt, calls_attempted=att_cnt, retries=ret_cnt,
+        uncertain_calls=unc_cnt, estimated_tokens=est_tot, reserved_tokens=res_tot,
+        actual_input_tokens=act_tot, confirmed_cost_usd=str(conf_cost),
+        max_possible_cost_usd=str(max_cost), by_type=dict(by_type),
+        rejection_reasons=dict(rejection_reasons), unresolved_reasons=dict(unresolved_reasons),
         records=tuple(outcomes),
     )
     if readiness_dir is not None and execute:
-        out_path = readiness_dir / doc_dir.name / "embedding_readiness.json"
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(json.dumps(asdict(res_obj), indent=2), encoding="utf-8")
+        _atomic_write_json(readiness_dir / doc_dir.name / "embedding_readiness.json", asdict(res_obj))
     return res_obj
 
 
@@ -338,6 +470,7 @@ def embed_workspace(
     config: TitanEmbeddingConfig | None = None,
     client: TitanEmbeddingClient | None = None,
     cache: EmbeddingCache | None = None,
+    cache_path: Path | None = None,
     workspace_budget: Usage | None = None,
     doc_budget: Usage | None = None,
     readiness_dir: Path | None = None,
@@ -362,14 +495,20 @@ def embed_workspace(
         embed_document(
             d, workspace_id=workspace_id, gate=gate, approve_all_eligible=approve_all_eligible,
             execute=execute, config=cfg, client=active_client, cache=active_cache,
-            ledger=active_ledger, doc_budget=doc_budget, readiness_dir=readiness_dir,
-            max_workers=max_workers, timeout_s=timeout_s,
+            cache_path=cache_path, ledger=active_ledger, doc_budget=doc_budget,
+            readiness_dir=readiness_dir, max_workers=max_workers, timeout_s=timeout_s,
         )
         for d in doc_dirs
     ]
     tot_att = sum(r.calls_attempted for r in results)
     tot_unc = sum(r.uncertain_calls for r in results)
     tot_act = sum(r.actual_input_tokens for r in results if r.actual_input_tokens is not None) if tot_att > 0 and tot_unc == 0 else None
+    agg_type: dict[str, dict[str, int]] = defaultdict(lambda: {"approved": 0, "rejected": 0, "unresolved": 0, "pending_review": 0})
+    for r in results:
+        for tp, counts in r.by_type.items():
+            for k, v in counts.items():
+                agg_type[tp][k] += v
+
     return WorkspaceEmbeddingReport(
         executed=execute, workspace_id=workspace_id, model_id=cfg.model_id, region=cfg.region,
         documents=tuple(results), total_documents=len(results),
@@ -379,7 +518,10 @@ def embed_workspace(
         structurally_eligible_inputs=sum(r.structurally_eligible_count for r in results),
         excluded_inputs=sum(r.excluded_count for r in results),
         approved_inputs=sum(r.approved_count for r in results),
-        unapproved_inputs=sum(r.unapproved_count for r in results),
+        rejected_inputs=sum(r.rejected_count for r in results),
+        unresolved_inputs=sum(r.unresolved_count for r in results),
+        pending_review_inputs=sum(r.pending_review_count for r in results),
+        deduplicated_inputs=sum(r.deduplicated_count for r in results),
         cache_hits=sum(r.cached_count for r in results),
         required_calls=sum(r.required_calls for r in results),
         calls_attempted=tot_att, retries=sum(r.retries for r in results),
@@ -389,6 +531,7 @@ def embed_workspace(
         actual_input_tokens=tot_act,
         confirmed_cost_usd=str(sum((Decimal(r.confirmed_cost_usd) for r in results), Decimal(0))),
         max_possible_cost_usd=str(sum((Decimal(r.max_possible_cost_usd) for r in results), Decimal(0))),
+        by_type=dict(agg_type),
     )
 
 
@@ -399,6 +542,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--workspace-id", type=str, default="qualification")
     parser.add_argument("--cache-file", type=Path, default=None)
     parser.add_argument("--execute", action="store_true")
+    parser.add_argument("--require-complete", action="store_true")
     parser.add_argument("--max-ws-calls", type=int, default=100)
     parser.add_argument("--max-ws-tokens", type=int, default=100_000)
     parser.add_argument("--max-ws-cost-usd", type=Decimal, default=Decimal("0.01"))
@@ -414,25 +558,31 @@ def main(argv: list[str] | None = None) -> int:
     doc_budget = Usage(calls=args.max_doc_calls, input_tokens=args.max_doc_tokens, output_tokens=0, cost_usd=args.max_doc_cost_usd)
     report = embed_workspace(
         args.output_dir, workspace_id=args.workspace_id, gate=gate, execute=args.execute,
-        cache=cache, workspace_budget=ws_budget, doc_budget=doc_budget,
+        cache=cache, cache_path=args.cache_file, workspace_budget=ws_budget, doc_budget=doc_budget,
         readiness_dir=args.output_dir if args.execute else None,
     )
-    if args.cache_file and args.execute:
-        cache.save(args.cache_file)
     if args.report_json:
-        args.report_json.parent.mkdir(parents=True, exist_ok=True)
-        args.report_json.write_text(json.dumps(asdict(report), indent=2), encoding="utf-8")
+        _atomic_write_json(args.report_json, asdict(report))
     print(json.dumps({
         "executed": report.executed, "workspace_id": report.workspace_id,
         "total_documents": report.total_documents,
         "structurally_eligible_inputs": report.structurally_eligible_inputs,
         "excluded_inputs": report.excluded_inputs,
         "approved_inputs": report.approved_inputs,
-        "unapproved_inputs": report.unapproved_inputs,
+        "rejected_inputs": report.rejected_inputs,
+        "unresolved_inputs": report.unresolved_inputs,
+        "pending_review_inputs": report.pending_review_inputs,
+        "deduplicated_inputs": report.deduplicated_inputs,
         "cache_hits": report.cache_hits, "required_calls": report.required_calls,
         "estimated_tokens": report.estimated_tokens, "reserved_tokens": report.reserved_tokens,
         "max_possible_cost_usd": report.max_possible_cost_usd,
+        "by_type": report.by_type,
     }, indent=2))
+    if args.execute:
+        if any(d.failed_count > 0 or d.uncertain_calls > 0 for d in report.documents):
+            return 1
+        if args.require_complete and (report.partial_documents > 0 or report.not_ready_documents > 0):
+            return 1
     return 0
 
 

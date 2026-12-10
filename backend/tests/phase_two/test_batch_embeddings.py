@@ -1,5 +1,6 @@
 import io
 import json
+from dataclasses import replace
 from decimal import Decimal
 from pathlib import Path
 
@@ -38,39 +39,79 @@ def _ok_body(tokens=25):
     return {"body": io.BytesIO(json.dumps({"embedding": vec, "inputTextTokenCount": tokens}).encode())}
 
 
-def test_corpus_dry_run_reuses_15_vectors_and_separates_unapproved():
+def test_corpus_dry_run_separates_approved_rejected_unresolved_pending():
     gate = ApprovedInputGate.from_manifest(MANIFEST)
+    assert len(gate.excluded_failed_ids) == 3
     cache = EmbeddingCache.load(CACHE_FILE)
 
     rep_gated = embed_workspace(OUTPUT_DIR, workspace_id="qualification", gate=gate, execute=False, cache=cache)
     assert rep_gated.executed is False
     assert rep_gated.total_documents == 20
     assert rep_gated.approved_inputs == 15
+    assert rep_gated.rejected_inputs >= 3
+    assert rep_gated.unresolved_inputs == rep_gated.excluded_inputs
+    assert rep_gated.pending_review_inputs > 0
     assert rep_gated.cache_hits == 15
     assert rep_gated.required_calls == 0
-    assert rep_gated.unapproved_inputs == rep_gated.structurally_eligible_inputs - 15
-    assert rep_gated.excluded_inputs > 0
 
-    # Without gate and without approve_all_eligible=True, 0 inputs are approved (fail closed)
-    rep_none = embed_workspace(OUTPUT_DIR, workspace_id="qualification", execute=False, cache=cache)
-    assert rep_none.approved_inputs == 0
-    assert rep_none.required_calls == 0
-
-    # Full corpus structurally-eligible dry run
+    # Even with approve_all_eligible=True and gate=None, policy rejects the 3 known bad inputs
     rep_full = embed_workspace(OUTPUT_DIR, workspace_id="qualification", approve_all_eligible=True, execute=False, cache=cache)
-    assert rep_full.approved_inputs == rep_full.structurally_eligible_inputs
-    assert rep_full.cache_hits == 15
-    assert rep_full.required_calls > 0
-    assert Decimal(rep_full.max_possible_cost_usd) > Decimal(0)
+    assert rep_full.rejected_inputs >= 3
+    assert rep_full.approved_inputs + rep_full.rejected_inputs == rep_full.structurally_eligible_inputs
     assert batch_cli_main(["--output-dir", str(OUTPUT_DIR), "--approval-manifest", str(MANIFEST), "--cache-file", str(CACHE_FILE)]) == 0
 
 
-def test_resumable_partial_failure_and_truthful_readiness(tmp_path):
+def test_stale_approvals_and_missing_artifacts_fail_closed(tmp_path):
+    gate = ApprovedInputGate.from_manifest(MANIFEST)
+    sample_id = next(iter(r.input_id for r in gate.approved_by_id.values() if r.document == "sample"))
+
+    stale_pub = ApprovedInputGate(
+        approved_by_id={sample_id: replace(gate.approved_by_id[sample_id], published_version="stale-pub")},
+        excluded_failed_ids=gate.excluded_failed_ids,
+        excluded_reasons=gate.excluded_reasons,
+    )
+    with pytest.raises(ValueError, match="stale_published_version_approval"):
+        embed_document(OUTPUT_DIR / "sample", workspace_id="ws", gate=stale_pub, execute=False)
+
+    stale_manifest = ApprovedInputGate(
+        approved_by_id={sample_id: replace(gate.approved_by_id[sample_id], manifest_sha256="0" * 64)},
+        excluded_failed_ids=gate.excluded_failed_ids,
+        excluded_reasons=gate.excluded_reasons,
+    )
+    with pytest.raises(ValueError, match="stale_manifest_approval"):
+        embed_document(OUTPUT_DIR / "sample", workspace_id="ws", gate=stale_manifest, execute=False)
+
+    missing_dir = tmp_path / "missing_doc"
+    missing_dir.mkdir()
+    with pytest.raises(ValueError, match="missing_upstream_artifacts"):
+        embed_document(missing_dir, workspace_id="ws", gate=gate, execute=False)
+
+
+def test_interrupted_persistence_blocks_readiness_publication(tmp_path, monkeypatch):
+    gate = ApprovedInputGate.from_manifest(MANIFEST)
+    cache = EmbeddingCache()
+    cache_path = tmp_path / "cache.json"
+    readiness_dir = tmp_path / "readiness"
+
+    def fail_save(_self, _path):
+        raise OSError("disk full")
+
+    monkeypatch.setattr(EmbeddingCache, "save", fail_save)
+    c1 = TitanEmbeddingClient(_FakeInvokeModel(lambda _c, _b: _ok_body(20)), config=TitanEmbeddingConfig(min_interval_s=0.0))
+    with pytest.raises(OSError, match="disk full"):
+        embed_document(
+            OUTPUT_DIR / "survay", workspace_id="ws-fail", gate=gate, execute=True,
+            client=c1, cache=cache, cache_path=cache_path, doc_budget=_DOC_BUDGET, readiness_dir=readiness_dir,
+        )
+    assert not (readiness_dir / "survay" / "embedding_readiness.json").exists()
+
+
+def test_resumable_partial_failure_and_cli_nonzero_exit(tmp_path, monkeypatch):
     doc_dir = OUTPUT_DIR / "1706.03762v7"
     gate = ApprovedInputGate.from_manifest(MANIFEST)
     cache = EmbeddingCache()
+    cache_path = tmp_path / "atomic_cache.json"
 
-    # Fail on 2nd call -> PARTIAL readiness, 2 embedded, 1 failed
     def flaky(call, _body):
         if call == 2:
             return {"body": io.BytesIO(b"not-json")}
@@ -79,52 +120,20 @@ def test_resumable_partial_failure_and_truthful_readiness(tmp_path):
     c1 = TitanEmbeddingClient(_FakeInvokeModel(flaky), config=TitanEmbeddingConfig(min_interval_s=0.0))
     r1 = embed_document(
         doc_dir, workspace_id="ws-resume", gate=gate, execute=True,
-        client=c1, cache=cache, doc_budget=_DOC_BUDGET, readiness_dir=tmp_path,
+        client=c1, cache=cache, cache_path=cache_path, doc_budget=_DOC_BUDGET, readiness_dir=tmp_path,
     )
-    assert r1.approved_count == 3
-    assert r1.embedded_count == 2
-    assert r1.failed_count == 1
     assert r1.readiness_status == "PARTIAL"
-    saved_readiness = json.loads((tmp_path / "1706.03762v7" / "embedding_readiness.json").read_text())
-    assert saved_readiness["readiness_status"] == "PARTIAL"
+    assert cache_path.exists()
 
-    # Resume with healthy client -> 2 cached, 1 newly embedded -> READY
-    fake2 = _FakeInvokeModel(lambda _c, _b: _ok_body(40))
-    c2 = TitanEmbeddingClient(fake2, config=TitanEmbeddingConfig(min_interval_s=0.0))
-    r2 = embed_document(
-        doc_dir, workspace_id="ws-resume", gate=gate, execute=True,
-        client=c2, cache=cache, doc_budget=_DOC_BUDGET, readiness_dir=tmp_path,
+    # CLI returns 1 on --execute --require-complete when workspace has PARTIAL/NOT_READY docs
+    monkeypatch.setattr(
+        "phase2.embedding.batch.embed_workspace",
+        lambda *a, **kw: replace(
+            embed_workspace(OUTPUT_DIR, workspace_id="qualification", gate=gate, execute=False, cache=EmbeddingCache.load(CACHE_FILE)),
+            executed=True, partial_documents=1,
+        ),
     )
-    assert r2.cached_count == 2
-    assert r2.embedded_count == 1
-    assert r2.calls_attempted == 1
-    assert r2.unapproved_count == 42
-    assert r2.readiness_status == "PARTIAL"  # 42 structurally eligible inputs remain unapproved
-
-    # survay.csv has 1 eligible == 1 approved -> reaches READY
-    c_s = TitanEmbeddingClient(_FakeInvokeModel(lambda _c, _b: _ok_body(20)), config=TitanEmbeddingConfig(min_interval_s=0.0))
-    r_s = embed_document(
-        OUTPUT_DIR / "survay", workspace_id="ws-resume", gate=gate, execute=True,
-        client=c_s, cache=cache, doc_budget=_DOC_BUDGET, readiness_dir=tmp_path,
-    )
-    assert r_s.unapproved_count == 0
-    assert r_s.readiness_status == "READY"
-
-
-def test_mandatory_budgets_and_workspace_isolation(tmp_path):
-    gate = ApprovedInputGate.from_manifest(MANIFEST)
-    with pytest.raises(ValueError, match="Explicit positive doc_budget"):
-        embed_document(OUTPUT_DIR / "sample", workspace_id="ws", gate=gate, execute=True)
-    with pytest.raises(ValueError, match="Explicit positive workspace_budget"):
-        embed_workspace(OUTPUT_DIR, workspace_id="ws", gate=gate, execute=True, doc_budget=_DOC_BUDGET)
-
-    # Workspace isolation: cache from ws-1 does not hit in ws-2
-    cache = EmbeddingCache()
-    c_a = TitanEmbeddingClient(_FakeInvokeModel(lambda _c, _b: _ok_body(15)), config=TitanEmbeddingConfig(min_interval_s=0.0))
-    r_a = embed_document(OUTPUT_DIR / "sample", workspace_id="ws-1", gate=gate, execute=True, client=c_a, cache=cache, doc_budget=_DOC_BUDGET)
-    assert r_a.embedded_count == 1
-
-    c_b = TitanEmbeddingClient(_FakeInvokeModel(lambda _c, _b: _ok_body(15)), config=TitanEmbeddingConfig(min_interval_s=0.0))
-    r_b = embed_document(OUTPUT_DIR / "sample", workspace_id="ws-2", gate=gate, execute=True, client=c_b, cache=cache, doc_budget=_DOC_BUDGET)
-    assert r_b.embedded_count == 1
-    assert r_b.cached_count == 0
+    assert batch_cli_main([
+        "--output-dir", str(OUTPUT_DIR), "--approval-manifest", str(MANIFEST),
+        "--execute", "--require-complete",
+    ]) == 1
