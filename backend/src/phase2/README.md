@@ -28,10 +28,16 @@ handlers, with no CLI or `argparse` dependencies in `src/phase2`.
   - `batch.py`: `embed_document` and `embed_workspace` service orchestration.
   - `titan.py` and `cache.py`: bounded Bedrock Titan V2 client and atomic
     content-hash cache.
+- `phase2.indexing`: Qdrant-backed dense vector indexing (`QdrantDenseIndexStore`,
+  `index_document`, `index_workspace`, `remove_document_from_index`,
+  `search_dense_index`) under `contracts.py`, `store.py`, and `service.py`, with
+  workspace isolation, deterministic `(workspace_id, document, input_id)` point
+  IDs preserving deduplicated records, stale-version cleanup, and atomic
+  `dense_index_manifest.json` publication.
 
 ## Evaluation tooling
 
 Benchmark-specific qualification scripts live outside `src/phase2` under
 `backend/scripts/qualify_titan_embeddings.py` and
-`backend/scripts/titan_qualification_specs.py`. Indexing and the Workspace
+`backend/scripts/titan_qualification_specs.py`. BM25, OKF, and the Workspace
 Knowledge Map belong to later features.
