@@ -28,16 +28,24 @@ handlers, with no CLI or `argparse` dependencies in `src/phase2`.
   - `batch.py`: `embed_document` and `embed_workspace` service orchestration.
   - `titan.py` and `cache.py`: bounded Bedrock Titan V2 client and atomic
     content-hash cache.
-- `phase2.indexing`: Qdrant-backed dense vector indexing (`QdrantDenseIndexStore`,
-  `index_document`, `index_workspace`, `remove_document_from_index`,
-  `search_dense_index`) under `contracts.py`, `store.py`, and `service.py`, with
-  workspace isolation, generation-scoped `uuid5(workspace_id:document:input_id:generation)`
-  point IDs, atomic `active_generations.json` publication switching, stale
-  generation cleanup, and `dense_index_manifest.json` publication.
+- `phase2.indexing`:
+  - Dense indexing: Qdrant-backed dense vector indexing (`QdrantDenseIndexStore`,
+    `index_document`, `index_workspace`, `remove_document_from_index`,
+    `search_dense_index`) under `contracts.py`, `store.py`, and `service.py`, with
+    workspace isolation, generation-scoped `uuid5(workspace_id:document:input_id:generation)`
+    point IDs, atomic `active_generations.json` publication switching, stale
+    generation cleanup, and `dense_index_manifest.json` publication.
+  - Lexical indexing: BM25Plus lexical indexing (`BM25LexicalIndexStore`,
+    `index_document_lexical`, `index_workspace_lexical`,
+    `remove_document_from_lexical_index`, `search_lexical_index`,
+    `tokenize_lexical`) under `lexical_contracts.py`, `lexical_tokenizer.py`,
+    `lexical_store.py`, and `lexical_service.py`, with independent admission
+    screening, generation-scoped atomic `active_lexical_generations.json`
+    switching, and process-local thread safety (`threading.RLock`).
 
 ## Evaluation tooling
 
 Benchmark-specific qualification scripts live outside `src/phase2` under
 `backend/scripts/qualify_titan_embeddings.py` and
-`backend/scripts/titan_qualification_specs.py`. BM25, OKF, and the Workspace
-Knowledge Map belong to later features.
+`backend/scripts/titan_qualification_specs.py`. Hybrid RRF, reranking, OKF, and
+the Workspace Knowledge Map belong to later features.

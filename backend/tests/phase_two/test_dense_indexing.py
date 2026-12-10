@@ -34,13 +34,13 @@ def test_full_corpus_indexing_deduplication_exclusions_and_exact_cosine_search(t
             index_state_dir=tmp_path / "idx_state",
         )
         assert rep.total_documents == 20
-        assert rep.indexed_documents == 7
-        assert rep.partial_documents == 13
+        assert rep.indexed_documents == 8
+        assert rep.partial_documents == 12
         assert rep.unavailable_documents == 0
         assert rep.total_indexed_records == 1122
         assert rep.total_deduplicated_records == 2
         assert rep.total_excluded_rejected == 61
-        assert rep.total_excluded_unresolved == 375
+        assert rep.total_excluded_unresolved == 373
         assert rep.total_excluded_failed == 0
 
         # Idempotent re-index replaces generation and cleans up old generation points
@@ -266,5 +266,5 @@ def test_consumed_structural_fragments_counted_as_structural_exclusions():
 
     cache = EmbeddingCache.load(CACHE_FILE)
     rep = embed_workspace(OUTPUT_DIR, workspace_id="qualification", gate=None, execute=False, cache=cache)
-    assert rep.structural_exclusions_inputs == 1179
-    assert rep.genuine_unresolved_inputs == 369
+    assert rep.structural_exclusions_inputs == 1181
+    assert rep.genuine_unresolved_inputs == 367

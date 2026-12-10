@@ -23,7 +23,7 @@
     "table_grid_missing": 2
   },
   "canonical_issues": 2,
-  "canonical_status": "PARTIAL",
+  "canonical_status": "COMPLETE",
   "coverage": {
     "canonical_narrative_bytes": 0,
     "duplicated_bytes": 0,
@@ -43,7 +43,7 @@
   "file": "NFHS_5_India_Districts_Factsheet_Data.xls",
   "flag_counts": {},
   "integrity": "chunked_artifact_only",
-  "manifest_sha256": "d18d6bca5e4db9b4892964258fe14632ba4949b3d6eed15ac4792745f0f9d105",
+  "manifest_sha256": "fe65f586281b7eda528fc82812e29a3860fbab48dbbb2340a02ae8345da2b0fc",
   "max_input_bytes": 4093,
   "missing_pages": [],
   "model_calls": 0,

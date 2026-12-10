@@ -27,6 +27,7 @@ STRUCTURAL_EXCLUSION_REASONS = frozenset({
     "source_table_component",
     "source_list_consumed_by_repair",
     "grouped_source_fragment",
+    "empty_workbook_sheet",
 })
 
 

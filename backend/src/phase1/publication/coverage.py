@@ -106,6 +106,13 @@ def classify_block(block, figures, source_version, *, attach_description=False, 
             return "evidence", None
         return "unresolved", "visual_description_unverified" if unverified_description else "figure_description_missing_or_unbound"
     if kind == "table":
+        if (
+            block.get("header_source") == "empty"
+            and not block.get("headers")
+            and not block.get("rows")
+            and block.get("row_count") == 0
+        ):
+            return "excluded", "empty_workbook_sheet"
         if not block.get("rows") and not (block.get("headers") and block.get("row_count") == 0):
             return "unresolved", "table_grid_missing"
         if block.get("rows") and not _has_meaningful_table_content(block):

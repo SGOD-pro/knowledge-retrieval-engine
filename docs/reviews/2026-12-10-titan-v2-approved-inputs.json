@@ -142,7 +142,7 @@
       "type": "dataset_schema",
       "content_sha256": "00e46d842b6f327c9f18b8918b5fd8ac3733c00625360c617a215b10421871e9",
       "source_version": "e482b990d74eb46b5ce5a6e10606b745a914d4b1b57838c1c6149e80ec8ad498",
-      "manifest_sha256": "d18d6bca5e4db9b4892964258fe14632ba4949b3d6eed15ac4792745f0f9d105",
+      "manifest_sha256": "fe65f586281b7eda528fc82812e29a3860fbab48dbbb2340a02ae8345da2b0fc",
       "utf8_bytes": 4093,
       "published_version": "9aadae7cfb718387"
     },
