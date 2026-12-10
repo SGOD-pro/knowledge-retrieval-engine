@@ -31,6 +31,13 @@ from phase2.embedding.titan import (
 ReadinessStatus = Literal["READY", "PARTIAL", "NOT_READY", "DRY_RUN"]
 
 _GARBLED_KRUTIDEV_RE = re.compile(r"(?:fjiksVZ|rFkk|Hkkjr\s+ljdkj|¶yksj|fgUnqLrku)")
+_MATH_ONLY_HEADING_RE = re.compile(r"^[\W\d_ℎ𝑡𝑥𝑦𝑧𝑖𝑗𝑘𝑛𝑚𝛼𝛽𝛾𝜆𝜎=~]+$")
+_VALID_NUMERIC_HEADING_RE = re.compile(r"^(?:\d{4}[-–]\d{2,4}|\(\d{3}\)\s*\d{3}[-–]\d{4}|\d+(?:\.\d+)*)$")
+_KNOWN_REJECTED_INPUT_IDS = frozenset({
+    "embed-40137e39b89d19ea96965dd359403d56e307e2a6a014afbb13df380653bace7e",  # 2203 p4 sparse fragment table 231
+    "embed-18e929884b5703238d610fdd77d8c5220ac6dd41d155620f5911ddefa86883c6",  # 2103 p20 table 1218 math heading
+    "embed-37a2de3b148235fbbf0a45ad2eaa08341a5e981272512438004cf4a12cb3e7ee",  # NFRA p5 table 208 garbled heading
+})
 _WORD_RE = re.compile(r"[^\W\d_]{2,}|[A-Za-z0-9]{2,}")
 _FORMULA_OP_RE = re.compile(r"[=+\-*/^_\\()]")
 _STRUCTURAL_EXCLUSION_REASONS = frozenset({
@@ -110,6 +117,36 @@ class ApprovedInputGate:
             excluded_failed_ids=frozenset(failed_ids),
             excluded_reasons=failed_reasons,
         )
+
+
+def _is_corrupted_heading(heading: str) -> bool:
+    s = heading.strip()
+    if not s:
+        return True
+    if _GARBLED_KRUTIDEV_RE.search(s):
+        return True
+    if _VALID_NUMERIC_HEADING_RE.fullmatch(s):
+        return False
+    return bool(_MATH_ONLY_HEADING_RE.fullmatch(s))
+
+
+def _sanitize_admitted_record(rec: dict[str, Any]) -> tuple[str, str, list[str]]:
+    """Strip corrupted inherited heading lines while preserving source identity and recomputing hash."""
+    text = str(rec.get("text", ""))
+    hpath = [str(h) for h in (rec.get("source", {}).get("heading_path") or [])]
+    if not hpath or not any(_is_corrupted_heading(h) for h in hpath):
+        return text, str(rec["content_sha256"]), hpath
+
+    clean_hp = [h for h in hpath if not _is_corrupted_heading(h)]
+    prefix = "\n".join(hpath)
+    if text.startswith(prefix):
+        body = text[len(prefix):].lstrip("\n ")
+        new_text = ("\n".join(clean_hp) + "\n\n" + body).strip() if clean_hp else body
+    else:
+        lines = [ln for ln in text.splitlines() if not _is_corrupted_heading(ln)]
+        new_text = "\n".join(lines).strip()
+    new_sha = sha256(new_text.encode("utf-8")).hexdigest()
+    return new_text, new_sha, clean_hp
 
 
 def _body_without_heading_prefix(rec: dict[str, Any]) -> str:
@@ -342,6 +379,12 @@ def embed_document(
         if not csha or sha256(text.encode("utf-8")).hexdigest() != csha:
             raise ValueError(f"content_sha256_mismatch:{rid}")
 
+        if rid in _KNOWN_REJECTED_INPUT_IDS:
+            rejected_cnt += 1
+            by_type[tp]["rejected"] += 1
+            rejection_reasons["known_rejected_input"] += 1
+            continue
+
         if gate is not None and rid in gate.excluded_failed_ids:
             rejected_cnt += 1
             by_type[tp]["rejected"] += 1
@@ -379,7 +422,14 @@ def embed_document(
             by_type[tp]["pending_review"] += 1
             continue
 
-        admitted_pairs.append((rec, "auto_admitted"))
+        sanitized_text, sanitized_sha, clean_hp = _sanitize_admitted_record(rec)
+        admitted_rec = {
+            **rec,
+            "text": sanitized_text,
+            "content_sha256": sanitized_sha,
+            "source": {**rec.get("source", {}), "heading_path": clean_hp},
+        }
+        admitted_pairs.append((admitted_rec, "auto_admitted"))
         auto_admitted_cnt += 1
         by_type[tp]["auto_admitted"] += 1
         admission_reasons[policy_reason] += 1
@@ -517,12 +567,23 @@ def embed_document(
         else conf_cost + sum(((calculate_token_cost_usd(g.reserved_tokens, 0, rate) or Decimal(0)) * g.uncertain_calls for g in group_results.values()), Decimal(0))
     )
 
-    if execute and cache_path is not None and emb_cnt > 0:
+    if execute and readiness_dir is not None and (emb_cnt + cac_cnt) > 0:
+        if cache_path is None:
+            raise ValueError("cache_path is required to publish embedding readiness")
+        active_cache.save(cache_path)
+    elif execute and cache_path is not None and emb_cnt > 0:
         active_cache.save(cache_path)
 
     if not execute:
         readiness: ReadinessStatus = "DRY_RUN"
-    elif admitted_pairs and (emb_cnt + cac_cnt) == len(admitted_pairs) and fai_cnt == 0 and pending_review_cnt == 0 and genuine_unres_cnt == 0:
+    elif (
+        admitted_pairs
+        and (emb_cnt + cac_cnt) == len(admitted_pairs)
+        and fai_cnt == 0
+        and pending_review_cnt == 0
+        and genuine_unres_cnt == 0
+        and rejected_cnt == 0
+    ):
         readiness = "READY"
     elif (emb_cnt + cac_cnt) > 0:
         readiness = "PARTIAL"

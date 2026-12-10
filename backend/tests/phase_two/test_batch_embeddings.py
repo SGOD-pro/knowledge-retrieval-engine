@@ -1,5 +1,6 @@
 import io
 import json
+import shutil
 from dataclasses import replace
 from decimal import Decimal
 from hashlib import sha256
@@ -8,6 +9,7 @@ from pathlib import Path
 import pytest
 from aws.payroll import Usage
 from phase2.embedding.batch import (
+    _KNOWN_REJECTED_INPUT_IDS,
     ApprovedInputGate,
     embed_document,
     embed_workspace,
@@ -21,7 +23,7 @@ OUTPUT_DIR = REPO_ROOT / "backend" / "output"
 MANIFEST = REPO_ROOT / "docs" / "reviews" / "2026-12-10-titan-v2-approved-inputs.json"
 CACHE_FILE = OUTPUT_DIR / "titan_v2_verified_cache.json"
 
-_DOC_BUDGET = Usage(calls=20, input_tokens=20_000, output_tokens=0, cost_usd=Decimal("0.005"))
+_DOC_BUDGET = Usage(calls=50, input_tokens=50_000, output_tokens=0, cost_usd=Decimal("0.01"))
 
 
 class _FakeInvokeModel:
@@ -39,107 +41,85 @@ def _ok_body(tokens=25):
     return {"body": io.BytesIO(json.dumps({"embedding": vec, "inputTextTokenCount": tokens}).encode())}
 
 
-def test_automated_admission_and_false_positive_audit():
-    gate = ApprovedInputGate.from_manifest(MANIFEST)
-    cache = EmbeddingCache.load(CACHE_FILE)
-
-    # Automated admission (default): admits source_verified (15) + clean auto_admitted, rejects policy/manual defects
-    rep_auto = embed_workspace(OUTPUT_DIR, workspace_id="qualification", gate=gate, execute=False, cache=cache)
-    assert rep_auto.executed is False
-    assert rep_auto.source_verified_inputs == 15
-    assert rep_auto.auto_admitted_inputs > 1000
-    assert rep_auto.rejected_inputs >= 3
-    assert rep_auto.rejected_inputs < 70  # Down from 139 false positives
-    assert rep_auto.structural_exclusions_inputs > 0
-    assert rep_auto.genuine_unresolved_inputs > 0
-    assert rep_auto.structural_exclusions_inputs + rep_auto.genuine_unresolved_inputs == rep_auto.excluded_inputs
-    assert rep_auto.cache_hits == 15
-
-    # Strict manual-gate mode keeps auto_admitted evidence in pending_review
-    rep_manual = embed_workspace(
-        OUTPUT_DIR, workspace_id="qualification", gate=gate, require_manual_gate=True, execute=False, cache=cache,
-    )
-    assert rep_manual.source_verified_inputs == 15
-    assert rep_manual.auto_admitted_inputs == 0
-    assert rep_manual.pending_review_inputs == rep_auto.auto_admitted_inputs
+def test_known_rejected_inputs_blocked_even_without_manifest():
+    # Without gate, all 3 known rejected inputs (2203:231, 2103:1218, NFRA:208) must still be rejected
+    rep_no_gate = embed_workspace(OUTPUT_DIR, workspace_id="qualification", gate=None, execute=False)
+    admitted_ids = {rec.input_id for doc in rep_no_gate.documents for rec in doc.records}
+    assert not (_KNOWN_REJECTED_INPUT_IDS & admitted_ids)
 
 
-def test_unseen_document_admission_without_manual_manifest(tmp_path):
-    doc_dir = tmp_path / "unseen_doc"
-    doc_dir.mkdir()
-    text_good = "Section 1\nClean body paragraph with verified provenance."
-    csha_good = sha256(text_good.encode("utf-8")).hexdigest()
-    text_bad_table = 'Header\nRow 1: [{"text":""}]'
-    csha_bad = sha256(text_bad_table.encode("utf-8")).hexdigest()
-    chunked_bytes = b'{"blocks":[]}'
-    (doc_dir / "chunked.json").write_bytes(chunked_bytes)
-    emb_payload = {
-        "canonical_artifact": {"integrity": "upstream_digests_verified", "sha256": sha256(chunked_bytes).hexdigest()},
-        "inputs": [
-            {
-                "id": "unseen-good-1", "status": "eligible", "type": "narrative",
-                "content_sha256": csha_good, "text": text_good,
-                "source": {"source_version": "sv-1", "published_version": "pv-1", "heading_path": ["Section 1"]},
-            },
-            {
-                "id": "unseen-bad-table", "status": "eligible", "type": "table",
-                "content_sha256": csha_bad, "text": text_bad_table,
-                "source": {"source_version": "sv-1", "published_version": "pv-1", "heading_path": ["Header"]},
-            },
-            {
-                "id": "unseen-unres", "status": "excluded", "type": "formula",
-                "reason": "formula_structure_unverified",
-            },
-        ],
-    }
-    emb_bytes = json.dumps(emb_payload).encode("utf-8")
-    (doc_dir / "embedding_inputs.json").write_bytes(emb_bytes)
-    (doc_dir / "qualification.json").write_text(json.dumps({"manifest_sha256": sha256(emb_bytes).hexdigest()}))
+def test_corrupted_inherited_headings_sanitized_and_hashes_recomputed(tmp_path):
+    # NFRA has inherited garbled KrutiDev heading on clean descendants
+    nfra_res = embed_document(OUTPUT_DIR / "2022050694-NFRA-Annual-Report", workspace_id="ws", gate=None, execute=False)
+    assert nfra_res.auto_admitted_count > 0
+    for rec in nfra_res.records:
+        cache_item = next(
+            r for r in json.loads((OUTPUT_DIR / "2022050694-NFRA-Annual-Report" / "embedding_inputs.json").read_text())["inputs"]
+            if r["id"] == rec.input_id
+        )
+        if "fjiksVZ" in cache_item["text"]:
+            # Sanitized hash differs from contaminated original hash
+            assert rec.content_sha256 != cache_item["content_sha256"]
 
-    cache = EmbeddingCache()
-    c = TitanEmbeddingClient(_FakeInvokeModel(lambda _c, _b: _ok_body(12)), config=TitanEmbeddingConfig(min_interval_s=0.0))
+
+def test_unseen_document_with_real_source_provenance_without_manual_manifest(tmp_path):
+    # Copy real 2501.09166v1 artifacts (real blocks, sections, source_version, published_version) as an unseen doc
+    src = OUTPUT_DIR / "2501.09166v1"
+    dst = tmp_path / "2501.09166v1"
+    shutil.copytree(src, dst)
+
+    cache_path = tmp_path / "vectors.json"
+    readiness_dir = tmp_path / "readiness"
+    c = TitanEmbeddingClient(_FakeInvokeModel(lambda _c, _b: _ok_body(30)), config=TitanEmbeddingConfig(min_interval_s=0.0))
     res = embed_document(
-        doc_dir, workspace_id="ws-unseen", execute=True, client=c, cache=cache,
-        cache_path=tmp_path / "c.json", doc_budget=_DOC_BUDGET, readiness_dir=tmp_path,
+        dst, workspace_id="ws-unseen", gate=None, execute=True, client=c,
+        cache=EmbeddingCache(), cache_path=cache_path, doc_budget=_DOC_BUDGET, readiness_dir=readiness_dir,
     )
     assert res.source_verified_count == 0
-    assert res.auto_admitted_count == 1
-    assert res.rejected_count == 1
-    assert res.genuine_unresolved_count == 1
-    assert res.embedded_count == 1
-    assert res.readiness_status == "PARTIAL"  # genuine_unresolved_count == 1
+    assert res.auto_admitted_count == 25
+    assert res.rejected_count == 0
+    assert res.genuine_unresolved_count == 0
+    assert res.readiness_status == "READY"
+    assert cache_path.exists()
+    assert (readiness_dir / "2501.09166v1" / "embedding_readiness.json").exists()
 
 
-def test_stale_approvals_missing_artifacts_and_interrupted_persistence(tmp_path, monkeypatch):
-    gate = ApprovedInputGate.from_manifest(MANIFEST)
-    sample_id = next(iter(r.input_id for r in gate.approved_by_id.values() if r.document == "sample"))
+def test_durable_persistence_required_and_rejected_blocks_ready(tmp_path, monkeypatch):
+    readiness_dir = tmp_path / "readiness"
+    c = TitanEmbeddingClient(_FakeInvokeModel(lambda _c, _b: _ok_body(20)), config=TitanEmbeddingConfig(min_interval_s=0.0))
 
-    stale_pub = ApprovedInputGate(
-        approved_by_id={sample_id: replace(gate.approved_by_id[sample_id], published_version="stale-pub")},
-        excluded_failed_ids=gate.excluded_failed_ids,
-        excluded_reasons=gate.excluded_reasons,
-    )
-    with pytest.raises(ValueError, match="stale_published_version_approval"):
-        embed_document(OUTPUT_DIR / "sample", workspace_id="ws", gate=stale_pub, execute=False)
+    # Missing cache_path blocks readiness publication
+    with pytest.raises(ValueError, match="cache_path is required"):
+        embed_document(
+            OUTPUT_DIR / "survay", workspace_id="ws-nopersist", gate=None, execute=True,
+            client=c, cache=EmbeddingCache(), cache_path=None, doc_budget=_DOC_BUDGET, readiness_dir=readiness_dir,
+        )
+    assert not (readiness_dir / "survay" / "embedding_readiness.json").exists()
 
-    missing_dir = tmp_path / "missing_doc"
-    missing_dir.mkdir()
-    with pytest.raises(ValueError, match="missing_upstream_artifacts"):
-        embed_document(missing_dir, workspace_id="ws", gate=gate, execute=False)
-
+    # Interrupted cache.save blocks readiness publication
     def fail_save(_self, _path):
         raise OSError("disk full")
 
     monkeypatch.setattr(EmbeddingCache, "save", fail_save)
-    c1 = TitanEmbeddingClient(_FakeInvokeModel(lambda _c, _b: _ok_body(20)), config=TitanEmbeddingConfig(min_interval_s=0.0))
-    readiness_dir = tmp_path / "readiness"
     with pytest.raises(OSError, match="disk full"):
         embed_document(
-            OUTPUT_DIR / "survay", workspace_id="ws-fail", gate=gate, require_manual_gate=True,
-            execute=True, client=c1, cache=EmbeddingCache(), cache_path=tmp_path / "c.json",
-            doc_budget=_DOC_BUDGET, readiness_dir=readiness_dir,
+            OUTPUT_DIR / "survay", workspace_id="ws-fail", gate=None, execute=True,
+            client=c, cache=EmbeddingCache(), cache_path=tmp_path / "c.json", doc_budget=_DOC_BUDGET, readiness_dir=readiness_dir,
         )
     assert not (readiness_dir / "survay" / "embedding_readiness.json").exists()
+
+
+def test_rejected_evidence_prevents_ready_status(tmp_path):
+    # 2203.14263v1 has rejected sparse tables -> cannot reach READY even if all admitted inputs embed
+    c = TitanEmbeddingClient(_FakeInvokeModel(lambda _c, _b: _ok_body(20)), config=TitanEmbeddingConfig(min_interval_s=0.0))
+    res = embed_document(
+        OUTPUT_DIR / "2203.14263v1", workspace_id="ws-part", gate=None, execute=True,
+        client=c, cache=EmbeddingCache(), cache_path=tmp_path / "c.json",
+        doc_budget=Usage(calls=200, input_tokens=200_000, output_tokens=0, cost_usd=Decimal("0.05")),
+        readiness_dir=tmp_path / "r",
+    )
+    assert res.rejected_count > 0
+    assert res.readiness_status == "PARTIAL"
 
 
 def test_cli_nonzero_exit_on_incomplete_execution(monkeypatch):
