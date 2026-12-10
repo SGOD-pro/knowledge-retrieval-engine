@@ -9,6 +9,7 @@ from phase1.repair.contracts import (
     _Heading,
 )
 from phase1.repair.markdown_patterns import (
+    _FIGURE_CAPTION,
     _GENERIC_ALT,
     _HEADING,
     _IMAGE,
@@ -26,10 +27,8 @@ from phase1.repair.vision.description import (
     DESCRIPTION_LABEL,
 )
 from phase1.repair.vision.eligibility import (
-    FIGURE_4_BOX,
-    FIGURE_4_CAPTION,
-    architecture_fragment,
     exclusion_reason,
+    fragment_sized_image,
     unreadable,
 )
 from phase1.repair.vision.rendering import (
@@ -118,29 +117,23 @@ def detect_headings_and_figures(
                 # Publish the durable key when supplied instead of an expiring signed URL.
                 native_figure["source"] = asset.uri if asset else ref.partition("?")[0]
                 native_figure["markdown_line"] = index + 1
-                if alt and not _GENERIC_ALT.fullmatch(alt):
-                    native_figure["alt_text"] = alt
             reason = exclusion_reason(
                 native_figure, source.page_layout(page) if native_figure.get("role") == "text" else None,
             )
-            if architecture_fragment(native_figure, source_sha256=source.source_sha256):
-                group_id = f"figure-{page}-architecture"
-                figures_to_repair.figure_groups[group_id] = (FIGURE_4_CAPTION, fig_id)
-                figures_to_repair.image_skips[fig_id] = "grouped_source_fragment"
-                native_figure.update(exclusion_reason=figures_to_repair.image_skips[fig_id], figure_id=group_id)
-                caption_line = next(
-                    (row for row, text in source.active if row > index and text.strip() == FIGURE_4_CAPTION),
-                    index,
-                )
-                figures_to_repair.source_figures[group_id] = SourceFigureTarget(
-                    page, FIGURE_4_BOX, [RepairIssue("image", caption_line + 1, page, group_id)],
-                )
-                figures_to_repair.image_eligible.add(group_id)
-                continue
             if reason:
                 native_figure["exclusion_reason"] = reason
                 figures_to_repair.image_skips[fig_id] = reason
                 continue
+            if fragment_sized_image(fig_bbox) and (
+                native_figure.get("caption") or _FIGURE_CAPTION.fullmatch(existing.rstrip())
+            ):
+                # The caption can describe a larger figure than the raster tile covers.
+                figures_to_repair.image_eligible.add(fig_id)
+                native_figure["structural_unresolved_reason"] = "figure_extent_unverified"
+                changes.issues.append(RepairIssue("image", index + 1, page, fig_id, "figure_extent_unverified"))
+                continue
+            if native_figure and alt and not _GENERIC_ALT.fullmatch(alt):
+                native_figure["alt_text"] = alt
             previous_description = existing.removeprefix(DESCRIPTION_LABEL).strip()
             if existing.startswith(DESCRIPTION_LABEL) and previous_description and not unreadable(previous_description):
                 if native_figure:

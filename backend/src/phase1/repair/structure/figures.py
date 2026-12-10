@@ -11,7 +11,6 @@ from phase1.publication import FIGURE_TYPES, IMAGE_LINK, normalized
 from phase1.publication.tables import markdown_tables
 from phase1.repair.deterministic.rules import RuleProposal, normalize_glyphs
 from phase1.repair.structure.layout import SourceText, text_rows_in_box
-from phase1.repair.vision.eligibility import FIGURE_4_BOX
 
 _CAPTION = re.compile(r"^Figure\s+\d+\s*[:.]", re.I)
 _TABLE_CAPTION = re.compile(r"^Table\s+\d+\s*[:.]", re.I)
@@ -215,9 +214,6 @@ def figure_proposals(lines, active, blocks, anchors, page_layout, page_texts, *,
         labels = [span.text for span in spans if span not in numbers]
         labels.extend(axis[1] for span in numbers if (axis := _TICKS_WITH_AXIS.fullmatch(span.text)))
         axes = [label for label in labels if _AXIS.fullmatch(label)]
-        architecture = any(block.get("exclusion_reason") == "grouped_source_fragment" for block in members)
-        if architecture:
-            labels, numbers = [span.text for span in spans], []
         # A vector plot can have no native image or grid. Require a
         # rotated axis label as well as positioned ticks before treating its
         # otherwise prose-shaped blocks as figure components.
@@ -247,16 +243,6 @@ def figure_proposals(lines, active, blocks, anchors, page_layout, page_texts, *,
             if not parent.get("content") and children and parent["id"] not in ids and all(child in ids for child in children):
                 updates[str(parent["id"])] = {"exclusion_reason": "source_figure_component", "figure_id": ident}
                 ids.append(parent["id"])
-
-        if architecture:
-            left, bottom, right, top = FIGURE_4_BOX
-            if any(
-                block["id"] not in ids and block.get("page") == page
-                and (bounds := block.get("bbox")) and len(bounds) == 4
-                and left <= bounds[0] <= bounds[2] <= right and bottom <= bounds[1] <= bounds[3] <= top
-                for block in blocks
-            ):
-                continue
 
         end = stop + 1
         # A hanging caption continuation may have been extracted as a separate paragraph.

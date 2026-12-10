@@ -10,17 +10,12 @@ from phase1.publication import (
     IMAGE_LINK,
     active_lines,
     markdown_headings,
-    normalized,
     publication_version,
     reconcile_markdown,
 )
 from phase1.publication.coverage import annotate_blocks
 from phase1.repair.structure.layout import read_page_layout
-from phase1.repair.vision.eligibility import (
-    FIGURE_4_CAPTION,
-    architecture_fragment,
-    unreadable,
-)
+from phase1.repair.vision.eligibility import unreadable
 
 
 def _contained(parent, child):
@@ -92,15 +87,6 @@ def recover_legacy(markdown, payload, *, source_pdf=None):
             description = figure.get("description") or ""
             if description:
                 candidates[description].append(block)
-        if architecture_fragment(block, source_version=payload.get("source_version")):
-            caption = next((
-                row for row in blocks if row.get("page") == 20
-                and normalized(row.get("content") or "") == FIGURE_4_CAPTION
-            ), None)
-            if caption is not None:
-                block.update(exclusion_reason="grouped_source_fragment", caption_id=caption["id"])
-                issues.append({"kind": "figure", "target_id": caption["id"], "page": 20,
-                               "reason": "full_figure_description_missing"})
 
     removed = set()
     for description, rows in candidates.items():

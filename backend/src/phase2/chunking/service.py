@@ -173,7 +173,10 @@ class ContextAwareChunker:
 
         status = data.get("document_status", data.get("extraction_status"))
         status_value = str(status or "").upper()
-        if status_value in {"FAILED", "FAILURE", "ERROR"} or not coverage["evidence"]:
+        offline_review = status_value == "PARTIAL" and bool(blocks) and any(
+            issue.get("reason") == "offline_visual_layout_unverified" for issue in issues
+        )
+        if status_value in {"FAILED", "FAILURE", "ERROR"} or (not coverage["evidence"] and not offline_review):
             final_status = "FAILED"
         elif (
             status_value in {"PARTIAL", "INCOMPLETE"} or issues or missing_pages

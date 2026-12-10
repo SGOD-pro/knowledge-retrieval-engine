@@ -104,6 +104,14 @@ def load_document_rejections(doc_dir: Path) -> EvidenceRejectionSet:
 
 
 def load_verified_document_inputs(doc_dir: Path) -> tuple[str, list[dict[str, Any]], list[dict[str, Any]]]:
+    """Load the verified manifest digest and its eligible and excluded inputs."""
+    manifest_sha, eligible, unresolved, _ = load_document_admission_inputs(doc_dir)
+    return manifest_sha, eligible, unresolved
+
+
+def load_document_admission_inputs(
+    doc_dir: Path,
+) -> tuple[str, list[dict[str, Any]], list[dict[str, Any]], tuple[str, ...]]:
     """Load embedding_inputs.json and verify upstream qualification and canonical digests."""
     emb_path = doc_dir / "embedding_inputs.json"
     qual_path = doc_dir / "qualification.json"
@@ -126,7 +134,12 @@ def load_verified_document_inputs(doc_dir: Path) -> tuple[str, list[dict[str, An
     inputs = e_data.get("inputs", [])
     eligible = [r for r in inputs if r.get("status") == "eligible"]
     unresolved = [r for r in inputs if r.get("status") != "eligible"]
-    return manifest_sha, eligible, unresolved
+    # Offline visual gaps can have no canonical block or excluded input.
+    coverage_blockers = tuple(sorted({
+        issue["reason"] for issue in e_data.get("canonical_issues", ())
+        if issue.get("reason") in {"offline_visual_layout_unverified", "offline_pdf_text_layer_missing"}
+    }))
+    return manifest_sha, eligible, unresolved, coverage_blockers
 
 
 def admit_document_inputs(
@@ -196,18 +209,20 @@ def admit_document_inputs(
                 raise ValueError(f"stale_source_version_approval:{rid}")
             if str(src.get("published_version", "")) != pin.published_version:
                 raise ValueError(f"stale_published_version_approval:{rid}")
-            admitted_rec = {**rec, "original_content_sha256": csha, "sanitized": False}
-            admitted_pairs.append((admitted_rec, "source_verified"))
-            source_verified_cnt += 1
-            by_type[tp]["source_verified"] += 1
-            admission_reasons["source_verified"] += 1
-            continue
 
         ok, policy_reason = evaluate_evidence_admission(rec)
         if not ok:
             rejected_cnt += 1
             by_type[tp]["rejected"] += 1
             rejection_reasons[policy_reason] += 1
+            continue
+
+        if gate is not None and rid in gate.approved_by_id:
+            admitted_rec = {**rec, "original_content_sha256": csha, "sanitized": False}
+            admitted_pairs.append((admitted_rec, "source_verified"))
+            source_verified_cnt += 1
+            by_type[tp]["source_verified"] += 1
+            admission_reasons["source_verified"] += 1
             continue
 
         if require_manual_gate:

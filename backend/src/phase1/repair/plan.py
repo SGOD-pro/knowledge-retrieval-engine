@@ -34,7 +34,6 @@ class RepairPlan:
 class FigureTargets:
     figure_references_seen: Counter[str] = field(default_factory=Counter)
     image_skips: dict[str, str] = field(default_factory=dict)
-    figure_groups: dict[str, tuple[str, str]] = field(default_factory=dict)
     image_eligible: set[str] = field(default_factory=set)
     images: dict[_ImageAsset, list[RepairIssue]] = field(default_factory=lambda: defaultdict(list))
     source_figures: dict[str, SourceFigureTarget] = field(default_factory=dict)

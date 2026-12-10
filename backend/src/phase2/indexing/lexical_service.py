@@ -12,8 +12,8 @@ from typing import Any
 
 from phase2.embedding.admission import (
     admit_document_inputs,
+    load_document_admission_inputs,
     load_document_rejections,
-    load_verified_document_inputs,
 )
 from phase2.embedding.contracts import ApprovedInputGate
 from phase2.embedding.persistence import atomic_write_json
@@ -54,7 +54,7 @@ def index_document_lexical(
     t0 = time.perf_counter()
     generation_id = uuid.uuid4().hex[:16]
 
-    manifest_sha, eligible, unresolved = load_verified_document_inputs(doc_dir)
+    manifest_sha, eligible, unresolved, coverage_blockers = load_document_admission_inputs(doc_dir)
     rejections = load_document_rejections(doc_dir)
     admission = admit_document_inputs(
         doc_dir.name,
@@ -102,7 +102,7 @@ def index_document_lexical(
 
         if not records:
             status: LexicalIndexStatus = "UNAVAILABLE"
-        elif admission.rejected_count == 0 and admission.genuine_unresolved_count == 0:
+        elif admission.rejected_count == 0 and admission.genuine_unresolved_count == 0 and not coverage_blockers:
             status = "INDEXED"
         else:
             status = "PARTIAL"
@@ -126,6 +126,7 @@ def index_document_lexical(
             index_sha256=index_sha,
             build_ms=round((time.perf_counter() - t0) * 1000.0, 3),
             index_generation=generation_id,
+            coverage_blockers=coverage_blockers,
         )
         if index_state_dir is not None:
             atomic_write_json(index_state_dir / doc_dir.name / "lexical_index_manifest.json", asdict(result))

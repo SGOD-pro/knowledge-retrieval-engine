@@ -16,8 +16,8 @@ from phase1.audit.pricing import calculate_token_cost_usd, lookup_rate
 from phase2.embedding.admission import (
     admit_document_inputs,
     evaluate_evidence_admission,
+    load_document_admission_inputs,
     load_document_rejections,
-    load_verified_document_inputs,
 )
 from phase2.embedding.cache import EmbeddingCache, EmbeddingCacheEntry, embedding_cache_key
 from phase2.embedding.contracts import (
@@ -189,7 +189,7 @@ def embed_document(
     if execute and readiness_dir is not None and cache_path is None:
         raise ValueError("cache_path is required to publish embedding readiness")
 
-    manifest_sha, eligible, unresolved = load_verified_document_inputs(doc_dir)
+    manifest_sha, eligible, unresolved, coverage_blockers = load_document_admission_inputs(doc_dir)
     doc_rejections = rejections if rejections is not None else load_document_rejections(doc_dir)
     admission = admit_document_inputs(
         doc_dir.name, manifest_sha, eligible, unresolved,
@@ -258,6 +258,7 @@ def embed_document(
         outcomes=outcomes, group_results=group_results,
         deduplicated_count=max(0, len(admission.admitted_pairs) - len(dedup)),
         rate=rate, execute=execute,
+        coverage_blockers=coverage_blockers,
     )
     if execute:
         persist_cache_for_execution(

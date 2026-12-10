@@ -2,24 +2,18 @@
 
 import io
 import re
+from math import isfinite
 
 from phase1.repair.structure.layout import text_rows_in_box
 
-# Independently inspected source. The ODL tile is one node of the Figure 4
-# architecture, whose connectors and other nodes lie outside the tile.
-_FIGURE_4_SHA256 = "bce22600474513c61b8c47701d19275bb465dae909f1ede1598521dcf0ba57da"
-_FIGURE_4_VERSION = "98890697-c6b0-58e3-92e4-5bb5cbe6707e"
-_FIGURE_4_TILE = [351.718, 497.554, 364.234, 507.302]
-FIGURE_4_CAPTION = "Figure 4: Architecture for Synthetic Dataset with averaging at zeroth Layer"
-FIGURE_4_BOX: list[float] = [194, 426, 415, 566]
-
-
-def architecture_fragment(block, *, source_sha256=None, source_version=None):
-    return (
-        (source_sha256 == _FIGURE_4_SHA256 or source_version == _FIGURE_4_VERSION)
-        and str(block.get("id")) == "72" and block.get("page") == 20
-        and list(block.get("bbox") or ()) == _FIGURE_4_TILE
-    )
+def fragment_sized_image(box):
+    """Identify a raster tile no larger than a quarter inch per side in ODL PDF points."""
+    if not isinstance(box, (tuple, list)) or len(box) != 4 or any(
+        type(value) not in (int, float) or not isfinite(value) for value in box
+    ):
+        return False
+    left, bottom, right, top = box
+    return 0 < right - left <= 18 and 0 < top - bottom <= 18
 
 
 def unreadable(text):

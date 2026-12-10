@@ -21,6 +21,9 @@ handlers, with no CLI or `argparse` dependencies in `src/phase2`.
   - `sanitization.py`: leading corrupted inherited heading cleanup.
   - `admission.py`: evidence-type-specific admission and version-bound
     `evidence_rejections.json` / `ApprovedInputGate` screening.
+    A positive approval can satisfy manual review after the same admission policy
+    required for automatic inputs. Document-wide offline visual coverage blockers
+    stay visible in readiness and lexical status independently of excluded input counts.
   - `persistence.py`: atomic cache, `embedding_payloads.json`, and
     `embedding_readiness.json` writers.
   - `readiness.py`: truthful `READY` / `PARTIAL` / `NOT_READY` / `DRY_RUN`

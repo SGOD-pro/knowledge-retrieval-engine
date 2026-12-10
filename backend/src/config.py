@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     DYNAMODB_TABLE_NAME: str = "kre-table"
     ODL_PARSER_LAMBDA_NAME: str = "odl-parser-lambda-prod"
     ODL_LAMBDA_TIMEOUT_S: int = 120
+    ODL_HYBRID_ENABLED: bool = True
+    ODL_SAVE_IMAGES: bool = False
     
     PDF_MAX_SIZE_BYTES: int = 50 * 1024 * 1024
 

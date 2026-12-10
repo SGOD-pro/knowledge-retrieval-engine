@@ -120,11 +120,6 @@ def reconcile_targets(
     plan.headings = [heading for heading in plan.headings if heading.line - 1 not in resolved_lines]
     figures_to_repair.images = {asset: pending for asset, targets in figures_to_repair.images.items()
               if (pending := [issue for issue in targets if issue.target_id not in handled_figures])}
-    for group_id, (_, fragment_id) in list(figures_to_repair.figure_groups.items()):
-        if fragment_id in handled_figures:
-            figures_to_repair.figure_groups.pop(group_id)
-            figures_to_repair.source_figures.pop(group_id)
-            figures_to_repair.image_eligible.discard(group_id)
     figures_to_repair.source_figures = {tid: item for tid, item in figures_to_repair.source_figures.items() if tid not in handled_figures}
     for tid in handled_figures & source.figure_blocks.keys():
         figures_to_repair.image_skips[tid] = "source_figure_component"

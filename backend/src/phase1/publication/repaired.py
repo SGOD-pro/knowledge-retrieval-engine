@@ -17,7 +17,6 @@ from phase1.repair.deterministic.service import DeterministicRepairReport
 from phase1.repair.markdown_patterns import _HEADING, _IMAGE
 from phase1.repair.structure.fragments import FragmentFigure
 from phase1.repair.structure.layout import PageLayout, SourceTable
-from phase1.repair.vision.eligibility import FIGURE_4_BOX
 
 
 @dataclass(frozen=True, slots=True)
@@ -36,8 +35,7 @@ def project_repair(
     unresolved_table_fragments: dict[int, str], all_regions: list[_DamagedRegion],
     fragment_figures: dict[str, FragmentFigure], local_tables: dict[str, SourceTable],
     published_regions: dict[str, str], positioned_tables: dict[str, tuple[int, list[int]]],
-    geometric_figures: dict[str, dict[str, Any]], figure_groups: dict[str, tuple[str, str]],
-    figure_blocks: dict[str, dict[str, Any]], active: list[tuple[int, str]],
+    geometric_figures: dict[str, dict[str, Any]], figure_blocks: dict[str, dict[str, Any]],
     page_layout: Callable[[int | None], PageLayout | None] | None,
     figure_descriptions: dict[str, FigureDescriptionRecord], document_id: str, active_version: str,
     issues: list[RepairIssue],
@@ -148,14 +146,6 @@ def project_repair(
         block = dict(block)
         block["markdown_line"] = region_origins.get(block.pop("_repair_origin"))
         insertions.append(block)
-
-    for group_id, (caption, fragment_id) in figure_groups.items():
-        fragment = figure_blocks[fragment_id]
-        insertions.append({
-            "id": group_id, "type": "figure", "page": fragment["page"], "bbox": FIGURE_4_BOX,
-            "content": None, "caption": caption, "source_block_ids": [fragment["id"]],
-            "markdown_line": next((region_origins[i] for i, line in active if line == caption and i in region_origins), None),
-        })
 
     for block in figure_blocks.values():
         original_line = block.pop("markdown_line", None)

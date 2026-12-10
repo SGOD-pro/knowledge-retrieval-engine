@@ -94,6 +94,7 @@ def _promote_headings(blocks, pdf, number):
     if not all_heights:
         return
     page_median = median(all_heights)
+    prose_boxes = [block["bbox"] for block in blocks if not block.get("structural_unresolved_reason")]
 
     # Numbered headings directly above body blocks
     candidates = [(heading, body, match) for heading, body in pairwise(blocks)
@@ -111,7 +112,7 @@ def _promote_headings(blocks, pdf, number):
                            heading_provenance="source_positioned_text")
             heading.pop("structural_unresolved_reason", None)
 
-    # Font-size-promoted unnumbered headings on any page (single or multi-column)
+    # Typography alone also identifies legends and diagram labels.
     for block in blocks:
         if block.get("type") == "heading":
             continue
@@ -121,10 +122,22 @@ def _promote_headings(blocks, pdf, number):
             continue
         if re.search(r"[.!?]\s*$", text) or sum(ch.isalpha() for ch in text) < 3:
             continue
+        left, bottom, right, top = block["bbox"]
+        if right - left <= top - bottom:
+            continue
         rows = text_rows_in_box(layout, block["bbox"])
         if not rows or len(rows) > 2:
             continue
         min_h = min(span.height for row in rows for span in row)
+        # A leading title can be separated from prose by author and affiliation lines.
+        leading_title = block is blocks[0] and top >= 0.8 * layout.height and min_h >= 1.4 * page_median
+        max_gap = 0.2 * layout.height if leading_title else 40
+        if not any(
+            0 <= bottom - body_top <= max_gap and body_left - 4 <= left <= body_right
+            and min(right, body_right) - left >= (right - left) / 2
+            for body_left, _, body_right, body_top in prose_boxes
+        ):
+            continue
         if min_h >= 1.15 * page_median:
             match = _HEADING.fullmatch(text)
             level = min(6, 2 + match[1].count(".")) if match else (1 if min_h >= 1.4 * page_median else 2)

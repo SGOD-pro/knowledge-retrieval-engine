@@ -73,6 +73,7 @@ class DocumentExtractor:
         self,
         save_images: bool | None = None,
         *,
+        hybrid: bool | str | None = None,
         confidential: bool | None = None,
         source_version: str | None = None,
     ) -> ODLExtractionResult:
@@ -88,6 +89,7 @@ class DocumentExtractor:
             self.s3_key,
             doc_id,
             save_images=save_images,
+            hybrid=hybrid,
             confidential=is_confidential,
             source_version=version,
         )

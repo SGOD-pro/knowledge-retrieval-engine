@@ -44,8 +44,8 @@ def publish_repair(
         edits=changes.edits, matched_blocks=source.matched_blocks, structured=source.structured, det_report=resolved.det_report,
         unresolved_table_fragments=plan.unresolved_table_fragments, all_regions=resolved.all_regions,
         fragment_figures=plan.fragment_figures, local_tables=changes.local_tables, published_regions=model.published_regions,
-        positioned_tables=plan.positioned_tables, geometric_figures=resolved.geometric_figures, figure_groups=figures_to_repair.figure_groups,
-        figure_blocks=source.figure_blocks, active=source.active, page_layout=source.page_layout if source.source_pdf else None,
+        positioned_tables=plan.positioned_tables, geometric_figures=resolved.geometric_figures,
+        figure_blocks=source.figure_blocks, page_layout=source.page_layout if source.source_pdf else None,
         figure_descriptions=changes.figure_descriptions, document_id=extraction.document_id,
         active_version=run.active_version, issues=changes.issues,
     )

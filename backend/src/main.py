@@ -221,6 +221,9 @@ def process_document(
     bedrock_factory: Callable[[], BedrockClient],
     budget: Usage | None = None,
     deterministic_only: bool = False,
+    hybrid: bool | str | None = None,
+    save_images: bool | None = None,
+    confidential: bool = False,
     upload_cache: dict[str, dict[str, Any]] | None = None,
     upload_cache_path: Path | None = None,
 ) -> dict[str, Any]:
@@ -253,6 +256,7 @@ def process_document(
         document_id=record["document_id"],
         aws_client=aws_client,
         source_version=record.get("version_id"),
+        confidential=confidential,
     )
 
     document_id = record["document_id"]
@@ -273,7 +277,7 @@ def process_document(
 
     if file_path.suffix.lower() == ".pdf":
         extraction_started = time.perf_counter()
-        extraction = extractor.extract_pdf()
+        extraction = extractor.extract_pdf(hybrid=hybrid, save_images=save_images)
         odl_ms = (time.perf_counter() - extraction_started) * 1000.0
 
         repair_result = PDFRepair(bedrock_factory).repair(
@@ -376,6 +380,9 @@ def orchestrate_phase1(
     workspace_id: str = "default",
     budget: Usage | None = None,
     deterministic_only: bool = False,
+    hybrid: bool | str | None = None,
+    save_images: bool | None = None,
+    confidential: bool = False,
     aws_client: AWSClient | None = None,
     upload_service: DocumentUploadService | None = None,
     bedrock_factory: Callable[[], BedrockClient] | None = None,
@@ -406,6 +413,9 @@ def orchestrate_phase1(
             bedrock_factory=factory,
             budget=budget,
             deterministic_only=deterministic_only,
+            hybrid=hybrid,
+            save_images=save_images,
+            confidential=confidential,
             upload_cache=upload_cache,
             upload_cache_path=cache_path,
         )
@@ -441,6 +451,9 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--source-pdfs", type=Path, nargs="+", metavar="PDF",
                         help="Optional local PDFs for verifying tables during replay")
     parser.add_argument("--workspace-id", default="default")
+    parser.add_argument("--hybrid", action=argparse.BooleanOptionalAction)
+    parser.add_argument("--save-images", action=argparse.BooleanOptionalAction)
+    parser.add_argument("--confidential", action="store_true")
     parser.add_argument("--max-calls", type=int, default=None)
     parser.add_argument("--max-cost-usd", default=None)
     parser.add_argument("--deterministic-only", action="store_true", help="Run deterministic repair only with zero LLM calls")
@@ -480,6 +493,9 @@ def main(argv: list[str] | None = None) -> None:
         workspace_id=args.workspace_id,
         budget=budget,
         deterministic_only=args.deterministic_only,
+        hybrid=args.hybrid,
+        save_images=args.save_images,
+        confidential=args.confidential,
     )
     session_totals = summarize_session_usage(summaries)
     print(json.dumps(summaries, indent=2))

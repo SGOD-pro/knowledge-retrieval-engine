@@ -218,3 +218,22 @@ def test_workspace_readiness_reflects_partial_and_not_ready_documents(tmp_path):
     assert rep.not_ready_documents == 1
     assert rep.documents[0].failed_count == 1
     assert rep.documents[0].readiness_status == "NOT_READY"
+
+
+def test_manual_approval_cannot_override_generic_admission_policy():
+    from phase2.embedding.admission import admit_document_inputs
+    from phase2.embedding.contracts import ApprovedApprovalRecord
+
+    text = "Broken \ufffd narrative."
+    digest = sha256(text.encode()).hexdigest()
+    record = {
+        "id": "approved", "type": "narrative", "text": text, "content_sha256": digest,
+        "source": {"source_version": "source", "published_version": "publication"},
+    }
+    pin = ApprovedApprovalRecord("document", "approved", "narrative", digest, "source", "publication", "manifest")
+    result = admit_document_inputs(
+        "document", "manifest", [record], [], require_manual_gate=True,
+        gate=ApprovedInputGate(approved_by_id={"approved": pin}, rejections=EvidenceRejectionSet.empty()),
+    )
+    assert result.admitted_pairs == []
+    assert result.rejection_reasons == {"policy_replacement_char": 1}

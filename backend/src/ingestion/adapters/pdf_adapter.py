@@ -2,13 +2,17 @@
 or falls back immediately to pypdf in dev/local environments.
 """
 
-import base64
-import json
 import logging
 import uuid
 from pathlib import Path
+from typing import Any
+
+from botocore.exceptions import BotoCoreError, ClientError
+
+from aws import infra
 
 from config import settings
+from phase1.extraction.odl import ODLExtractionResult, PDFExtractor
 from schemas.models import Chunk
 
 logger = logging.getLogger(__name__)
@@ -18,115 +22,35 @@ logger = logging.getLogger(__name__)
 # Lambda invocation path (prod / staging)
 # ---------------------------------------------------------------------------
 
-def _invoke_lambda(path: Path, document_id: str) -> list[dict] | None:
-    """Upload PDF to S3 then invoke the ODL Parser Lambda.
-
-    Returns the raw list of element dicts from the Lambda response, or None
-    if invocation fails (caller falls back to pypdf).
-    """
-    # In dev/test mode, skip lambda to avoid remote calls during local workflows
+def _invoke_lambda(
+    path: Path,
+    document_id: str,
+    *,
+    hybrid: bool | str | None = None,
+    save_images: bool | None = None,
+    confidential: bool = False,
+) -> ODLExtractionResult | None:
+    """Stage the PDF and use the Phase 1 ODL transport."""
     if settings.ENVIRONMENT in ("test", "dev"):
-        logger.debug("pdf_adapter.dev_mode skipping lambda for local parsing")
         return None
 
+    bucket = settings.S3_BUCKET_NAME
+    key = f"tmp/pdf-extraction/{document_id}/{uuid.uuid4().hex}/{path.name}"
     try:
-        import boto3
-        from aws.infra import get_client
-        from botocore.exceptions import BotoCoreError, ClientError
-
-        # S3 upload must reach real AWS S3 where the cloud Lambda is executed
-        from botocore.config import Config
-        s3_cfg = Config(connect_timeout=10, read_timeout=25, retries={"max_attempts": 2})
+        aws = infra.AWSClient()
+        s3 = aws.s3()
+        s3.put_object(Bucket=bucket, Key=key, Body=path.read_bytes(), ContentType="application/pdf")
         try:
-            s3 = get_client("s3", region_name=settings.AWS_REGION)
-            lambda_client = get_client("lambda")
-        except Exception:
-            session = boto3.Session()
-            s3 = session.client("s3", region_name=settings.AWS_REGION, config=s3_cfg)
-            lambda_client = session.client("lambda", region_name="ap-south-1")
-
-        # Upload to S3 under a temp key scoped to the document_id
-        s3_key = f"tmp/pdf-extraction/{document_id}/{path.name}"
-        pdf_bytes = path.read_bytes()
-        s3.put_object(
-            Bucket=settings.S3_BUCKET_NAME,
-            Key=s3_key,
-            Body=pdf_bytes,
-            ContentType="application/pdf",
-        )
-        logger.info(
-            "pdf_adapter.s3_upload doc_id=%s bucket=%s key=%s",
-            document_id,
-            settings.S3_BUCKET_NAME,
-            s3_key,
-        )
-
-        try:
-            # Invoke the extraction Lambda
-            payload = {
-                "s3_bucket": settings.S3_BUCKET_NAME,
-                "s3_key": s3_key,
-                "document_id": document_id,
-            }
-            response = lambda_client.invoke(
-                FunctionName=settings.ODL_PARSER_LAMBDA_NAME,
-                InvocationType="RequestResponse",
-                Payload=json.dumps(payload).encode("utf-8"),
+            return PDFExtractor(aws).extract_pdf(
+                bucket, key, document_id, hybrid=hybrid, save_images=save_images, confidential=confidential,
             )
-
-            result_raw = response["Payload"].read()
-            result = json.loads(result_raw)
-
-            # Lambda may return an error envelope
-            if "errorMessage" in result or result.get("error"):
-                logger.error(
-                    "pdf_adapter.lambda_error doc_id=%s error=%s",
-                    document_id,
-                    result.get("errorMessage") or result.get("error"),
-                )
-                return None
-
-            # Unpack ODL Parser envelope: {"results": [{"document_id": "...", "elements": {"kids": [...]}}]}
-            chunks_raw = []
-            if isinstance(result, dict):
-                if "results" in result and isinstance(result["results"], list) and result["results"]:
-                    r0 = result["results"][0]
-                    if isinstance(r0, dict):
-                        elements_obj = r0.get("elements", {})
-                        if isinstance(elements_obj, dict):
-                            chunks_raw = elements_obj.get("kids", [])
-                        elif isinstance(elements_obj, list):
-                            chunks_raw = elements_obj
-                if not chunks_raw:
-                    chunks_raw = result.get("chunks") or result.get("kids") or result.get("pages") or []
-            elif isinstance(result, list):
-                chunks_raw = result
-
-            logger.info(
-                "pdf_adapter.lambda_done doc_id=%s chunk_count=%d",
-                document_id,
-                len(chunks_raw),
-            )
-            return chunks_raw
         finally:
             try:
-                s3.delete_object(Bucket=settings.S3_BUCKET_NAME, Key=s3_key)
-            except Exception as del_err:
-                logger.debug("pdf_adapter.s3_cleanup_failed: %s", del_err)
-
-    except (ImportError, BotoCoreError, ClientError) as exc:
-        logger.warning(
-            "pdf_adapter.lambda_unavailable doc_id=%s reason=%s — falling back to pypdf",
-            document_id,
-            exc,
-        )
-        return None
-    except Exception as exc:  # noqa: BLE001
-        logger.warning(
-            "pdf_adapter.lambda_failed doc_id=%s error=%s — falling back to pypdf",
-            document_id,
-            exc,
-        )
+                s3.delete_object(Bucket=bucket, Key=key)
+            except (BotoCoreError, ClientError) as exc:
+                logger.warning("pdf_adapter.s3_cleanup_failed doc_id=%s error=%s", document_id, exc)
+    except (BotoCoreError, ClientError, OSError, RuntimeError) as exc:
+        logger.warning("pdf_adapter.lambda_unavailable doc_id=%s error=%s", document_id, exc)
         return None
 
 
@@ -323,25 +247,29 @@ def _normalize_elements(
 # Public entry point (called by format_router)
 # ---------------------------------------------------------------------------
 
-def parse(path: Path, document_id: str, workspace_id: str = "") -> list[Chunk]:
-    """Parse a PDF via Lambda (prod) or pypdf fallback (dev).
-
-    Lambda path: upload to S3 → invoke ODL_PARSER_LAMBDA_NAME → receive JSON.
-    Fallback path: pypdf text extraction (no bounding boxes) with per-page error isolation.
-    """
-    elements = _invoke_lambda(path, document_id)
-    exclusions: list[str] = []
-
-    if elements is None:
-        logger.info(
-            "pdf_adapter.using_fallback doc_id=%s path=%s", document_id, path.name
-        )
+def parse(
+    path: Path,
+    document_id: str,
+    workspace_id: str = "",
+    *,
+    hybrid: bool | str | None = None,
+    save_images: bool | None = None,
+    confidential: bool = False,
+) -> list[Chunk]:
+    """Parse a PDF through shared ODL transport or explicitly partial local text recovery."""
+    extraction = _invoke_lambda(
+        path, document_id, hybrid=hybrid, save_images=save_images, confidential=confidential,
+    )
+    if extraction is None:
+        logger.info("pdf_adapter.using_fallback doc_id=%s path=%s", document_id, path.name)
         elements, exclusions = _extract_with_pypdf(path, document_id)
+        exclusions.append("offline_visual_layout_unverified")
+    else:
+        elements = extraction.elements
+        exclusions = list(extraction.incomplete_reasons)
 
-    chunks = _normalize_elements(elements, document_id, workspace_id=workspace_id)
     return ChunkList(
-        chunks,
+        _normalize_elements(elements, document_id, workspace_id=workspace_id),
         exclusions=tuple(exclusions),
         incomplete_coverage=bool(exclusions),
     )
-

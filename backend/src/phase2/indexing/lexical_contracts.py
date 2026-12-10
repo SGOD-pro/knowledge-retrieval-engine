@@ -79,6 +79,7 @@ class DocumentLexicalResult:
     build_ms: float
     index_generation: str = ""
     reason: str | None = None
+    coverage_blockers: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)

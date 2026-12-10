@@ -21,6 +21,9 @@ def main(argv: list[str] | None = None, *, bedrock_factory: Callable[[], Bedrock
     parser.add_argument("--s3-key", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--source-pdf", type=Path, default=None)
+    parser.add_argument("--hybrid", action=argparse.BooleanOptionalAction)
+    parser.add_argument("--save-images", action=argparse.BooleanOptionalAction)
+    parser.add_argument("--confidential", action="store_true")
     parser.add_argument("--deterministic-only", action="store_true", help="Publish verified repairs without Bedrock calls")
     parser.add_argument("--telemetry-json", type=Path, default=None)
     parser.add_argument("--run-root", type=Path, default=None, help="Write a complete report bundle under the run ID")
@@ -49,7 +52,10 @@ def main(argv: list[str] | None = None, *, bedrock_factory: Callable[[], Bedrock
         )
     aws = AWSClient()
     t0 = time.perf_counter()
-    extraction = PDFExtractor(aws).extract_pdf(settings.S3_BUCKET_NAME, args.s3_key, Path(args.s3_key).stem)
+    extraction = PDFExtractor(aws).extract_pdf(
+        settings.S3_BUCKET_NAME, args.s3_key, Path(args.s3_key).stem,
+        hybrid=args.hybrid, save_images=args.save_images, confidential=args.confidential,
+    )
     odl_ms = (time.perf_counter() - t0) * 1000.0
     factory = bedrock_factory or (lambda: BedrockClient(aws.bedrock()))
     result = PDFRepair(factory).repair(

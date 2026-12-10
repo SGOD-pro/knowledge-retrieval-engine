@@ -27,6 +27,7 @@ def compute_readiness_status(
     pending_review_count: int,
     genuine_unresolved_count: int,
     rejected_count: int,
+    coverage_blockers: tuple[str, ...] = (),
 ) -> ReadinessStatus:
     """Compute truthful document readiness status from execution and admission counts."""
     if not execute:
@@ -38,6 +39,7 @@ def compute_readiness_status(
         and pending_review_count == 0
         and genuine_unresolved_count == 0
         and rejected_count == 0
+        and not coverage_blockers
     ):
         return "READY"
     if (embedded_count + cached_count) > 0:
@@ -59,6 +61,7 @@ def build_document_result(
     deduplicated_count: int,
     rate: Any,
     execute: bool,
+    coverage_blockers: tuple[str, ...] = (),
 ) -> DocumentEmbeddingResult:
     """Aggregate group and per-record outcomes into a DocumentEmbeddingResult."""
     emb_cnt = sum(1 for o in outcomes if o.status == "embedded")
@@ -95,6 +98,7 @@ def build_document_result(
         pending_review_count=admission.pending_review_count,
         genuine_unresolved_count=admission.genuine_unresolved_count,
         rejected_count=admission.rejected_count,
+        coverage_blockers=coverage_blockers,
     )
     return DocumentEmbeddingResult(
         document=doc_name, workspace_id=workspace_id, model_id=cfg.model_id,
@@ -116,6 +120,7 @@ def build_document_result(
         by_type=dict(admission.by_type), admission_reasons=dict(admission.admission_reasons),
         rejection_reasons=dict(admission.rejection_reasons), unresolved_reasons=dict(admission.unresolved_reasons),
         records=tuple(outcomes),
+        coverage_blockers=coverage_blockers,
     )
 
 

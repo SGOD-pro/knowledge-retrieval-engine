@@ -187,6 +187,7 @@ class DocumentEmbeddingResult:
     unresolved_reasons: dict[str, int]
     records: tuple[EmbeddingRecordOutcome, ...]
     throttled_calls: int = 0
+    coverage_blockers: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)

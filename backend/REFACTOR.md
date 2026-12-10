@@ -87,6 +87,10 @@ Use the already deployed ODL parser rather than inventing a new PDF engine. Veri
 
 Use normal/native extraction for readable content and hybrid processing for complex layout, tables or scanned content where supported. Use the existing vision model for descriptions of embedded images, diagrams and charts where needed. Avoid duplicate picture enrichment if ODL already supplies a sufficient description. Do not treat generated descriptions as original text or exact numeric evidence.
 
+The ODL adapter resolves each request from explicit API or CLI flags, then process environment, then configured dotenv files and typed defaults. The defaults are `ODL_HYBRID_ENABLED=true` and `ODL_SAVE_IMAGES=false`. A confidential request always disables image export. The ingestion and repair CLIs both accept `--hybrid` / `--no-hybrid`, `--save-images` / `--no-save-images`, and `--confidential`. The generic extraction and text helpers inherit the same configured defaults. Deterministic repair and local replay control repair and publication separately from ODL request options.
+
+The positioned Poppler fallback publishes partial text coverage. A typographically prominent label needs positioned prose context before it becomes a heading. Unverified labels remain source-located. A page of such labels can be partial with no searchable chunks. Offline layout and text-layer gaps remain visible in readiness. Figure repair uses positioned source structures to group components and leaves undersized, unbound tiles unresolved when the full extent cannot be established.
+
 ```mermaid
 flowchart TD
     A[Original PDF] --> B[ODL Hybrid Lambda]

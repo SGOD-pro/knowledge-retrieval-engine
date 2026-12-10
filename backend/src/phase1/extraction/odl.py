@@ -108,12 +108,8 @@ class PDFExtractor:
             raise ValueError("bucket, key, and document_id are required")
 
         # Keep confidential PDFs private: disable ODL public image export and rely on authorized source crops.
-        effective_save_images = (
-            False
-            if confidential
-            else (getattr(settings, "ODL_SAVE_IMAGES", True) if save_images is None else save_images)
-        )
-        effective_hybrid = getattr(settings, "ODL_HYBRID_ENABLED", False) if hybrid is None else hybrid
+        effective_save_images = not confidential and (settings.ODL_SAVE_IMAGES if save_images is None else save_images)
+        effective_hybrid = settings.ODL_HYBRID_ENABLED if hybrid is None else hybrid
 
         url = self.aws_client.s3().generate_presigned_url(
             "get_object", Params={"Bucket": bucket, "Key": key}, ExpiresIn=3600

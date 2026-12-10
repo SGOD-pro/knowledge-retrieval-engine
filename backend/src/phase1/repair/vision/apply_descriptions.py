@@ -76,9 +76,6 @@ def apply_descriptions(
                     continue
                 row = issue.line - 1
                 source_line = source.lines[row].rstrip("\r\n")
-                if fig_id in figures_to_repair.figure_groups:
-                    caption, fragment_id = figures_to_repair.figure_groups[fig_id]
-                    changes.figure_descriptions[fig_id].update(caption=caption, fragment_ids=[fragment_id])
                 changes.edits[row] = f"{source_line}\n\n{DESCRIPTION_LABEL} {description}"
                 if issue.line < len(source.lines) and source.lines[issue.line].strip():
                     changes.edits[row] += "\n"

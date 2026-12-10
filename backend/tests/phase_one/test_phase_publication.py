@@ -127,7 +127,7 @@ def test_repair_cli_publishes_canonical_blocks_for_chunking(tmp_path, monkeypatc
         incomplete_reasons=("incomplete_page_coverage",) if page_count > 1 else (),
     )
     monkeypatch.setattr(pdf_repair, "AWSClient", lambda: object())
-    monkeypatch.setattr(pdf_repair.PDFExtractor, "extract_pdf", lambda *_: extraction)
+    monkeypatch.setattr(pdf_repair.PDFExtractor, "extract_pdf", lambda *_, **_options: extraction)
     args = ["--s3-key", "uploads/workspace/report.pdf", "--output", str(tmp_path / "repaired.md")]
     if status == "PARTIAL":
         with pytest.raises(SystemExit) as error:
@@ -249,7 +249,7 @@ def test_replay_accounts_for_records_omitted_in_committed_chunking(doc, lost, tm
     assert all("content" not in index for index in out["pages"] + out["sections"])
     assert all(out["blocks"][str(row["id"])]["page"] == row["page"] for row in omitted)
     if doc == "2212.14776v3":
-        assert out["blocks"]["72"]["status"] == "excluded"
+        assert out["blocks"]["72"]["status"] == "unresolved"
         assert out["blocks"]["72"]["page"] == 20
         assert out["blocks"]["62"]["status"] == "unresolved"
         assert out["status"] == "PARTIAL"
@@ -300,7 +300,7 @@ def test_orchestrator_fresh_output_reaches_chunking_with_missing_page(tmp_path, 
         def __init__(self, **kwargs):
             pass
 
-        def extract_pdf(self):
+        def extract_pdf(self, **_options):
             return ODLExtractionResult("fixture", "First page.\n", [
                 {"id": 1, "type": "paragraph", "content": "First page.", "page number": 1},
             ], [], {}, {"reported_page_count": 2}, incomplete=True,
@@ -427,13 +427,13 @@ def test_replay_restores_consecutive_contributions_as_list_items(tmp_path, commi
     assert markdown.count("and example conditions under which") == 1
 
 
-def test_boxed_node_uses_architecture_crop_instead_of_downloading_tile():
-    from aws.bedrock import BedrockClient
-    from phase1.repair.vision.eligibility import FIGURE_4_CAPTION
+@pytest.mark.parametrize("local_pdf", [True, False])
+def test_single_diagram_tile_with_no_grounded_full_extent_stays_unresolved(local_pdf):
     from pypdf import PdfReader
-    from tests.phase_one.test_pdf_repair import _ASSET_URI, _ASSET_URL, _response
+    from tests.phase_one.test_pdf_repair import _ASSET_URI, _ASSET_URL
 
     source = Path(__file__).resolve().parents[3] / "data/academic_research/set_aside/2212.14776v3.pdf"
+    caption = "Figure 4: Architecture for Synthetic Dataset with averaging at zeroth Layer"
     pages = len(PdfReader(source).pages)
     elements = [
         {"id": f"page-{page}", "type": "paragraph", "content": "Other source content.", "page number": page}
@@ -442,30 +442,25 @@ def test_boxed_node_uses_architecture_crop_instead_of_downloading_tile():
     elements.extend([
         {"id": 72, "type": "image", "page number": 20, "source": _ASSET_URL,
          "bounding box": [351.718, 497.554, 364.234, 507.302]},
-        {"id": 73, "type": "caption", "page number": 20, "content": FIGURE_4_CAPTION},
+        {"id": 73, "type": "caption", "page number": 20, "content": caption},
     ])
     extraction = ODLExtractionResult(
-        "fixture", f"![]({_ASSET_URL})\n\n{FIGURE_4_CAPTION}\n", elements,
+        "fixture", f"![]({_ASSET_URL})\n\n{caption}\n", elements,
         [{"url": _ASSET_URL, "s3_uri": _ASSET_URI}], {}, {},
     )
 
-    class Runtime:
-        calls = 0
+    def unexpected_vision(*args):
+        pytest.fail("Unbound tile should not be described as the full diagram")
 
-        def converse(self, **kwargs):
-            self.calls += 1
-            return _response("The focus network feeds the classification network.")
-
-    def reject_tile_download(_):
-        pytest.fail("The boxed node was downloaded separately from the full diagram")
-
-    runtime = Runtime()
-    result = PDFRepair(lambda: BedrockClient(runtime), load_image=reject_tile_download).repair(extraction, source_pdf=source)
-    assert runtime.calls == 1
-    assert result.figure_descriptions["figure-20-architecture"]["fragment_ids"] == ["72"]
+    result = PDFRepair(unexpected_vision, load_image=unexpected_vision).repair(
+        extraction, source_pdf=source if local_pdf else None,
+    )
+    assert result.document_status == "PARTIAL"
+    assert any(issue.target_id == "72" and issue.reason == "figure_extent_unverified"
+               for issue in result.unresolved)
+    assert result.figure_descriptions == {}
     tile = next(block for block in result.blocks if block["id"] == 72)
-    assert tile["status"] == "excluded"
-    assert result.image_counts == {"eligible": 1, "skipped": 1, "attempted": 1, "successful": 1, "unresolved": 0}
+    assert tile["status"] == "unresolved"
 
 
 def test_replay_versions_changed_publication_and_rejects_mixed_bundle(tmp_path, committed_output):
