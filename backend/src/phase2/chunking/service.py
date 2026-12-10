@@ -1,17 +1,11 @@
 """Assemble typed evidence and deterministic narrative chunks from Phase 1."""
 
-import argparse
 import json
 import logging
-import sys
 from collections import Counter, defaultdict
 from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
-
-_SRC_DIR = Path(__file__).resolve().parents[2]
-if str(_SRC_DIR) not in sys.path:
-    sys.path.insert(0, str(_SRC_DIR))
 
 from phase1.publication import HEADING, active_lines, reconcile_markdown
 from phase1.publication.coverage import classify_block
@@ -19,7 +13,6 @@ from phase1.publication.replay import recover_legacy
 from phase2.chunking.narrative import build_narrative_chunks
 from phase2.contracts import BlockStatus, CanonicalIssue
 
-DEFAULT_OUTPUT_DIR = Path(__file__).resolve().parents[3] / "output"
 logger = logging.getLogger(__name__)
 _NARRATIVE = {"paragraph", "text block", "text", "list item"}
 _STATUSES = {status.value for status in BlockStatus}
@@ -214,17 +207,9 @@ def chunk_document_dir(doc_dir, output_filename="chunked.json"):
     return output_path
 
 
-def chunk_output_directory(output_dir=DEFAULT_OUTPUT_DIR, docs=None):
+def chunk_output_directory(output_dir: Path, docs=None):
     target_dirs = [output_dir / name for name in docs] if docs else [
         path for path in sorted(output_dir.iterdir())
         if path.is_dir() and (path / "repaired.md").is_file() and (path / "blocks.json").is_file()
     ]
     return [chunk_document_dir(path) for path in target_dirs]
-
-
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
-    parser.add_argument("--docs", nargs="*")
-    args = parser.parse_args(argv)
-    print(json.dumps([str(path) for path in chunk_output_directory(args.output_dir, args.docs)], indent=2))

@@ -1,6 +1,7 @@
 import io
 import json
 import math
+import sys
 from dataclasses import replace
 from decimal import Decimal
 from pathlib import Path
@@ -9,12 +10,13 @@ import pytest
 from aws.payroll import Usage
 from botocore.exceptions import ClientError
 from phase2.embedding.cache import EmbeddingCache, embedding_cache_key
-from phase2.embedding.qualification import (
-    load_approved_specs,
-    main as cli_main,
-    qualify_titan_embeddings,
-    verify_approved_inputs,
-)
+
+_SCRIPTS_DIR = Path(__file__).resolve().parents[2] / "scripts"
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+
+from qualify_titan_embeddings import main as cli_main, qualify_titan_embeddings
+from titan_qualification_specs import load_approved_specs, verify_approved_inputs
 from phase2.embedding.titan import (
     TITAN_V2_DIMENSIONS,
     TitanEmbeddingClient,
@@ -201,7 +203,7 @@ def test_repeatability_drift_and_cli_nonzero_exit_on_failed_checks(monkeypatch):
 
     # CLI returns 1 when --execute fails mandatory acceptance checks
     monkeypatch.setattr(
-        "phase2.embedding.qualification.qualify_titan_embeddings",
+        "qualify_titan_embeddings.qualify_titan_embeddings",
         lambda *a, **kw: r_drift,
     )
     assert cli_main(["--manifest", str(MANIFEST), "--output-dir", str(OUTPUT_DIR), "--execute"]) == 1

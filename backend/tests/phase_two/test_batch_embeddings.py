@@ -8,15 +8,16 @@ from pathlib import Path
 
 import pytest
 from aws.payroll import Usage
-from phase2.embedding.batch import (
-    _KNOWN_REJECTED_INPUT_IDS,
+from phase2.embedding import (
     ApprovedInputGate,
+    EmbeddingCache,
+    EvidenceRejectionSet,
+    TITAN_V2_DIMENSIONS,
+    TitanEmbeddingClient,
+    TitanEmbeddingConfig,
     embed_document,
     embed_workspace,
-    main as batch_cli_main,
 )
-from phase2.embedding.cache import EmbeddingCache
-from phase2.embedding.titan import TITAN_V2_DIMENSIONS, TitanEmbeddingClient, TitanEmbeddingConfig
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 OUTPUT_DIR = REPO_ROOT / "backend" / "output"
@@ -41,11 +42,31 @@ def _ok_body(tokens=25):
     return {"body": io.BytesIO(json.dumps({"embedding": vec, "inputTextTokenCount": tokens}).encode())}
 
 
-def test_known_rejected_inputs_blocked_even_without_manifest():
-    # Without gate, all 3 known rejected inputs (2203:231, 2103:1218, NFRA:208) must still be rejected
+def test_version_bound_rejections_blocked_without_manifest_and_unblocked_on_version_change(tmp_path):
+    # Without gate, all 3 previously rejected inputs in MANIFEST must still be rejected via version-bound metadata
+    manifest_data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    rejected_ids = {row["input_id"] for row in manifest_data["excluded_failed_inputs"]}
+    assert len(rejected_ids) == 3
+
     rep_no_gate = embed_workspace(OUTPUT_DIR, workspace_id="qualification", gate=None, execute=False)
     admitted_ids = {rec.input_id for doc in rep_no_gate.documents for rec in doc.records}
-    assert not (_KNOWN_REJECTED_INPUT_IDS & admitted_ids)
+    assert not (rejected_ids & admitted_ids)
+
+    # Version change invalidates stale rejection metadata for the updated input
+    src = OUTPUT_DIR / "2022050694-NFRA-Annual-Report"
+    dst = tmp_path / "2022050694-NFRA-Annual-Report"
+    shutil.copytree(src, dst)
+    emb_path = dst / "embedding_inputs.json"
+    emb_data = json.loads(emb_path.read_text(encoding="utf-8"))
+    target_id = "embed-37a2de3b148235fbbf0a45ad2eaa08341a5e981272512438004cf4a12cb3e7ee"
+    for row in emb_data["inputs"]:
+        if row["id"] == target_id:
+            row["source"]["source_version"] = "updated-source-v2"
+    emb_path.write_text(json.dumps(emb_data), encoding="utf-8")
+    (dst / "qualification.json").unlink(missing_ok=True)
+
+    res_updated = embed_document(dst, workspace_id="ws-updated", gate=None, execute=False)
+    assert any(r.input_id == target_id for r in res_updated.records)
 
 
 def test_corrupted_inherited_headings_sanitized_and_hashes_recomputed(tmp_path):
@@ -126,8 +147,7 @@ def test_stale_approvals_strict_manual_gate_and_partial_recovery(tmp_path):
     ):
         stale_gate = ApprovedInputGate(
             approved_by_id={sample_id: replace(gate.approved_by_id[sample_id], **{field: val})},
-            excluded_failed_ids=gate.excluded_failed_ids,
-            excluded_reasons=gate.excluded_reasons,
+            rejections=gate.rejections,
         )
         with pytest.raises(ValueError, match=match):
             embed_document(OUTPUT_DIR / "sample", workspace_id="ws", gate=stale_gate, execute=False)
@@ -179,16 +199,22 @@ def test_rejected_evidence_prevents_ready_status(tmp_path):
     assert res.readiness_status == "PARTIAL"
 
 
-def test_cli_nonzero_exit_on_incomplete_execution(monkeypatch):
-    gate = ApprovedInputGate.from_manifest(MANIFEST)
-    monkeypatch.setattr(
-        "phase2.embedding.batch.embed_workspace",
-        lambda *a, **kw: replace(
-            embed_workspace(OUTPUT_DIR, workspace_id="qualification", gate=gate, execute=False, cache=EmbeddingCache.load(CACHE_FILE)),
-            executed=True, partial_documents=1,
-        ),
+def test_workspace_readiness_reflects_partial_and_not_ready_documents(tmp_path):
+    # Direct service-level verification: partial failure yields PARTIAL, total failure yields NOT_READY
+    src = OUTPUT_DIR / "survay"
+    ws_dir = tmp_path / "ws"
+    shutil.copytree(src, ws_dir / "survay")
+    fail_client = TitanEmbeddingClient(
+        _FakeInvokeModel(lambda _c, _b: {"body": io.BytesIO(b"bad")}),
+        config=TitanEmbeddingConfig(min_interval_s=0.0),
     )
-    assert batch_cli_main([
-        "--output-dir", str(OUTPUT_DIR), "--approval-manifest", str(MANIFEST),
-        "--execute", "--require-complete",
-    ]) == 1
+    ws_budget = Usage(calls=50, input_tokens=50_000, output_tokens=0, cost_usd=Decimal("0.01"))
+    rep = embed_workspace(
+        ws_dir, workspace_id="ws-fail", gate=None, execute=True,
+        client=fail_client, cache=EmbeddingCache(), cache_path=tmp_path / "c.json",
+        workspace_budget=ws_budget, doc_budget=_DOC_BUDGET, readiness_dir=tmp_path / "r",
+    )
+    assert rep.executed is True
+    assert rep.not_ready_documents == 1
+    assert rep.documents[0].failed_count == 1
+    assert rep.documents[0].readiness_status == "NOT_READY"

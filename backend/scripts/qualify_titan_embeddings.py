@@ -1,4 +1,4 @@
-"""Bounded Titan Text Embeddings V2 qualification for pinned approved inputs."""
+"""Bounded Titan Text Embeddings V2 qualification evaluation script."""
 
 from __future__ import annotations
 
@@ -8,11 +8,9 @@ import math
 import time
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import asdict, dataclass
+from dataclasses import asdict
 from decimal import Decimal
-from hashlib import sha256
 from pathlib import Path
-from typing import Any
 
 from aws.payroll import BudgetExceeded, Pricing, Scope, Usage, UsageLedger
 from phase1.audit.pricing import calculate_token_cost_usd, lookup_rate
@@ -24,6 +22,13 @@ from phase2.embedding.titan import (
     cosine_similarity,
     validate_embedding_vector,
 )
+from titan_qualification_specs import (
+    TitanItemResult,
+    TitanQualificationReport,
+    VerifiedApprovedInput,
+    load_approved_specs,
+    verify_approved_inputs,
+)
 
 # Explicit approved input IDs for independent semantic acceptance checks
 _ATTENTION_FORMULA_ID = "embed-814dcf3b152896345304106befab850fc55b4ba26df6e184ea381a805b35ead4"  # 1706 p4 display-4-1-47402
@@ -33,127 +38,6 @@ _UNRELATED_SURVEY_ID = "embed-732e468303f807c9fb4b9499b60d1e3a1e4f0fa0e7162177ba
 _REPEATABILITY_MIN_COSINE = 0.9999
 _SEMANTIC_MIN_COSINE = 0.25
 _SEPARATION_MIN_DELTA = 0.10
-
-
-@dataclass(frozen=True, slots=True)
-class ApprovedEmbeddingSpec:
-    document: str
-    input_id: str
-    type: str
-    content_sha256: str
-    source_version: str
-    manifest_sha256: str
-    utf8_bytes: int
-    published_version: str = ""
-
-
-@dataclass(frozen=True, slots=True)
-class VerifiedApprovedInput:
-    spec: ApprovedEmbeddingSpec
-    text: str
-    estimated_tokens: int
-    reserved_tokens: int
-
-
-@dataclass(frozen=True, slots=True)
-class TitanItemResult:
-    document: str
-    input_id: str
-    type: str
-    content_sha256: str
-    source_version: str
-    cache_key: str
-    status: str  # "embedded" | "cached" | "failed" | "planned"
-    estimated_tokens: int
-    reserved_tokens: int
-    actual_input_tokens: int | None = None
-    attempts: int = 0
-    retries: int = 0
-    uncertain_calls: int = 0
-    latency_ms: float = 0.0
-    cost_usd: str | None = None
-    confirmed_cost_usd: str = "0"
-    max_possible_cost_usd: str | None = None
-    reason: str | None = None
-    vector_norm: float | None = None
-
-
-@dataclass(frozen=True, slots=True)
-class TitanQualificationReport:
-    executed: bool
-    model_id: str
-    region: str
-    dimensions: int
-    normalize: bool
-    workspace_id: str
-    items: tuple[TitanItemResult, ...]
-    total_inputs: int
-    unique_inputs: int
-    deduplicated_inputs: int
-    cache_hits: int
-    calls_attempted: int
-    retries: int
-    uncertain_calls: int
-    validation_passed: int
-    failed_count: int
-    estimated_tokens: int
-    reserved_tokens: int
-    actual_input_tokens: int | None
-    cost_usd: str | None
-    confirmed_cost_usd: str
-    max_possible_cost_usd: str | None
-    p50_latency_ms: float | None
-    p95_latency_ms: float | None
-    acceptance_checks: dict[str, str]
-
-
-def load_approved_specs(manifest_path: Path) -> tuple[ApprovedEmbeddingSpec, ...]:
-    raw = json.loads(manifest_path.read_text(encoding="utf-8"))
-    return tuple(ApprovedEmbeddingSpec(**row) for row in raw["approved_inputs"])
-
-
-def verify_approved_inputs(
-    specs: tuple[ApprovedEmbeddingSpec, ...],
-    output_dir: Path,
-) -> tuple[VerifiedApprovedInput, ...]:
-    """Verify upstream manifest integrity, content hashes, and source versions without altering text."""
-    verified: list[VerifiedApprovedInput] = []
-    manifest_cache: dict[str, dict[str, Any]] = {}
-    for spec in specs:
-        doc_dir = output_dir / spec.document
-        if spec.document not in manifest_cache:
-            q_data = json.loads((doc_dir / "qualification.json").read_text(encoding="utf-8"))
-            raw_bytes = (doc_dir / "embedding_inputs.json").read_bytes()
-            if q_data.get("manifest_sha256") != spec.manifest_sha256:
-                raise ValueError(f"qualification_manifest_mismatch:{spec.document}")
-            if sha256(raw_bytes).hexdigest() != spec.manifest_sha256:
-                raise ValueError(f"embedding_manifest_digest_mismatch:{spec.document}")
-            e_data = json.loads(raw_bytes)
-            ca = e_data.get("canonical_artifact", {})
-            allowed_integrity = {"upstream_digests_verified"} if spec.type != "dataset_schema" else {"upstream_digests_verified", "chunked_artifact_only"}
-            if ca.get("integrity") not in allowed_integrity:
-                raise ValueError(f"upstream_integrity_unverified:{spec.document}")
-            chunked_path = doc_dir / "chunked.json"
-            if chunked_path.exists() and sha256(chunked_path.read_bytes()).hexdigest() != ca.get("sha256"):
-                raise ValueError(f"canonical_artifact_digest_mismatch:{spec.document}")
-            manifest_cache[spec.document] = {row["id"]: row for row in e_data.get("inputs", [])}
-
-        record = manifest_cache[spec.document].get(spec.input_id)
-        if record is None or record.get("status") != "eligible":
-            raise ValueError(f"input_not_eligible:{spec.document}:{spec.input_id}")
-        if record.get("content_sha256") != spec.content_sha256:
-            raise ValueError(f"content_sha256_mismatch:{spec.input_id}")
-        if str(record.get("source", {}).get("source_version")) != spec.source_version:
-            raise ValueError(f"source_version_mismatch:{spec.input_id}")
-        text = record.get("text", "")
-        if sha256(text.encode("utf-8")).hexdigest() != spec.content_sha256:
-            raise ValueError(f"approved_text_modified:{spec.input_id}")
-
-        utf8_bytes = len(text.encode("utf-8"))
-        est = max(1, math.ceil(utf8_bytes / 4))
-        res = max(est, utf8_bytes)  # Conservative 1 token/byte upper bound for UsageLedger
-        verified.append(VerifiedApprovedInput(spec=spec, text=text, estimated_tokens=est, reserved_tokens=res))
-    return tuple(verified)
 
 
 def _percentile(values: list[float], pct: float) -> float | None:
@@ -232,7 +116,7 @@ def qualify_titan_embeddings(
                 raise BudgetExceeded(f"Unknown rate for model={cfg.model_id} region={cfg.region}")
             ticket = active_ledger._reserve(scope, pricing.usage(primary.reserved_tokens, 0))
 
-            def finish(in_tok: int | None, failed: bool) -> None:
+            def finish(in_tok: int | None, _failed: bool) -> None:
                 attempt_tokens.append(in_tok)
                 actual = pricing.usage(in_tok, 0) if in_tok is not None else None
                 active_ledger._settle(scope, ticket, actual)
@@ -257,8 +141,7 @@ def qualify_titan_embeddings(
                 document=primary.spec.document, input_id=primary.spec.input_id, type=primary.spec.type,
                 content_sha256=primary.spec.content_sha256, source_version=primary.spec.source_version,
                 cache_key=key, status="embedded", estimated_tokens=primary.estimated_tokens,
-                reserved_tokens=primary.reserved_tokens,
-                actual_input_tokens=conf_in if unc == 0 else None,
+                reserved_tokens=primary.reserved_tokens, actual_input_tokens=conf_in if unc == 0 else None,
                 attempts=len(attempt_tokens), retries=max(0, len(attempt_tokens) - 1),
                 uncertain_calls=unc, latency_ms=round(vec_res.latency_ms, 3),
                 cost_usd=str(conf_cost) if unc == 0 else None,
@@ -278,10 +161,8 @@ def qualify_titan_embeddings(
                 reserved_tokens=primary.reserved_tokens,
                 actual_input_tokens=conf_in if attempt_tokens and unc == 0 else None,
                 attempts=len(attempt_tokens), retries=max(0, len(attempt_tokens) - 1),
-                uncertain_calls=unc,
-                cost_usd=str(conf_cost) if attempt_tokens and unc == 0 else None,
-                confirmed_cost_usd=str(conf_cost), max_possible_cost_usd=str(max_cost),
-                reason=str(exc),
+                uncertain_calls=unc, cost_usd=str(conf_cost) if attempt_tokens and unc == 0 else None,
+                confirmed_cost_usd=str(conf_cost), max_possible_cost_usd=str(max_cost), reason=str(exc),
             ), None
 
     with ThreadPoolExecutor(max_workers=max(1, min(max_workers, len(dedup_groups)))) as pool:
@@ -310,7 +191,7 @@ def qualify_titan_embeddings(
         if vec is not None:
             vectors_by_id[item.spec.input_id] = vec
 
-    latencies = [r.latency_ms for r in group_outcomes.values() for r in (r[0],) if r.attempts > 0]
+    latencies = [r[0].latency_ms for r in group_outcomes.values() if r[0].attempts > 0]
     calls_att = sum(r[0].attempts for r in group_outcomes.values())
     retries_tot = sum(r[0].retries for r in group_outcomes.values())
     unc_calls = sum(r[0].uncertain_calls for r in group_outcomes.values())
@@ -318,7 +199,6 @@ def qualify_titan_embeddings(
     max_cost_tot = sum((Decimal(r[0].max_possible_cost_usd) for r in group_outcomes.values() if r[0].max_possible_cost_usd is not None), Decimal(0))
     act_in = sum(r[0].actual_input_tokens for r in group_outcomes.values() if r[0].actual_input_tokens is not None) if calls_att > 0 and unc_calls == 0 else None
 
-    # Bounded fresh repeatability probe bypassing cache, accounted within the same budget
     repeat_status = "UNMEASURED"
     if execute and client is not None and verified_inputs:
         probe = next((v for v in verified_inputs if v.spec.input_id in vectors_by_id), None)
@@ -332,7 +212,7 @@ def qualify_titan_embeddings(
                     raise BudgetExceeded(f"Unknown rate for model={cfg.model_id} region={cfg.region}")
                 ticket = active_ledger._reserve(scope, pricing.usage(probe.reserved_tokens, 0))
 
-                def finish(in_tok: int | None, failed: bool) -> None:
+                def finish(in_tok: int | None, _failed: bool) -> None:
                     probe_tokens.append(in_tok)
                     actual = pricing.usage(in_tok, 0) if in_tok is not None else None
                     active_ledger._settle(scope, ticket, actual)
@@ -354,10 +234,7 @@ def qualify_titan_embeddings(
             unc_calls += probe_unc
             conf_cost_tot += probe_conf
             max_cost_tot += probe_conf + probe_unc_unit * probe_unc
-            if act_in is not None and probe_unc == 0:
-                act_in += probe_in
-            else:
-                act_in = None
+            act_in = (act_in + probe_in) if (act_in is not None and probe_unc == 0) else None
 
     checks = {
         "vector_integrity": "PASS" if execute and all(r.status in ("embedded", "cached") and r.vector_norm is not None for r in items) else ("UNMEASURED" if not execute else "FAIL"),
@@ -384,8 +261,7 @@ def qualify_titan_embeddings(
         total_inputs=len(verified_inputs), unique_inputs=len(dedup_groups),
         deduplicated_inputs=len(verified_inputs) - len(dedup_groups),
         cache_hits=sum(1 for i in items if i.status == "cached"),
-        calls_attempted=calls_att, retries=retries_tot,
-        uncertain_calls=unc_calls,
+        calls_attempted=calls_att, retries=retries_tot, uncertain_calls=unc_calls,
         validation_passed=sum(1 for i in items if i.status in ("embedded", "cached")),
         failed_count=sum(1 for i in items if i.status == "failed"),
         estimated_tokens=sum(r[0].estimated_tokens for r in group_outcomes.values()),
@@ -421,18 +297,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.report_json:
         args.report_json.parent.mkdir(parents=True, exist_ok=True)
         args.report_json.write_text(json.dumps(asdict(report), indent=2), encoding="utf-8")
-    print(json.dumps({
-        "executed": report.executed, "total_inputs": report.total_inputs, "unique_inputs": report.unique_inputs,
-        "estimated_tokens": report.estimated_tokens, "reserved_tokens": report.reserved_tokens,
-        "actual_input_tokens": report.actual_input_tokens, "confirmed_cost_usd": report.confirmed_cost_usd,
-        "max_possible_cost_usd": report.max_possible_cost_usd, "cache_hits": report.cache_hits,
-        "calls_attempted": report.calls_attempted, "retries": report.retries,
-        "p50_latency_ms": report.p50_latency_ms, "p95_latency_ms": report.p95_latency_ms,
-        "acceptance_checks": report.acceptance_checks,
-    }, indent=2))
-    if args.execute:
-        if report.failed_count > 0 or not all(v.startswith("PASS") for v in report.acceptance_checks.values()):
-            return 1
+    if args.execute and (report.failed_count > 0 or not all(v.startswith("PASS") for v in report.acceptance_checks.values())):
+        return 1
     return 0
 
 

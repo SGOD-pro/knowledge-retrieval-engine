@@ -289,9 +289,3 @@ def load_embedding_inputs(path: Path, *, max_input_tokens: int = DEFAULT_BUDGET)
         integrity = "upstream_digests_verified"
     return build_embedding_inputs(artifact, max_input_tokens=max_input_tokens,
                                   artifact_sha256=digest(raw), integrity=integrity)
-
-
-if __name__ == "__main__":
-    from phase2.embedding.preparation.cli import main
-
-    main()

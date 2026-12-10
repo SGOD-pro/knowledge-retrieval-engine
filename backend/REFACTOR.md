@@ -412,7 +412,13 @@ This document is a proposed simplification, not evidence that the new architectu
 ## Implementation navigation
 
 The package layout for the existing pipeline is documented under
-[Phase 1](src/phase1/README.md) and [Phase 2](src/phase2/README.md). See the
+[Phase 1](src/phase1/README.md) and [Phase 2](src/phase2/README.md). Phase 2
+exposes directly importable services under `phase2.chunking`,
+`phase2.embedding.preparation`, and `phase2.embedding` (split into `contracts`,
+`sanitization`, `admission`, `persistence`, `readiness`, `batch`, `titan`, and
+`cache`, with dynamic version-bound `evidence_rejections.json` metadata and no
+CLI wrappers or benchmark IDs in production code; benchmark qualification tooling
+lives in `backend/scripts/qualify_titan_embeddings.py`). See the
 [initial package parity report](../docs/reviews/2026-12-09-phase-package-refactor.md)
 for the original module mapping and the
 [cleanup verification](../docs/reviews/2026-12-09-phase-package-cleanup.md)
