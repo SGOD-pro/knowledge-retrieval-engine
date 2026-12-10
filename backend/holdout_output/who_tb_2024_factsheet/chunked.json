@@ -1,0 +1,2943 @@
+{
+  "schema_version": "2.0",
+  "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+  "filename": "who_tb_2024_factsheet.pdf",
+  "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+  "published_version": "fdce4e9ac0086321",
+  "document_status": "PARTIAL",
+  "status": "PARTIAL",
+  "total_pages": 2,
+  "missing_pages": [],
+  "total_blocks": 80,
+  "coverage": {
+    "container": 0,
+    "evidence": 50,
+    "excluded": 0,
+    "unresolved": 30
+  },
+  "unresolved": [
+    {
+      "kind": "extraction",
+      "reason": "offline_visual_layout_unverified"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-1-3",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-2-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-3-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-4-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-5-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-6-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-6-2",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-9-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-12-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-13-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-14-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-14-2",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-18-2",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-19-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-22-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-23-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-24-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-25-2",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-26-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-27-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-27-3",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-29-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-30-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-32-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-33-1",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-1-34-2",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-3-2",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-7-1",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-7-2",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    },
+    {
+      "kind": "paragraph",
+      "target_id": "local-2-10-2",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review"
+    }
+  ],
+  "blocks": {
+    "local-1-1-1": {
+      "id": "local-1-1-1",
+      "page": 1,
+      "type": "heading",
+      "content": "Global tuberculosis report 2024",
+      "bbox": [
+        22.677,
+        740.036,
+        400.475,
+        773.589
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 1,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "level": 1,
+      "heading_provenance": "source_positioned_text",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 1,
+      "status": "evidence"
+    },
+    "local-1-1-2": {
+      "id": "local-1-1-2",
+      "page": 1,
+      "type": "heading",
+      "content": "TB SITUATION AND RESPONSE",
+      "bbox": [
+        40.861,
+        678.903,
+        181.715,
+        698.775
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 1,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "level": 1,
+      "heading_provenance": "source_positioned_text",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 2,
+      "status": "evidence"
+    },
+    "local-1-1-3": {
+      "id": "local-1-1-3",
+      "page": 1,
+      "type": "paragraph",
+      "content": "Tuberculosis (TB) is contagious and airborne.",
+      "bbox": [
+        22.677,
+        665.378,
+        172.54,
+        675.402
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 1,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 3,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-1-4": {
+      "id": "local-1-1-4",
+      "page": 1,
+      "type": "paragraph",
+      "content": "In 2023, TB returned to being the world\u2019s leading infectious disease killer, sur-\npassing COVID-19. It was also the leading killer of people with HIV and a major\ncause of deaths related to antimicrobial resistance.",
+      "bbox": [
+        22.677,
+        630.906,
+        285.677,
+        660.13
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 1,
+        "block": 4
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 4,
+      "status": "evidence"
+    },
+    "local-1-2-1": {
+      "id": "local-1-2-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "TUBERCULOSIS\nIS THE WORLD\u2019S\nLEADING INFECTIOUS\nDISEASE KILLER",
+      "bbox": [
+        323.148,
+        646.483,
+        455.852,
+        724.771
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 2,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 5,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-3-1": {
+      "id": "local-1-3-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "TB DEATHS INCLUDING",
+      "bbox": [
+        467.717,
+        607.898,
+        557.384,
+        619.625
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 3,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 6,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-4-1": {
+      "id": "local-1-4-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "161 000",
+      "bbox": [
+        467.717,
+        583.203,
+        518.677,
+        609.699
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 4,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 7,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-5-1": {
+      "id": "local-1-5-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "\u2022 In 2023, an estimated 10.8 million (95% uncertainty interval [UI]: 10.1-11.7\nmillion) people fell ill with TB worldwide, of which 55% were men, 33% were\nwomen and 12% were children and young adolescents. People living with HIV\naccounted for 6.1% of the total.",
+      "bbox": [
+        22.677,
+        557.666,
+        285.7,
+        596.722
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 5,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 8,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-6-1": {
+      "id": "local-1-6-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "DEATHS AMONG\nPEOPLE WITH HIV",
+      "bbox": [
+        467.717,
+        564.231,
+        537.602,
+        586.758
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 6,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 9,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-6-2": {
+      "id": "local-1-6-2",
+      "page": 1,
+      "type": "paragraph",
+      "content": "TB is also the leading cause of\ndeaths among people with HIV\nand a major contributor to deaths\nassociated with antimicrobial\nresistance.",
+      "bbox": [
+        467.717,
+        512.081,
+        578.053,
+        560.833
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 6,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 10,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-7-1": {
+      "id": "local-1-7-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "\u2022 The TB incidence rate (new cases per 100 000 population per year) is estimat-\ned to have increased by 4.6% between 2020 and 2023, reversing declines of\nabout 2% per year between 2010 and 2020.",
+      "bbox": [
+        22.677,
+        523.197,
+        285.701,
+        552.653
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 7,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 11,
+      "status": "evidence"
+    },
+    "local-1-7-2": {
+      "id": "local-1-7-2",
+      "page": 1,
+      "type": "paragraph",
+      "content": "\u2022 Globally in 2023, TB caused an estimated 1.25 million (95% UI: 1.13\u20131.37 mil-\nlion) deaths, including 161 000 people with HIV. This was down from best es-\ntimates of 1.32 million (95% UI: 1.21\u20131.45 million) in 2022.",
+      "bbox": [
+        22.677,
+        488.727,
+        285.677,
+        518.183
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 7,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 12,
+      "status": "evidence"
+    },
+    "local-1-8-1": {
+      "id": "local-1-8-1",
+      "page": 1,
+      "type": "heading",
+      "content": "TB CARE AND TREATMENT",
+      "bbox": [
+        32.979,
+        413.741,
+        153.687,
+        433.613
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 8,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "level": 1,
+      "heading_provenance": "source_positioned_text",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 13,
+      "status": "evidence"
+    },
+    "local-1-9-1": {
+      "id": "local-1-9-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "2024",
+      "bbox": [
+        483.266,
+        688.399,
+        555.492,
+        728.965
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 9,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 14,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-9-2": {
+      "id": "local-1-9-2",
+      "page": 1,
+      "type": "heading",
+      "content": "1.25 MILLION",
+      "bbox": [
+        467.717,
+        616.07,
+        550.117,
+        642.566
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 9,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "level": 3,
+      "heading_provenance": "source_positioned_text",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 15,
+      "status": "evidence"
+    },
+    "local-1-10-1": {
+      "id": "local-1-10-1",
+      "page": 1,
+      "type": "heading",
+      "content": "TB BURDEN",
+      "bbox": [
+        45.633,
+        599.991,
+        100.413,
+        619.863
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 10,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "level": 1,
+      "heading_provenance": "source_positioned_text",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 16,
+      "status": "evidence"
+    },
+    "local-1-11-1": {
+      "id": "local-1-11-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "\u2022 Eight countries accounted for more than two thirds of the global total: In-\ndia, Indonesia, China, the Philippines, Pakistan, Nigeria, Bangladesh and the\nDemocratic Republic of the Congo. The top five countries accounted for 56%\nof the global total.",
+      "bbox": [
+        22.677,
+        444.658,
+        285.677,
+        483.714
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 11,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 17,
+      "status": "evidence"
+    },
+    "local-1-12-1": {
+      "id": "local-1-12-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "Global\ntuberculosis\nreport",
+      "bbox": [
+        474.999,
+        739.062,
+        564.425,
+        790.225
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 12,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 18,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-13-1": {
+      "id": "local-1-13-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "IN 2023 AN ESTIMATED",
+      "bbox": [
+        340.088,
+        464.025,
+        428.81,
+        475.752
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 13,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 19,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-14-1": {
+      "id": "local-1-14-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "10.8 MILLION",
+      "bbox": [
+        322.038,
+        432.758,
+        446.862,
+        472.502
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 14,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 20,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-14-2": {
+      "id": "local-1-14-2",
+      "page": 1,
+      "type": "paragraph",
+      "content": "PEOPLE FELL ILL WITH TB",
+      "bbox": [
+        333.87,
+        427.322,
+        435.03,
+        439.049
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 14,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 21,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-15-1": {
+      "id": "local-1-15-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "\u2022 Global efforts to combat TB have saved an estimated 79 million lives saved\nsince 2000.",
+      "bbox": [
+        22.677,
+        390.615,
+        285.645,
+        410.471
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 15,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 22,
+      "status": "evidence"
+    },
+    "local-1-16-1": {
+      "id": "local-1-16-1",
+      "page": 1,
+      "type": "heading",
+      "content": "79 MILLION",
+      "bbox": [
+        483.85,
+        356.229,
+        573.39,
+        389.349
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 16,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "level": 2,
+      "heading_provenance": "source_positioned_text",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 23,
+      "status": "evidence"
+    },
+    "local-1-17-1": {
+      "id": "local-1-17-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "\u2022 Globally in 2023, the reported number of people newly diagnosed with\nTB was 8.2 million, up from 7.5 million in 2022 and far above the levels of\n5.8 million in 2020 and 6.4 million in 2021. Those newly diagnosed in 2022 and\n2023 probably included a sizeable backlog of people who developed TB in\nprevious years, but whose diagnosis and treatment was delayed by COVID-re-\nlated disruptions.",
+      "bbox": [
+        22.677,
+        327.346,
+        285.684,
+        385.602
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 17,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 24,
+      "status": "evidence"
+    },
+    "local-1-17-2": {
+      "id": "local-1-17-2",
+      "page": 1,
+      "type": "paragraph",
+      "content": "\u2022 There is still a large global gap between the estimated number of people who\nfell ill with TB and the number of people newly diagnosed, with approximate-\nly 2.7 million people not diagnosed with the disease, or not officially reported\nto national authorities in 2023, down from around 4 million in both 2020 and\n2021 and below the pre-pandemic level of 3.2 million in 2019.",
+      "bbox": [
+        22.677,
+        273.677,
+        285.709,
+        322.333
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 17,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 25,
+      "status": "evidence"
+    },
+    "local-1-18-1": {
+      "id": "local-1-18-1",
+      "page": 1,
+      "type": "heading",
+      "content": "DRUG-RESISTANT TB",
+      "bbox": [
+        41.032,
+        242.76,
+        139.394,
+        262.632
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 18,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "level": 1,
+      "heading_provenance": "source_positioned_text",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 26,
+      "status": "evidence"
+    },
+    "local-1-18-2": {
+      "id": "local-1-18-2",
+      "page": 1,
+      "type": "paragraph",
+      "content": "\u2022 Globally, an estimated 400 000 people (95% UI: 360 000\u2013440 000) developed\nmultidrug-resistant or rifampicin-resistant TB (MDR/RR-TB) in 2023.",
+      "bbox": [
+        22.677,
+        219.634,
+        282.346,
+        239.49
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 18,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 27,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-19-1": {
+      "id": "local-1-19-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "LIVES SAVED SINCE THE\nYEAR 2000 DUE TO GLOBAL\nEFFORTS TO COMBAT TB",
+      "bbox": [
+        475.83,
+        327.825,
+        581.408,
+        361.152
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 19,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 28,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-20-1": {
+      "id": "local-1-20-1",
+      "page": 1,
+      "type": "heading",
+      "content": "DRUG-RESISTANT TB\nREMAINS A PUBLIC\nHEALTH CRISIS",
+      "bbox": [
+        327.685,
+        246.423,
+        442.204,
+        299.819
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 20,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "level": 1,
+      "heading_provenance": "source_positioned_text",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 29,
+      "status": "evidence"
+    },
+    "local-1-21-1": {
+      "id": "local-1-21-1",
+      "page": 1,
+      "type": "heading",
+      "content": "ADDRESSING THE CO-EPIDEMICS\nOF TB AND HIV",
+      "bbox": [
+        37.857,
+        114.379,
+        193.005,
+        149.25
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 21,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "level": 1,
+      "heading_provenance": "source_positioned_text",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 30,
+      "status": "evidence"
+    },
+    "local-1-21-2": {
+      "id": "local-1-21-2",
+      "page": 1,
+      "type": "paragraph",
+      "content": "\u2022 Among all incident cases of TB in 2023, 662 000 people living with HIV fell\nill with TB, with the highest burden in countries in the WHO African Region.",
+      "bbox": [
+        22.677,
+        91.253,
+        279.724,
+        111.109
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 21,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 31,
+      "status": "evidence"
+    },
+    "local-1-21-3": {
+      "id": "local-1-21-3",
+      "page": 1,
+      "type": "paragraph",
+      "content": "\u2022 The global coverage of HIV testing among people diagnosed with TB\nre-mained high in 2023, at 80%. This was the same level as in 2022, but up\nfrom 76% in 2021 and 73% in 2020.",
+      "bbox": [
+        22.677,
+        56.784,
+        277.355,
+        86.24
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 21,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 32,
+      "status": "evidence"
+    },
+    "local-1-22-1": {
+      "id": "local-1-22-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "2 IN 5 PEOPLE",
+      "bbox": [
+        488.744,
+        269.273,
+        555.824,
+        289.145
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 22,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 33,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-23-1": {
+      "id": "local-1-23-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "with drug-resistant TB\naccessed treatment",
+      "bbox": [
+        484.052,
+        251.971,
+        560.515,
+        270.955
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 23,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 34,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-24-1": {
+      "id": "local-1-24-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "WITH GAPS IN DETECTION\nAND TREATMENT.",
+      "bbox": [
+        334.014,
+        226.762,
+        435.875,
+        249.289
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 24,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 35,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-25-1": {
+      "id": "local-1-25-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "\u2022 The number of people diagnosed with MDR/RR-TB and started on treatment\nwas 175 923 people in 2023, A slight fall (of 1.1%) from 177 912 in 2022 and\nbelow the pre-pandemic level of 181 533 in 2019.",
+      "bbox": [
+        22.677,
+        185.165,
+        285.668,
+        214.621
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 25,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 36,
+      "status": "evidence"
+    },
+    "local-1-25-2": {
+      "id": "local-1-25-2",
+      "page": 1,
+      "type": "paragraph",
+      "content": "\u2022 In 2023, treatment success rates for drug-susceptible TB sustained at 88% and\nfor MDR/RR-TB was improved to 68%",
+      "bbox": [
+        22.677,
+        160.296,
+        285.7,
+        180.152
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 25,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 37,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-26-1": {
+      "id": "local-1-26-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "Only about",
+      "bbox": [
+        503.304,
+        284.937,
+        541.264,
+        295.289
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 26,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 38,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-27-1": {
+      "id": "local-1-27-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "US$ 22 BILLION",
+      "bbox": [
+        465.039,
+        188.339,
+        552.259,
+        211.523
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 27,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 39,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-27-2": {
+      "id": "local-1-27-2",
+      "page": 1,
+      "type": "heading",
+      "content": "DRUG RESISTANT TB\nREMAINS A PUBLIC\nHEALTH CRISIS",
+      "bbox": [
+        328.819,
+        136.249,
+        425.718,
+        182.019
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 27,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "level": 1,
+      "heading_provenance": "source_positioned_text",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 40,
+      "status": "evidence"
+    },
+    "local-1-27-3": {
+      "id": "local-1-27-3",
+      "page": 1,
+      "type": "paragraph",
+      "content": "with gaps in detection\nand treatment.",
+      "bbox": [
+        328.819,
+        115.907,
+        416.244,
+        138.434
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 27,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 41,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-28-1": {
+      "id": "local-1-28-1",
+      "page": 1,
+      "type": "heading",
+      "content": "US$ 5\nBILLION",
+      "bbox": [
+        344.126,
+        48.476,
+        400.808,
+        97.706
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 28,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "level": 1,
+      "heading_provenance": "source_positioned_text",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 42,
+      "status": "evidence"
+    },
+    "local-1-29-1": {
+      "id": "local-1-29-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "REQUIRED PER\nYEAR FOR TB\nRESEARCH",
+      "bbox": [
+        344.126,
+        19.385,
+        403.202,
+        52.712
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 29,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 43,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-30-1": {
+      "id": "local-1-30-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "REQUIRED PER YEAR FOR\nTB PREVENTION, DIAGNOSIS,\nTREATMENT AND CARE",
+      "bbox": [
+        465.039,
+        157.863,
+        582.246,
+        191.21
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 30,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 44,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-31-1": {
+      "id": "local-1-31-1",
+      "page": 1,
+      "type": "heading",
+      "content": "US$ 5.7 BILLION",
+      "bbox": [
+        465.29,
+        139.509,
+        541.838,
+        159.381
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 31,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "level": 1,
+      "heading_provenance": "source_positioned_text",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 45,
+      "status": "evidence"
+    },
+    "local-1-32-1": {
+      "id": "local-1-32-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "WAS AVAILABLE IN 2023",
+      "bbox": [
+        465.29,
+        129.902,
+        558.377,
+        141.629
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 32,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 46,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-33-1": {
+      "id": "local-1-33-1",
+      "page": 1,
+      "type": "paragraph",
+      "content": "of which 80% domestic\nfinancing and US$ 1.2 billion\ninternational financing",
+      "bbox": [
+        465.29,
+        101.812,
+        562.896,
+        130.85
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 33,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 47,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-1-34-1": {
+      "id": "local-1-34-1",
+      "page": 1,
+      "type": "heading",
+      "content": "US$ 4\nBILLION",
+      "bbox": [
+        506.74,
+        42.206,
+        563.422,
+        91.436
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 34,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "level": 1,
+      "heading_provenance": "source_positioned_text",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 48,
+      "status": "evidence"
+    },
+    "local-1-34-2": {
+      "id": "local-1-34-2",
+      "page": 1,
+      "type": "paragraph",
+      "content": "FUNDING GAP",
+      "bbox": [
+        506.741,
+        34.715,
+        561.568,
+        46.442
+      ],
+      "locator": {
+        "page": 1,
+        "flow": 34,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 49,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-1-1": {
+      "id": "local-2-1-1",
+      "page": 2,
+      "type": "heading",
+      "content": "TB PREVENTIVE TREATMENT",
+      "bbox": [
+        44.647,
+        795.123,
+        174.307,
+        814.995
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 1,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "level": 1,
+      "heading_provenance": "source_positioned_text",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 50,
+      "status": "evidence"
+    },
+    "local-2-3-1": {
+      "id": "local-2-3-1",
+      "page": 2,
+      "type": "paragraph",
+      "content": "\u2022 WHO recommends TB preventive treatment for people living with HIV, house-\nhold contacts of those with bacteriologically confirmed pulmonary TB, and\nclinical risk groups (e.g. those receiving dialysis).",
+      "bbox": [
+        22.677,
+        762.398,
+        286.317,
+        791.854
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 3,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 51,
+      "status": "evidence"
+    },
+    "local-2-3-2": {
+      "id": "local-2-3-2",
+      "page": 2,
+      "type": "paragraph",
+      "content": "\u2022 Globally in 2023, TB preventive treatment was provided to\n4.7 million people.",
+      "bbox": [
+        22.677,
+        737.529,
+        223.755,
+        757.385
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 3,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 52,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-3-3": {
+      "id": "local-2-3-3",
+      "page": 2,
+      "type": "paragraph",
+      "content": "\u2022 Since 2021, there has been a particularly noticeable increase in the number of\nhousehold contacts enrolled on TB preventive treatment: from 0.76 million in\n2021 to 2.7 million in 2023. In contrast, the number of people living with HIV\nwho were enrolled on TB preventive treatment increased between 2015 and\n2019 (reaching a peak of 3.0 million in 2019) before falling in 2020 and subse-\nquently levelling off at about 2 million people per year.",
+      "bbox": [
+        22.677,
+        674.26,
+        286.321,
+        732.516
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 3,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 53,
+      "status": "evidence"
+    },
+    "local-2-3-4": {
+      "id": "local-2-3-4",
+      "page": 2,
+      "type": "paragraph",
+      "content": "\u2022 The estimated coverage of TB preventive treatment among household contacts\nreached 21% in 2023, representing substantial progress from 2015 (<1%) and\n2019 (5.0%). For people living with HIV, coverage among those newly enrolled\non ART was higher, at 56% in 2023; however, this was down from a peak of 68%\nin 2019. The global target of 90% coverage by 2027 remains some way off.",
+      "bbox": [
+        22.677,
+        620.59,
+        286.325,
+        669.246
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 3,
+        "block": 4
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 54,
+      "status": "evidence"
+    },
+    "local-2-4-1": {
+      "id": "local-2-4-1",
+      "page": 2,
+      "type": "heading",
+      "content": "UPTAKE OF DIAGNOSTICS, NEW DRUGS\nAND REGIMENS",
+      "bbox": [
+        34.709,
+        574.673,
+        216.866,
+        609.545
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 4,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "level": 1,
+      "heading_provenance": "source_positioned_text",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 55,
+      "status": "evidence"
+    },
+    "local-2-4-2": {
+      "id": "local-2-4-2",
+      "page": 2,
+      "type": "paragraph",
+      "content": "\u2022 Increasing access to early and accurate diagnosis using a molecular WHO-rec-\nommended rapid diagnostic test is one of the main components of TB labora-\ntory-strengthening efforts under the End TB Strategy.",
+      "bbox": [
+        22.677,
+        541.948,
+        286.299,
+        571.404
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 4,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 56,
+      "status": "evidence"
+    },
+    "local-2-4-3": {
+      "id": "local-2-4-3",
+      "page": 2,
+      "type": "paragraph",
+      "content": "\u2022 The use of rapid diagnostic test remains far too limited. A WHO-recommended\nrapid molecular test was used as the initial diagnostic test for only 48% of the\n8.2 million people newly diagnosed with TB in 2023, up from 47% in 2022 and\n38% in 2021.",
+      "bbox": [
+        22.677,
+        497.878,
+        286.309,
+        536.935
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 4,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 57,
+      "status": "evidence"
+    },
+    "local-2-4-4": {
+      "id": "local-2-4-4",
+      "page": 2,
+      "type": "paragraph",
+      "content": "\u2022 By the end of 2023, 58 countries had started to use the all-oral 6-month\nBPaLM/BPaL regimen to treat people with MDR/RR-TB or pre-XDR-TB, up from\n41 by the end of 2022. A total of 100 countries were using the all-oral\n9-months regimens for the treatment of MDR/RR-TB, up from 95 in 2022 and\n93 in 2021.",
+      "bbox": [
+        22.677,
+        444.209,
+        286.332,
+        492.865
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 4,
+        "block": 4
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 58,
+      "status": "evidence"
+    },
+    "local-2-4-5": {
+      "id": "local-2-4-5",
+      "page": 2,
+      "type": "paragraph",
+      "content": "\u2022 There was an increase in access to shorter (1\u20133 months) rifamycin-based regi-\nmens for TB preventive treatment. In 2023, it reached 1.0 million people in 86\ncountries in 2023, up from 0.60 million people in 74 countries in 2022.",
+      "bbox": [
+        22.677,
+        409.74,
+        286.332,
+        439.196
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 4,
+        "block": 5
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 59,
+      "status": "evidence"
+    },
+    "local-2-2-1": {
+      "id": "local-2-2-1",
+      "page": 2,
+      "type": "heading",
+      "content": "RESEARCH AND INNOVATION",
+      "bbox": [
+        323.831,
+        795.123,
+        458.35,
+        814.995
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 2,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "level": 1,
+      "heading_provenance": "source_positioned_text",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 60,
+      "status": "evidence"
+    },
+    "local-2-5-1": {
+      "id": "local-2-5-1",
+      "page": 2,
+      "type": "paragraph",
+      "content": "\u2022 The diagnostic pipeline has expanded considerably in terms of the number\nof diagnostic classes, tests, products and methods in development. There are\nnew biomarker-based point-of-care and near point-of-care test classes for the\ndiagnosis of TB disease, and new tests in existing diagnostic classes.",
+      "bbox": [
+        308.976,
+        752.798,
+        572.6,
+        791.854
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 5,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 61,
+      "status": "evidence"
+    },
+    "local-2-5-2": {
+      "id": "local-2-5-2",
+      "page": 2,
+      "type": "paragraph",
+      "content": "\u2022 There were 15 vaccine candidates in clinical trials by August 2024: four in\nPhase I, five in Phase II and six in Phase III. They included candidates to pre-\nvent TB infection and TB disease, and to help improve the outcomes of treat-\nment for TB disease.",
+      "bbox": [
+        308.976,
+        708.729,
+        572.624,
+        747.785
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 5,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 62,
+      "status": "evidence"
+    },
+    "local-2-5-3": {
+      "id": "local-2-5-3",
+      "page": 2,
+      "type": "paragraph",
+      "content": "\u2022 In August 2024, there were 29 drugs for the treatment of TB disease in Phase I,\nPhase II or Phase III trials. This is an increase from eight in 2015.",
+      "bbox": [
+        308.976,
+        683.86,
+        572.591,
+        703.716
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 5,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 63,
+      "status": "evidence"
+    },
+    "local-2-5-4": {
+      "id": "local-2-5-4",
+      "page": 2,
+      "type": "paragraph",
+      "content": "\u2022 There are at least 30 clinical trials and implementation research studies un-\nderway to evaluate drug regimens and models of delivery for TB preventive\ntreatment.",
+      "bbox": [
+        308.976,
+        649.39,
+        572.598,
+        678.846
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 5,
+        "block": 4
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 64,
+      "status": "evidence"
+    },
+    "local-2-6-1": {
+      "id": "local-2-6-1",
+      "page": 2,
+      "type": "heading",
+      "content": "UNIVERSAL HEALTH COVERAGE, SOCIAL\nPROTECTION, SOCIAL DETERMINANTS AND\nMULTISECTORAL ACTION",
+      "bbox": [
+        327.327,
+        588.473,
+        526.119,
+        638.345
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 6,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "level": 1,
+      "heading_provenance": "source_positioned_text",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 65,
+      "status": "evidence"
+    },
+    "local-2-6-2": {
+      "id": "local-2-6-2",
+      "page": 2,
+      "type": "paragraph",
+      "content": "\u2022 Global TB targets for reductions in TB disease burden can only be achieved\nif TB diagnostic, treatment and prevention services are provided within the\ncontext of progress towards UHC, and if there is multisectoral action to ad-\ndress the broader determinants that influence TB epidemics.",
+      "bbox": [
+        308.976,
+        546.148,
+        572.599,
+        585.204
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 6,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 66,
+      "status": "evidence"
+    },
+    "local-2-6-3": {
+      "id": "local-2-6-3",
+      "page": 2,
+      "type": "paragraph",
+      "content": "\u2022 About 50% of people treated for TB and their households face total costs\n(direct medical expenditures, direct non-medical expenditures and indirect\ncosts such as income losses) that are catastrophic (>20% of annual household\nincome), far from the WHO End TB Strategy target of zero.",
+      "bbox": [
+        308.976,
+        502.078,
+        572.614,
+        541.134
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 6,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 67,
+      "status": "evidence"
+    },
+    "local-2-6-4": {
+      "id": "local-2-6-4",
+      "page": 2,
+      "type": "paragraph",
+      "content": "\u2022 In 2024, WHO requested all countries to report data about national policies\nrelated to financial and social protection for the first time, as a starting point\nfor assessment of the status of progress with respect to a new target of the\nsecond UN high-level meeting on TB that by 2027, 100% of people with TB\nshould have access to a health and social benefits package.",
+      "bbox": [
+        308.976,
+        448.409,
+        572.631,
+        497.065
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 6,
+        "block": 4
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 68,
+      "status": "evidence"
+    },
+    "local-2-6-5": {
+      "id": "local-2-6-5",
+      "page": 2,
+      "type": "paragraph",
+      "content": "\u2022 Globally in 2023, an estimated 0.96 million incident cases of TB were attrib-\nutable to undernutrition, 0.75 million to alcohol use disorders, 0.70 million to\nsmoking, 0.61 million to HIV infection, and 0.38 million to diabetes.",
+      "bbox": [
+        308.976,
+        413.94,
+        572.615,
+        443.396
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 6,
+        "block": 5
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 69,
+      "status": "evidence"
+    },
+    "local-2-6-6": {
+      "id": "local-2-6-6",
+      "page": 2,
+      "type": "paragraph",
+      "content": "\u2022 From 2019 to 2023, WHO worked with high TB burden countries to ensure the\ninclusion of accountability mechanisms in national budget planning and pur-\nsuing assessment during high-level missions and joint TB programme reviews\nwith engagement of civil society representatives, in line with WHO\u2019s multisec-\ntoral accountability framework on TB.",
+      "bbox": [
+        308.976,
+        360.271,
+        572.625,
+        408.927
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 6,
+        "block": 6
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 70,
+      "status": "evidence"
+    },
+    "local-2-7-1": {
+      "id": "local-2-7-1",
+      "page": 2,
+      "type": "paragraph",
+      "content": "The second UN\nhigh-level meeting\non TB was held on\n22 September 2023.\nThe resulting political\ndeclaration reaffirms\nexisting commitments\nand targets and\nincludes new ones for\nthe period 2023\u20132027",
+      "bbox": [
+        174.614,
+        233.958,
+        257.89,
+        342.507
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 7,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 71,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-7-2": {
+      "id": "local-2-7-2",
+      "page": 2,
+      "type": "paragraph",
+      "content": "Read more",
+      "bbox": [
+        193.323,
+        209.923,
+        229.355,
+        219.947
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 7,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 72,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    },
+    "local-2-8-1": {
+      "id": "local-2-8-1",
+      "page": 2,
+      "type": "paragraph",
+      "content": "\u2022 The Global TB Report features a TB-SDG monitoring framework that focuses\nattention on 14 indicators that are associated with TB incidence. Monitoring\nof these indicators can be used to identify key influences on the TB.",
+      "bbox": [
+        308.976,
+        325.801,
+        572.624,
+        355.257
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 8,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 73,
+      "status": "evidence"
+    },
+    "local-2-9-1": {
+      "id": "local-2-9-1",
+      "page": 2,
+      "type": "heading",
+      "content": "TB FINANCE",
+      "bbox": [
+        333.898,
+        294.884,
+        389.278,
+        314.756
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 9,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "level": 1,
+      "heading_provenance": "source_positioned_text",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 74,
+      "status": "evidence"
+    },
+    "local-2-9-2": {
+      "id": "local-2-9-2",
+      "page": 2,
+      "type": "paragraph",
+      "content": "\u2022 At the 2023 UN high-level meeting on TB, Member States committed to mobi-\nlizing at least US$ 22 billion for TB prevention, diagnosis, treatment and care\nby 2027.",
+      "bbox": [
+        308.976,
+        262.159,
+        572.615,
+        291.615
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 9,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 75,
+      "status": "evidence"
+    },
+    "local-2-9-3": {
+      "id": "local-2-9-3",
+      "page": 2,
+      "type": "paragraph",
+      "content": "\u2022 There was a decline in global funding available on essential TB services from\nUS$ 6.8 billion in 2019 to US$ 5.7 billion in 2023, which is only 26% of the\nglobal target of US$ 22 billion.",
+      "bbox": [
+        308.976,
+        227.689,
+        572.568,
+        257.145
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 9,
+        "block": 3
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 76,
+      "status": "evidence"
+    },
+    "local-2-9-4": {
+      "id": "local-2-9-4",
+      "page": 2,
+      "type": "paragraph",
+      "content": "\u2022 As in the previous 10 years, most of the spending on TB services in 2023 (80%)\nwas from domestic sources. From 2019 to 2023, there was a decline (of US$ 1.2\nbillion) in available funding from domestic sources and a very slight increase\n(of US$ 0.1 billion) in funding provided by international donors. Most of the\nreduction in domestic funding is explained by reductions in domestic funding\nin Brazil, the Russian Federation, India, China and South Africa (BRICS).",
+      "bbox": [
+        308.976,
+        164.42,
+        572.631,
+        222.676
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 9,
+        "block": 4
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 77,
+      "status": "evidence"
+    },
+    "local-2-9-5": {
+      "id": "local-2-9-5",
+      "page": 2,
+      "type": "paragraph",
+      "content": "\u2022 Financing for TB research at US$ 1.0 billion in 2022 also continues to fall far\nshort of the global target of US$ 5 billion per year, constrained by the overall\nlevel of investment.",
+      "bbox": [
+        308.976,
+        129.951,
+        572.631,
+        159.407
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 9,
+        "block": 5
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 78,
+      "status": "evidence"
+    },
+    "local-2-10-1": {
+      "id": "local-2-10-1",
+      "page": 2,
+      "type": "paragraph",
+      "content": "WHO\u2019s GLOBAL TUBERCULOSIS PROGRAMME together with WHO regional and country offices: develops policies, strategies and standards; supports the efforts of\nWHO Member States; measures progress towards TB targets and assesses national programme performance, financing and impact; promotes research; and facilitates\npartnerships, advocacy and communication.",
+      "bbox": [
+        24.378,
+        46.03,
+        572.567,
+        75.255
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 10,
+        "block": 1
+      },
+      "text_provenance": "pdf_text_layer",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 79,
+      "status": "evidence"
+    },
+    "local-2-10-2": {
+      "id": "local-2-10-2",
+      "page": 2,
+      "type": "paragraph",
+      "content": "More information: www.who.int/tb",
+      "bbox": [
+        24.378,
+        30.761,
+        140.256,
+        40.785
+      ],
+      "locator": {
+        "page": 2,
+        "flow": 10,
+        "block": 2
+      },
+      "text_provenance": "pdf_text_layer",
+      "structural_unresolved_reason": "offline_text_requires_layout_review",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "sequence": 80,
+      "status": "unresolved",
+      "reason": "offline_text_requires_layout_review"
+    }
+  },
+  "sections": [
+    {
+      "id": "local-1-1-1",
+      "level": 1,
+      "parent_id": null,
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        1
+      ]
+    },
+    {
+      "id": "local-1-1-2",
+      "level": 1,
+      "parent_id": null,
+      "block_ids": [
+        "local-1-1-3",
+        "local-1-1-4",
+        "local-1-2-1",
+        "local-1-3-1",
+        "local-1-4-1",
+        "local-1-5-1",
+        "local-1-6-1",
+        "local-1-6-2",
+        "local-1-7-1",
+        "local-1-7-2"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        1
+      ]
+    },
+    {
+      "id": "local-1-8-1",
+      "level": 1,
+      "parent_id": null,
+      "block_ids": [
+        "local-1-9-1"
+      ],
+      "child_ids": [
+        "local-1-9-2"
+      ],
+      "page_refs": [
+        1
+      ]
+    },
+    {
+      "id": "local-1-9-2",
+      "level": 3,
+      "parent_id": "local-1-8-1",
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        1
+      ]
+    },
+    {
+      "id": "local-1-10-1",
+      "level": 1,
+      "parent_id": null,
+      "block_ids": [
+        "local-1-11-1",
+        "local-1-12-1",
+        "local-1-13-1",
+        "local-1-14-1",
+        "local-1-14-2",
+        "local-1-15-1"
+      ],
+      "child_ids": [
+        "local-1-16-1"
+      ],
+      "page_refs": [
+        1
+      ]
+    },
+    {
+      "id": "local-1-16-1",
+      "level": 2,
+      "parent_id": "local-1-10-1",
+      "block_ids": [
+        "local-1-17-1",
+        "local-1-17-2"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        1
+      ]
+    },
+    {
+      "id": "local-1-18-1",
+      "level": 1,
+      "parent_id": null,
+      "block_ids": [
+        "local-1-18-2",
+        "local-1-19-1"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        1
+      ]
+    },
+    {
+      "id": "local-1-20-1",
+      "level": 1,
+      "parent_id": null,
+      "block_ids": [],
+      "child_ids": [],
+      "page_refs": [
+        1
+      ]
+    },
+    {
+      "id": "local-1-21-1",
+      "level": 1,
+      "parent_id": null,
+      "block_ids": [
+        "local-1-21-2",
+        "local-1-21-3",
+        "local-1-22-1",
+        "local-1-23-1",
+        "local-1-24-1",
+        "local-1-25-1",
+        "local-1-25-2",
+        "local-1-26-1",
+        "local-1-27-1"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        1
+      ]
+    },
+    {
+      "id": "local-1-27-2",
+      "level": 1,
+      "parent_id": null,
+      "block_ids": [
+        "local-1-27-3"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        1
+      ]
+    },
+    {
+      "id": "local-1-28-1",
+      "level": 1,
+      "parent_id": null,
+      "block_ids": [
+        "local-1-29-1",
+        "local-1-30-1"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        1
+      ]
+    },
+    {
+      "id": "local-1-31-1",
+      "level": 1,
+      "parent_id": null,
+      "block_ids": [
+        "local-1-32-1",
+        "local-1-33-1"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        1
+      ]
+    },
+    {
+      "id": "local-1-34-1",
+      "level": 1,
+      "parent_id": null,
+      "block_ids": [
+        "local-1-34-2"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        1
+      ]
+    },
+    {
+      "id": "local-2-1-1",
+      "level": 1,
+      "parent_id": null,
+      "block_ids": [
+        "local-2-3-1",
+        "local-2-3-2",
+        "local-2-3-3",
+        "local-2-3-4"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        2
+      ]
+    },
+    {
+      "id": "local-2-4-1",
+      "level": 1,
+      "parent_id": null,
+      "block_ids": [
+        "local-2-4-2",
+        "local-2-4-3",
+        "local-2-4-4",
+        "local-2-4-5"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        2
+      ]
+    },
+    {
+      "id": "local-2-2-1",
+      "level": 1,
+      "parent_id": null,
+      "block_ids": [
+        "local-2-5-1",
+        "local-2-5-2",
+        "local-2-5-3",
+        "local-2-5-4"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        2
+      ]
+    },
+    {
+      "id": "local-2-6-1",
+      "level": 1,
+      "parent_id": null,
+      "block_ids": [
+        "local-2-6-2",
+        "local-2-6-3",
+        "local-2-6-4",
+        "local-2-6-5",
+        "local-2-6-6",
+        "local-2-7-1",
+        "local-2-7-2",
+        "local-2-8-1"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        2
+      ]
+    },
+    {
+      "id": "local-2-9-1",
+      "level": 1,
+      "parent_id": null,
+      "block_ids": [
+        "local-2-9-2",
+        "local-2-9-3",
+        "local-2-9-4",
+        "local-2-9-5",
+        "local-2-10-1",
+        "local-2-10-2"
+      ],
+      "child_ids": [],
+      "page_refs": [
+        2
+      ]
+    }
+  ],
+  "root_block_ids": [],
+  "pages": [
+    {
+      "page": 1,
+      "block_ids": [
+        "local-1-1-1",
+        "local-1-1-2",
+        "local-1-1-3",
+        "local-1-1-4",
+        "local-1-2-1",
+        "local-1-3-1",
+        "local-1-4-1",
+        "local-1-5-1",
+        "local-1-6-1",
+        "local-1-6-2",
+        "local-1-7-1",
+        "local-1-7-2",
+        "local-1-8-1",
+        "local-1-9-1",
+        "local-1-9-2",
+        "local-1-10-1",
+        "local-1-11-1",
+        "local-1-12-1",
+        "local-1-13-1",
+        "local-1-14-1",
+        "local-1-14-2",
+        "local-1-15-1",
+        "local-1-16-1",
+        "local-1-17-1",
+        "local-1-17-2",
+        "local-1-18-1",
+        "local-1-18-2",
+        "local-1-19-1",
+        "local-1-20-1",
+        "local-1-21-1",
+        "local-1-21-2",
+        "local-1-21-3",
+        "local-1-22-1",
+        "local-1-23-1",
+        "local-1-24-1",
+        "local-1-25-1",
+        "local-1-25-2",
+        "local-1-26-1",
+        "local-1-27-1",
+        "local-1-27-2",
+        "local-1-27-3",
+        "local-1-28-1",
+        "local-1-29-1",
+        "local-1-30-1",
+        "local-1-31-1",
+        "local-1-32-1",
+        "local-1-33-1",
+        "local-1-34-1",
+        "local-1-34-2"
+      ]
+    },
+    {
+      "page": 2,
+      "block_ids": [
+        "local-2-1-1",
+        "local-2-3-1",
+        "local-2-3-2",
+        "local-2-3-3",
+        "local-2-3-4",
+        "local-2-4-1",
+        "local-2-4-2",
+        "local-2-4-3",
+        "local-2-4-4",
+        "local-2-4-5",
+        "local-2-2-1",
+        "local-2-5-1",
+        "local-2-5-2",
+        "local-2-5-3",
+        "local-2-5-4",
+        "local-2-6-1",
+        "local-2-6-2",
+        "local-2-6-3",
+        "local-2-6-4",
+        "local-2-6-5",
+        "local-2-6-6",
+        "local-2-7-1",
+        "local-2-7-2",
+        "local-2-8-1",
+        "local-2-9-1",
+        "local-2-9-2",
+        "local-2-9-3",
+        "local-2-9-4",
+        "local-2-9-5",
+        "local-2-10-1",
+        "local-2-10-2"
+      ]
+    }
+  ],
+  "unknown_page_block_ids": [],
+  "chunks": [
+    {
+      "id": "chunk-24e46259ffc295b751121d4b",
+      "type": "narrative",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "heading_ids": [
+        "local-1-1-2"
+      ],
+      "heading_path": [
+        "TB SITUATION AND RESPONSE"
+      ],
+      "page_refs": [
+        1
+      ],
+      "source_block_ids": [
+        "local-1-1-4"
+      ],
+      "spans": [
+        {
+          "block_id": "local-1-1-4",
+          "start": 0,
+          "end": 214
+        }
+      ],
+      "token_upper_bound": 216,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": null,
+      "next_chunk_id": "chunk-1616cd2e476e7369f9c6fce2"
+    },
+    {
+      "id": "chunk-1616cd2e476e7369f9c6fce2",
+      "type": "narrative",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "heading_ids": [
+        "local-1-1-2"
+      ],
+      "heading_path": [
+        "TB SITUATION AND RESPONSE"
+      ],
+      "page_refs": [
+        1
+      ],
+      "source_block_ids": [
+        "local-1-7-1",
+        "local-1-7-2"
+      ],
+      "spans": [
+        {
+          "block_id": "local-1-7-1",
+          "start": 0,
+          "end": 194
+        },
+        {
+          "block_id": "local-1-7-2",
+          "start": 0,
+          "end": 217
+        }
+      ],
+      "token_upper_bound": 421,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-24e46259ffc295b751121d4b",
+      "next_chunk_id": "chunk-73e2dc88d2ea75d60ce431c6"
+    },
+    {
+      "id": "chunk-73e2dc88d2ea75d60ce431c6",
+      "type": "narrative",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "heading_ids": [
+        "local-1-10-1"
+      ],
+      "heading_path": [
+        "TB BURDEN"
+      ],
+      "page_refs": [
+        1
+      ],
+      "source_block_ids": [
+        "local-1-11-1"
+      ],
+      "spans": [
+        {
+          "block_id": "local-1-11-1",
+          "start": 0,
+          "end": 251
+        }
+      ],
+      "token_upper_bound": 253,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-1616cd2e476e7369f9c6fce2",
+      "next_chunk_id": "chunk-0d5679d845bdd7ca5df6e063"
+    },
+    {
+      "id": "chunk-0d5679d845bdd7ca5df6e063",
+      "type": "narrative",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "heading_ids": [
+        "local-1-10-1"
+      ],
+      "heading_path": [
+        "TB BURDEN"
+      ],
+      "page_refs": [
+        1
+      ],
+      "source_block_ids": [
+        "local-1-15-1"
+      ],
+      "spans": [
+        {
+          "block_id": "local-1-15-1",
+          "start": 0,
+          "end": 88
+        }
+      ],
+      "token_upper_bound": 90,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-73e2dc88d2ea75d60ce431c6",
+      "next_chunk_id": "chunk-1fbc5abb02ec294dd9d3dfb9"
+    },
+    {
+      "id": "chunk-1fbc5abb02ec294dd9d3dfb9",
+      "type": "narrative",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "heading_ids": [
+        "local-1-10-1",
+        "local-1-16-1"
+      ],
+      "heading_path": [
+        "TB BURDEN",
+        "79 MILLION"
+      ],
+      "page_refs": [
+        1
+      ],
+      "source_block_ids": [
+        "local-1-17-1",
+        "local-1-17-2"
+      ],
+      "spans": [
+        {
+          "block_id": "local-1-17-1",
+          "start": 0,
+          "end": 391
+        },
+        {
+          "block_id": "local-1-17-2",
+          "start": 0,
+          "end": 375
+        }
+      ],
+      "token_upper_bound": 772,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-0d5679d845bdd7ca5df6e063",
+      "next_chunk_id": "chunk-7cdeb972f1fa547d148e0beb"
+    },
+    {
+      "id": "chunk-7cdeb972f1fa547d148e0beb",
+      "type": "narrative",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "heading_ids": [
+        "local-1-21-1"
+      ],
+      "heading_path": [
+        "ADDRESSING THE CO-EPIDEMICS\nOF TB AND HIV"
+      ],
+      "page_refs": [
+        1
+      ],
+      "source_block_ids": [
+        "local-1-21-2",
+        "local-1-21-3"
+      ],
+      "spans": [
+        {
+          "block_id": "local-1-21-2",
+          "start": 0,
+          "end": 154
+        },
+        {
+          "block_id": "local-1-21-3",
+          "start": 0,
+          "end": 176
+        }
+      ],
+      "token_upper_bound": 336,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-1fbc5abb02ec294dd9d3dfb9",
+      "next_chunk_id": "chunk-de95aca084a03dfcb6c29f77"
+    },
+    {
+      "id": "chunk-de95aca084a03dfcb6c29f77",
+      "type": "narrative",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "heading_ids": [
+        "local-1-21-1"
+      ],
+      "heading_path": [
+        "ADDRESSING THE CO-EPIDEMICS\nOF TB AND HIV"
+      ],
+      "page_refs": [
+        1
+      ],
+      "source_block_ids": [
+        "local-1-25-1"
+      ],
+      "spans": [
+        {
+          "block_id": "local-1-25-1",
+          "start": 0,
+          "end": 198
+        }
+      ],
+      "token_upper_bound": 200,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-7cdeb972f1fa547d148e0beb",
+      "next_chunk_id": "chunk-75eb12f7d480bd7421a6dc00"
+    },
+    {
+      "id": "chunk-75eb12f7d480bd7421a6dc00",
+      "type": "narrative",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "heading_ids": [
+        "local-2-1-1"
+      ],
+      "heading_path": [
+        "TB PREVENTIVE TREATMENT"
+      ],
+      "page_refs": [
+        2
+      ],
+      "source_block_ids": [
+        "local-2-3-1"
+      ],
+      "spans": [
+        {
+          "block_id": "local-2-3-1",
+          "start": 0,
+          "end": 203
+        }
+      ],
+      "token_upper_bound": 205,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-de95aca084a03dfcb6c29f77",
+      "next_chunk_id": "chunk-83e9ed594b9fce60e1b0988c"
+    },
+    {
+      "id": "chunk-83e9ed594b9fce60e1b0988c",
+      "type": "narrative",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "heading_ids": [
+        "local-2-1-1"
+      ],
+      "heading_path": [
+        "TB PREVENTIVE TREATMENT"
+      ],
+      "page_refs": [
+        2
+      ],
+      "source_block_ids": [
+        "local-2-3-3",
+        "local-2-3-4"
+      ],
+      "spans": [
+        {
+          "block_id": "local-2-3-3",
+          "start": 0,
+          "end": 446
+        },
+        {
+          "block_id": "local-2-3-4",
+          "start": 0,
+          "end": 378
+        }
+      ],
+      "token_upper_bound": 830,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-75eb12f7d480bd7421a6dc00",
+      "next_chunk_id": "chunk-f4196253d5ca956837d6563f"
+    },
+    {
+      "id": "chunk-f4196253d5ca956837d6563f",
+      "type": "narrative",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "heading_ids": [
+        "local-2-4-1"
+      ],
+      "heading_path": [
+        "UPTAKE OF DIAGNOSTICS, NEW DRUGS\nAND REGIMENS"
+      ],
+      "page_refs": [
+        2
+      ],
+      "source_block_ids": [
+        "local-2-4-2",
+        "local-2-4-3",
+        "local-2-4-4",
+        "local-2-4-5"
+      ],
+      "spans": [
+        {
+          "block_id": "local-2-4-2",
+          "start": 0,
+          "end": 207
+        },
+        {
+          "block_id": "local-2-4-3",
+          "start": 0,
+          "end": 247
+        },
+        {
+          "block_id": "local-2-4-4",
+          "start": 0,
+          "end": 304
+        },
+        {
+          "block_id": "local-2-4-5",
+          "start": 0,
+          "end": 230
+        }
+      ],
+      "token_upper_bound": 1004,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-83e9ed594b9fce60e1b0988c",
+      "next_chunk_id": "chunk-8bb53f64ba076e17be03178e"
+    },
+    {
+      "id": "chunk-8bb53f64ba076e17be03178e",
+      "type": "narrative",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "heading_ids": [
+        "local-2-2-1"
+      ],
+      "heading_path": [
+        "RESEARCH AND INNOVATION"
+      ],
+      "page_refs": [
+        2
+      ],
+      "source_block_ids": [
+        "local-2-5-1",
+        "local-2-5-2",
+        "local-2-5-3",
+        "local-2-5-4"
+      ],
+      "spans": [
+        {
+          "block_id": "local-2-5-1",
+          "start": 0,
+          "end": 300
+        },
+        {
+          "block_id": "local-2-5-2",
+          "start": 0,
+          "end": 256
+        },
+        {
+          "block_id": "local-2-5-3",
+          "start": 0,
+          "end": 151
+        },
+        {
+          "block_id": "local-2-5-4",
+          "start": 0,
+          "end": 164
+        }
+      ],
+      "token_upper_bound": 885,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-f4196253d5ca956837d6563f",
+      "next_chunk_id": "chunk-05c27d736e035b814ab6b44e"
+    },
+    {
+      "id": "chunk-05c27d736e035b814ab6b44e",
+      "type": "narrative",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "heading_ids": [
+        "local-2-6-1"
+      ],
+      "heading_path": [
+        "UNIVERSAL HEALTH COVERAGE, SOCIAL\nPROTECTION, SOCIAL DETERMINANTS AND\nMULTISECTORAL ACTION"
+      ],
+      "page_refs": [
+        2
+      ],
+      "source_block_ids": [
+        "local-2-6-2",
+        "local-2-6-3",
+        "local-2-6-4",
+        "local-2-6-5",
+        "local-2-6-6"
+      ],
+      "spans": [
+        {
+          "block_id": "local-2-6-2",
+          "start": 0,
+          "end": 289
+        },
+        {
+          "block_id": "local-2-6-3",
+          "start": 0,
+          "end": 284
+        },
+        {
+          "block_id": "local-2-6-4",
+          "start": 0,
+          "end": 369
+        },
+        {
+          "block_id": "local-2-6-5",
+          "start": 0,
+          "end": 230
+        },
+        {
+          "block_id": "local-2-6-6",
+          "start": 0,
+          "end": 343
+        }
+      ],
+      "token_upper_bound": 1535,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-8bb53f64ba076e17be03178e",
+      "next_chunk_id": "chunk-8ef8580d22513779bfabba78"
+    },
+    {
+      "id": "chunk-8ef8580d22513779bfabba78",
+      "type": "narrative",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "heading_ids": [
+        "local-2-6-1"
+      ],
+      "heading_path": [
+        "UNIVERSAL HEALTH COVERAGE, SOCIAL\nPROTECTION, SOCIAL DETERMINANTS AND\nMULTISECTORAL ACTION"
+      ],
+      "page_refs": [
+        2
+      ],
+      "source_block_ids": [
+        "local-2-8-1"
+      ],
+      "spans": [
+        {
+          "block_id": "local-2-8-1",
+          "start": 0,
+          "end": 221
+        }
+      ],
+      "token_upper_bound": 223,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-05c27d736e035b814ab6b44e",
+      "next_chunk_id": "chunk-f4eada55eb2c6c25008d0e9a"
+    },
+    {
+      "id": "chunk-f4eada55eb2c6c25008d0e9a",
+      "type": "narrative",
+      "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+      "published_version": "fdce4e9ac0086321",
+      "heading_ids": [
+        "local-2-9-1"
+      ],
+      "heading_path": [
+        "TB FINANCE"
+      ],
+      "page_refs": [
+        2
+      ],
+      "source_block_ids": [
+        "local-2-9-2",
+        "local-2-9-3",
+        "local-2-9-4",
+        "local-2-9-5",
+        "local-2-10-1"
+      ],
+      "spans": [
+        {
+          "block_id": "local-2-9-2",
+          "start": 0,
+          "end": 164
+        },
+        {
+          "block_id": "local-2-9-3",
+          "start": 0,
+          "end": 189
+        },
+        {
+          "block_id": "local-2-9-4",
+          "start": 0,
+          "end": 466
+        },
+        {
+          "block_id": "local-2-9-5",
+          "start": 0,
+          "end": 183
+        },
+        {
+          "block_id": "local-2-10-1",
+          "start": 0,
+          "end": 352
+        }
+      ],
+      "token_upper_bound": 1372,
+      "overlap_token_upper_bound": 0,
+      "previous_chunk_id": "chunk-8ef8580d22513779bfabba78",
+      "next_chunk_id": null
+    }
+  ],
+  "typed_evidence_ids": [],
+  "token_budget": {
+    "count": "utf8_bpe_upper_bound",
+    "max_tokens": 2048,
+    "overlap_tokens": 192
+  }
+}

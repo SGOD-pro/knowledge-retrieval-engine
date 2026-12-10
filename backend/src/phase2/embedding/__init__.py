@@ -8,6 +8,7 @@ from phase2.embedding.admission import (
 )
 from phase2.embedding.batch import embed_document, embed_workspace
 from phase2.embedding.cache import EmbeddingCache, EmbeddingCacheEntry, embedding_cache_key
+from phase2.embedding.persistence import PersistentUsageLedger
 from phase2.embedding.contracts import (
     ApprovedApprovalRecord,
     ApprovedInputGate,

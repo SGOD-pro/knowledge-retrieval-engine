@@ -23,7 +23,13 @@
       "total_pages": 26,
       "representative_pages": [1, 3, 4, 8],
       "expected_evidence_types": ["narrative", "formula", "table", "figure"],
-      "expected_focus": "Two-column academic ML paper (LoRA) with reparameterization equations, architecture diagram, and hyperparameter/benchmark tables"
+      "expected_focus": "Two-column academic ML paper (LoRA) with reparameterization equations, architecture diagram, and hyperparameter/benchmark tables",
+      "source_grounded_expected_evidence": [
+        {"page": 1, "type": "narrative", "anchor_text": "LoRA: Low-Rank Adaptation of Large Language Models; Edward Hu, Yelong Shen; Abstract"},
+        {"page": 3, "type": "formula", "anchor_text": "Equation (1) conditional language modeling objective max_Phi sum log P_Phi(y_t | x, y_<t)"},
+        {"page": 4, "type": "table", "anchor_text": "Table 1: Inference latency of a single forward pass in GPT-2 medium (Fine-Tune/LoRA, AdapterL, AdapterH)"},
+        {"page": 8, "type": "table", "anchor_text": "Table 4: Performance of different adaptation methods on GPT-3 175B (WikiSQL, MNLI-m, SAMSum)"}
+      ]
     },
     {
       "document_id": "who_tb_2024_factsheet",
@@ -36,7 +42,12 @@
       "total_pages": 2,
       "representative_pages": [1, 2],
       "expected_evidence_types": ["narrative", "table", "figure"],
-      "expected_focus": "Dense multi-panel public health infographic factsheet with key numeric indicators, charts, and callout boxes"
+      "expected_focus": "Dense multi-panel public health infographic factsheet with key numeric indicators, charts, and callout boxes",
+      "source_grounded_expected_evidence": [
+        {"page": 1, "type": "narrative", "anchor_text": "TB SITUATION AND RESPONSE; 10.8 million (95% UI: 10.1-11.7 million) people fell ill in 2023; 55% men, 33% women, 12% children"},
+        {"page": 1, "type": "figure", "anchor_text": "TB DEATHS INCLUDING 161 000 callout and infographic panels"},
+        {"page": 2, "type": "narrative", "anchor_text": "TB PREVENTIVE TREATMENT; 4.7 million people in 2023; household contacts 0.76 million (2021) to 2.7 million (2023)"}
+      ]
     },
     {
       "document_id": "microsoft_ar25",

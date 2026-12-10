@@ -1,0 +1,2554 @@
+{
+  "canonical_artifact": {
+    "integrity": "chunked_artifact_only",
+    "sha256": "05ccc4b1862aca021bab91d37b7d46045fcb489f98e1526ab3504155d75b6b25"
+  },
+  "canonical_issues": [
+    {
+      "kind": "extraction",
+      "reason": "offline_visual_layout_unverified"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-1-3"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-2-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-3-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-4-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-5-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-6-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-6-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-9-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-12-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-13-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-14-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-14-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-18-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-19-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-22-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-23-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-24-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-25-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-26-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-27-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-27-3"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-29-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-30-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-32-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-33-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 1,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-1-34-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-3-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-7-1"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-7-2"
+    },
+    {
+      "kind": "paragraph",
+      "page": 2,
+      "reason": "offline_text_requires_layout_review",
+      "target_id": "local-2-10-2"
+    }
+  ],
+  "coverage": {
+    "canonical_narrative_bytes": 8306,
+    "duplicated_bytes": 0,
+    "duplication_ratio": 0.0,
+    "eligible_unique_bytes": 8306,
+    "missing_narrative_bytes": 0
+  },
+  "document": {
+    "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+    "filename": "who_tb_2024_factsheet.pdf",
+    "published_version": "fdce4e9ac0086321",
+    "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262"
+  },
+  "document_status": "PARTIAL",
+  "inputs": [
+    {
+      "content_sha256": "17367169aba4423d79ec5142cc52289936bb2a41af6a0935eb81cef1b0b30dd9",
+      "id": "embed-1f5e8c1731297caffaa9b80410adf3ae1c203125b0a1a28baab91ac5ed064cfc",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-1616cd2e476e7369f9c6fce2"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-1-2"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-24e46259ffc295b751121d4b",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-1-4"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-1-2"
+        ],
+        "heading_path": [
+          "TB SITUATION AND RESPONSE"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-1-4"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [
+          {
+            "block_id": "local-1-1-4",
+            "end": 214,
+            "start": 0
+          }
+        ],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "eligible",
+      "text": "Global tuberculosis report 2024\nTB SITUATION AND RESPONSE\n\nIn 2023, TB returned to being the world’s leading infectious disease killer, sur-\npassing COVID-19. It was also the leading killer of people with HIV and a major\ncause of deaths related to antimicrobial resistance.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 275
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "c1de02cbce5b6d262a1ca717341deb5e5909234cef2fc0052260ac28fff31405",
+      "id": "embed-46946f96a97206898ab5307d15fe0b3681d4c510cd39a4ac0f8cf03ebceda2f0",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-24e46259ffc295b751121d4b"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-1-2"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-1616cd2e476e7369f9c6fce2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-7-1",
+          "local-1-7-2"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-1-2"
+        ],
+        "heading_path": [
+          "TB SITUATION AND RESPONSE"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-7-1",
+          "local-1-7-2"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [
+          {
+            "block_id": "local-1-7-1",
+            "end": 194,
+            "start": 0
+          },
+          {
+            "block_id": "local-1-7-2",
+            "end": 217,
+            "start": 0
+          }
+        ],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "eligible",
+      "text": "Global tuberculosis report 2024\nTB SITUATION AND RESPONSE\n\n• The TB incidence rate (new cases per 100 000 population per year) is estimat-\ned to have increased by 4.6% between 2020 and 2023, reversing declines of\nabout 2% per year between 2010 and 2020.\n\n• Globally in 2023, TB caused an estimated 1.25 million (95% UI: 1.13–1.37 mil-\nlion) deaths, including 161 000 people with HIV. This was down from best es-\ntimates of 1.32 million (95% UI: 1.21–1.45 million) in 2022.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 480
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "f34d43e7cfa788d191c3d77b7d1dd1833c2db7ed1080ee890cf58f594fe870e0",
+      "id": "embed-2393c091dffd546b33b4a70dd0201a133c3ae0407342e7d22bfdfa978e3ed4d7",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-0d5679d845bdd7ca5df6e063"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-10-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-73e2dc88d2ea75d60ce431c6",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-11-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-10-1"
+        ],
+        "heading_path": [
+          "TB BURDEN"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-11-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [
+          {
+            "block_id": "local-1-11-1",
+            "end": 251,
+            "start": 0
+          }
+        ],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "eligible",
+      "text": "Global tuberculosis report 2024\nTB BURDEN\n\n• Eight countries accounted for more than two thirds of the global total: In-\ndia, Indonesia, China, the Philippines, Pakistan, Nigeria, Bangladesh and the\nDemocratic Republic of the Congo. The top five countries accounted for 56%\nof the global total.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 296
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "42dfc78057422f0b14881a682d13f1543eb59539f7981372b925e3ab94fbe5a3",
+      "id": "embed-a5f2c4e51e174d75fa912affaf4aa65751c98c56e9bd917dfa47bd0581d82f33",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-73e2dc88d2ea75d60ce431c6"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-10-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-0d5679d845bdd7ca5df6e063",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-15-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-10-1"
+        ],
+        "heading_path": [
+          "TB BURDEN"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-15-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [
+          {
+            "block_id": "local-1-15-1",
+            "end": 88,
+            "start": 0
+          }
+        ],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "eligible",
+      "text": "Global tuberculosis report 2024\nTB BURDEN\n\n• Global efforts to combat TB have saved an estimated 79 million lives saved\nsince 2000.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 133
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "2d34e6adc106c1fd966439fac8887124a71f1e557f30b2743cbf398cfa309a3b",
+      "id": "embed-e6ce6b998eebc597dade53e91c4a1fd0c7358c429099f5a34a4ea7eb5f1ae165",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-10-1"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-16-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-1fbc5abb02ec294dd9d3dfb9",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-17-1",
+          "local-1-17-2"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-10-1",
+          "local-1-16-1"
+        ],
+        "heading_path": [
+          "TB BURDEN",
+          "79 MILLION"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-17-1",
+          "local-1-17-2"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [
+          {
+            "block_id": "local-1-17-1",
+            "end": 391,
+            "start": 0
+          },
+          {
+            "block_id": "local-1-17-2",
+            "end": 375,
+            "start": 0
+          }
+        ],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "eligible",
+      "text": "Global tuberculosis report 2024\nTB BURDEN\n79 MILLION\n\n• Globally in 2023, the reported number of people newly diagnosed with\nTB was 8.2 million, up from 7.5 million in 2022 and far above the levels of\n5.8 million in 2020 and 6.4 million in 2021. Those newly diagnosed in 2022 and\n2023 probably included a sizeable backlog of people who developed TB in\nprevious years, but whose diagnosis and treatment was delayed by COVID-re-\nlated disruptions.\n\n• There is still a large global gap between the estimated number of people who\nfell ill with TB and the number of people newly diagnosed, with approximate-\nly 2.7 million people not diagnosed with the disease, or not officially reported\nto national authorities in 2023, down from around 4 million in both 2020 and\n2021 and below the pre-pandemic level of 3.2 million in 2019.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 826
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "40d24e555a9a5f8f4f88f8e49636a68787c846f15b626addb4557b574f0f53e0",
+      "id": "embed-1bfc691490e266d886f4e7261db47293205c06ca46420e5d640ba4b72c56607a",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-de95aca084a03dfcb6c29f77"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-21-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-7cdeb972f1fa547d148e0beb",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-21-2",
+          "local-1-21-3"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-21-1"
+        ],
+        "heading_path": [
+          "ADDRESSING THE CO-EPIDEMICS\nOF TB AND HIV"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-21-2",
+          "local-1-21-3"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [
+          {
+            "block_id": "local-1-21-2",
+            "end": 154,
+            "start": 0
+          },
+          {
+            "block_id": "local-1-21-3",
+            "end": 176,
+            "start": 0
+          }
+        ],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "eligible",
+      "text": "Global tuberculosis report 2024\nADDRESSING THE CO-EPIDEMICS\nOF TB AND HIV\n\n• Among all incident cases of TB in 2023, 662 000 people living with HIV fell\nill with TB, with the highest burden in countries in the WHO African Region.\n\n• The global coverage of HIV testing among people diagnosed with TB\nre-mained high in 2023, at 80%. This was the same level as in 2022, but up\nfrom 76% in 2021 and 73% in 2020.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 411
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "b824cf4f35a2a1915efbfdbd542a6f01a69f74a839391c62839db29484ff7944",
+      "id": "embed-efabf9dee95f1991e950ea9d7b29891e9d24237c04fcd71d4b8bc71101c2c582",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-7cdeb972f1fa547d148e0beb"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-21-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-de95aca084a03dfcb6c29f77",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-25-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-21-1"
+        ],
+        "heading_path": [
+          "ADDRESSING THE CO-EPIDEMICS\nOF TB AND HIV"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-25-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [
+          {
+            "block_id": "local-1-25-1",
+            "end": 198,
+            "start": 0
+          }
+        ],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "eligible",
+      "text": "Global tuberculosis report 2024\nADDRESSING THE CO-EPIDEMICS\nOF TB AND HIV\n\n• The number of people diagnosed with MDR/RR-TB and started on treatment\nwas 175 923 people in 2023, A slight fall (of 1.1%) from 177 912 in 2022 and\nbelow the pre-pandemic level of 181 533 in 2019.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 275
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "c545e606547b02741472728e03c277867a5cd66b1719cbcdee58903953ccd776",
+      "id": "embed-134ffca6a899ece3b36eecff9344c248bb8aa9cce00cf32fac2c5ece92ecf0dd",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-83e9ed594b9fce60e1b0988c"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-2-1-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-75eb12f7d480bd7421a6dc00",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-3-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-2-1-1"
+        ],
+        "heading_path": [
+          "TB PREVENTIVE TREATMENT"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-2-3-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [
+          {
+            "block_id": "local-2-3-1",
+            "end": 203,
+            "start": 0
+          }
+        ],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "eligible",
+      "text": "Global tuberculosis report 2024\nTB PREVENTIVE TREATMENT\n\n• WHO recommends TB preventive treatment for people living with HIV, house-\nhold contacts of those with bacteriologically confirmed pulmonary TB, and\nclinical risk groups (e.g. those receiving dialysis).",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 262
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "96ebfa70313431e9ad8735f1a8b9e858e1afef527fc4cf608e65e3bbc85ca860",
+      "id": "embed-261cadf472630c2f39020163f1e699a07a42541192eefcb6aa78ea7f6f7a37fc",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-75eb12f7d480bd7421a6dc00"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-2-1-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-83e9ed594b9fce60e1b0988c",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-3-3",
+          "local-2-3-4"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-2-1-1"
+        ],
+        "heading_path": [
+          "TB PREVENTIVE TREATMENT"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-2-3-3",
+          "local-2-3-4"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [
+          {
+            "block_id": "local-2-3-3",
+            "end": 446,
+            "start": 0
+          },
+          {
+            "block_id": "local-2-3-4",
+            "end": 378,
+            "start": 0
+          }
+        ],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "eligible",
+      "text": "Global tuberculosis report 2024\nTB PREVENTIVE TREATMENT\n\n• Since 2021, there has been a particularly noticeable increase in the number of\nhousehold contacts enrolled on TB preventive treatment: from 0.76 million in\n2021 to 2.7 million in 2023. In contrast, the number of people living with HIV\nwho were enrolled on TB preventive treatment increased between 2015 and\n2019 (reaching a peak of 3.0 million in 2019) before falling in 2020 and subse-\nquently levelling off at about 2 million people per year.\n\n• The estimated coverage of TB preventive treatment among household contacts\nreached 21% in 2023, representing substantial progress from 2015 (<1%) and\n2019 (5.0%). For people living with HIV, coverage among those newly enrolled\non ART was higher, at 56% in 2023; however, this was down from a peak of 68%\nin 2019. The global target of 90% coverage by 2027 remains some way off.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 887
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "982de206d68784ba951af2c497085e3fb28f444fccebfb80732454b124616ebc",
+      "id": "embed-7dd7e720fc77f79c4df884bb2985bb9bcbb0c3e7bc8ea89d8b710161bb0c173c",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-2-4-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-f4196253d5ca956837d6563f",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-4-2",
+          "local-2-4-3",
+          "local-2-4-4",
+          "local-2-4-5"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-2-4-1"
+        ],
+        "heading_path": [
+          "UPTAKE OF DIAGNOSTICS, NEW DRUGS\nAND REGIMENS"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-2-4-2",
+          "local-2-4-3",
+          "local-2-4-4",
+          "local-2-4-5"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [
+          {
+            "block_id": "local-2-4-2",
+            "end": 207,
+            "start": 0
+          },
+          {
+            "block_id": "local-2-4-3",
+            "end": 247,
+            "start": 0
+          },
+          {
+            "block_id": "local-2-4-4",
+            "end": 304,
+            "start": 0
+          },
+          {
+            "block_id": "local-2-4-5",
+            "end": 230,
+            "start": 0
+          }
+        ],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "eligible",
+      "text": "Global tuberculosis report 2024\nUPTAKE OF DIAGNOSTICS, NEW DRUGS\nAND REGIMENS\n\n• Increasing access to early and accurate diagnosis using a molecular WHO-rec-\nommended rapid diagnostic test is one of the main components of TB labora-\ntory-strengthening efforts under the End TB Strategy.\n\n• The use of rapid diagnostic test remains far too limited. A WHO-recommended\nrapid molecular test was used as the initial diagnostic test for only 48% of the\n8.2 million people newly diagnosed with TB in 2023, up from 47% in 2022 and\n38% in 2021.\n\n• By the end of 2023, 58 countries had started to use the all-oral 6-month\nBPaLM/BPaL regimen to treat people with MDR/RR-TB or pre-XDR-TB, up from\n41 by the end of 2022. A total of 100 countries were using the all-oral\n9-months regimens for the treatment of MDR/RR-TB, up from 95 in 2022 and\n93 in 2021.\n\n• There was an increase in access to shorter (1–3 months) rifamycin-based regi-\nmens for TB preventive treatment. In 2023, it reached 1.0 million people in 86\ncountries in 2023, up from 0.60 million people in 74 countries in 2022.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 1083
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "4f56d477fe2ad443f25fe087e5edb4e6627ece2b9ccd368626720f26cde92a74",
+      "id": "embed-6925d8b530d87124ef75f25dedce335a22ab46c083dd020c023a282d5cba50ef",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-2-2-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-8bb53f64ba076e17be03178e",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-5-1",
+          "local-2-5-2",
+          "local-2-5-3",
+          "local-2-5-4"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-2-2-1"
+        ],
+        "heading_path": [
+          "RESEARCH AND INNOVATION"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-2-5-1",
+          "local-2-5-2",
+          "local-2-5-3",
+          "local-2-5-4"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [
+          {
+            "block_id": "local-2-5-1",
+            "end": 300,
+            "start": 0
+          },
+          {
+            "block_id": "local-2-5-2",
+            "end": 256,
+            "start": 0
+          },
+          {
+            "block_id": "local-2-5-3",
+            "end": 151,
+            "start": 0
+          },
+          {
+            "block_id": "local-2-5-4",
+            "end": 164,
+            "start": 0
+          }
+        ],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "eligible",
+      "text": "Global tuberculosis report 2024\nRESEARCH AND INNOVATION\n\n• The diagnostic pipeline has expanded considerably in terms of the number\nof diagnostic classes, tests, products and methods in development. There are\nnew biomarker-based point-of-care and near point-of-care test classes for the\ndiagnosis of TB disease, and new tests in existing diagnostic classes.\n\n• There were 15 vaccine candidates in clinical trials by August 2024: four in\nPhase I, five in Phase II and six in Phase III. They included candidates to pre-\nvent TB infection and TB disease, and to help improve the outcomes of treat-\nment for TB disease.\n\n• In August 2024, there were 29 drugs for the treatment of TB disease in Phase I,\nPhase II or Phase III trials. This is an increase from eight in 2015.\n\n• There are at least 30 clinical trials and implementation research studies un-\nderway to evaluate drug regimens and models of delivery for TB preventive\ntreatment.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 942
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "a74202125f16236d1b5b0e3e828cdc48d3321cb3538d35e85f63e504b8616e40",
+      "id": "embed-1e22e0c8ed146114cfd1815d5aa04147c6348a24a7fce7138f6a9c63d24dfb99",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "next_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-8ef8580d22513779bfabba78"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-2-6-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-05c27d736e035b814ab6b44e",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-6-2",
+          "local-2-6-3",
+          "local-2-6-4",
+          "local-2-6-5",
+          "local-2-6-6"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-2-6-1"
+        ],
+        "heading_path": [
+          "UNIVERSAL HEALTH COVERAGE, SOCIAL\nPROTECTION, SOCIAL DETERMINANTS AND\nMULTISECTORAL ACTION"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-2-6-2",
+          "local-2-6-3",
+          "local-2-6-4",
+          "local-2-6-5",
+          "local-2-6-6"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [
+          {
+            "block_id": "local-2-6-2",
+            "end": 289,
+            "start": 0
+          },
+          {
+            "block_id": "local-2-6-3",
+            "end": 284,
+            "start": 0
+          },
+          {
+            "block_id": "local-2-6-4",
+            "end": 369,
+            "start": 0
+          },
+          {
+            "block_id": "local-2-6-5",
+            "end": 230,
+            "start": 0
+          },
+          {
+            "block_id": "local-2-6-6",
+            "end": 343,
+            "start": 0
+          }
+        ],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "eligible",
+      "text": "Global tuberculosis report 2024\nUNIVERSAL HEALTH COVERAGE, SOCIAL\nPROTECTION, SOCIAL DETERMINANTS AND\nMULTISECTORAL ACTION\n\n• Global TB targets for reductions in TB disease burden can only be achieved\nif TB diagnostic, treatment and prevention services are provided within the\ncontext of progress towards UHC, and if there is multisectoral action to ad-\ndress the broader determinants that influence TB epidemics.\n\n• About 50% of people treated for TB and their households face total costs\n(direct medical expenditures, direct non-medical expenditures and indirect\ncosts such as income losses) that are catastrophic (>20% of annual household\nincome), far from the WHO End TB Strategy target of zero.\n\n• In 2024, WHO requested all countries to report data about national policies\nrelated to financial and social protection for the first time, as a starting point\nfor assessment of the status of progress with respect to a new target of the\nsecond UN high-level meeting on TB that by 2027, 100% of people with TB\nshould have access to a health and social benefits package.\n\n• Globally in 2023, an estimated 0.96 million incident cases of TB were attrib-\nutable to undernutrition, 0.75 million to alcohol use disorders, 0.70 million to\nsmoking, 0.61 million to HIV infection, and 0.38 million to diabetes.\n\n• From 2019 to 2023, WHO worked with high TB burden countries to ensure the\ninclusion of accountability mechanisms in national budget planning and pur-\nsuing assessment during high-level missions and joint TB programme reviews\nwith engagement of civil society representatives, in line with WHO’s multisec-\ntoral accountability framework on TB.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 1659
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "356841794ed192ad678aacd026c4b03fa8223087d8a5fd0e7d160d6a67187200",
+      "id": "embed-ddc018cf2f8e87adab2a6c1d0971c46064d90f3289d63570f4b70e176816a3fb",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "previous_chunk_id",
+          "strength": "proximity",
+          "target_id": "chunk-05c27d736e035b814ab6b44e"
+        },
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-2-6-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-8ef8580d22513779bfabba78",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-8-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-2-6-1"
+        ],
+        "heading_path": [
+          "UNIVERSAL HEALTH COVERAGE, SOCIAL\nPROTECTION, SOCIAL DETERMINANTS AND\nMULTISECTORAL ACTION"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-2-8-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [
+          {
+            "block_id": "local-2-8-1",
+            "end": 221,
+            "start": 0
+          }
+        ],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "eligible",
+      "text": "Global tuberculosis report 2024\nUNIVERSAL HEALTH COVERAGE, SOCIAL\nPROTECTION, SOCIAL DETERMINANTS AND\nMULTISECTORAL ACTION\n\n• The Global TB Report features a TB-SDG monitoring framework that focuses\nattention on 14 indicators that are associated with TB incidence. Monitoring\nof these indicators can be used to identify key influences on the TB.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 347
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": "669f77263d4ce2f4997fc13197d80bdddb98f91df8ab85bd87f3b07688a4c904",
+      "id": "embed-0e96490524c1d7fac3a5b7082ec191cdd4b9952e309dcc66f2432a5258f413ab",
+      "reason": null,
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-2-9-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "chunk-f4eada55eb2c6c25008d0e9a",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-9-2",
+          "local-2-9-3",
+          "local-2-9-4",
+          "local-2-9-5",
+          "local-2-10-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-2-9-1"
+        ],
+        "heading_path": [
+          "TB FINANCE"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-2-9-2",
+          "local-2-9-3",
+          "local-2-9-4",
+          "local-2-9-5",
+          "local-2-10-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [
+          {
+            "block_id": "local-2-9-2",
+            "end": 164,
+            "start": 0
+          },
+          {
+            "block_id": "local-2-9-3",
+            "end": 189,
+            "start": 0
+          },
+          {
+            "block_id": "local-2-9-4",
+            "end": 466,
+            "start": 0
+          },
+          {
+            "block_id": "local-2-9-5",
+            "end": 183,
+            "start": 0
+          },
+          {
+            "block_id": "local-2-10-1",
+            "end": 352,
+            "start": 0
+          }
+        ],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "eligible",
+      "text": "Global tuberculosis report 2024\nTB FINANCE\n\n• At the 2023 UN high-level meeting on TB, Member States committed to mobi-\nlizing at least US$ 22 billion for TB prevention, diagnosis, treatment and care\nby 2027.\n\n• There was a decline in global funding available on essential TB services from\nUS$ 6.8 billion in 2019 to US$ 5.7 billion in 2023, which is only 26% of the\nglobal target of US$ 22 billion.\n\n• As in the previous 10 years, most of the spending on TB services in 2023 (80%)\nwas from domestic sources. From 2019 to 2023, there was a decline (of US$ 1.2\nbillion) in available funding from domestic sources and a very slight increase\n(of US$ 0.1 billion) in funding provided by international donors. Most of the\nreduction in domestic funding is explained by reductions in domestic funding\nin Brazil, the Russian Federation, India, China and South Africa (BRICS).\n\n• Financing for TB research at US$ 1.0 billion in 2022 also continues to fall far\nshort of the global target of US$ 5 billion per year, constrained by the overall\nlevel of investment.\n\nWHO’s GLOBAL TUBERCULOSIS PROGRAMME together with WHO regional and country offices: develops policies, strategies and standards; supports the efforts of\nWHO Member States; measures progress towards TB targets and assesses national programme performance, financing and impact; promotes research; and facilitates\npartnerships, advocacy and communication.",
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 1416
+      },
+      "type": "narrative"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-785c2dddc2a584fd77131e686a8cb83368a190d5e01f89af2b1ecd9bcf316180",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-1-2"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-1-3",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-1-3"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-1-2"
+        ],
+        "heading_path": [
+          "TB SITUATION AND RESPONSE"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-1-3"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-aabd638d39bb6bc2687dabe8c586f5e7689e343fe54a21d12111200dca9ba592",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-1-2"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-2-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-2-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-1-2"
+        ],
+        "heading_path": [
+          "TB SITUATION AND RESPONSE"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-2-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-79a22980ca47352557c58192f9d2effc060765dfe6e208144af1254aae847c54",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-1-2"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-3-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-3-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-1-2"
+        ],
+        "heading_path": [
+          "TB SITUATION AND RESPONSE"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-3-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-2ad61e4661354de0e778a1e072c09380a740724c4addec5b916046ef3a55b017",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-1-2"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-4-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-4-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-1-2"
+        ],
+        "heading_path": [
+          "TB SITUATION AND RESPONSE"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-4-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-18cca0fc2bc29e2456f073c99051aaa7a09552b3a2ae3c3f6c75201e2e5482b8",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-1-2"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-5-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-5-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-1-2"
+        ],
+        "heading_path": [
+          "TB SITUATION AND RESPONSE"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-5-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-0cc1db9c270611fdba844a94f9e5ea7b1fb7e89be9c3608930da79928d1dde55",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-1-2"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-6-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-6-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-1-2"
+        ],
+        "heading_path": [
+          "TB SITUATION AND RESPONSE"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-6-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-6f2ce3aef82af5a94ed75cdcbd1ed15682a9463f30f5129a7590cdac36ae1d20",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-1-2"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-6-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-6-2"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-1-2"
+        ],
+        "heading_path": [
+          "TB SITUATION AND RESPONSE"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-6-2"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-054859e3f433f318b2da67344e510e82625ad5e893f84ca1e860c167e0c69031",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-8-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-9-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-9-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-8-1"
+        ],
+        "heading_path": [
+          "TB CARE AND TREATMENT"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-9-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-ccea49c039794634ee380f7a82f4b4d6af4b59bcb745419372672ace8b9a8015",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-10-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-12-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-12-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-10-1"
+        ],
+        "heading_path": [
+          "TB BURDEN"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-12-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-01d98e572e23611c362936da5f3a35ed036836be93293d3e5428cda2e9babbd0",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-10-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-13-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-13-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-10-1"
+        ],
+        "heading_path": [
+          "TB BURDEN"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-13-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-dbe1703629bfcc65204f6b689cfecf7625e00c3cb24382ffb4ead0d604bf156d",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-10-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-14-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-14-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-10-1"
+        ],
+        "heading_path": [
+          "TB BURDEN"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-14-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-696541d9081619e78de1459fe324b06630c922da994a484481b4cbcd3a087d8f",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-10-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-14-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-14-2"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-10-1"
+        ],
+        "heading_path": [
+          "TB BURDEN"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-14-2"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-2351f80717a2420e75af4370788021f2d2b33c85dc6a92c31148eb566c723d63",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-18-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-18-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-18-2"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-18-1"
+        ],
+        "heading_path": [
+          "DRUG-RESISTANT TB"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-18-2"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-d595003481a105dda53c20d22d39089066430e8987007b9d309462b31a5783e1",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-18-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-19-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-19-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-18-1"
+        ],
+        "heading_path": [
+          "DRUG-RESISTANT TB"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-19-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-84d02eb119d445107aeac4cdb5ef65d5e5d8e6db32265751b5d0821b73793198",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-21-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-22-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-22-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-21-1"
+        ],
+        "heading_path": [
+          "ADDRESSING THE CO-EPIDEMICS\nOF TB AND HIV"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-22-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-1ef95fe6b197ea9b87a31f98366728004effad7f955a0cb98d43de5235b02446",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-21-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-23-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-23-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-21-1"
+        ],
+        "heading_path": [
+          "ADDRESSING THE CO-EPIDEMICS\nOF TB AND HIV"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-23-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-f1ab9b571996397b9c79e2acd668bbfe59ae860b7b164116d7e46044045aa522",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-21-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-24-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-24-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-21-1"
+        ],
+        "heading_path": [
+          "ADDRESSING THE CO-EPIDEMICS\nOF TB AND HIV"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-24-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-d35ab7595e573dc89ac8864c38b9367a7089766c55b0eec47e1bbfee267e1a4c",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-21-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-25-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-25-2"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-21-1"
+        ],
+        "heading_path": [
+          "ADDRESSING THE CO-EPIDEMICS\nOF TB AND HIV"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-25-2"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-3b2b6205797106022c70b3bddf86c4549f55143c132bb5c186a7bca1b0179c0d",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-21-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-26-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-26-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-21-1"
+        ],
+        "heading_path": [
+          "ADDRESSING THE CO-EPIDEMICS\nOF TB AND HIV"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-26-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-823fcbbbc9660801cf967d1fd2802498328d084ff4b47ba94cb592c816a1b331",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-21-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-27-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-27-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-21-1"
+        ],
+        "heading_path": [
+          "ADDRESSING THE CO-EPIDEMICS\nOF TB AND HIV"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-27-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-99b7d6fef721e371fd896eb7e86ed179734e97f949e400a6c2088d5f6f659c3e",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-27-2"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-27-3",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-27-3"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-27-2"
+        ],
+        "heading_path": [
+          "DRUG RESISTANT TB\nREMAINS A PUBLIC\nHEALTH CRISIS"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-27-3"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-af69ba95163108ad8c966e102cc44550d87fc8e498736d2f70f5ec160995167f",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-28-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-29-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-29-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-28-1"
+        ],
+        "heading_path": [
+          "US$ 5\nBILLION"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-29-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-b3962569109880472adb002493154b7a3e287a3d0dea92d4cd95053828a231e5",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-28-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-30-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-30-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-28-1"
+        ],
+        "heading_path": [
+          "US$ 5\nBILLION"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-30-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-8e3ab413810a3f7711f2ed52c1c2e7e296ec5cec1c1c2478581788a0b28508ea",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-31-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-32-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-32-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-31-1"
+        ],
+        "heading_path": [
+          "US$ 5.7 BILLION"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-32-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-f6bf769ed24fbb9c33a2598563e8b08e0e29ca87cdc16131d58004972f13ea2d",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-31-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-33-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-33-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-31-1"
+        ],
+        "heading_path": [
+          "US$ 5.7 BILLION"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-33-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-38fcbb6c9f294436a4f444adbfb88d2c0ed0e0a8cb86eb1ca7d621235fafade5",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-1-34-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-1-34-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-1-34-2"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-1-34-1"
+        ],
+        "heading_path": [
+          "US$ 4\nBILLION"
+        ],
+        "page_refs": [
+          1
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-1-34-2"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-f28b82b4c8fc91185a6acdcaf673559adb2e56f21b2c3c3366db79de1d828393",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-2-1-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-2-3-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-3-2"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-2-1-1"
+        ],
+        "heading_path": [
+          "TB PREVENTIVE TREATMENT"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-2-3-2"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-1eac3156020e5ac745227b2b787c7720c3593118874a8aca7818d731553818ae",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-2-6-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-2-7-1",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-7-1"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-2-6-1"
+        ],
+        "heading_path": [
+          "UNIVERSAL HEALTH COVERAGE, SOCIAL\nPROTECTION, SOCIAL DETERMINANTS AND\nMULTISECTORAL ACTION"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-2-7-1"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-36857182eb73206cebc2c23dd9637a87abe6a133f43c38e5ecac195b0b6d22c9",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-2-6-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-2-7-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-7-2"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-2-6-1"
+        ],
+        "heading_path": [
+          "UNIVERSAL HEALTH COVERAGE, SOCIAL\nPROTECTION, SOCIAL DETERMINANTS AND\nMULTISECTORAL ACTION"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-2-7-2"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    },
+    {
+      "content_sha256": null,
+      "id": "embed-12d32176c890d0901bdf28967bb02ce85c654dce7a3708dabca8bc826bce6267",
+      "reason": "unresolved_canonical_evidence",
+      "relationships": [
+        {
+          "kind": "section",
+          "strength": "explicit",
+          "target_id": "local-2-9-1"
+        }
+      ],
+      "source": {
+        "anchor_id": "local-2-10-2",
+        "asset_refs": [],
+        "block_ids": [
+          "local-2-10-2"
+        ],
+        "document_id": "pdf-bd38a3f4f18aee186bd5f229",
+        "filename": "who_tb_2024_factsheet.pdf",
+        "heading_ids": [
+          "local-2-9-1"
+        ],
+        "heading_path": [
+          "TB FINANCE"
+        ],
+        "page_refs": [
+          2
+        ],
+        "part": 1,
+        "published_version": "fdce4e9ac0086321",
+        "source_lineage_ids": [
+          "local-2-10-2"
+        ],
+        "source_version": "bd38a3f4f18aee186bd5f22954fffe46bb9e34a9d42b034eb0bae81294011262",
+        "spans": [],
+        "title": "Global tuberculosis report 2024"
+      },
+      "status": "excluded",
+      "text": null,
+      "token_budget": {
+        "estimated_tokens": null,
+        "limit": 4096,
+        "provider_tokens": null,
+        "utf8_bytes": 0
+      },
+      "type": "paragraph"
+    }
+  ],
+  "missing_pages": [],
+  "schema_version": "1.0",
+  "token_budget": {
+    "bound_applies_to": "byte_covering_tokenizers",
+    "max_input_tokens": 4096,
+    "method": "utf8_byte_count",
+    "model_id": "amazon.titan-embed-text-v2:0",
+    "model_max_characters": 50000,
+    "model_max_tokens": 8192,
+    "provider_tokenizer_verified": false
+  }
+}

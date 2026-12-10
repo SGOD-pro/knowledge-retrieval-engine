@@ -30,7 +30,11 @@ from phase2.embedding.contracts import (
     RejectionRecord,
     WorkspaceEmbeddingReport,
 )
-from phase2.embedding.persistence import persist_cache_for_execution, publish_document_artifacts
+from phase2.embedding.persistence import (
+    PersistentUsageLedger,
+    persist_cache_for_execution,
+    publish_document_artifacts,
+)
 from phase2.embedding.readiness import build_document_result, build_workspace_report
 from phase2.embedding.titan import (
     AttemptOutcome,
@@ -170,10 +174,12 @@ def embed_document(
     cache: EmbeddingCache | None = None,
     cache_path: Path | None = None,
     ledger: UsageLedger | None = None,
+    budget_state_path: Path | None = None,
     doc_budget: Usage | None = None,
     readiness_dir: Path | None = None,
     max_workers: int = 2,
     timeout_s: float = 120.0,
+    deadline: float | None = None,
     cancel_event: Event | None = None,
 ) -> DocumentEmbeddingResult:
     """Orchestrate bounded, idempotent embedding generation for a single document."""
@@ -191,7 +197,10 @@ def embed_document(
     )
 
     active_cache = cache if cache is not None else EmbeddingCache()
-    active_ledger = ledger if ledger is not None else UsageLedger()
+    active_ledger = (
+        ledger if ledger is not None
+        else (PersistentUsageLedger(budget_state_path) if budget_state_path is not None else UsageLedger())
+    )
     scope = Scope(workspace_id, doc_dir.name)
     if doc_budget is not None:
         active_ledger.configure(scope, doc_budget)
@@ -208,7 +217,7 @@ def embed_document(
         )
         dedup.setdefault(key, []).append((rec, tier))
 
-    deadline = time.perf_counter() + timeout_s
+    eff_deadline = deadline if deadline is not None else (time.perf_counter() + timeout_s)
     group_results: dict[str, EmbeddingRecordOutcome] = {}
     if dedup:
         with ThreadPoolExecutor(max_workers=max(1, min(max_workers, len(dedup)))) as pool:
@@ -217,7 +226,7 @@ def embed_document(
                     kv[0], kv[1], workspace_id=workspace_id, cfg=cfg, execute=execute,
                     active_cache=active_cache, active_client=active_client,
                     active_ledger=active_ledger, scope=scope, pricing=pricing,
-                    rate=rate, deadline=deadline, cancel_event=cancel_event,
+                    rate=rate, deadline=eff_deadline, cancel_event=cancel_event,
                 ),
                 dedup.items(),
             ):
@@ -272,11 +281,13 @@ def embed_workspace(
     cache: EmbeddingCache | None = None,
     cache_path: Path | None = None,
     ledger: UsageLedger | None = None,
+    budget_state_path: Path | None = None,
     workspace_budget: Usage | None = None,
     doc_budget: Usage | None = None,
     readiness_dir: Path | None = None,
     max_workers: int = 2,
     timeout_s: float = 120.0,
+    deadline: float | None = None,
     cancel_event: Event | None = None,
 ) -> WorkspaceEmbeddingReport:
     """Orchestrate bounded batch embedding generation across all documents in output_dir."""
@@ -286,22 +297,28 @@ def embed_workspace(
             if b is None or b.calls <= 0 or b.input_tokens <= 0 or b.cost_usd <= 0:
                 raise ValueError(f"Explicit positive {name} is required for live execution")
 
-    active_ledger = ledger if ledger is not None else UsageLedger()
-    if workspace_budget is not None and ledger is None:
+    active_ledger = (
+        ledger if ledger is not None
+        else (PersistentUsageLedger(budget_state_path) if budget_state_path is not None else UsageLedger())
+    )
+    if workspace_budget is not None:
         active_ledger.configure_global(workspace_budget)
     active_cache = cache if cache is not None else EmbeddingCache()
     active_client = client if client is not None else (TitanEmbeddingClient(config=cfg) if execute else None)
+    workspace_deadline = deadline if deadline is not None else (time.perf_counter() + timeout_s)
 
     doc_dirs = sorted(p.parent for p in output_dir.glob("*/embedding_inputs.json"))
     results: list[DocumentEmbeddingResult] = []
     for d in doc_dirs:
         if cancel_event is not None and cancel_event.is_set():
             break
+        if execute and time.perf_counter() >= workspace_deadline:
+            break
         results.append(embed_document(
             d, workspace_id=workspace_id, gate=gate, require_manual_gate=require_manual_gate,
             execute=execute, config=cfg, client=active_client, cache=active_cache,
             cache_path=cache_path, ledger=active_ledger, doc_budget=doc_budget,
             readiness_dir=readiness_dir, max_workers=max_workers, timeout_s=timeout_s,
-            cancel_event=cancel_event,
+            deadline=workspace_deadline, cancel_event=cancel_event,
         ))
     return build_workspace_report(execute=execute, workspace_id=workspace_id, cfg=cfg, results=results)

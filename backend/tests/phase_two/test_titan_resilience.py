@@ -214,3 +214,63 @@ def test_cooperative_cancellation_stops_workspace_cleanly(tmp_path):
     )
     assert rep.total_documents == 0
     assert rep.calls_attempted == 0
+
+
+def test_external_ledger_enforces_workspace_budget_and_persists_across_restart(tmp_path):
+    ws_dir = tmp_path / "ws"
+    shutil.copytree(OUTPUT_DIR / "survay", ws_dir / "survay")
+    shutil.copytree(OUTPUT_DIR / "MO_Post_2024_25", ws_dir / "MO_Post_2024_25")
+
+    cfg = TitanEmbeddingConfig(max_attempts=1, max_concurrent=1, requests_per_minute=None, min_interval_s=0.0)
+    external_ledger = UsageLedger()  # Unconfigured external ledger!
+    ws_budget = Usage(calls=1, input_tokens=10_000, output_tokens=0, cost_usd=Decimal("0.01"))
+    doc_budget = Usage(calls=5, input_tokens=5_000, output_tokens=0, cost_usd=Decimal("0.005"))
+
+    rep1 = embed_workspace(
+        ws_dir, workspace_id="ws-ext", gate=None, execute=True, config=cfg,
+        client=TitanEmbeddingClient(type("X", (), {"invoke_model": lambda *_a, **_k: _ok_response(10)})(), config=cfg),
+        cache=EmbeddingCache(), cache_path=tmp_path / "c.json",
+        ledger=external_ledger, workspace_budget=ws_budget, doc_budget=doc_budget,
+    )
+    assert rep1.calls_attempted == 1
+    assert rep1.documents[0].failed_count == 0
+    assert rep1.documents[1].failed_count == 1  # Exceeded 1-call workspace_budget on 2nd doc
+
+    # Persistent budget state survives process restart and cannot be reset
+    budget_file = tmp_path / "budget_state.json"
+    rep2 = embed_workspace(
+        ws_dir, workspace_id="ws-pers", gate=None, execute=True, config=cfg,
+        client=TitanEmbeddingClient(type("X", (), {"invoke_model": lambda *_a, **_k: _ok_response(10)})(), config=cfg),
+        cache=EmbeddingCache(), cache_path=tmp_path / "c2.json",
+        budget_state_path=budget_file, workspace_budget=ws_budget, doc_budget=doc_budget,
+    )
+    assert rep2.calls_attempted == 1
+    assert budget_file.is_file()
+
+    # Simulated restart loading budget_file must see 0 calls left and block new calls
+    rep3 = embed_workspace(
+        ws_dir, workspace_id="ws-pers", gate=None, execute=True, config=cfg,
+        client=TitanEmbeddingClient(type("X", (), {"invoke_model": lambda *_a, **_k: _ok_response(10)})(), config=cfg),
+        cache=EmbeddingCache(), cache_path=tmp_path / "c2.json",
+        budget_state_path=budget_file, workspace_budget=ws_budget, doc_budget=doc_budget,
+    )
+    assert rep3.calls_attempted == 0
+
+
+def test_single_absolute_workspace_deadline_enforced_across_documents(tmp_path):
+    ws_dir = tmp_path / "ws"
+    shutil.copytree(OUTPUT_DIR / "survay", ws_dir / "survay")
+    shutil.copytree(OUTPUT_DIR / "MO_Post_2024_25", ws_dir / "MO_Post_2024_25")
+
+    cfg = TitanEmbeddingConfig(max_attempts=1, max_concurrent=1, requests_per_minute=None, min_interval_s=0.0)
+    # Expired deadline stops workspace before dispatching any document
+    rep = embed_workspace(
+        ws_dir, workspace_id="ws-dl", gate=None, execute=True, config=cfg,
+        client=TitanEmbeddingClient(type("X", (), {"invoke_model": lambda *_a, **_k: _ok_response(10)})(), config=cfg),
+        cache=EmbeddingCache(), cache_path=tmp_path / "c.json",
+        workspace_budget=Usage(calls=10, input_tokens=10_000, output_tokens=0, cost_usd=Decimal("0.01")),
+        doc_budget=Usage(calls=5, input_tokens=5_000, output_tokens=0, cost_usd=Decimal("0.005")),
+        deadline=time.perf_counter() - 1.0,
+    )
+    assert rep.total_documents == 0
+    assert rep.calls_attempted == 0

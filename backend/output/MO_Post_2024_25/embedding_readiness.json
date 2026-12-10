@@ -59,9 +59,12 @@
       "actual_input_tokens": null,
       "attempts": 0,
       "retries": 0,
+      "throttled_calls": 0,
       "uncertain_calls": 0,
       "confirmed_cost_usd": "0",
-      "reason": null
+      "reason": null,
+      "request_id": null
     }
-  ]
+  ],
+  "throttled_calls": 0
 }

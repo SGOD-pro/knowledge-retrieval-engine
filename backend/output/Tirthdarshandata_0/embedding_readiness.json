@@ -15,19 +15,19 @@
   "auto_admitted_count": 1,
   "rejected_count": 0,
   "pending_review_count": 0,
-  "embedded_count": 1,
-  "cached_count": 0,
+  "embedded_count": 0,
+  "cached_count": 1,
   "failed_count": 0,
   "deduplicated_count": 0,
   "required_calls": 0,
-  "calls_attempted": 1,
+  "calls_attempted": 0,
   "retries": 0,
   "uncertain_calls": 0,
   "estimated_tokens": 70,
-  "reserved_tokens": 277,
-  "actual_input_tokens": 85,
-  "confirmed_cost_usd": "0.0000017",
-  "max_possible_cost_usd": "0.00000170",
+  "reserved_tokens": 0,
+  "actual_input_tokens": null,
+  "confirmed_cost_usd": "0",
+  "max_possible_cost_usd": "0",
   "by_type": {
     "dataset_schema": {
       "source_verified": 0,
@@ -53,15 +53,18 @@
       "sanitized": false,
       "source_version": "543b750900687d69d6eba6ebd913a61c7486596c50578e73d5204919190afa6f",
       "cache_key": "daf841223504d6b86c0770fa9c5a19965e776732aa435eee2bf65efcafd84a3b",
-      "status": "embedded",
+      "status": "cached",
       "estimated_tokens": 70,
-      "reserved_tokens": 277,
-      "actual_input_tokens": 85,
-      "attempts": 1,
+      "reserved_tokens": 0,
+      "actual_input_tokens": null,
+      "attempts": 0,
       "retries": 0,
+      "throttled_calls": 0,
       "uncertain_calls": 0,
-      "confirmed_cost_usd": "0.0000017",
-      "reason": null
+      "confirmed_cost_usd": "0",
+      "reason": null,
+      "request_id": null
     }
-  ]
+  ],
+  "throttled_calls": 0
 }

@@ -69,9 +69,11 @@
       "actual_input_tokens": null,
       "attempts": 0,
       "retries": 0,
+      "throttled_calls": 0,
       "uncertain_calls": 0,
       "confirmed_cost_usd": "0",
-      "reason": null
+      "reason": null,
+      "request_id": null
     },
     {
       "input_id": "embed-8fd4ec0fb349c7f4c8799258b6f77a1878019b5431e160477546e9fd60353c5c",
@@ -88,9 +90,11 @@
       "actual_input_tokens": null,
       "attempts": 0,
       "retries": 0,
+      "throttled_calls": 0,
       "uncertain_calls": 0,
       "confirmed_cost_usd": "0",
-      "reason": null
+      "reason": null,
+      "request_id": null
     },
     {
       "input_id": "embed-260e72fdab459060b625a6762d2ede44157fb5eaa73ae2a4dc03e245fec8db76",
@@ -107,9 +111,12 @@
       "actual_input_tokens": null,
       "attempts": 0,
       "retries": 0,
+      "throttled_calls": 0,
       "uncertain_calls": 0,
       "confirmed_cost_usd": "0",
-      "reason": null
+      "reason": null,
+      "request_id": null
     }
-  ]
+  ],
+  "throttled_calls": 0
 }
