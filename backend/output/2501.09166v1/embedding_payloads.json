@@ -2,7 +2,7 @@
   {
     "input_id": "embed-4e3be9d364170d810fb39aef6f441a3f4e15f3d2afa7aef5e0e50849d9ec3ac1",
     "type": "narrative",
-    "admission_tier": "source_verified",
+    "admission_tier": "auto_admitted",
     "original_content_sha256": "7e9cd1ac04adbe0bda246de1e7a2da7035b19bbf668de5f960d459f764d39225",
     "payload_sha256": "7e9cd1ac04adbe0bda246de1e7a2da7035b19bbf668de5f960d459f764d39225",
     "sanitized": false,

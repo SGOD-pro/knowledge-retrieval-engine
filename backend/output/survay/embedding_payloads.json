@@ -2,7 +2,7 @@
   {
     "input_id": "embed-732e468303f807c9fb4b9499b60d1e3a1e4f0fa0e7162177baa0dbb798f2dbb3",
     "type": "dataset_schema",
-    "admission_tier": "source_verified",
+    "admission_tier": "auto_admitted",
     "original_content_sha256": "205180e8609b53c5058cf223584074a50d50d650cb3a3196b530df77c3a1fce8",
     "payload_sha256": "205180e8609b53c5058cf223584074a50d50d650cb3a3196b530df77c3a1fce8",
     "sanitized": false,
