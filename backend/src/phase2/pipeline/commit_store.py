@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import base64
+import json
 import sqlite3
 import threading
 import uuid
@@ -9,6 +11,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import replace
 from datetime import datetime, timezone
+from hashlib import sha256
 from pathlib import Path
 
 from phase2.datasets.contracts import RecordPage, SheetProfile
@@ -25,6 +28,7 @@ from phase2.knowledge_map.contracts import (
     EndpointRef,
     IndexRef,
     SourceSummary,
+    VerifiedRelationship,
     VersionedEndpoint,
 )
 from phase2.knowledge_map.discovery import NodeHit, Page, RelationshipHit
@@ -38,6 +42,67 @@ from phase2.pipeline.contracts import (
 
 def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def _bounded_limit(limit: int) -> int:
+    if limit <= 0 or limit > 200:
+        raise ValueError("Knowledge Map pagination limit must be between 1 and 200")
+    return limit
+
+
+def _params_digest(payload: object) -> str:
+    return sha256(json.dumps(payload, separators=(",", ":"), sort_keys=True).encode("utf-8")).hexdigest()[:24]
+
+
+def _pointers_digest(pointers: tuple[CommitPointer, ...] | list[CommitPointer]) -> str:
+    rows = [
+        (
+            p.document_id,
+            p.publication_id,
+            p.source_version,
+            p.published_version,
+            p.knowledge_map_digest,
+            p.fence_revision,
+            p.status,
+        )
+        for p in sorted(pointers, key=lambda item: item.document_id)
+    ]
+    return sha256(json.dumps(rows, separators=(",", ":"), sort_keys=True).encode("utf-8")).hexdigest()[:24]
+
+
+def _encode_cursor(op: str, workspace_id: str, params_hash: str, snapshot_hash: str, after: tuple[str, ...]) -> str:
+    raw = json.dumps(
+        {"v": 1, "op": op, "ws": workspace_id, "p": params_hash, "s": snapshot_hash, "a": list(after)},
+        separators=(",", ":"),
+        sort_keys=True,
+    ).encode("utf-8")
+    return base64.urlsafe_b64encode(raw).decode("ascii")
+
+
+def _decode_cursor(
+    cursor: str,
+    *,
+    op: str,
+    workspace_id: str,
+    params_hash: str,
+    snapshot_hash: str,
+    key_len: int,
+) -> tuple[str, ...]:
+    try:
+        raw = base64.urlsafe_b64decode(cursor.encode("ascii"))
+        data = json.loads(raw.decode("utf-8"))
+    except Exception as exc:
+        raise ValueError("Invalid Knowledge Map cursor") from exc
+    if not isinstance(data, dict) or data.get("v") != 1:
+        raise ValueError("Invalid Knowledge Map cursor")
+    if data.get("op") != op or data.get("ws") != workspace_id or data.get("p") != params_hash:
+        raise ValueError("Knowledge Map cursor does not match workspace or query parameters")
+    if data.get("s") != snapshot_hash:
+        raise ValueError("Stale Knowledge Map cursor: committed snapshot changed")
+    after = data.get("a")
+    if not isinstance(after, list) or len(after) != key_len or not all(isinstance(x, str) for x in after):
+        raise ValueError("Invalid Knowledge Map cursor position")
+    return tuple(after)
 
 
 class PublicationCommitStore:
@@ -77,6 +142,13 @@ class PublicationCommitStore:
                     document_id TEXT NOT NULL,
                     generation TEXT NOT NULL,
                     pinned_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS cleanup_claims_v1 (
+                    workspace_id TEXT NOT NULL,
+                    document_id TEXT NOT NULL,
+                    generation TEXT NOT NULL,
+                    claimed_at TEXT NOT NULL,
+                    PRIMARY KEY (workspace_id, document_id, generation)
                 );
                 """
             )
@@ -260,6 +332,12 @@ class PublicationCommitStore:
         with self._lock:
             self._conn.execute("BEGIN IMMEDIATE")
             try:
+                claiming = self._conn.execute(
+                    "SELECT 1 FROM cleanup_claims_v1 WHERE workspace_id=? AND document_id=? AND generation=?",
+                    (workspace_id, document_id, generation),
+                ).fetchone()
+                if claiming is not None:
+                    raise ValueError(f"Generation {generation} is currently claimed for cleanup")
                 self._conn.execute(
                     """
                     INSERT INTO reader_pins_v1 (pin_id, workspace_id, document_id, generation, pinned_at)
@@ -267,6 +345,62 @@ class PublicationCommitStore:
                     ON CONFLICT(pin_id) DO UPDATE SET generation=excluded.generation, pinned_at=excluded.pinned_at
                     """,
                     (pin_id, workspace_id, document_id, generation, _utc_now()),
+                )
+                self._conn.commit()
+            except BaseException:
+                self._conn.rollback()
+                raise
+
+    def try_claim_cleanup(self, workspace_id: str, document_id: str, generation: str) -> bool:
+        """Atomically verify a generation is unprotected and claim it for deletion."""
+        with self._lock:
+            self._conn.execute("BEGIN IMMEDIATE")
+            try:
+                row = self._conn.execute(
+                    "SELECT pointer_json FROM commit_pointers_v1 WHERE workspace_id=? AND document_id=?",
+                    (workspace_id, document_id),
+                ).fetchone()
+                if row is not None:
+                    pointer = CommitPointer.model_validate_json(row["pointer_json"])
+                    if generation in {pointer.dense_generation, pointer.bm25_generation}:
+                        self._conn.rollback()
+                        return False
+                pinned = self._conn.execute(
+                    "SELECT 1 FROM reader_pins_v1 WHERE workspace_id=? AND document_id=? AND generation=? LIMIT 1",
+                    (workspace_id, document_id, generation),
+                ).fetchone()
+                if pinned is not None:
+                    self._conn.rollback()
+                    return False
+                for st_row in self._conn.execute(
+                    "SELECT state_json FROM execution_states_v1 WHERE workspace_id=? AND document_id=?",
+                    (workspace_id, document_id),
+                ).fetchall():
+                    st = ExecutionState.model_validate_json(st_row["state_json"])
+                    if st.status == "IN_PROGRESS" and generation in {st.staged_dense_gen, st.staged_bm25_gen}:
+                        self._conn.rollback()
+                        return False
+                self._conn.execute(
+                    """
+                    INSERT INTO cleanup_claims_v1 (workspace_id, document_id, generation, claimed_at)
+                    VALUES (?, ?, ?, ?)
+                    ON CONFLICT(workspace_id, document_id, generation) DO NOTHING
+                    """,
+                    (workspace_id, document_id, generation, _utc_now()),
+                )
+                self._conn.commit()
+                return True
+            except BaseException:
+                self._conn.rollback()
+                raise
+
+    def release_cleanup(self, workspace_id: str, document_id: str, generation: str) -> None:
+        with self._lock:
+            self._conn.execute("BEGIN IMMEDIATE")
+            try:
+                self._conn.execute(
+                    "DELETE FROM cleanup_claims_v1 WHERE workspace_id=? AND document_id=? AND generation=?",
+                    (workspace_id, document_id, generation),
                 )
                 self._conn.commit()
             except BaseException:
@@ -483,14 +617,34 @@ class CommittedSnapshotReader:
             )
 
     def find_sections(
-        self, workspace_id: str, query: str, *, document_id: str | None = None, limit: int = 50,
-    ) -> Page[NodeHit, tuple[str, str]]:
+        self,
+        workspace_id: str,
+        query: str,
+        *,
+        document_id: str | None = None,
+        limit: int = 50,
+        cursor: str | None = None,
+    ) -> Page[NodeHit, str]:
+        limit = _bounded_limit(limit)
         q = query.casefold()
-        hits: list[NodeHit] = []
+        params_hash = _params_digest({"query": query, "document_id": document_id})
         with self._commits.pinned_workspace_pointers(workspace_id) as pointers:
-            for p in pointers:
-                if document_id is not None and p.document_id != document_id:
-                    continue
+            scoped = tuple(p for p in pointers if document_id is None or p.document_id == document_id)
+            snapshot_hash = _pointers_digest(scoped)
+            after = (
+                _decode_cursor(
+                    cursor,
+                    op="find_sections",
+                    workspace_id=workspace_id,
+                    params_hash=params_hash,
+                    snapshot_hash=snapshot_hash,
+                    key_len=2,
+                )
+                if cursor is not None
+                else None
+            )
+            hits: list[NodeHit] = []
+            for p in scoped:
                 doc = self._snapshot_doc(p)
                 if doc is None:
                     continue
@@ -502,17 +656,52 @@ class CommittedSnapshotReader:
                             endpoint=EndpointRef(kind="section", id=sec.id),
                         )
                         hits.append(NodeHit(ref, sec))
-        return Page(tuple(hits[:limit]), None)
+            hits.sort(key=lambda h: (h.document_id, h.reference.endpoint.id))
+            if after is not None:
+                hits = [h for h in hits if (h.document_id, h.reference.endpoint.id) > after]
+            page_hits = tuple(hits[:limit])
+            next_cursor = (
+                _encode_cursor(
+                    "find_sections",
+                    workspace_id,
+                    params_hash,
+                    snapshot_hash,
+                    (page_hits[-1].document_id, page_hits[-1].reference.endpoint.id),
+                )
+                if len(hits) > limit
+                else None
+            )
+            return Page(page_hits, next_cursor)
 
     def find_columns(
-        self, workspace_id: str, query: str, *, document_id: str | None = None, limit: int = 50,
-    ) -> Page[NodeHit, tuple[str, str]]:
+        self,
+        workspace_id: str,
+        query: str,
+        *,
+        document_id: str | None = None,
+        limit: int = 50,
+        cursor: str | None = None,
+    ) -> Page[NodeHit, str]:
+        limit = _bounded_limit(limit)
         q = query.casefold()
-        hits: list[NodeHit] = []
+        params_hash = _params_digest({"query": query, "document_id": document_id})
         with self._commits.pinned_workspace_pointers(workspace_id) as pointers:
-            for p in pointers:
-                if document_id is not None and p.document_id != document_id:
-                    continue
+            scoped = tuple(p for p in pointers if document_id is None or p.document_id == document_id)
+            snapshot_hash = _pointers_digest(scoped)
+            after = (
+                _decode_cursor(
+                    cursor,
+                    op="find_columns",
+                    workspace_id=workspace_id,
+                    params_hash=params_hash,
+                    snapshot_hash=snapshot_hash,
+                    key_len=2,
+                )
+                if cursor is not None
+                else None
+            )
+            hits: list[NodeHit] = []
+            for p in scoped:
                 doc = self._snapshot_doc(p)
                 if doc is None:
                     continue
@@ -525,47 +714,120 @@ class CommittedSnapshotReader:
                                 endpoint=EndpointRef(kind="column", id=col.id),
                             )
                             hits.append(NodeHit(ref, col, sheet_id=sheet.id))
-        return Page(tuple(hits[:limit]), None)
+            hits.sort(key=lambda h: (h.document_id, h.reference.endpoint.id))
+            if after is not None:
+                hits = [h for h in hits if (h.document_id, h.reference.endpoint.id) > after]
+            page_hits = tuple(hits[:limit])
+            next_cursor = (
+                _encode_cursor(
+                    "find_columns",
+                    workspace_id,
+                    params_hash,
+                    snapshot_hash,
+                    (page_hits[-1].document_id, page_hits[-1].reference.endpoint.id),
+                )
+                if len(hits) > limit
+                else None
+            )
+            return Page(page_hits, next_cursor)
 
-    def list_sheets(self, workspace_id: str, document_id: str, *, limit: int = 50) -> Page[NodeHit, tuple[str, str]]:
+    def list_sheets(
+        self, workspace_id: str, document_id: str, *, limit: int = 50, cursor: str | None = None,
+    ) -> Page[NodeHit, str]:
+        limit = _bounded_limit(limit)
+        params_hash = _params_digest({"document_id": document_id})
         with self._commits.pinned_pointer(workspace_id, document_id) as pointer:
-            if pointer is None or pointer.status == "DELETED":
+            active = (pointer,) if pointer is not None and pointer.status != "DELETED" else ()
+            snapshot_hash = _pointers_digest(active)
+            after = (
+                _decode_cursor(
+                    cursor,
+                    op="list_sheets",
+                    workspace_id=workspace_id,
+                    params_hash=params_hash,
+                    snapshot_hash=snapshot_hash,
+                    key_len=1,
+                )
+                if cursor is not None
+                else None
+            )
+            if not active:
                 return Page((), None)
-            doc = self._snapshot_doc(pointer)
+            doc = self._snapshot_doc(active[0])
             if doc is None:
                 return Page((), None)
-            hits = tuple(
-                NodeHit(
-                    VersionedEndpoint(
-                        workspace_id=workspace_id, document_id=doc.document_id,
-                        source_version=doc.source_version, published_version=doc.published_version,
-                        endpoint=EndpointRef(kind="sheet", id=sheet.id),
-                    ),
-                    sheet,
-                )
-                for sheet in doc.sheets[:limit]
+            hits = sorted(
+                (
+                    NodeHit(
+                        VersionedEndpoint(
+                            workspace_id=workspace_id, document_id=doc.document_id,
+                            source_version=doc.source_version, published_version=doc.published_version,
+                            endpoint=EndpointRef(kind="sheet", id=sheet.id),
+                        ),
+                        sheet,
+                    )
+                    for sheet in doc.sheets
+                ),
+                key=lambda h: (h.reference.endpoint.id,),
             )
-            return Page(hits, None)
+            if after is not None:
+                hits = [h for h in hits if (h.reference.endpoint.id,) > after]
+            page_hits = tuple(hits[:limit])
+            next_cursor = (
+                _encode_cursor("list_sheets", workspace_id, params_hash, snapshot_hash, (page_hits[-1].reference.endpoint.id,))
+                if len(hits) > limit
+                else None
+            )
+            return Page(page_hits, next_cursor)
 
-    def list_evidence(self, workspace_id: str, document_id: str, *, limit: int = 50) -> Page[NodeHit, tuple[str, str]]:
+    def list_evidence(
+        self, workspace_id: str, document_id: str, *, limit: int = 50, cursor: str | None = None,
+    ) -> Page[NodeHit, str]:
+        limit = _bounded_limit(limit)
+        params_hash = _params_digest({"document_id": document_id})
         with self._commits.pinned_pointer(workspace_id, document_id) as pointer:
-            if pointer is None or pointer.status == "DELETED":
+            active = (pointer,) if pointer is not None and pointer.status != "DELETED" else ()
+            snapshot_hash = _pointers_digest(active)
+            after = (
+                _decode_cursor(
+                    cursor,
+                    op="list_evidence",
+                    workspace_id=workspace_id,
+                    params_hash=params_hash,
+                    snapshot_hash=snapshot_hash,
+                    key_len=1,
+                )
+                if cursor is not None
+                else None
+            )
+            if not active:
                 return Page((), None)
-            doc = self._snapshot_doc(pointer)
+            doc = self._snapshot_doc(active[0])
             if doc is None:
                 return Page((), None)
-            hits = tuple(
-                NodeHit(
-                    VersionedEndpoint(
-                        workspace_id=workspace_id, document_id=doc.document_id,
-                        source_version=doc.source_version, published_version=doc.published_version,
-                        endpoint=EndpointRef(kind="evidence", id=ev.id),
-                    ),
-                    ev,
-                )
-                for ev in doc.evidence[:limit]
+            hits = sorted(
+                (
+                    NodeHit(
+                        VersionedEndpoint(
+                            workspace_id=workspace_id, document_id=doc.document_id,
+                            source_version=doc.source_version, published_version=doc.published_version,
+                            endpoint=EndpointRef(kind="evidence", id=ev.id),
+                        ),
+                        ev,
+                    )
+                    for ev in doc.evidence
+                ),
+                key=lambda h: (h.reference.endpoint.id,),
             )
-            return Page(hits, None)
+            if after is not None:
+                hits = [h for h in hits if (h.reference.endpoint.id,) > after]
+            page_hits = tuple(hits[:limit])
+            next_cursor = (
+                _encode_cursor("list_evidence", workspace_id, params_hash, snapshot_hash, (page_hits[-1].reference.endpoint.id,))
+                if len(hits) > limit
+                else None
+            )
+            return Page(page_hits, next_cursor)
 
     def resolve_sheet(self, workspace_id: str, document_id: str, reference: str | int | None) -> NodeHit | None:
         with self._commits.pinned_pointer(workspace_id, document_id) as pointer:
@@ -659,22 +921,69 @@ class CommittedSnapshotReader:
             return NodeHit(ref, ev)
 
     def relationships(
-        self, workspace_id: str, reference: VersionedEndpoint, *, limit: int = 50,
+        self,
+        workspace_id: str,
+        reference: VersionedEndpoint,
+        *,
+        limit: int = 50,
+        cursor: str | None = None,
     ) -> Page[RelationshipHit, str]:
-        if self.resolve_evidence(workspace_id, reference) is None:
-            return Page((), None)
-        with self._commits.pinned_pointer(workspace_id, reference.document_id) as pointer:
+        limit = _bounded_limit(limit)
+        params_hash = _params_digest(reference.model_dump(mode="json"))
+        with self._commits.pinned_workspace_pointers(workspace_id) as pointers:
+            snapshot_hash = _pointers_digest(pointers)
+            after = (
+                _decode_cursor(
+                    cursor,
+                    op="relationships",
+                    workspace_id=workspace_id,
+                    params_hash=params_hash,
+                    snapshot_hash=snapshot_hash,
+                    key_len=1,
+                )
+                if cursor is not None
+                else None
+            )
+            if reference.workspace_id != workspace_id:
+                return Page((), None)
+            if self.resolve_evidence(workspace_id, reference) is None:
+                return Page((), None)
+            pointer = next((p for p in pointers if p.document_id == reference.document_id), None)
             if pointer is None or pointer.status == "DELETED":
                 return Page((), None)
             doc = self._snapshot_doc(pointer)
             if doc is None:
                 return Page((), None)
-            hits = tuple(
+            hits: list[RelationshipHit] = [
                 RelationshipHit(f"local:{idx}", edge)
                 for idx, edge in enumerate(doc.edges)
                 if edge.source == reference.endpoint or edge.target == reference.endpoint
+            ]
+            for link_id, edge in self._map.list_verified_relationships(
+                workspace_id, reference.document_id, reference.endpoint,
+            ):
+                if (
+                    edge.source.workspace_id != workspace_id
+                    or edge.target.workspace_id != workspace_id
+                    or not edge.verification_ref
+                ):
+                    continue
+                if (
+                    self.resolve_evidence(workspace_id, edge.source) is None
+                    or self.resolve_evidence(workspace_id, edge.target) is None
+                ):
+                    continue
+                hits.append(RelationshipHit(f"verified:{link_id}", edge))
+            hits.sort(key=lambda h: (h.id,))
+            if after is not None:
+                hits = [h for h in hits if (h.id,) > after]
+            page_hits = tuple(hits[:limit])
+            next_cursor = (
+                _encode_cursor("relationships", workspace_id, params_hash, snapshot_hash, (page_hits[-1].id,))
+                if len(hits) > limit
+                else None
             )
-            return Page(hits[:limit], None)
+            return Page(page_hits, next_cursor)
 
     def capabilities(self, workspace_id: str, document_id: str) -> SourceSummary | None:
         """Resolve committed capabilities strictly from CommitPointer and pre-commit generations."""

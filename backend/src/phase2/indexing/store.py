@@ -194,22 +194,33 @@ class QdrantDenseIndexStore:
         keep_generation_id: str,
         *,
         protected_generations: set[str] | frozenset[str] = frozenset(),
+        claim_generation: Callable[[str], bool] | None = None,
+        release_generation: Callable[[str], None] | None = None,
     ) -> int:
         """Delete points for (workspace_id, document) belonging to unreachable older generations."""
         keep = {keep_generation_id, *protected_generations}
         existing = self.list_document_points(config, workspace_id, document)
-        stale_ids = [
-            str(pt.id) for pt in existing
-            if str((pt.payload or {}).get("index_generation", "")) not in keep
-        ]
-        if stale_ids:
-            with self._client_lock:
-                self.client.delete(
-                    collection_name=config.collection_name,
-                    points_selector=qmodels.PointIdsList(points=stale_ids),
-                    wait=True,
-                )
-        return len(stale_ids)
+        by_gen: dict[str, list[str]] = {}
+        for pt in existing:
+            gen = str((pt.payload or {}).get("index_generation", ""))
+            if gen not in keep:
+                by_gen.setdefault(gen, []).append(str(pt.id))
+        deleted = 0
+        for gen, pt_ids in by_gen.items():
+            if claim_generation is not None and not claim_generation(gen):
+                continue
+            try:
+                with self._client_lock:
+                    self.client.delete(
+                        collection_name=config.collection_name,
+                        points_selector=qmodels.PointIdsList(points=pt_ids),
+                        wait=True,
+                    )
+                deleted += len(pt_ids)
+            finally:
+                if release_generation is not None:
+                    release_generation(gen)
+        return deleted
 
     def delete_generation(
         self,

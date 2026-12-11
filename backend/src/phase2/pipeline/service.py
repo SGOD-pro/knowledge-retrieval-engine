@@ -8,6 +8,7 @@ import sqlite3
 import time
 import uuid
 from collections.abc import Callable
+from dataclasses import replace
 from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
@@ -195,6 +196,8 @@ class CombinedBaselinePipeline:
         warnings: list[str] = []
         try:
             protected = self._commits.protected_generations(workspace_id, document_id)
+            claim = lambda gen: self._commits.try_claim_cleanup(workspace_id, document_id, gen)
+            release = lambda gen: self._commits.release_cleanup(workspace_id, document_id, gen)
             if self._dense is not None and keep_dense_gen is not None:
                 with self._dense.document_lock(workspace_id, search_key):
                     self._dense.delete_stale_generations(
@@ -203,6 +206,8 @@ class CombinedBaselinePipeline:
                         search_key,
                         keep_dense_gen,
                         protected_generations=protected,
+                        claim_generation=claim,
+                        release_generation=release,
                     )
             if self._lexical is not None and keep_bm25_gen is not None:
                 with self._lexical.document_lock(workspace_id, search_key):
@@ -211,6 +216,8 @@ class CombinedBaselinePipeline:
                         search_key,
                         keep_bm25_gen,
                         protected_generations=protected,
+                        claim_generation=claim,
+                        release_generation=release,
                     )
         except Exception:
             warnings.append("post_commit_cleanup_failed")
@@ -310,17 +317,20 @@ class CombinedBaselinePipeline:
             try:
                 result, new_dense_gen, new_bm25_gen = run_once(state, timings, start_pub_id, start_fence)
                 staged_gens[0], staged_gens[1] = new_dense_gen, new_bm25_gen
-                state.status = "COMMITTED"
-                state.updated_at = _utc_now()
-                self._commits.save_execution_state(state)
-                return result
             except Exception as exc:
-                self._cleanup_abandoned_generations(
-                    workspace_id,
-                    search_key,
-                    new_dense_gen=getattr(exc, "_staged_dense_gen", staged_gens[0]),
-                    new_bm25_gen=getattr(exc, "_staged_bm25_gen", staged_gens[1]),
+                latest_pointer = self._commits.get_pointer(workspace_id, document_id)
+                already_committed = (
+                    latest_pointer is not None
+                    and latest_pointer.status != "DELETED"
+                    and latest_pointer.publication_id == state.publication_id
                 )
+                if not already_committed:
+                    self._cleanup_abandoned_generations(
+                        workspace_id,
+                        search_key,
+                        new_dense_gen=getattr(exc, "_staged_dense_gen", staged_gens[0]),
+                        new_bm25_gen=getattr(exc, "_staged_bm25_gen", staged_gens[1]),
+                    )
                 kind_err = classify_failure(exc)
                 failed_stage: PipelineStage = getattr(exc, "_pipeline_stage", state.failed_stage or "commit")
                 if kind_err == "corrupted" and failed_stage in state.completed_stages:
@@ -368,6 +378,17 @@ class CombinedBaselinePipeline:
                     )
                 if kind_err == "corrupted" and regenerator is not None:
                     regenerator(failed_stage)
+                continue
+            try:
+                state.status = "COMMITTED"
+                state.updated_at = _utc_now()
+                self._commits.save_execution_state(state)
+            except Exception:
+                return replace(
+                    result,
+                    limitations=(*result.limitations, "execution_state_settlement_failed"),
+                )
+            return result
         raise AssertionError("Unreachable retry termination")
 
     def publish_document(

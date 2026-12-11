@@ -11,7 +11,7 @@ from threading import RLock
 from phase2.datasets.contracts import redact_sheet_profile
 from phase2.datasets.registry import DatasetRegistry
 
-from .contracts import DocumentMap, SourceSummary, VerifiedRelationship, VersionedEndpoint
+from .contracts import DocumentMap, EndpointRef, SourceSummary, VerifiedRelationship, VersionedEndpoint
 from .discovery import Discovery, _current_dataset
 from .storage import SCHEMA
 
@@ -265,6 +265,26 @@ class KnowledgeMapStore(Discovery):
                     raise StaleKnowledgeMap("Relationship endpoint is stale or missing")
             return self._write_link(workspace_id, checked.source.document_id, checked.source.endpoint,
                                     checked.target.document_id, checked.target.endpoint, checked, verified=True)
+
+    def list_verified_relationships(
+        self, workspace_id: str, document_id: str, endpoint: EndpointRef,
+    ) -> tuple[tuple[str, VerifiedRelationship], ...]:
+        """Return stored cross-document VerifiedRelationships touching (document_id, endpoint)."""
+        rows = self._rows(
+            """SELECT link, payload FROM map_links_v1
+               WHERE workspace=? AND verified=1
+               AND ((src_doc, src_kind, src_node)=(?,?,?) OR (dst_doc, dst_kind, dst_node)=(?,?,?))
+               ORDER BY link""",
+            (
+                workspace_id,
+                document_id, endpoint.kind, endpoint.id,
+                document_id, endpoint.kind, endpoint.id,
+            ),
+        )
+        return tuple(
+            (str(row["link"]), VerifiedRelationship.model_validate_json(row["payload"]))
+            for row in rows
+        )
 
     def _validate(self, document: DocumentMap, *, staged_registration=None) -> DocumentMap:
         checked = DocumentMap.model_validate(document.model_dump())

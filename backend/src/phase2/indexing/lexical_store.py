@@ -139,6 +139,8 @@ class BM25LexicalIndexStore:
         keep_generation_id: str,
         *,
         protected_generations: set[str] | frozenset[str] = frozenset(),
+        claim_generation: Callable[[str], bool] | None = None,
+        release_generation: Callable[[str], None] | None = None,
     ) -> int:
         """Remove unreachable superseded generations for (workspace_id, document)."""
         keep = {keep_generation_id, *protected_generations}
@@ -147,12 +149,21 @@ class BM25LexicalIndexStore:
                 k for k in list(self._staged)
                 if k[0] == workspace_id and k[1] == document and k[2] not in keep
             ]
+            deleted = 0
             for k in stale_keys:
-                self._staged.pop(k, None)
-                gp = self._gen_path(*k)
-                if gp is not None:
-                    gp.unlink(missing_ok=True)
-            return len(stale_keys)
+                gen = k[2]
+                if claim_generation is not None and not claim_generation(gen):
+                    continue
+                try:
+                    self._staged.pop(k, None)
+                    gp = self._gen_path(*k)
+                    if gp is not None:
+                        gp.unlink(missing_ok=True)
+                    deleted += 1
+                finally:
+                    if release_generation is not None:
+                        release_generation(gen)
+            return deleted
 
     def deactivate_and_delete(self, workspace_id: str, document: str) -> int:
         """Atomically deactivate (workspace_id, document) and remove all its generations."""
