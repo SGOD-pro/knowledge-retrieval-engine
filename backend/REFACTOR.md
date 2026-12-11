@@ -459,7 +459,8 @@ Phase 2 includes embedding preparation, indexing, dataset registration and the W
 ### Later roadmap (deferred, not implemented)
 
 - JSON, standalone image, and video ingestion.
-- Lightweight section hierarchy, pagination, metadata filtering, and direct small-passage retrieval.
-- Central phase-wise orchestration.
-- Verified cross-document relationships.
+- Phase 3 metadata-filtered and direct small-passage retrieval routing (Phase 2 Knowledge Map section hierarchy, cursor pagination, and committed discovery are now implemented).
+- Central phase-wise orchestration across Phase 3+ query execution.
+- Automatic semantic cross-document relationship extraction (Phase 2 storage and committed discovery of caller-verified `VerifiedRelationship` links are now implemented).
+- Differential document ingestion (changed-page detection, differential extraction, and selective page remapping) for consideration after Phase 4; current replacement reprocesses the changed document while Copy-on-Write workspace snapshots preserve unchanged documents without reprocessing.
 - Slack, Jira, and enterprise chat integrations with workspace permissions and human approval before external AI replies.

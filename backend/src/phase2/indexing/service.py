@@ -139,11 +139,12 @@ def index_document(
     index_state_dir: Path | None = None,
     activate: bool = True,
     cleanup_stale: bool = True,
+    generation_id: str | None = None,
 ) -> DocumentIndexResult:
     """Atomically publish a new generation of verified vectors without exposing unpublished data."""
     cfg = config or DenseIndexConfig()
     t0 = time.perf_counter()
-    generation_id = uuid.uuid4().hex[:16]
+    generation_id = generation_id or uuid.uuid4().hex[:16]
     readiness, records, vectors_by_key = _load_validated_document_records(
         doc_dir, workspace_id=workspace_id, cache=cache, cfg=cfg, generation_id=generation_id,
     )

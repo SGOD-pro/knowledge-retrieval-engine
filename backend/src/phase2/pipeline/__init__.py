@@ -16,6 +16,8 @@ from phase2.pipeline.contracts import (
     TransientStorageError,
     UnauthorizedPublicationError,
     UncertainProviderOutcomeError,
+    WorkspaceDocumentRef,
+    WorkspaceSnapshot,
 )
 from phase2.pipeline.service import CombinedBaselinePipeline, classify_failure
 
@@ -37,5 +39,7 @@ __all__ = [
     "TransientStorageError",
     "UnauthorizedPublicationError",
     "UncertainProviderOutcomeError",
+    "WorkspaceDocumentRef",
+    "WorkspaceSnapshot",
     "classify_failure",
 ]

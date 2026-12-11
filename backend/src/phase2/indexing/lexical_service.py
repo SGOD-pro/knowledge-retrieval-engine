@@ -50,11 +50,12 @@ def index_document_lexical(
     index_state_dir: Path | None = None,
     activate: bool = True,
     cleanup_stale: bool = True,
+    generation_id: str | None = None,
 ) -> DocumentLexicalResult:
     """Independently screen canonical evidence and atomically publish a BM25 lexical generation."""
     cfg = config or LexicalIndexConfig()
     t0 = time.perf_counter()
-    generation_id = uuid.uuid4().hex[:16]
+    generation_id = generation_id or uuid.uuid4().hex[:16]
 
     manifest_sha, eligible, unresolved, coverage_blockers = load_document_admission_inputs(doc_dir)
     rejections = load_document_rejections(doc_dir)

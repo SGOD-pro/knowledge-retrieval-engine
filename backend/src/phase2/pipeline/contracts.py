@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
+from hashlib import sha256
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -138,6 +140,75 @@ class PipelineResult:
     limitations: tuple[str, ...] = ()
 
 
+class WorkspaceDocumentRef(BaseModel):
+    """Immutable reference to a committed document/dataset generation inside a WorkspaceSnapshot."""
+
+    model_config = ConfigDict(frozen=True)
+
+    document_id: str
+    search_key: str
+    kind: PipelineMode
+    status: Literal["ACTIVE", "DEGRADED"]
+    publication_id: str
+    source_version: str
+    published_version: str
+    dense_generation: str | None = None
+    bm25_generation: str | None = None
+    knowledge_map_digest: str | None = None
+    dataset_id: str | None = None
+    dataset_artifact_id: str | None = None
+
+    @classmethod
+    def from_pointer(cls, pointer: CommitPointer) -> "WorkspaceDocumentRef":
+        if pointer.status == "DELETED":
+            raise ValueError("Deleted CommitPointer cannot be included in a WorkspaceSnapshot")
+        return cls(
+            document_id=pointer.document_id,
+            search_key=pointer.search_key,
+            kind=pointer.kind,
+            status=pointer.status,
+            publication_id=pointer.publication_id,
+            source_version=pointer.source_version,
+            published_version=pointer.published_version,
+            dense_generation=pointer.dense_generation,
+            bm25_generation=pointer.bm25_generation,
+            knowledge_map_digest=pointer.knowledge_map_digest,
+            dataset_id=pointer.dataset_id,
+            dataset_artifact_id=pointer.dataset_artifact_id,
+        )
+
+
+class WorkspaceSnapshot(BaseModel):
+    """Lightweight immutable Copy-on-Write workspace manifest referencing committed document generations."""
+
+    model_config = ConfigDict(frozen=True)
+
+    schema_version: Literal[1] = 1
+    workspace_id: str
+    snapshot_id: str
+    revision: int = Field(ge=1)
+    entries: tuple[WorkspaceDocumentRef, ...] = ()
+    snapshot_digest: str
+    revoked: bool = False
+    created_at: str
+
+    @staticmethod
+    def compute_digest(entries: tuple[WorkspaceDocumentRef, ...] | list[WorkspaceDocumentRef], *, revoked: bool = False) -> str:
+        ordered = sorted(entries, key=lambda e: e.document_id)
+        payload = json.dumps(
+            {
+                "revoked": revoked,
+                "entries": [e.model_dump(mode="json") for e in ordered],
+            },
+            separators=(",", ":"),
+            sort_keys=True,
+        ).encode("utf-8")
+        return sha256(payload).hexdigest()
+
+    def entry_map(self) -> dict[str, WorkspaceDocumentRef]:
+        return {entry.document_id: entry for entry in self.entries}
+
+
 __all__ = [
     "AttemptRecord",
     "CommitPointer",
@@ -153,4 +224,6 @@ __all__ = [
     "TransientStorageError",
     "UnauthorizedPublicationError",
     "UncertainProviderOutcomeError",
+    "WorkspaceDocumentRef",
+    "WorkspaceSnapshot",
 ]

@@ -46,6 +46,7 @@ from phase2.pipeline.contracts import (
     PublicationConflictError,
     ThrottledError,
     TransientStorageError,
+    WorkspaceSnapshot,
     UnauthorizedPublicationError,
     UncertainProviderOutcomeError,
 )
@@ -219,6 +220,7 @@ class CombinedBaselinePipeline:
                         claim_generation=claim,
                         release_generation=release,
                     )
+            self._commits.cleanup_unreferenced_workspace_snapshots(workspace_id)
         except Exception:
             warnings.append("post_commit_cleanup_failed")
         return tuple(warnings)
@@ -324,13 +326,35 @@ class CombinedBaselinePipeline:
                     and latest_pointer.status != "DELETED"
                     and latest_pointer.publication_id == state.publication_id
                 )
-                if not already_committed:
-                    self._cleanup_abandoned_generations(
-                        workspace_id,
-                        search_key,
-                        new_dense_gen=getattr(exc, "_staged_dense_gen", staged_gens[0]),
-                        new_bm25_gen=getattr(exc, "_staged_bm25_gen", staged_gens[1]),
+                if already_committed:
+                    try:
+                        state.status = "COMMITTED"
+                        state.updated_at = _utc_now()
+                        self._commits.save_execution_state(state)
+                    except Exception:
+                        pass
+                    summary = self._map.get_snapshot(
+                        workspace_id, document_id, source_version, published_version,
+                        digest=latest_pointer.knowledge_map_digest,
                     )
+                    return PipelineResult(
+                        status="DEGRADED" if latest_pointer.status == "DEGRADED" else "PUBLISHED",
+                        commit_pointer=latest_pointer,
+                        previous_pointer=previous_pointer,
+                        knowledge_map_summary=summary,
+                        dense_result=None,
+                        bm25_result=None,
+                        dataset_registration=None,
+                        stage_timings_ms=timings,
+                        attempts=tuple(attempts),
+                        limitations=tuple(dict.fromkeys([*latest_pointer.limitations, "post_commit_exception"])),
+                    )
+                self._cleanup_abandoned_generations(
+                    workspace_id,
+                    search_key,
+                    new_dense_gen=getattr(exc, "_staged_dense_gen", staged_gens[0]),
+                    new_bm25_gen=getattr(exc, "_staged_bm25_gen", staged_gens[1]),
+                )
                 kind_err = classify_failure(exc)
                 failed_stage: PipelineStage = getattr(exc, "_pipeline_stage", state.failed_stage or "commit")
                 if kind_err == "corrupted" and failed_stage in state.completed_stages:
@@ -499,6 +523,10 @@ class CombinedBaselinePipeline:
                 ).is_file():
                     t0 = time.perf_counter()
                     cache = EmbeddingCache.load(self._cache_path)
+                    pre_dense_gen = uuid.uuid4().hex[:16]
+                    new_dense_gen = pre_dense_gen
+                    state.staged_dense_gen = pre_dense_gen
+                    self._commits.save_execution_state(state)
                     dense_result = index_document(
                         doc_dir,
                         workspace_id=workspace_id,
@@ -507,6 +535,7 @@ class CombinedBaselinePipeline:
                         config=self._dense_config,
                         activate=False,
                         cleanup_stale=False,
+                        generation_id=pre_dense_gen,
                     )
                     new_dense_gen = dense_result.index_generation or None
                     state.staged_dense_gen = new_dense_gen
@@ -521,6 +550,10 @@ class CombinedBaselinePipeline:
                 bm25_result: DocumentLexicalResult | None = None
                 if self._lexical is not None:
                     t0 = time.perf_counter()
+                    pre_bm25_gen = uuid.uuid4().hex[:16]
+                    new_bm25_gen = pre_bm25_gen
+                    state.staged_bm25_gen = pre_bm25_gen
+                    self._commits.save_execution_state(state)
                     bm25_result = index_document_lexical(
                         doc_dir,
                         workspace_id=workspace_id,
@@ -529,6 +562,7 @@ class CombinedBaselinePipeline:
                         gate=gate,
                         activate=False,
                         cleanup_stale=False,
+                        generation_id=pre_bm25_gen,
                     )
                     new_bm25_gen = bm25_result.index_generation or None
                     state.staged_bm25_gen = new_bm25_gen
@@ -723,12 +757,12 @@ class CombinedBaselinePipeline:
                 if self._lexical is not None:
                     t0 = time.perf_counter()
                     gen_id = uuid.uuid4().hex[:16]
+                    new_bm25_gen = gen_id
+                    state.staged_bm25_gen = gen_id
+                    self._commits.save_execution_state(state)
                     records = build_dataset_lexical_records(reg, index_generation=gen_id)
                     with self._lexical.document_lock(workspace_id, document_id):
                         self._lexical.stage_generation(workspace_id, document_id, gen_id, records)
-                        new_bm25_gen = gen_id
-                    state.staged_bm25_gen = new_bm25_gen
-                    self._commits.save_execution_state(state)
                     reg = self._registry.stage_generation(
                         resolved_dir,
                         workspace_id=workspace_id,
@@ -890,17 +924,23 @@ class CombinedBaselinePipeline:
 
     def revoke_or_delete(self, workspace_id: str, document_id: str, *, reason: str = "deleted") -> CommitPointer:
         """Fence and override any prior or in-flight publication across all stores."""
-        pointer = self._commits.mark_deleted(workspace_id, document_id, reason=reason)
-        search_key = pointer.search_key if pointer else document_id
-        self._map.delete(workspace_id, document_id)
-        if pointer.dataset_id and self._registry is not None:
-            self._registry.delete_dataset(workspace_id, pointer.dataset_id)
-        if self._dense is not None:
-            self._dense.deactivate_document(workspace_id, search_key)
-            self._dense.delete_document(self._dense_config, workspace_id, search_key)
-        if self._lexical is not None:
-            self._lexical.deactivate_and_delete(workspace_id, search_key)
-        return pointer
+        with self._commits.workspace_writer_lock(workspace_id):
+            pointer = self._commits.mark_deleted(workspace_id, document_id, reason=reason)
+            search_key = pointer.search_key if pointer else document_id
+            self._map.delete(workspace_id, document_id)
+            if pointer.dataset_id and self._registry is not None:
+                self._registry.delete_dataset(workspace_id, pointer.dataset_id)
+            if self._dense is not None:
+                self._dense.deactivate_document(workspace_id, search_key)
+                self._dense.delete_document(self._dense_config, workspace_id, search_key)
+            if self._lexical is not None:
+                self._lexical.deactivate_and_delete(workspace_id, search_key)
+            return pointer
+
+    def revoke_workspace(self, workspace_id: str) -> WorkspaceSnapshot:
+        """Immediately revoke all publications in a workspace under the single-writer lock."""
+        with self._commits.workspace_writer_lock(workspace_id):
+            return self._commits.revoke_workspace(workspace_id)
 
 
 __all__ = ["CombinedBaselinePipeline", "classify_failure"]

@@ -37,6 +37,9 @@ from phase2.pipeline.contracts import (
     CommitPointer,
     ExecutionState,
     PublicationConflictError,
+    UnauthorizedPublicationError,
+    WorkspaceDocumentRef,
+    WorkspaceSnapshot,
 )
 
 
@@ -113,6 +116,7 @@ class PublicationCommitStore:
         if str(db_path) != ":memory:":
             self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.RLock()
+        self._writer_locks: dict[str, threading.RLock] = {}
         self._conn = sqlite3.connect(str(db_path), check_same_thread=False, isolation_level=None, timeout=10)
         self._conn.row_factory = sqlite3.Row
         with self._lock:
@@ -150,12 +154,180 @@ class PublicationCommitStore:
                     claimed_at TEXT NOT NULL,
                     PRIMARY KEY (workspace_id, document_id, generation)
                 );
+                CREATE TABLE IF NOT EXISTS workspace_snapshots_v1 (
+                    workspace_id TEXT NOT NULL,
+                    snapshot_id TEXT NOT NULL,
+                    revision INTEGER NOT NULL,
+                    snapshot_digest TEXT NOT NULL,
+                    snapshot_json TEXT NOT NULL,
+                    created_at TEXT NOT NULL,
+                    PRIMARY KEY (workspace_id, snapshot_id)
+                );
+                CREATE TABLE IF NOT EXISTS workspace_pointers_v1 (
+                    workspace_id TEXT PRIMARY KEY,
+                    active_snapshot_id TEXT NOT NULL,
+                    revision INTEGER NOT NULL,
+                    revoked INTEGER NOT NULL DEFAULT 0,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS workspace_pins_v1 (
+                    pin_id TEXT PRIMARY KEY,
+                    workspace_id TEXT NOT NULL,
+                    snapshot_id TEXT NOT NULL,
+                    pinned_at TEXT NOT NULL
+                );
                 """
             )
 
     def close(self) -> None:
         with self._lock:
             self._conn.close()
+
+    def workspace_writer_lock(self, workspace_id: str) -> threading.RLock:
+        with self._lock:
+            lock = self._writer_locks.get(workspace_id)
+            if lock is None:
+                lock = threading.RLock()
+                self._writer_locks[workspace_id] = lock
+            return lock
+
+    def _active_workspace_snapshot_tx(self, workspace_id: str) -> tuple[WorkspaceSnapshot | None, bool]:
+        ptr = self._conn.execute(
+            "SELECT active_snapshot_id, revoked FROM workspace_pointers_v1 WHERE workspace_id=?",
+            (workspace_id,),
+        ).fetchone()
+        if ptr is None:
+            return None, False
+        row = self._conn.execute(
+            "SELECT snapshot_json FROM workspace_snapshots_v1 WHERE workspace_id=? AND snapshot_id=?",
+            (workspace_id, ptr["active_snapshot_id"]),
+        ).fetchone()
+        snap = None if row is None else WorkspaceSnapshot.model_validate_json(row["snapshot_json"])
+        return snap, bool(ptr["revoked"])
+
+    def _advance_workspace_snapshot_tx(
+        self,
+        workspace_id: str,
+        *,
+        upsert_pointer: CommitPointer | None = None,
+        remove_document_id: str | None = None,
+        revoked: bool = False,
+        now: str,
+    ) -> WorkspaceSnapshot:
+        current_snap, current_revoked = self._active_workspace_snapshot_tx(workspace_id)
+        next_rev = (current_snap.revision if current_snap is not None else 0) + 1
+        entries_by_doc: dict[str, WorkspaceDocumentRef] = (
+            dict(current_snap.entry_map()) if current_snap is not None else {}
+        )
+        if remove_document_id is not None:
+            entries_by_doc.pop(remove_document_id, None)
+        if upsert_pointer is not None and upsert_pointer.status != "DELETED":
+            entries_by_doc[upsert_pointer.document_id] = WorkspaceDocumentRef.from_pointer(upsert_pointer)
+        if revoked or current_revoked:
+            entries_by_doc.clear()
+        ordered = tuple(entries_by_doc[k] for k in sorted(entries_by_doc))
+        digest = WorkspaceSnapshot.compute_digest(ordered, revoked=(revoked or current_revoked))
+        next_snap = WorkspaceSnapshot(
+            workspace_id=workspace_id,
+            snapshot_id=f"wsnap:{uuid.uuid4().hex[:16]}",
+            revision=next_rev,
+            entries=ordered,
+            snapshot_digest=digest,
+            revoked=(revoked or current_revoked),
+            created_at=now,
+        )
+        self._conn.execute(
+            """
+            INSERT INTO workspace_snapshots_v1 (workspace_id, snapshot_id, revision, snapshot_digest, snapshot_json, created_at)
+            VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (workspace_id, next_snap.snapshot_id, next_snap.revision, next_snap.snapshot_digest, next_snap.model_dump_json(), now),
+        )
+        self._conn.execute(
+            """
+            INSERT INTO workspace_pointers_v1 (workspace_id, active_snapshot_id, revision, revoked, updated_at)
+            VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT(workspace_id) DO UPDATE SET
+                active_snapshot_id=excluded.active_snapshot_id,
+                revision=excluded.revision,
+                revoked=excluded.revoked,
+                updated_at=excluded.updated_at
+            """,
+            (workspace_id, next_snap.snapshot_id, next_snap.revision, 1 if next_snap.revoked else 0, now),
+        )
+        return next_snap
+
+    def get_workspace_snapshot(
+        self, workspace_id: str, snapshot_id: str | None = None,
+    ) -> WorkspaceSnapshot | None:
+        with self._lock:
+            if snapshot_id is None:
+                ptr = self._conn.execute(
+                    "SELECT active_snapshot_id FROM workspace_pointers_v1 WHERE workspace_id=?",
+                    (workspace_id,),
+                ).fetchone()
+                if ptr is None:
+                    return None
+                snapshot_id = str(ptr["active_snapshot_id"])
+            row = self._conn.execute(
+                "SELECT snapshot_json FROM workspace_snapshots_v1 WHERE workspace_id=? AND snapshot_id=?",
+                (workspace_id, snapshot_id),
+            ).fetchone()
+            return None if row is None else WorkspaceSnapshot.model_validate_json(row["snapshot_json"])
+
+    def list_workspace_snapshots(self, workspace_id: str) -> tuple[WorkspaceSnapshot, ...]:
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT snapshot_json FROM workspace_snapshots_v1 WHERE workspace_id=? ORDER BY revision",
+                (workspace_id,),
+            ).fetchall()
+            return tuple(WorkspaceSnapshot.model_validate_json(r["snapshot_json"]) for r in rows)
+
+    def revoke_workspace(self, workspace_id: str) -> WorkspaceSnapshot:
+        """Immediately revoke a workspace by atomically switching to an empty revoked WorkspaceSnapshot."""
+        with self.workspace_writer_lock(workspace_id), self._lock:
+            self._conn.execute("BEGIN IMMEDIATE")
+            try:
+                now = _utc_now()
+                snap = self._advance_workspace_snapshot_tx(workspace_id, revoked=True, now=now)
+                self._conn.commit()
+                return snap
+            except BaseException:
+                self._conn.rollback()
+                raise
+
+    def cleanup_unreferenced_workspace_snapshots(self, workspace_id: str) -> int:
+        """Delete old workspace_snapshots_v1 rows not active or pinned by any reader."""
+        with self.workspace_writer_lock(workspace_id), self._lock:
+            self._conn.execute("BEGIN IMMEDIATE")
+            try:
+                keep: set[str] = set()
+                ptr = self._conn.execute(
+                    "SELECT active_snapshot_id FROM workspace_pointers_v1 WHERE workspace_id=?",
+                    (workspace_id,),
+                ).fetchone()
+                if ptr is not None:
+                    keep.add(str(ptr["active_snapshot_id"]))
+                for row in self._conn.execute(
+                    "SELECT snapshot_id FROM workspace_pins_v1 WHERE workspace_id=?",
+                    (workspace_id,),
+                ).fetchall():
+                    keep.add(str(row["snapshot_id"]))
+                all_rows = self._conn.execute(
+                    "SELECT snapshot_id FROM workspace_snapshots_v1 WHERE workspace_id=?",
+                    (workspace_id,),
+                ).fetchall()
+                stale = [(workspace_id, str(r["snapshot_id"])) for r in all_rows if str(r["snapshot_id"]) not in keep]
+                if stale:
+                    self._conn.executemany(
+                        "DELETE FROM workspace_snapshots_v1 WHERE workspace_id=? AND snapshot_id=?",
+                        stale,
+                    )
+                self._conn.commit()
+                return len(stale)
+            except BaseException:
+                self._conn.rollback()
+                raise
 
     def get_pointer(self, workspace_id: str, document_id: str) -> CommitPointer | None:
         with self._lock:
@@ -182,9 +354,28 @@ class PublicationCommitStore:
         expected_fence_revision: int | None = None,
     ) -> CommitPointer:
         """Atomically publish the single authoritative commit pointer using CAS + monotonic fencing."""
-        with self._lock:
+        with self.workspace_writer_lock(pointer.workspace_id), self._lock:
             self._conn.execute("BEGIN IMMEDIATE")
             try:
+                ws_ptr = self._conn.execute(
+                    "SELECT revoked FROM workspace_pointers_v1 WHERE workspace_id=?",
+                    (pointer.workspace_id,),
+                ).fetchone()
+                if ws_ptr is not None and bool(ws_ptr["revoked"]):
+                    raise UnauthorizedPublicationError(
+                        f"Workspace {pointer.workspace_id} is revoked and cannot accept publications"
+                    )
+                for gen in (pointer.dense_generation, pointer.bm25_generation):
+                    if gen:
+                        claimed = self._conn.execute(
+                            "SELECT 1 FROM cleanup_claims_v1 WHERE workspace_id=? AND document_id=? AND generation=?",
+                            (pointer.workspace_id, pointer.document_id, gen),
+                        ).fetchone()
+                        if claimed is not None:
+                            raise PublicationConflictError(
+                                f"Generation {gen} for {pointer.workspace_id}:{pointer.document_id} "
+                                "is claimed for cleanup and cannot be committed"
+                            )
                 row = self._conn.execute(
                     "SELECT pointer_json FROM commit_pointers_v1 WHERE workspace_id=? AND document_id=?",
                     (pointer.workspace_id, pointer.document_id),
@@ -204,6 +395,7 @@ class PublicationCommitStore:
                         f"expected {expected_previous_publication_id!r}, found {current_pub_id!r}"
                     )
                 next_pointer = pointer.model_copy(update={"fence_revision": current_fence + 1})
+                now = _utc_now()
                 self._conn.execute(
                     """
                     INSERT INTO commit_pointers_v1 (workspace_id, document_id, pointer_json, updated_at)
@@ -212,7 +404,12 @@ class PublicationCommitStore:
                         pointer_json=excluded.pointer_json,
                         updated_at=excluded.updated_at
                     """,
-                    (next_pointer.workspace_id, next_pointer.document_id, next_pointer.model_dump_json(), _utc_now()),
+                    (next_pointer.workspace_id, next_pointer.document_id, next_pointer.model_dump_json(), now),
+                )
+                self._advance_workspace_snapshot_tx(
+                    next_pointer.workspace_id,
+                    upsert_pointer=next_pointer,
+                    now=now,
                 )
                 self._conn.commit()
                 return next_pointer
@@ -228,7 +425,7 @@ class PublicationCommitStore:
         reason: str = "deleted",
     ) -> CommitPointer:
         """Atomically fence and override any prior or in-flight publication with a DELETED tombstone."""
-        with self._lock:
+        with self.workspace_writer_lock(workspace_id), self._lock:
             self._conn.execute("BEGIN IMMEDIATE")
             try:
                 row = self._conn.execute(
@@ -277,6 +474,11 @@ class PublicationCommitStore:
                         updated_at=excluded.updated_at
                     """,
                     (workspace_id, document_id, tombstone.model_dump_json(), now),
+                )
+                self._advance_workspace_snapshot_tx(
+                    workspace_id,
+                    remove_document_id=document_id,
+                    now=now,
                 )
                 self._conn.commit()
                 return tombstone
@@ -380,6 +582,9 @@ class PublicationCommitStore:
                     if st.status == "IN_PROGRESS" and generation in {st.staged_dense_gen, st.staged_bm25_gen}:
                         self._conn.rollback()
                         return False
+                if generation in self._workspace_referenced_generations_tx(workspace_id, document_id):
+                    self._conn.rollback()
+                    return False
                 self._conn.execute(
                     """
                     INSERT INTO cleanup_claims_v1 (workspace_id, document_id, generation, claimed_at)
@@ -417,8 +622,38 @@ class PublicationCommitStore:
                 self._conn.rollback()
                 raise
 
+    def _workspace_referenced_generations_tx(self, workspace_id: str, document_id: str) -> set[str]:
+        referenced: set[str] = set()
+        snap_ids: set[str] = set()
+        ptr = self._conn.execute(
+            "SELECT active_snapshot_id FROM workspace_pointers_v1 WHERE workspace_id=?",
+            (workspace_id,),
+        ).fetchone()
+        if ptr is not None:
+            snap_ids.add(str(ptr["active_snapshot_id"]))
+        for pin_row in self._conn.execute(
+            "SELECT snapshot_id FROM workspace_pins_v1 WHERE workspace_id=?",
+            (workspace_id,),
+        ).fetchall():
+            snap_ids.add(str(pin_row["snapshot_id"]))
+        for sid in snap_ids:
+            srow = self._conn.execute(
+                "SELECT snapshot_json FROM workspace_snapshots_v1 WHERE workspace_id=? AND snapshot_id=?",
+                (workspace_id, sid),
+            ).fetchone()
+            if srow is None:
+                continue
+            snap = WorkspaceSnapshot.model_validate_json(srow["snapshot_json"])
+            entry = snap.entry_map().get(document_id)
+            if entry is not None:
+                if entry.dense_generation:
+                    referenced.add(entry.dense_generation)
+                if entry.bm25_generation:
+                    referenced.add(entry.bm25_generation)
+        return referenced
+
     def protected_generations(self, workspace_id: str, document_id: str) -> set[str]:
-        """Return committed, in-progress staged, and reader-pinned generations that must not be deleted."""
+        """Return committed, workspace-referenced, in-progress staged, and reader-pinned generations."""
         with self._lock:
             protected: set[str] = set()
             pointer = self.get_pointer(workspace_id, document_id)
@@ -442,6 +677,7 @@ class PublicationCommitStore:
                         protected.add(st.staged_dense_gen)
                     if st.staged_bm25_gen:
                         protected.add(st.staged_bm25_gen)
+            protected.update(self._workspace_referenced_generations_tx(workspace_id, document_id))
             return protected
 
     @contextmanager
@@ -451,11 +687,18 @@ class PublicationCommitStore:
         with self._lock:
             self._conn.execute("BEGIN IMMEDIATE")
             try:
-                row = self._conn.execute(
-                    "SELECT pointer_json FROM commit_pointers_v1 WHERE workspace_id=? AND document_id=?",
-                    (workspace_id, document_id),
+                ws_ptr = self._conn.execute(
+                    "SELECT revoked FROM workspace_pointers_v1 WHERE workspace_id=?",
+                    (workspace_id,),
                 ).fetchone()
-                pointer = None if row is None else CommitPointer.model_validate_json(row["pointer_json"])
+                if ws_ptr is not None and bool(ws_ptr["revoked"]):
+                    pointer = None
+                else:
+                    row = self._conn.execute(
+                        "SELECT pointer_json FROM commit_pointers_v1 WHERE workspace_id=? AND document_id=?",
+                        (workspace_id, document_id),
+                    ).fetchone()
+                    pointer = None if row is None else CommitPointer.model_validate_json(row["pointer_json"])
                 if pointer is not None and pointer.status != "DELETED":
                     now = _utc_now()
                     for gen in (pointer.dense_generation, pointer.bm25_generation):
@@ -486,30 +729,41 @@ class PublicationCommitStore:
 
     @contextmanager
     def pinned_workspace_pointers(self, workspace_id: str) -> Iterator[tuple[CommitPointer, ...]]:
-        """Atomically acquire active workspace CommitPointers and pin all their generations."""
+        """Atomically acquire active workspace CommitPointers + WorkspaceSnapshot and pin all generations."""
         pin_ids: list[str] = []
+        ws_pin_id: str | None = None
         with self._lock:
             self._conn.execute("BEGIN IMMEDIATE")
             try:
-                rows = self._conn.execute(
-                    "SELECT pointer_json FROM commit_pointers_v1 WHERE workspace_id=? ORDER BY document_id",
-                    (workspace_id,),
-                ).fetchall()
-                pointers = tuple(
-                    p for p in (CommitPointer.model_validate_json(r["pointer_json"]) for r in rows)
-                    if p.status != "DELETED"
-                )
-                now = _utc_now()
-                for pointer in pointers:
-                    for gen in (pointer.dense_generation, pointer.bm25_generation):
-                        if gen:
-                            pid = f"auto:{uuid.uuid4().hex[:16]}"
-                            pin_ids.append(pid)
-                            self._conn.execute(
-                                "INSERT INTO reader_pins_v1 (pin_id, workspace_id, document_id, generation, pinned_at) "
-                                "VALUES (?, ?, ?, ?, ?)",
-                                (pid, workspace_id, pointer.document_id, gen, now),
-                            )
+                ws_snap, ws_revoked = self._active_workspace_snapshot_tx(workspace_id)
+                if ws_revoked:
+                    pointers: tuple[CommitPointer, ...] = ()
+                else:
+                    rows = self._conn.execute(
+                        "SELECT pointer_json FROM commit_pointers_v1 WHERE workspace_id=? ORDER BY document_id",
+                        (workspace_id,),
+                    ).fetchall()
+                    pointers = tuple(
+                        p for p in (CommitPointer.model_validate_json(r["pointer_json"]) for r in rows)
+                        if p.status != "DELETED"
+                    )
+                    now = _utc_now()
+                    if ws_snap is not None:
+                        ws_pin_id = f"wspin:{uuid.uuid4().hex[:16]}"
+                        self._conn.execute(
+                            "INSERT INTO workspace_pins_v1 (pin_id, workspace_id, snapshot_id, pinned_at) VALUES (?, ?, ?, ?)",
+                            (ws_pin_id, workspace_id, ws_snap.snapshot_id, now),
+                        )
+                    for pointer in pointers:
+                        for gen in (pointer.dense_generation, pointer.bm25_generation):
+                            if gen:
+                                pid = f"auto:{uuid.uuid4().hex[:16]}"
+                                pin_ids.append(pid)
+                                self._conn.execute(
+                                    "INSERT INTO reader_pins_v1 (pin_id, workspace_id, document_id, generation, pinned_at) "
+                                    "VALUES (?, ?, ?, ?, ?)",
+                                    (pid, workspace_id, pointer.document_id, gen, now),
+                                )
                 self._conn.commit()
             except BaseException:
                 self._conn.rollback()
@@ -517,11 +771,14 @@ class PublicationCommitStore:
         try:
             yield pointers
         finally:
-            if pin_ids:
+            if pin_ids or ws_pin_id is not None:
                 with self._lock:
                     self._conn.execute("BEGIN IMMEDIATE")
                     try:
-                        self._conn.executemany("DELETE FROM reader_pins_v1 WHERE pin_id=?", [(pid,) for pid in pin_ids])
+                        if pin_ids:
+                            self._conn.executemany("DELETE FROM reader_pins_v1 WHERE pin_id=?", [(pid,) for pid in pin_ids])
+                        if ws_pin_id is not None:
+                            self._conn.execute("DELETE FROM workspace_pins_v1 WHERE pin_id=?", (ws_pin_id,))
                         self._conn.commit()
                     except BaseException:
                         self._conn.rollback()
@@ -549,6 +806,13 @@ class CommittedSnapshotReader:
         self._provider = dataset_provider
         self._registry = dataset_registry
         self._dense_config = dense_config or DenseIndexConfig()
+
+    def workspace_snapshot(self, workspace_id: str) -> WorkspaceSnapshot | None:
+        """Return the active non-revoked immutable WorkspaceSnapshot for workspace_id."""
+        snap = self._commits.get_workspace_snapshot(workspace_id)
+        if snap is None or snap.revoked:
+            return None
+        return snap
 
     def _snapshot_doc(self, pointer: CommitPointer) -> DocumentMap | None:
         return self._map.get_snapshot_document(
