@@ -16,7 +16,7 @@ from phase2.contracts import (
 )
 from phase2.datasets.contracts import DatasetRegistration
 from phase2.datasets.registry import DatasetRegistry
-from phase2.embedding.preparation.builder import DEFAULT_BUDGET
+from phase2.embedding.preparation.builder import DEFAULT_BUDGET, EmbeddingPreparationConfig
 from phase2.indexing.lexical_contracts import (
     DocumentLexicalResult,
     LexicalIndexConfig,
@@ -26,9 +26,8 @@ from phase2.indexing.lexical_store import BM25LexicalIndexStore
 from token_count import proven_token_upper_bound as byte_count
 
 
-def _format_sheet_discovery_text(manifest: DatasetManifest, sheet: SheetProfile) -> str:
-    """Render authorized schema metadata only; never include raw data rows or unconfirmed labels."""
-    lines = [
+def _sheet_summary_lines(manifest: DatasetManifest, sheet: SheetProfile) -> tuple[list[str], list[str]]:
+    header = [
         f"Dataset: {manifest.filename}",
         f"Sheet: {sheet.name} ({sheet.sheet_id})",
         f"Format: {manifest.format}",
@@ -38,18 +37,76 @@ def _format_sheet_discovery_text(manifest: DatasetManifest, sheet: SheetProfile)
         f"Physical records: {sheet.record_count}",
         f"Columns ({len(sheet.columns)}):",
     ]
-    for col in sheet.columns:
-        display_name = manifest.display_column_name(col, sheet)
-        types = ", ".join(col.types) if col.types else "unknown"
-        units = f", units: {', '.join(col.units)}" if col.units else ""
-        lines.append(
-            f"- Column {col.source_column}: {display_name} (types: {types}{units}, "
-            f"nulls: {col.null_count}, empty: {col.empty_string_count})"
-        )
     limitations = tuple(dict.fromkeys([*manifest.limitations, *sheet.limitations]))
-    if limitations:
-        lines.append(f"Limitations: {', '.join(limitations)}")
-    return "\n".join(lines)
+    footer = [f"Limitations: {', '.join(limitations)}"] if limitations else []
+    return header, footer
+
+
+def _column_discovery_line(manifest: DatasetManifest, sheet: SheetProfile, col_idx: int) -> str:
+    col = sheet.columns[col_idx]
+    display_name = manifest.display_column_name(col, sheet)
+    types = ", ".join(col.types) if col.types else "unknown"
+    units = f", units: {', '.join(col.units)}" if col.units else ""
+    return (
+        f"- Column {col.source_column}: {display_name} (types: {types}{units}, "
+        f"nulls: {col.null_count}, empty: {col.empty_string_count})"
+    )
+
+
+def _format_sheet_discovery_parts(
+    manifest: DatasetManifest,
+    sheet: SheetProfile,
+    *,
+    max_input_tokens: int,
+) -> list[str]:
+    """Render authorized schema metadata partitioned to fit max_input_tokens without dropping columns."""
+    header, footer = _sheet_summary_lines(manifest, sheet)
+    col_lines = [_column_discovery_line(manifest, sheet, idx) for idx in range(len(sheet.columns))]
+    single = "\n".join([*header, *col_lines, *footer])
+    if byte_count(single) <= max_input_tokens:
+        return [single]
+    if not col_lines:
+        raise ValueError(f"Sheet summary exceeds max_input_tokens={max_input_tokens} for {sheet.sheet_id}")
+
+    parts_cols: list[list[str]] = []
+    current: list[str] = []
+    # Reserve space for a multi-part marker line so adding Part i/N never overflows the budget.
+    part_marker_reserve = ["Part 9999/9999"]
+    for line in col_lines:
+        candidate = "\n".join([*header, *part_marker_reserve, *current, line, *footer])
+        if byte_count(candidate) <= max_input_tokens:
+            current.append(line)
+            continue
+        if not current:
+            raise ValueError(
+                f"Single column metadata exceeds max_input_tokens={max_input_tokens} for {sheet.sheet_id}"
+            )
+        parts_cols.append(current)
+        current = [line]
+        single_col_check = "\n".join([*header, *part_marker_reserve, *current, *footer])
+        if byte_count(single_col_check) > max_input_tokens:
+            raise ValueError(
+                f"Single column metadata exceeds max_input_tokens={max_input_tokens} for {sheet.sheet_id}"
+            )
+    if current:
+        parts_cols.append(current)
+
+    total = len(parts_cols)
+    rendered = [
+        "\n".join([*header, f"Part {idx}/{total}", *cols, *footer])
+        for idx, cols in enumerate(parts_cols, 1)
+    ]
+    for text in rendered:
+        if byte_count(text) > max_input_tokens:
+            raise ValueError(f"Partitioned schema chunk exceeds max_input_tokens={max_input_tokens}")
+    return rendered
+
+
+def _format_sheet_discovery_text(manifest: DatasetManifest, sheet: SheetProfile) -> str:
+    """Render authorized schema metadata only; never include raw data rows or unconfirmed labels."""
+    header, footer = _sheet_summary_lines(manifest, sheet)
+    col_lines = [_column_discovery_line(manifest, sheet, idx) for idx in range(len(sheet.columns))]
+    return "\n".join([*header, *col_lines, *footer])
 
 
 def build_dataset_embedding_inputs(
@@ -58,6 +115,7 @@ def build_dataset_embedding_inputs(
     max_input_tokens: int = DEFAULT_BUDGET,
 ) -> EmbeddingManifest:
     """Adapt registered OKF/sheet schema metadata into a schema 1.0 EmbeddingManifest."""
+    EmbeddingPreparationConfig(max_input_tokens=max_input_tokens)
     manifest = registration.manifest
     doc_meta: EmbeddingDocument = {
         "document_id": registration.document_id,
@@ -71,11 +129,10 @@ def build_dataset_embedding_inputs(
     total_utf8_bytes = 0
 
     for sheet in manifest.sheets:
-        input_id = f"dataset:{sheet.sheet_id}:schema"
         if sheet.coverage == "unavailable":
             excluded_count += 1
             inputs.append({
-                "id": input_id,
+                "id": f"dataset:{sheet.sheet_id}:schema",
                 "type": EvidenceType.DATASET_SCHEMA.value,
                 "status": "excluded",
                 "reason": "unavailable_sheet",
@@ -104,41 +161,48 @@ def build_dataset_embedding_inputs(
             })
             continue
 
-        text = _format_sheet_discovery_text(manifest, sheet)
-        encoded = text.encode("utf-8")
-        utf8_bytes = len(encoded)
-        estimated_tokens = byte_count(text)
-        content_sha256 = sha256(encoded).hexdigest()
-        eligible_count += 1
-        total_utf8_bytes += utf8_bytes
-        inputs.append({
-            "id": input_id,
-            "type": EvidenceType.DATASET_SCHEMA.value,
-            "status": "eligible",
-            "reason": None,
-            "text": text,
-            "content_sha256": content_sha256,
-            "source": {
-                **doc_meta,
-                "title": manifest.filename,
-                "anchor_id": sheet.sheet_id,
-                "part": sheet.source_sheet,
-                "heading_ids": [],
-                "heading_path": [manifest.filename, sheet.name],
-                "page_refs": [sheet.source_sheet],
-                "block_ids": [sheet.sheet_id],
-                "source_lineage_ids": [sheet.sheet_id],
-                "spans": [],
-                "asset_refs": [],
-            },
-            "relationships": [],
-            "token_budget": {
-                "utf8_bytes": utf8_bytes,
-                "estimated_tokens": estimated_tokens,
-                "provider_tokens": None,
-                "limit": max_input_tokens,
-            },
-        })
+        parts = _format_sheet_discovery_parts(manifest, sheet, max_input_tokens=max_input_tokens)
+        total_parts = len(parts)
+        for part_idx, text in enumerate(parts, 1):
+            input_id = (
+                f"dataset:{sheet.sheet_id}:schema"
+                if total_parts == 1
+                else f"dataset:{sheet.sheet_id}:schema:p{part_idx}"
+            )
+            encoded = text.encode("utf-8")
+            utf8_bytes = len(encoded)
+            estimated_tokens = byte_count(text)
+            content_sha256 = sha256(encoded).hexdigest()
+            eligible_count += 1
+            total_utf8_bytes += utf8_bytes
+            inputs.append({
+                "id": input_id,
+                "type": EvidenceType.DATASET_SCHEMA.value,
+                "status": "eligible",
+                "reason": None,
+                "text": text,
+                "content_sha256": content_sha256,
+                "source": {
+                    **doc_meta,
+                    "title": manifest.filename,
+                    "anchor_id": sheet.sheet_id,
+                    "part": part_idx if total_parts > 1 else sheet.source_sheet,
+                    "heading_ids": [],
+                    "heading_path": [manifest.filename, sheet.name],
+                    "page_refs": [sheet.source_sheet],
+                    "block_ids": [sheet.sheet_id],
+                    "source_lineage_ids": [sheet.sheet_id],
+                    "spans": [],
+                    "asset_refs": [],
+                },
+                "relationships": [],
+                "token_budget": {
+                    "utf8_bytes": utf8_bytes,
+                    "estimated_tokens": estimated_tokens,
+                    "provider_tokens": None,
+                    "limit": max_input_tokens,
+                },
+            })
 
     return {
         "schema_version": "1.0",
@@ -208,27 +272,43 @@ def index_registered_dataset_lexical(
     registry: DatasetRegistry | None = None,
     config: LexicalIndexConfig | None = None,
 ) -> DocumentLexicalResult:
-    """Publish authorized dataset schema records to BM25LexicalIndexStore."""
+    """Publish authorized dataset schema records atomically to BM25LexicalIndexStore."""
     _ = config
     t0 = time.perf_counter()
     generation_id = uuid.uuid4().hex[:16]
     records = build_dataset_lexical_records(registration, index_generation=generation_id)
     excluded_unavailable = sum(1 for sheet in registration.manifest.sheets if sheet.coverage == "unavailable")
-    with store.document_lock(registration.workspace_id, registration.document_id):
-        store.stage_generation(registration.workspace_id, registration.document_id, generation_id, records)
-        store.activate_generation(registration.workspace_id, registration.document_id, generation_id)
-        deleted_stale = store.delete_stale_generations(
-            registration.workspace_id, registration.document_id, generation_id,
-        )
-    digest_material = "|".join(f"{r.input_id}:{r.payload_sha256}" for r in records)
-    index_sha256 = sha256(digest_material.encode("utf-8")).hexdigest() if records else None
+
     if registry is not None:
-        registry.set_discovery_readiness(
+        with registry.lock_active_dataset(
             registration.workspace_id,
             registration.dataset_id,
             artifact_id=registration.artifact_id,
-            lexical_ready=bool(records),
-        )
+            source_version=registration.source_version,
+        ):
+            with store.document_lock(registration.workspace_id, registration.document_id):
+                store.stage_generation(
+                    registration.workspace_id, registration.document_id, generation_id, records,
+                )
+                store.activate_generation(registration.workspace_id, registration.document_id, generation_id)
+                deleted_stale = store.delete_stale_generations(
+                    registration.workspace_id, registration.document_id, generation_id,
+                )
+                registry.set_discovery_readiness(
+                    registration.workspace_id,
+                    registration.dataset_id,
+                    artifact_id=registration.artifact_id,
+                    lexical_ready=bool(records),
+                )
+    else:
+        with store.document_lock(registration.workspace_id, registration.document_id):
+            store.stage_generation(registration.workspace_id, registration.document_id, generation_id, records)
+            store.activate_generation(registration.workspace_id, registration.document_id, generation_id)
+            deleted_stale = store.delete_stale_generations(
+                registration.workspace_id, registration.document_id, generation_id,
+            )
+    digest_material = "|".join(f"{r.input_id}:{r.payload_sha256}" for r in records)
+    index_sha256 = sha256(digest_material.encode("utf-8")).hexdigest() if records else None
     build_ms = round((time.perf_counter() - t0) * 1000.0, 2)
     status = "UNAVAILABLE" if not records else ("PARTIAL" if registration.readiness == "PARTIAL" else "INDEXED")
     return DocumentLexicalResult(

@@ -288,3 +288,137 @@ def test_corpus_seven_datasets_and_large_streaming_qualification(tmp_path):
 
     assert total_streamed == 87_804
     registry.close()
+
+
+def test_ambiguous_sheet_selection_schema_redaction_and_single_pass_verification(tmp_path, monkeypatch):
+    from openpyxl import Workbook
+
+    import phase2.datasets.provider as provider_mod
+
+    wb_path = tmp_path / "multi_secret.xlsx"
+    wb = Workbook()
+    ws1 = wb.active
+    ws1.title = "Alpha"
+    ws1.append(["SecretColA", "SecretColB"])
+    ws1.append(["row1", 10])
+    ws2 = wb.create_sheet("Beta")
+    ws2.append(["OtherCol"])
+    ws2.append(["row2"])
+    wb.save(wb_path)
+
+    art = extract_dataset(
+        wb_path,
+        tmp_path / "artifacts",
+        workspace_id="ws",
+        document_id="wb",
+        source_version="v1",
+        header_policy="first_row",
+        schema_authorized=False,
+    )
+    registry = DatasetRegistry(tmp_path / "reg.db")
+    reg = registry.register(art.directory, workspace_id="ws", document_id="wb", source_version="v1")
+    provider = JsonlDatasetProvider(registry)
+
+    # Ambiguous unnamed sheet selection must fail on multi-sheet workbooks.
+    with pytest.raises(ValueError, match="Ambiguous unnamed sheet selection"):
+        provider.resolve_sheet("ws", reg.dataset_id)
+    with pytest.raises(ValueError, match="Ambiguous unnamed sheet selection"):
+        provider.get_schema("ws", reg.dataset_id)
+    with pytest.raises(ValueError, match="Ambiguous unnamed sheet selection"):
+        provider.read_page("ws", reg.dataset_id)
+
+    # Redacted schema across resolve_sheet, get_schema, and RecordPage.selected_columns.
+    _, resolved = provider.resolve_sheet("ws", reg.dataset_id, "Alpha")
+    assert [c.name for c in resolved.columns] == ["Column 1", "Column 2"]
+    schema, names = provider.get_schema("ws", reg.dataset_id, 1)
+    assert names == ("Column 1", "Column 2")
+    assert [c.name for c in schema.columns] == ["Column 1", "Column 2"]
+
+    calls = 0
+    real_load = provider_mod.load_dataset
+
+    def _counting_load(*args, **kwargs):
+        nonlocal calls
+        calls += 1
+        return real_load(*args, **kwargs)
+
+    monkeypatch.setattr(provider_mod, "load_dataset", _counting_load)
+    page = provider.read_page("ws", reg.dataset_id, "Alpha", columns=[1, 2])
+    assert calls == 1
+    assert [c.name for c in page.selected_columns] == ["Column 1", "Column 2"]
+    list(provider.stream_records("ws", reg.dataset_id, "Alpha", columns=[1]))
+    assert calls == 2
+    registry.close()
+
+
+def test_stale_deleted_and_failed_lexical_indexing_preserves_active_generation(tmp_path, monkeypatch):
+    csv1 = tmp_path / "v1.csv"
+    csv1.write_text("MetricName,Val\nAlphaTerm,1\n", encoding="utf-8")
+    csv2 = tmp_path / "v2.csv"
+    csv2.write_text("MetricName,Val\nBetaTerm,2\n", encoding="utf-8")
+
+    art1 = extract_dataset(
+        csv1, tmp_path / "art", workspace_id="ws", document_id="doc",
+        source_version="v1", header_policy="first_row",
+    )
+    art2 = extract_dataset(
+        csv2, tmp_path / "art", workspace_id="ws", document_id="doc",
+        source_version="v2", header_policy="first_row",
+    )
+    registry = DatasetRegistry(tmp_path / "reg.db")
+    reg1 = registry.register(art1.directory, workspace_id="ws", document_id="doc", source_version="v1")
+    lex_store = BM25LexicalIndexStore(path=tmp_path / "lex")
+    index_registered_dataset_lexical(reg1, store=lex_store, registry=registry)
+    assert len(search_lexical_index("MetricName", workspace_id="ws", store=lex_store)) == 1
+
+    # Replace registration with v2, then try to index stale reg1 -> rejected and v1 stays untouched.
+    reg2 = registry.register(art2.directory, workspace_id="ws", document_id="doc", source_version="v2")
+    with pytest.raises(ValueError, match="Stale dataset registration"):
+        index_registered_dataset_lexical(reg1, store=lex_store, registry=registry)
+
+    # Index v2 properly, then simulate a staging failure -> active v2 generation remains intact.
+    index_registered_dataset_lexical(reg2, store=lex_store, registry=registry)
+    active_before = lex_store.get_active_generation("ws", "doc")
+    assert active_before is not None
+
+    def _fail_stage(*args, **kwargs):
+        raise RuntimeError("simulated stage failure")
+
+    monkeypatch.setattr(lex_store, "stage_generation", _fail_stage)
+    with pytest.raises(RuntimeError, match="simulated stage failure"):
+        index_registered_dataset_lexical(reg2, store=lex_store, registry=registry)
+    assert lex_store.get_active_generation("ws", "doc") == active_before
+
+    # Deleted registration cannot activate a lexical generation.
+    monkeypatch.undo()
+    assert registry.delete_dataset("ws", reg2.dataset_id) is True
+    with pytest.raises(KeyError, match="deleted"):
+        index_registered_dataset_lexical(reg2, store=lex_store, registry=registry)
+    registry.close()
+
+
+def test_wide_schema_partitioning_token_budgets_and_dense_readiness_guard(tmp_path):
+    cols = [f"VeryLongMetricColumnName_{idx:03d}" for idx in range(60)]
+    csv_path = tmp_path / "wide.csv"
+    csv_path.write_text(",".join(cols) + "\n" + ",".join("1" for _ in cols) + "\n", encoding="utf-8")
+
+    art = extract_dataset(
+        csv_path, tmp_path / "art", workspace_id="ws", document_id="wide",
+        source_version="v1", header_policy="first_row",
+    )
+    registry = DatasetRegistry(tmp_path / "reg.db")
+    reg = registry.register(art.directory, workspace_id="ws", document_id="wide", source_version="v1")
+
+    emb = build_dataset_embedding_inputs(reg, max_input_tokens=512)
+    assert len(emb["inputs"]) > 1
+    combined_text = "\n".join(item["text"] for item in emb["inputs"])
+    for col_name in cols:
+        assert col_name in combined_text
+    for item in emb["inputs"]:
+        assert item["token_budget"]["estimated_tokens"] <= 512
+        admitted, reason = evaluate_evidence_admission(item)
+        assert admitted is True and reason == "auto_admitted_dataset_schema"
+
+    with pytest.raises(ValueError, match="dense_index_sha256"):
+        registry.set_discovery_readiness("ws", reg.dataset_id, artifact_id=reg.artifact_id, dense_ready=True)
+    registry.close()

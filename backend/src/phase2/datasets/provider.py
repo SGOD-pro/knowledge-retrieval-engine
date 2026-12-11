@@ -16,11 +16,13 @@ from phase2.datasets.contracts import (
     DatasetRegistration,
     RecordPage,
     SheetSelector,
+    redact_sheet_profile,
 )
 from phase2.datasets.registry import DatasetRegistry
 
 
-def _cursor_digest(payload: dict[str, object]) -> str:
+def _cursor_integrity_checksum(payload: dict[str, object]) -> str:
+    """Compute an unkeyed SHA-256 integrity checksum for cursor fields (not authentication)."""
     canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     return sha256(canonical.encode("utf-8")).hexdigest()
 
@@ -46,7 +48,7 @@ def _encode_cursor(
         "p": projection_key,
         "r": last_source_row,
     }
-    body["sig"] = _cursor_digest(body)
+    body["chk"] = _cursor_integrity_checksum(body)
     raw = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("utf-8")
     return base64.urlsafe_b64encode(raw).decode("ascii")
 
@@ -67,11 +69,11 @@ def _decode_cursor(
         body = json.loads(raw.decode("utf-8"))
     except Exception as exc:
         raise ValueError("Invalid dataset pagination cursor") from exc
-    if not isinstance(body, dict) or "sig" not in body:
+    if not isinstance(body, dict) or "chk" not in body:
         raise ValueError("Malformed dataset pagination cursor")
-    sig = body.pop("sig", None)
-    if sig != _cursor_digest(body):
-        raise ValueError("Tampered dataset pagination cursor")
+    chk = body.pop("chk", None)
+    if chk != _cursor_integrity_checksum(body):
+        raise ValueError("Corrupted dataset pagination cursor")
     expected = {
         "w": workspace_id,
         "d": dataset_id,
@@ -186,6 +188,41 @@ class JsonlDatasetProvider(DatasetProvider):
             artifact = DatasetArtifact(registration.artifact_dir, registration.manifest)
         return registration, artifact
 
+    def _resolve_open_sheet(
+        self,
+        workspace_id: str,
+        dataset_id: str,
+        sheet_ref: SheetSelector = None,
+        *,
+        expected_artifact_id: str | None = None,
+        expected_source_version: str | None = None,
+    ) -> tuple[DatasetRegistration, DatasetArtifact, SheetProfile]:
+        registration, artifact = self._open_artifact(
+            workspace_id,
+            dataset_id,
+            expected_artifact_id=expected_artifact_id,
+            expected_source_version=expected_source_version,
+        )
+        sheets = artifact.manifest.sheets
+        if sheet_ref is None:
+            if len(sheets) > 1:
+                raise ValueError(
+                    f"Ambiguous unnamed sheet selection for multi-sheet dataset {dataset_id} "
+                    f"({len(sheets)} sheets); specify sheet_id, sheet name, or 1-based index"
+                )
+            return registration, artifact, sheets[0]
+        if type(sheet_ref) is int:
+            for sheet in sheets:
+                if sheet.source_sheet == sheet_ref:
+                    return registration, artifact, sheet
+            raise ValueError(f"Unknown sheet index {sheet_ref!r} in dataset {dataset_id}")
+        if isinstance(sheet_ref, str):
+            for sheet in sheets:
+                if sheet.sheet_id == sheet_ref or sheet.name == sheet_ref:
+                    return registration, artifact, sheet
+            raise ValueError(f"Unknown sheet {sheet_ref!r} in dataset {dataset_id}")
+        raise ValueError(f"Unsupported sheet selector: {sheet_ref!r}")
+
     def resolve_sheet(
         self,
         workspace_id: str,
@@ -195,26 +232,14 @@ class JsonlDatasetProvider(DatasetProvider):
         expected_artifact_id: str | None = None,
         expected_source_version: str | None = None,
     ) -> tuple[DatasetRegistration, SheetProfile]:
-        registration, artifact = self._open_artifact(
+        registration, artifact, sheet = self._resolve_open_sheet(
             workspace_id,
             dataset_id,
+            sheet_ref,
             expected_artifact_id=expected_artifact_id,
             expected_source_version=expected_source_version,
         )
-        sheets = artifact.manifest.sheets
-        if sheet_ref is None:
-            return registration, sheets[0]
-        if type(sheet_ref) is int:
-            for sheet in sheets:
-                if sheet.source_sheet == sheet_ref:
-                    return registration, sheet
-            raise ValueError(f"Unknown sheet index {sheet_ref!r} in dataset {dataset_id}")
-        if isinstance(sheet_ref, str):
-            for sheet in sheets:
-                if sheet.sheet_id == sheet_ref or sheet.name == sheet_ref:
-                    return registration, sheet
-            raise ValueError(f"Unknown sheet {sheet_ref!r} in dataset {dataset_id}")
-        raise ValueError(f"Unsupported sheet selector: {sheet_ref!r}")
+        return registration, redact_sheet_profile(artifact.manifest, sheet)
 
     def get_schema(
         self,
@@ -232,7 +257,7 @@ class JsonlDatasetProvider(DatasetProvider):
             expected_artifact_id=expected_artifact_id,
             expected_source_version=expected_source_version,
         )
-        names = tuple(registration.manifest.display_column_name(col, sheet) for col in sheet.columns)
+        names = tuple(col.name for col in sheet.columns)
         return sheet, names
 
     def stream_records(
@@ -249,18 +274,12 @@ class JsonlDatasetProvider(DatasetProvider):
     ) -> Iterator[RowRecord]:
         if limit is not None and limit < 0:
             raise ValueError("limit must be non-negative")
-        registration, artifact = self._open_artifact(
-            workspace_id,
-            dataset_id,
-            expected_artifact_id=expected_artifact_id,
-            expected_source_version=expected_source_version,
-        )
-        _, sheet = self.resolve_sheet(
+        registration, artifact, sheet = self._resolve_open_sheet(
             workspace_id,
             dataset_id,
             sheet_ref,
-            expected_artifact_id=registration.artifact_id,
-            expected_source_version=registration.source_version,
+            expected_artifact_id=expected_artifact_id,
+            expected_source_version=expected_source_version,
         )
         if sheet.coverage == "unavailable":
             raise ValueError(f"Sheet {sheet.sheet_id} is unavailable for record streaming")
@@ -293,22 +312,19 @@ class JsonlDatasetProvider(DatasetProvider):
     ) -> RecordPage:
         if type(page_size) is not int or page_size < 1:
             raise ValueError("page_size must be a positive integer")
-        registration, artifact = self._open_artifact(
-            workspace_id,
-            dataset_id,
-            expected_artifact_id=expected_artifact_id,
-            expected_source_version=expected_source_version,
-        )
-        _, sheet = self.resolve_sheet(
+        registration, artifact, sheet = self._resolve_open_sheet(
             workspace_id,
             dataset_id,
             sheet_ref,
-            expected_artifact_id=registration.artifact_id,
-            expected_source_version=registration.source_version,
+            expected_artifact_id=expected_artifact_id,
+            expected_source_version=expected_source_version,
         )
         if sheet.coverage == "unavailable":
             raise ValueError(f"Sheet {sheet.sheet_id} is unavailable for pagination")
         selected_columns, indices, projection_key = _resolve_projection(registration.manifest, sheet, columns)
+        redacted_sheet = redact_sheet_profile(registration.manifest, sheet)
+        redacted_by_id = {col.column_id: col for col in redacted_sheet.columns}
+        authorized_selected = tuple(redacted_by_id[col.column_id] for col in selected_columns)
         after_row = 0
         if cursor is not None:
             after_row = _decode_cursor(
@@ -351,7 +367,7 @@ class JsonlDatasetProvider(DatasetProvider):
             artifact_id=registration.artifact_id,
             source_version=registration.source_version,
             sheet_id=sheet.sheet_id,
-            selected_columns=selected_columns,
+            selected_columns=authorized_selected,
             records=tuple(collected),
             next_cursor=next_cursor,
             has_more=has_more,

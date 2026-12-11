@@ -20,6 +20,44 @@ ColumnSelector = str | int
 SheetSelector = str | int | None
 
 
+def redact_sheet_profile(manifest: DatasetManifest, sheet: SheetProfile) -> SheetProfile:
+    """Return a SheetProfile with column names redacted to authorized discovery labels."""
+    redacted_columns = tuple(
+        ColumnProfile(
+            column_id=col.column_id,
+            source_column=col.source_column,
+            name=manifest.display_column_name(col, sheet),
+            types=col.types,
+            units=col.units,
+            null_count=col.null_count,
+            empty_string_count=col.empty_string_count,
+        )
+        for col in sheet.columns
+    )
+    return SheetProfile(
+        sheet_id=sheet.sheet_id,
+        source_sheet=sheet.source_sheet,
+        name=sheet.name,
+        visibility=sheet.visibility,
+        header_row=sheet.header_row,
+        header_policy=sheet.header_policy,
+        header_detection=sheet.header_detection,
+        row_count=sheet.row_count,
+        record_count=sheet.record_count,
+        columns=redacted_columns,
+        coverage=sheet.coverage,
+        limitations=sheet.limitations,
+        formula_availability=sheet.formula_availability,
+        formula_cells=sheet.formula_cells,
+        formula_cache_unverified=sheet.formula_cache_unverified,
+        formula_cache_missing=sheet.formula_cache_missing,
+        formula_expression_unavailable=sheet.formula_expression_unavailable,
+        records_path=sheet.records_path,
+        records_sha256=sheet.records_sha256,
+        schema_sha256=sheet.schema_sha256,
+    )
+
+
 @dataclass(frozen=True, slots=True)
 class CapabilitySet:
     """Explicit operation and verification capabilities for a registered dataset."""
@@ -135,4 +173,5 @@ __all__ = [
     "RowRecord",
     "SheetProfile",
     "SheetSelector",
+    "redact_sheet_profile",
 ]

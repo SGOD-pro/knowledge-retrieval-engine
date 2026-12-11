@@ -6,6 +6,8 @@ import json
 import sqlite3
 import threading
 import uuid
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -152,10 +154,10 @@ class DatasetRegistry:
         workspace_id: str,
         document_id: str,
         source_version: str,
-        dense_ready: bool = False,
         lexical_ready: bool = False,
     ) -> DatasetRegistration:
         """Verify artifact integrity and record coverage, then atomically register or replace."""
+        dense_ready = False
         resolved_dir = artifact_dir.resolve()
         artifact = _verify_complete_artifact(
             resolved_dir,
@@ -176,13 +178,12 @@ class DatasetRegistry:
                 and existing["active_source_version"] == manifest.source_version
                 and Path(existing["artifact_dir"]).resolve() == resolved_dir
             ):
-                if (dense_ready and not existing["dense_ready"]) or (lexical_ready and not existing["lexical_ready"]):
+                if lexical_ready and not existing["lexical_ready"]:
                     return self.set_discovery_readiness(
                         workspace_id,
                         manifest.dataset_id,
                         artifact_id=manifest.artifact_id,
-                        dense_ready=dense_ready or bool(existing["dense_ready"]),
-                        lexical_ready=lexical_ready or bool(existing["lexical_ready"]),
+                        lexical_ready=True,
                     )
                 return self._row_to_registration(existing)
 
@@ -286,6 +287,27 @@ class DatasetRegistry:
                 ),
             )
 
+    @contextmanager
+    def lock_active_dataset(
+        self,
+        workspace_id: str,
+        dataset_id: str,
+        *,
+        artifact_id: str,
+        source_version: str,
+    ) -> Iterator[DatasetRegistration]:
+        """Hold the registry lock while verifying the dataset registration is still active."""
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT * FROM datasets WHERE workspace_id = ? AND dataset_id = ?",
+                (workspace_id, dataset_id),
+            ).fetchone()
+            if row is None:
+                raise KeyError(f"Unknown or deleted dataset registration: {workspace_id}:{dataset_id}")
+            if row["active_artifact_id"] != artifact_id or row["active_source_version"] != source_version:
+                raise ValueError("Stale dataset registration cannot activate index generation")
+            yield self._row_to_registration(row)
+
     def set_discovery_readiness(
         self,
         workspace_id: str,
@@ -293,9 +315,12 @@ class DatasetRegistry:
         *,
         artifact_id: str,
         dense_ready: bool | None = None,
+        dense_index_sha256: str | None = None,
         lexical_ready: bool | None = None,
     ) -> DatasetRegistration:
         """Update dense/lexical discovery readiness for the active artifact version."""
+        if dense_ready is True and not (dense_index_sha256 and dense_index_sha256.strip()):
+            raise ValueError("dense_ready=True requires a verified dense_index_sha256 from index publication")
         with self._lock:
             row = self._conn.execute(
                 "SELECT * FROM datasets WHERE workspace_id = ? AND dataset_id = ?",

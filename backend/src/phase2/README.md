@@ -45,12 +45,15 @@ handlers, with no CLI or `argparse` dependencies in `src/phase2`.
     `lexical_store.py`, and `lexical_service.py`, with independent admission
     screening, generation-scoped atomic `active_lexical_generations.json`
     switching, and process-local thread safety (`threading.RLock`).
-- `phase2.datasets`: SQLite-backed `DatasetRegistry`, storage-neutral
-  `DatasetProvider` / `JsonlDatasetProvider` (schema lookup, column projection,
-  typed streaming, and cursor pagination), and schema-only discovery adapters
-  (`build_dataset_embedding_inputs`, `build_dataset_lexical_records`,
-  `index_registered_dataset_lexical`) under `contracts.py`, `registry.py`,
-  `provider.py`, and `discovery.py`.
+- `phase2.datasets`: SQLite-backed `DatasetRegistry` (with `lock_active_dataset`
+  race protection and `dense_index_sha256` verification guard), storage-neutral
+  `DatasetProvider` / `JsonlDatasetProvider` (explicit multi-sheet disambiguation,
+  redacted schema responses via `redact_sheet_profile`, column projection,
+  single-pass integrity verification, typed streaming, and unkeyed integrity
+  cursor pagination), and schema-only discovery adapters
+  (`build_dataset_embedding_inputs` with wide-schema token-budget partitioning,
+  `build_dataset_lexical_records`, `index_registered_dataset_lexical`) under
+  `contracts.py`, `registry.py`, `provider.py`, and `discovery.py`.
 
 ## Evaluation tooling
 
