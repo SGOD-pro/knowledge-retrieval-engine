@@ -10,6 +10,8 @@ CellType = Literal[
 ]
 CacheStatus = Literal["unverified", "missing", "unavailable"]
 WorkbookFormat = Literal["csv", "xls", "xlsx", "xlsm"]
+HeaderPolicy = Literal["auto", "first_row", "none"]
+HeaderDetection = Literal["confirmed", "inferred", "unresolved", "none", "empty", "unavailable"]
 Digest = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
 
 
@@ -62,11 +64,11 @@ class SheetProfile(DatasetModel):
     name: str
     visibility: str
     header_row: int | None = Field(default=None, ge=1)
-    header_detection: Literal["inferred", "unresolved", "empty", "unavailable"]
+    header_detection: HeaderDetection
     row_count: int = Field(ge=0)
     record_count: int = Field(ge=0)
     columns: tuple[ColumnProfile, ...]
-    coverage: Literal["complete", "unavailable"]
+    coverage: Literal["complete", "partial", "unavailable"]
     limitations: tuple[str, ...]
     formula_availability: Literal["not_applicable", "unavailable", "source_metadata"]
     formula_cells: int | None = Field(default=None, ge=0)
@@ -112,13 +114,19 @@ class DatasetManifest(DatasetModel):
     encoding: Literal["utf-8", "utf-8-sig", "latin-1"] | None = None
     coverage: Literal["complete", "partial"]
     limitations: tuple[str, ...]
+    header_policy: HeaderPolicy = "auto"
+    schema_authorized: bool = True
     include_samples: bool
     sheets: tuple[SheetProfile, ...] = Field(min_length=1)
     descriptor_sha256: Digest
     index_sha256: Digest
 
-    def display_column_name(self, column: ColumnProfile) -> str:
-        return column.name if self.include_samples else f"Column {column.source_column}"
+    def display_column_name(self, column: ColumnProfile, sheet: SheetProfile | None = None) -> str:
+        if sheet is not None and sheet.header_detection != "confirmed":
+            return f"Column {column.source_column}"
+        if not self.schema_authorized:
+            return f"Column {column.source_column}"
+        return column.name
 
     def reference_for(self, sheet: SheetProfile) -> DatasetSourceRef:
         return DatasetSourceRef(

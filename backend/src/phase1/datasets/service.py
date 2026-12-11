@@ -12,7 +12,7 @@ from config import settings
 from phase1.ingestion.validation import sanitize_filename
 
 from .artifact import DatasetArtifact, load_dataset, stable_id
-from .contracts import DatasetManifest, WorkbookFormat
+from .contracts import DatasetManifest, HeaderPolicy, WorkbookFormat
 from .csv_source import csv_rows
 from .descriptor import INDEX, render_descriptor
 from .profile import MAX_DESCRIPTOR_SAMPLE_ROWS, MAX_PROFILE_COLUMNS, MAX_RECORD_ARTIFACT_BYTES, profile_sheet
@@ -59,7 +59,8 @@ def _snapshot(source: Path, copy: Path, *, csv: bool) -> tuple[str, int, Encodin
 def extract_dataset(
     path: Path, output_root: Path, *, workspace_id: str, document_id: str,
     source_version: str | None = None, expected_sha256: str | None = None,
-    include_samples: bool = False,
+    include_samples: bool = False, header_policy: HeaderPolicy = "auto",
+    schema_authorized: bool = True,
 ) -> DatasetArtifact:
     """Produce an immutable descriptor, typed row streams and a source-bound manifest.
 
@@ -83,7 +84,8 @@ def extract_dataset(
         if expected_sha256 is not None and digest != expected_sha256:
             raise ValueError("Dataset source digest does not match the validated upload")
         version = source_version or digest
-        artifact_id = stable_id(dataset_id, version, digest, filename, "1", str(include_samples))
+        artifact_id = stable_id(dataset_id, version, digest, filename, "1", header_policy,
+                                str(schema_authorized), str(include_samples))
         target = parent / artifact_id
         if not target.exists():
             if encoding is not None:
@@ -103,6 +105,7 @@ def extract_dataset(
                     profile, sample, record_bytes = profile_sheet(
                         stage, dataset_id, index, name, visibility, rows, unavailable, source_format,
                         samples_remaining, columns_remaining, record_bytes_remaining,
+                        header_policy=header_policy,
                     )
                     profiles.append(profile)
                     columns_remaining -= len(profile.columns)
@@ -118,7 +121,8 @@ def extract_dataset(
                 workspace_id=workspace_id, document_id=document_id, dataset_id=dataset_id, artifact_id=artifact_id,
                 source_version=version, source_sha256=digest, source_bytes=size, format=source_format, filename=filename,
                 encoding=encoding, coverage="partial" if any(s.coverage != "complete" for s in profiles) else "complete",
-                limitations=tuple(limitations), include_samples=include_samples, sheets=tuple(profiles),
+                limitations=tuple(limitations), header_policy=header_policy,
+                schema_authorized=schema_authorized, include_samples=include_samples, sheets=tuple(profiles),
                 descriptor_sha256="0" * 64, index_sha256="0" * 64,
             )
             descriptor = render_descriptor(manifest, samples).encode("utf-8")

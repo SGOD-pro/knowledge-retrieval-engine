@@ -54,7 +54,7 @@ class DatasetArtifact:
             "id": sheet.sheet_id,
             "type": "table",
             "sheet_name": sheet.name,
-            "headers": [self.manifest.display_column_name(column) for column in sheet.columns],
+            "headers": [self.manifest.display_column_name(column, sheet) for column in sheet.columns],
             "row_count": sheet.row_count,
             "dataset_source": self.manifest.reference_for(sheet).model_dump(mode="json"),
         } for sheet in self.manifest.sheets)
@@ -73,7 +73,8 @@ def load_dataset(
     ) or manifest.dataset_id != stable_id(workspace_id, document_id):
         raise ValueError("Dataset identity does not match the requested workspace, document and version")
     expected_id = stable_id(manifest.dataset_id, source_version, manifest.source_sha256, manifest.filename,
-                            str(manifest.schema_version), str(manifest.include_samples))
+                            str(manifest.schema_version), manifest.header_policy,
+                            str(manifest.schema_authorized), str(manifest.include_samples))
     if manifest.artifact_id != expected_id:
         raise ValueError("Dataset artifact identity mismatch")
 

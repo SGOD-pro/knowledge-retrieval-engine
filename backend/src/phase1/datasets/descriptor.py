@@ -71,12 +71,12 @@ def render_descriptor(manifest: DatasetManifest, samples: dict[str, list[RowReco
             lines.extend(("", "| Column | Name | Observed types | Units | Nulls | Empty strings |",
                           "| --- | --- | --- | --- | ---: | ---: |"))
             for col in sheet.columns:
-                lines.append(f"| {col.source_column} | {_text(manifest.display_column_name(col))} | "
+                lines.append(f"| {col.source_column} | {_text(manifest.display_column_name(col, sheet))} | "
                              f"{', '.join(col.types)} | "
                              f"{', '.join(_text(unit) for unit in col.units)} | {col.null_count} | "
                              f"{col.empty_string_count} |")
-        if sheet.header_row is not None and not manifest.include_samples:
-            lines.append("\nInferred source labels are available in the typed manifest.")
+        if sheet.header_detection == "confirmed" and not manifest.schema_authorized:
+            lines.append("\nConfirmed schema labels are withheld in this descriptor.")
         for limitation in sheet.limitations:
             lines.append(f"\n- {_LIMITATIONS[limitation]}")
         if sheet.sheet_id in samples:

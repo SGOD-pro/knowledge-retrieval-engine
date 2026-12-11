@@ -7,7 +7,7 @@ from itertools import chain, islice
 from pathlib import Path
 from typing import Iterator
 
-from .contracts import Cell, ColumnProfile, RowRecord, SheetProfile, WorkbookFormat
+from .contracts import Cell, ColumnProfile, HeaderDetection, HeaderPolicy, RowRecord, SheetProfile, WorkbookFormat
 
 MAX_PROFILE_COLUMNS = 32_768
 MAX_RECORD_ARTIFACT_BYTES = 256 * 1024 * 1024
@@ -24,18 +24,34 @@ def schema_digest(columns: tuple[ColumnProfile, ...] | list[ColumnProfile]) -> s
 type SourceRows = Iterator[tuple[int, list[Cell]]]
 
 
-def _detect_header(rows: SourceRows) -> tuple[int | None, list[Cell], SourceRows]:
+def _detect_header(rows: SourceRows) -> tuple[bool, SourceRows]:
     probe = list(islice(rows, 3))
     if len(probe) >= 2:
-        number, labels = probe[0]
+        _, labels = probe[0]
         # A label row needs both a text-only shape and an independent type contrast.
         if (any(c.type == "string" and str(c.value).strip() for c in labels)
                 and all(c.formula is None and c.cache_status is None and c.type in {"string", "null"} for c in labels)
                 and any(len(labels) == len(following) and any(
                     c.type not in {"string", "null", "error"} and not c.cache_status for c in following
                 ) for _, following in probe[1:])):
-            return number, labels, chain(probe, rows)
-    return None, [], chain(probe, rows)
+            return True, chain(probe, rows)
+    return False, chain(probe, rows)
+
+
+def _select_header(
+    rows: SourceRows,
+    header_policy: HeaderPolicy,
+) -> tuple[int | None, list[Cell], bool, SourceRows]:
+    if header_policy == "first_row":
+        first = next(rows, None)
+        if first is None:
+            return None, [], False, iter(())
+        number, labels = first
+        return number, labels, False, chain([first], rows)
+    if header_policy == "none":
+        return None, [], False, rows
+    inferred, replayed = _detect_header(rows)
+    return None, [], inferred, replayed
 
 
 def profile_sheet(
@@ -50,10 +66,11 @@ def profile_sheet(
     sample_budget: int,
     column_budget: int,
     record_byte_budget: int,
+    header_policy: HeaderPolicy = "auto",
 ) -> tuple[SheetProfile, list[RowRecord], int]:
     sheet_id = f"{dataset_id}:s{source_sheet}"
     records_path = f"sheet-{source_sheet}.jsonl"
-    header, labels, rows = _detect_header(rows)
+    header, labels, inferred_candidate, rows = _select_header(rows, header_policy)
     types: dict[int, set] = {}
     units: dict[int, set[str]] = {}
     populated: Counter[int] = Counter()
@@ -120,10 +137,23 @@ def profile_sheet(
             null_count=null_count, empty_string_count=empty[number],
         ))
 
+    if unavailable:
+        header_detection: HeaderDetection = "unavailable"
+    elif record_count == 0:
+        header_detection = "empty"
+    elif header_policy == "first_row":
+        header_detection = "confirmed"
+    elif header_policy == "none":
+        header_detection = "none"
+    elif inferred_candidate:
+        header_detection = "inferred"
+    else:
+        header_detection = "unresolved"
+
     limitations = []
     if unavailable:
         limitations.append("sheet_not_tabular")
-    if header is None and record_count:
+    if header_detection in {"inferred", "unresolved"}:
         limitations.append("header_uncertain")
     if source_format == "xls":
         limitations.extend(("formula_metadata_unavailable", "xls_binary_precision"))
@@ -132,13 +162,12 @@ def profile_sheet(
     if formula_counts["unavailable"]:
         limitations.append("formula_expression_unavailable")
     reports_formulas = source_format in {"xlsx", "xlsm"} and not unavailable
+    coverage = "unavailable" if unavailable else ("partial" if header_detection in {"inferred", "unresolved"} else "complete")
     return SheetProfile(
         sheet_id=sheet_id, source_sheet=source_sheet, name=name, visibility=visibility,
-        header_row=header, header_detection="unavailable" if unavailable else "inferred" if header else (
-            "unresolved" if record_count else "empty"
-        ),
+        header_row=header, header_detection=header_detection,
         row_count=row_count, record_count=record_count, columns=tuple(columns),
-        coverage="unavailable" if unavailable else "complete", limitations=tuple(limitations),
+        coverage=coverage, limitations=tuple(limitations),
         formula_availability="source_metadata" if reports_formulas else (
             "not_applicable" if source_format == "csv" else "unavailable"
         ),
