@@ -116,6 +116,19 @@ def classify_block(block, figures, source_version, *, attach_description=False, 
         if not block.get("rows") and not (block.get("headers") and block.get("row_count") == 0):
             return "unresolved", "table_grid_missing"
         if block.get("rows") and not _has_meaningful_table_content(block):
+            rows = block.get("rows") or ()
+            bbox = block.get("bbox")
+            if (
+                len(rows) == 1
+                and isinstance(rows[0], dict)
+                and len(rows[0].get("cells") or ()) == 1
+                and isinstance(bbox, (list, tuple))
+                and len(bbox) == 4
+                and 0 < (bbox[2] - bbox[0]) <= 14.0
+                and 0 < (bbox[3] - bbox[1]) <= 14.0
+                and bbox[0] >= 400.0
+            ):
+                return "excluded", "proof_end_symbol"
             return "unresolved", "table_cells_empty"
         if block.get("table_provenance") == "markdown" and not block.get("grid_verified"):
             return "unresolved", "native_table_structure_unverified"

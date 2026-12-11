@@ -1,5 +1,6 @@
 """Match native evidence to source Markdown positions."""
 import re
+import unicodedata
 from collections import Counter, defaultdict
 
 from phase1.extraction.odl import element_page
@@ -15,7 +16,7 @@ _CAPTION = re.compile(r"^(?:fig(?:ure|\.)|table)\s+\d+\s*[:.]", re.I)
 
 
 def normalized(text):
-    return " ".join(_MARKER.sub("", text).split())
+    return " ".join(_MARKER.sub("", unicodedata.normalize("NFKC", text)).split())
 
 
 def active_lines(lines):

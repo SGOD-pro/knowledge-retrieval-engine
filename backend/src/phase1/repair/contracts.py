@@ -227,6 +227,11 @@ class _Heading:
         if proposal is None:
             return None
         level, title = proposal.level, proposal.title
+        if level:
+            import re
+            numbered = re.match(r"^(\d+(?:\.\d+)*)\.?\s+\S", title)
+            if numbered and level != min(6, 2 + numbered[1].count(".")):
+                return None
         if title == self.text:
             return f"{'#' * level} {title}" if level else title
         rest = self.text.removeprefix(title)

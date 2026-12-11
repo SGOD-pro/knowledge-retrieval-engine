@@ -252,10 +252,36 @@ def detect_regions(
         ))
 
 
+def _is_verified_blank_page(source: RepairSource, page_num: int) -> bool:
+    if source.source_pdf is None:
+        return False
+    layout = source.page_layout(page_num)
+    if layout is not None and layout.rows:
+        return False
+    try:
+        from pypdf import PdfReader
+
+        reader = PdfReader(source.source_pdf)
+        if not 1 <= page_num <= len(reader.pages):
+            return False
+        pdf_page = reader.pages[page_num - 1]
+        if pdf_page.get("/Annots") or list(pdf_page.images):
+            return False
+        contents = pdf_page.get_contents()
+        if contents is not None and contents.get_data().strip():
+            return False
+    except Exception:
+        return False
+    return True
+
+
 def add_missing_pages(source: RepairSource, plan: RepairPlan) -> None:
     if source.physical_pages:
         for p_num in sorted(source.physical_pages):
             if p_num not in source.pages_in_odl:
+                if _is_verified_blank_page(source, p_num):
+                    plan.verified_blank_pages.add(p_num)
+                    continue
                 insert_at = next(
                     (source.page_first_line[p] for p in sorted(source.page_first_line) if p > p_num),
                     len(source.lines),

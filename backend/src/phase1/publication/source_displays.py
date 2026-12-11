@@ -20,7 +20,7 @@ def _display_rows(layout):
             if not number or not index:
                 continue
             last = row[index - 1]
-            if label.x - last.right < 2.5 * label.height:
+            if label.x - last.right < 1.0 * label.height:
                 continue
             core = [last]
             for span in reversed(row[:index - 1]):
@@ -71,17 +71,29 @@ def recover_numbered_displays(blocks, page_layout):
         for label, tag, spans in _display_rows(layout):
             ident = f"display-{page}-{label}-{round(tag.y * 100)}"
             recovered = recover_fraction(layout, tag, spans)
+            bbox = _box([*spans, tag], layout.height)
+            v_tol = max(12.0, 1.5 * tag.height)
+            contained = [
+                (index, block) for index, block in rows
+                if block["type"] in {"paragraph", "text block", "formula", "equation"}
+                and (box := block["bbox"])
+                and bbox[0] - 5 <= box[0] and box[2] <= bbox[2] + 5
+                and bbox[1] - v_tol <= box[1] and box[3] <= bbox[3] + v_tol
+            ]
             if ident in existing:
                 if recovered:
                     existing[ident].update(content=recovered, formula_provenance="source_vector_fraction")
                     if existing[ident].get("reason") == "formula_structure_unverified":
                         existing[ident].pop("reason")
+                for _, block in contained:
+                    if (
+                        str(block["id"]) != ident
+                        and block["type"] in {"paragraph", "text block"}
+                        and not block.get("exclusion_reason")
+                    ):
+                        block["exclusion_reason"] = "source_display_component"
+                        block["formula_id"] = ident
                 continue
-            bbox = _box([*spans, tag], layout.height)
-            contained = [(index, block) for index, block in rows
-                         if block["type"] in {"paragraph", "text block", "formula", "equation"}
-                         and (box := block["bbox"]) and all(bbox[i] - 5 <= box[i] for i in (0, 1))
-                         and all(box[i] <= bbox[i] + 5 for i in (2, 3))]
             if any(block["type"] in {"formula", "equation"} and not block.get("structural_unresolved_reason")
                    for _, block in contained):
                 continue

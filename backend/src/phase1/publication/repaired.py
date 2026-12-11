@@ -115,7 +115,17 @@ def project_repair(
             matched_blocks[line] for start, end in spans for line in range(start, end) if line in matched_blocks
         })
         origin = figure.caption_line if figure else reg.start_line if reg.start_line < reg.end_line else -(reg.start_line + 1)
-        block.update(id=reg.target_id, page=reg.page, bbox=reg.bbox,
+        resolved_bbox = reg.bbox
+        if resolved_bbox is None and ordinals:
+            boxes = [structured[i]["bbox"] for i in ordinals if len(structured[i].get("bbox") or ()) == 4]
+            if boxes:
+                resolved_bbox = [
+                    min(b[0] for b in boxes),
+                    min(b[1] for b in boxes),
+                    max(b[2] for b in boxes),
+                    max(b[3] for b in boxes),
+                ]
+        block.update(id=reg.target_id, page=reg.page, bbox=resolved_bbox,
                      markdown_line=region_origins.get(origin))
         if reg.target_id in positioned_tables:
             assert table is not None

@@ -28,6 +28,7 @@ class RepairPlan:
     positioned_tables: dict[str, tuple[int, list[int]]] = field(default_factory=dict)
     unresolved_table_fragments: dict[int, str] = field(default_factory=dict)
     fragment_figures: dict[str, FragmentFigure] = field(default_factory=dict)
+    verified_blank_pages: set[int] = field(default_factory=set)
 
 
 @dataclass(slots=True)

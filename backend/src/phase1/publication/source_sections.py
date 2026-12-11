@@ -1,16 +1,19 @@
 """Restore section hierarchy where native text agrees with positioned headings."""
 
 import re
+import unicodedata
 
 from phase1.repair.structure.layout import text_rows_in_box
 
 _APPENDIX = re.compile(r"^(?:[A-Z]\s+APPENDIX(?:\s|$)|APPENDIX(?:\s+[A-Z][.:]|ES\b|$))", re.I)
 _NUMBERED = re.compile(r"^(\d+(?:\.\d+)*|[A-Z](?:\.\d+)+)\.?\s+(.+)$")
 _REFERENCE_SECTION = re.compile(r"^(?:references|bibliography)$", re.I)
+_CAPTION_DEMOTE = re.compile(r"^(?:(?:fig(?:ure|\.)|table|chart)\s+[A-Z]?\d+|(?:source|note|notes)\s*:)", re.I)
+_VALUE_DEMOTE = re.compile(r"^[+\-−]?\d+(?:\.\d+)?%?(?:\s*[–-]\s*[+\-−]?\d+(?:\.\d+)?%?)?$")
 
 
 def _glyphs(text):
-    return re.sub(r"\s+", "", text).casefold()
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", text)).casefold()
 
 
 def _is_heading_row(row):
@@ -38,6 +41,31 @@ def restore_source_sections(blocks, page_layout):
         text = content.strip()
         appendix = _APPENDIX.match(text) or _REFERENCE_SECTION.fullmatch(text)
         numbered = _NUMBERED.fullmatch(" ".join(text.split()))
+        if block["type"] == "heading" and isinstance(block.get("level"), str) and block.get("bbox"):
+            layout = page_layout(block.get("page"))
+            rows = text_rows_in_box(layout, block["bbox"])
+            if layout is not None and rows and _glyphs(text) == _glyphs(
+                "".join(span.text for row in rows for span in row)
+            ):
+                nfkc_text = unicodedata.normalize("NFKC", text)
+                if _CAPTION_DEMOTE.match(nfkc_text):
+                    updated = {k: v for k, v in block.items() if k != "level"}
+                    updated.update(type="caption", heading_provenance="source_demoted_caption")
+                    result[-1] = updated
+                    continue
+                if _VALUE_DEMOTE.fullmatch(nfkc_text):
+                    updated = {k: v for k, v in block.items() if k != "level"}
+                    updated.update(type="paragraph", heading_provenance="source_demoted_value")
+                    result[-1] = updated
+                    continue
+                updated = {k: v for k, v in block.items() if k != "level"}
+                updated.update(
+                    type="paragraph",
+                    structural_role="panel_heading",
+                    heading_provenance="source_local_panel_title",
+                )
+                result[-1] = updated
+                continue
         if block["type"] == "heading" and not _APPENDIX.match(text):
             continue
         if not appendix and not numbered:

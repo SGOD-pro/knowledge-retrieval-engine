@@ -206,12 +206,16 @@ def table_from_caption(layout, bbox):
     body = []
     previous = header
     for row in rows[1:]:
-        if (len(row) != len(header) or row[0].y - previous[0].y > 22
-            or not any(re.search(r"\d", cell.text) for cell in row[1:])):
+        if len(row) != len(header) or row[0].y - previous[0].y > 22:
+            break
+        if not any(cell.text.strip() for cell in row[1:]):
             break
         body.append(row)
         previous = row
-    if len(body) < 2:
+    if len(body) < 2 or not any(
+        re.search(r"\d", cell.text) or len(cell.text.split()) >= 2
+        for row in body for cell in row[1:]
+    ):
         return None
     return _source_grid(layout, caption, [header], [[row] for row in body], (
         min(cell.x for row in [header, *body] for cell in row) - 1, first_y - 2,

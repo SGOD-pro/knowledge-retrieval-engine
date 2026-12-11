@@ -23,6 +23,7 @@ STRUCTURAL_EXCLUSION_REASONS = frozenset({
     "unsupported_evidence_type",
     "source_display_component",
     "source_figure_component",
+    "proof_end_symbol",
     "source_figure_axis",
     "source_table_component",
     "source_list_consumed_by_repair",

@@ -177,5 +177,18 @@ def record_unaligned_figures(
                 native_figure["exclusion_reason"] = reason
             elif not native_figure.get("content"):
                 figures_to_repair.image_eligible.add(fig_id)
-                changes.issues.append(RepairIssue("image", page=native_figure["page"], target_id=fig_id,
-                                          reason="figure_not_aligned_to_markdown"))
+                fig_bbox = native_figure.get("bounding box")
+                if (
+                    source.source_pdf is not None
+                    and pg is not None
+                    and pg in source.physical_pages
+                    and normalize_odl_bbox(fig_bbox, source.physical_pages[pg]) is not None
+                ):
+                    if fig_id not in figures_to_repair.source_figures:
+                        figures_to_repair.source_figures[fig_id] = SourceFigureTarget(pg, fig_bbox, [])
+                    figures_to_repair.source_figures[fig_id].issues.append(
+                        RepairIssue("image", None, pg, target_id=fig_id)
+                    )
+                else:
+                    changes.issues.append(RepairIssue("image", page=pg, target_id=fig_id,
+                                              reason="figure_not_aligned_to_markdown"))
