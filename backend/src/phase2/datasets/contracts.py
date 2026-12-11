@@ -92,6 +92,34 @@ class DatasetRegistration:
     manifest: DatasetManifest
     registered_at: str
 
+    def discovery_ref(self) -> DatasetDiscoveryRef:
+        return DatasetDiscoveryRef(
+            workspace_id=self.workspace_id,
+            document_id=self.document_id,
+            dataset_id=self.dataset_id,
+            artifact_id=self.artifact_id,
+            source_version=self.source_version,
+            published_generation=self.published_generation,
+            coverage=self.coverage,
+            readiness=self.readiness,
+            capabilities=self.capabilities,
+        )
+
+
+@dataclass(frozen=True, slots=True)
+class DatasetDiscoveryRef:
+    """Authorized identity and capabilities without paths or canonical metadata."""
+
+    workspace_id: str
+    document_id: str
+    dataset_id: str
+    artifact_id: str
+    source_version: str
+    published_generation: str
+    coverage: Literal["complete", "partial"]
+    readiness: DatasetReadiness
+    capabilities: CapabilitySet
+
 
 @dataclass(frozen=True, slots=True)
 class RecordPage:
@@ -120,7 +148,7 @@ class DatasetProvider(Protocol):
         *,
         expected_artifact_id: str | None = None,
         expected_source_version: str | None = None,
-    ) -> tuple[DatasetRegistration, SheetProfile]: ...
+    ) -> tuple[DatasetDiscoveryRef, SheetProfile]: ...
 
     def get_schema(
         self,
@@ -164,6 +192,7 @@ __all__ = [
     "CapabilitySet",
     "ColumnProfile",
     "ColumnSelector",
+    "DatasetDiscoveryRef",
     "DatasetManifest",
     "DatasetProvider",
     "DatasetReadiness",

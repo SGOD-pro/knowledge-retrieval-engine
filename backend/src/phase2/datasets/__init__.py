@@ -3,6 +3,7 @@
 from phase2.datasets.contracts import (
     CapabilitySet,
     ColumnSelector,
+    DatasetDiscoveryRef,
     DatasetProvider,
     DatasetReadiness,
     DatasetRegistration,
@@ -20,6 +21,7 @@ from phase2.datasets.registry import DatasetRegistry
 __all__ = [
     "CapabilitySet",
     "ColumnSelector",
+    "DatasetDiscoveryRef",
     "DatasetProvider",
     "DatasetReadiness",
     "DatasetRegistration",

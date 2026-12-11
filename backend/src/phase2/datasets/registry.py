@@ -7,7 +7,7 @@ import sqlite3
 import threading
 import uuid
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -15,6 +15,10 @@ from pathlib import Path
 from phase1.datasets.artifact import DatasetArtifact, load_dataset
 from phase1.datasets.contracts import DatasetManifest, SheetProfile
 from phase2.datasets.contracts import CapabilitySet, DatasetReadiness, DatasetRegistration
+from phase2.datasets.publication import verify_dense_dataset_publication
+from phase2.indexing.contracts import DenseIndexConfig, DocumentIndexResult
+from phase2.indexing.lexical_store import BM25LexicalIndexStore
+from phase2.indexing.store import QdrantDenseIndexStore
 
 
 def _utc_now() -> str:
@@ -157,6 +161,8 @@ class DatasetRegistry:
         lexical_ready: bool = False,
     ) -> DatasetRegistration:
         """Verify artifact integrity and record coverage, then atomically register or replace."""
+        if lexical_ready:
+            raise ValueError("Lexical readiness requires an active index publication")
         dense_ready = False
         resolved_dir = artifact_dir.resolve()
         artifact = _verify_complete_artifact(
@@ -178,13 +184,6 @@ class DatasetRegistry:
                 and existing["active_source_version"] == manifest.source_version
                 and Path(existing["artifact_dir"]).resolve() == resolved_dir
             ):
-                if lexical_ready and not existing["lexical_ready"]:
-                    return self.set_discovery_readiness(
-                        workspace_id,
-                        manifest.dataset_id,
-                        artifact_id=manifest.artifact_id,
-                        lexical_ready=True,
-                    )
                 return self._row_to_registration(existing)
 
             generation = uuid.uuid4().hex[:16]
@@ -288,6 +287,19 @@ class DatasetRegistry:
             )
 
     @contextmanager
+    def _write_transaction(self) -> Iterator[None]:
+        if self._conn.in_transaction:
+            yield
+            return
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            yield
+            self._conn.execute("COMMIT")
+        except Exception:
+            self._conn.execute("ROLLBACK")
+            raise
+
+    @contextmanager
     def lock_active_dataset(
         self,
         workspace_id: str,
@@ -295,16 +307,19 @@ class DatasetRegistry:
         *,
         artifact_id: str,
         source_version: str,
+        published_generation: str,
     ) -> Iterator[DatasetRegistration]:
-        """Hold the registry lock while verifying the dataset registration is still active."""
-        with self._lock:
+        """Protect active identity against replacement through any registry connection."""
+        with self._lock, self._write_transaction():
             row = self._conn.execute(
                 "SELECT * FROM datasets WHERE workspace_id = ? AND dataset_id = ?",
                 (workspace_id, dataset_id),
             ).fetchone()
             if row is None:
                 raise KeyError(f"Unknown or deleted dataset registration: {workspace_id}:{dataset_id}")
-            if row["active_artifact_id"] != artifact_id or row["active_source_version"] != source_version:
+            if (row["active_artifact_id"], row["active_source_version"], row["published_generation"]) != (
+                artifact_id, source_version, published_generation,
+            ):
                 raise ValueError("Stale dataset registration cannot activate index generation")
             yield self._row_to_registration(row)
 
@@ -316,12 +331,18 @@ class DatasetRegistry:
         artifact_id: str,
         dense_ready: bool | None = None,
         dense_index_sha256: str | None = None,
+        dense_publication: DocumentIndexResult | None = None,
+        dense_store: QdrantDenseIndexStore | None = None,
+        dense_config: DenseIndexConfig | None = None,
+        dense_max_input_tokens: int | None = None,
         lexical_ready: bool | None = None,
+        lexical_store: BM25LexicalIndexStore | None = None,
+        lexical_generation: str | None = None,
     ) -> DatasetRegistration:
-        """Update dense/lexical discovery readiness for the active artifact version."""
-        if dense_ready is True and not (dense_index_sha256 and dense_index_sha256.strip()):
-            raise ValueError("dense_ready=True requires a verified dense_index_sha256 from index publication")
-        with self._lock:
+        """Update readiness after checking the active registration and index data."""
+        if dense_ready is True and (dense_publication is None or dense_store is None):
+            raise ValueError("dense_index_sha256 alone cannot prove readiness; supply the publication and its store")
+        with self._lock, self._write_transaction():
             row = self._conn.execute(
                 "SELECT * FROM datasets WHERE workspace_id = ? AND dataset_id = ?",
                 (workspace_id, dataset_id),
@@ -330,36 +351,60 @@ class DatasetRegistry:
                 raise KeyError(f"Unknown dataset registration: {workspace_id}:{dataset_id}")
             if row["active_artifact_id"] != artifact_id:
                 raise ValueError("Stale artifact_id cannot update dataset readiness")
-            manifest = DatasetManifest.model_validate_json(row["manifest_json"])
-            new_dense = bool(row["dense_ready"]) if dense_ready is None else bool(dense_ready)
-            new_lexical = bool(row["lexical_ready"]) if lexical_ready is None else bool(lexical_ready)
-            readiness, capabilities = _assess_capabilities(
-                manifest, dense_ready=new_dense, lexical_ready=new_lexical,
-            )
-            self._conn.execute("BEGIN IMMEDIATE")
-            try:
-                self._conn.execute(
-                    """
-                    UPDATE datasets
-                    SET readiness = ?, dense_ready = ?, lexical_ready = ?,
-                        capabilities_json = ?, updated_at = ?
-                    WHERE workspace_id = ? AND dataset_id = ? AND active_artifact_id = ?
-                    """,
-                    (
-                        readiness,
-                        int(new_dense),
-                        int(new_lexical),
-                        json.dumps(asdict(capabilities), sort_keys=True),
-                        _utc_now(),
-                        workspace_id,
-                        dataset_id,
-                        artifact_id,
-                    ),
-                )
-                self._conn.execute("COMMIT")
-            except Exception:
-                self._conn.execute("ROLLBACK")
-                raise
+            active = self._row_to_registration(row)
+            with (
+                dense_store.document_lock(workspace_id, active.document_id)
+                if dense_ready is True and dense_store is not None else nullcontext()
+            ):
+                if dense_ready is True and dense_publication is not None and dense_store is not None:
+                    if dense_index_sha256 is not None and dense_index_sha256 != dense_publication.index_sha256:
+                        raise ValueError("dense_index_sha256 does not match the supplied publication")
+                    verify_dense_dataset_publication(
+                        active, dense_publication, dense_store, dense_config,
+                        max_input_tokens=dense_max_input_tokens,
+                    )
+                with (
+                    lexical_store.document_lock(workspace_id, active.document_id)
+                    if lexical_ready is True and lexical_store is not None else nullcontext()
+                ):
+                    if lexical_ready is True:
+                        if lexical_store is None or not lexical_generation:
+                            raise ValueError("Lexical readiness requires an active index publication")
+                        from phase2.datasets.discovery import build_dataset_lexical_records
+
+                        records = lexical_store.list_active_records(workspace_id, document=active.document_id)
+                        if (lexical_store.get_active_generation(workspace_id, active.document_id) != lexical_generation
+                                or not records
+                                or records != build_dataset_lexical_records(active, index_generation=lexical_generation)):
+                            raise ValueError("Lexical publication does not match the active dataset registration")
+                    new_dense = active.dense_ready if dense_ready is None else dense_ready
+                    new_lexical = active.lexical_ready if lexical_ready is None else lexical_ready
+                    readiness, capabilities = _assess_capabilities(
+                        active.manifest, dense_ready=new_dense, lexical_ready=new_lexical,
+                    )
+                    prior_proofs = json.loads(row["capabilities_json"])
+                    capabilities_data = asdict(capabilities)
+                    capabilities_data["dense_verified_generation"] = (
+                        dense_publication.index_generation if dense_ready is True and dense_publication is not None
+                        else prior_proofs.get("dense_verified_generation") if new_dense else None
+                    )
+                    capabilities_data["lexical_verified_generation"] = (
+                        lexical_generation if lexical_ready is True
+                        else prior_proofs.get("lexical_verified_generation") if new_lexical else None
+                    )
+                    self._conn.execute(
+                        """
+                        UPDATE datasets
+                        SET readiness = ?, dense_ready = ?, lexical_ready = ?,
+                            capabilities_json = ?, updated_at = ?
+                        WHERE workspace_id = ? AND dataset_id = ? AND active_artifact_id = ?
+                        """,
+                        (
+                            readiness, int(new_dense), int(new_lexical),
+                            json.dumps(capabilities_data, sort_keys=True), _utc_now(),
+                            workspace_id, dataset_id, artifact_id,
+                        ),
+                    )
             updated = self._conn.execute(
                 "SELECT * FROM datasets WHERE workspace_id = ? AND dataset_id = ?",
                 (workspace_id, dataset_id),
@@ -400,17 +445,10 @@ class DatasetRegistry:
     @staticmethod
     def _row_to_registration(row: sqlite3.Row) -> DatasetRegistration:
         cap_raw = json.loads(row["capabilities_json"])
-        capabilities = CapabilitySet(
-            schema_discovery=bool(cap_raw["schema_discovery"]),
-            record_streaming=bool(cap_raw["record_streaming"]),
-            column_projection=bool(cap_raw["column_projection"]),
-            pagination=bool(cap_raw["pagination"]),
-            dense_discovery=bool(cap_raw["dense_discovery"]),
-            lexical_discovery=bool(cap_raw["lexical_discovery"]),
-            exact_calculations=bool(cap_raw["exact_calculations"]),
-            limitations=tuple(cap_raw.get("limitations", ())),
-        )
         manifest = DatasetManifest.model_validate_json(row["manifest_json"])
+        dense_ready = bool(row["dense_ready"] and cap_raw.get("dense_verified_generation"))
+        lexical_ready = bool(row["lexical_ready"] and cap_raw.get("lexical_verified_generation"))
+        readiness, capabilities = _assess_capabilities(manifest, dense_ready=dense_ready, lexical_ready=lexical_ready)
         return DatasetRegistration(
             workspace_id=row["workspace_id"],
             document_id=row["document_id"],
@@ -421,9 +459,9 @@ class DatasetRegistry:
             source_sha256=row["source_sha256"],
             published_generation=row["published_generation"],
             coverage=row["coverage"],
-            readiness=row["readiness"],
-            dense_ready=bool(row["dense_ready"]),
-            lexical_ready=bool(row["lexical_ready"]),
+            readiness=readiness,
+            dense_ready=dense_ready,
+            lexical_ready=lexical_ready,
             capabilities=capabilities,
             manifest=manifest,
             registered_at=row["registered_at"],

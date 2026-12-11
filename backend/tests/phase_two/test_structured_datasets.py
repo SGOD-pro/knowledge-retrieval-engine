@@ -422,3 +422,117 @@ def test_wide_schema_partitioning_token_budgets_and_dense_readiness_guard(tmp_pa
     with pytest.raises(ValueError, match="dense_index_sha256"):
         registry.set_discovery_readiness("ws", reg.dataset_id, artifact_id=reg.artifact_id, dense_ready=True)
     registry.close()
+
+
+def test_discovery_foundation_rejects_unverified_publication_and_projects_refs(tmp_path):
+    source = tmp_path / "candidate.csv"
+    source.write_text("Private label,N\nvalue,1\n", encoding="utf-8")
+    artifact = extract_dataset(source, tmp_path / "art", workspace_id="ws", document_id="doc")
+    registry = DatasetRegistry(tmp_path / "registry.db")
+    reg = registry.register(artifact.directory, workspace_id="ws", document_id="doc",
+                            source_version=artifact.manifest.source_version)
+    store = BM25LexicalIndexStore()
+    with pytest.raises(ValueError, match="dense_index_sha256"):
+        registry.set_discovery_readiness("ws", reg.dataset_id, artifact_id=reg.artifact_id,
+                                         dense_ready=True, dense_index_sha256="a" * 64)
+    with pytest.raises((TypeError, ValueError), match="registry"):
+        index_registered_dataset_lexical(reg, store=store)
+    assert store.get_active_generation("ws", "doc") is None
+
+    provider = JsonlDatasetProvider(registry)
+    reference, sheet = provider.resolve_sheet("ws", reg.dataset_id)
+    assert reference.artifact_id == reg.artifact_id
+    assert reference.published_generation == reg.published_generation
+    assert not hasattr(reference, "manifest")
+    assert not hasattr(reference, "artifact_dir")
+    assert sheet.columns[0].name == "Column 1"
+    with pytest.raises(ValueError, match="page_size"):
+        provider.read_page("ws", reg.dataset_id, page_size=1001)
+
+    registry.delete_dataset("ws", reg.dataset_id)
+    replacement = registry.register(artifact.directory, workspace_id="ws", document_id="doc",
+                                    source_version=reg.source_version)
+    assert replacement.published_generation != reg.published_generation
+    with pytest.raises(ValueError, match="Stale dataset registration"):
+        index_registered_dataset_lexical(reg, store=store, registry=registry)
+    assert store.get_active_generation("ws", "doc") is None
+    registry.close()
+
+
+def test_dense_readiness_checks_active_storage_and_exact_schema_publication(tmp_path):
+    from dataclasses import asdict, replace
+
+    from phase2.embedding.sanitization import sanitize_admitted_record
+    from phase2.indexing.contracts import DenseIndexConfig, DenseIndexRecord, DocumentIndexResult
+    from phase2.indexing.store import QdrantDenseIndexStore, deterministic_point_id
+
+    source = tmp_path / "verified.csv"
+    source.write_text("Measure,Value\nRain,2\n", encoding="utf-8")
+    artifact = extract_dataset(source, tmp_path / "art", workspace_id="ws", document_id="doc")
+    registry = DatasetRegistry(tmp_path / "registry.db")
+    reg = registry.register(artifact.directory, workspace_id="ws", document_id="doc",
+                            source_version=artifact.manifest.source_version)
+    cfg = DenseIndexConfig()
+    input_, = build_dataset_embedding_inputs(reg)["inputs"]
+    content, payload_hash, headings, sanitized = sanitize_admitted_record(input_)
+    generation = "generation-a"
+    record = DenseIndexRecord(
+        point_id=deterministic_point_id("ws", "doc", input_["id"], generation),
+        workspace_id="ws", document="doc", input_id=input_["id"], evidence_type="dataset_schema",
+        admission_tier="auto_admitted", original_content_sha256=input_["content_sha256"],
+        payload_sha256=payload_hash, sanitized=sanitized, source_version=reg.source_version,
+        published_version=reg.published_generation, heading_path=tuple(headings), page_refs=(1,),
+        text=content, cache_key="test-point", model_id=cfg.model_id, dimensions=cfg.dimensions,
+        normalize=cfg.normalize, index_generation=generation,
+    )
+    fields = {key: asdict(record)[key] for key in ("point_id", "input_id", "payload_sha256", "source_version")}
+    index_hash = sha256(json.dumps([fields], sort_keys=True).encode()).hexdigest()
+    publication = DocumentIndexResult(
+        document="doc", workspace_id="ws", status="INDEXED", indexed_count=1, unique_vectors_count=1,
+        deduplicated_count=0, excluded_rejected_count=0, excluded_unresolved_count=0, excluded_failed_count=0,
+        deleted_stale_count=0, source_version=reg.source_version, published_version=reg.published_generation,
+        index_sha256=index_hash, build_ms=0.0, index_generation=generation,
+    )
+    store = QdrantDenseIndexStore()
+    try:
+        def mark_ready(publication_):
+            return registry.set_discovery_readiness(
+                "ws", reg.dataset_id, artifact_id=reg.artifact_id, dense_ready=True,
+                dense_publication=publication_, dense_store=store,
+            )
+
+        with pytest.raises(ValueError, match="generation is not active"):
+            mark_ready(publication)
+        # The local index needs a valid vector shape to exercise publication, not a provider response.
+        store.upsert_records(cfg, [record], {record.cache_key: [1.0] + [0.0] * (cfg.dimensions - 1)})
+        store.activate_generation("ws", "doc", generation)
+        with pytest.raises(ValueError, match="index digest"):
+            mark_ready(replace(publication, index_sha256="a" * 64))
+        with pytest.raises(ValueError, match="active dataset registration"):
+            mark_ready(replace(publication, published_version="stale"))
+        assert mark_ready(publication).capabilities.dense_discovery
+    finally:
+        store.close()
+        registry.close()
+
+
+def test_unverified_legacy_flags_do_not_survive_restart_as_discovery_proof(tmp_path):
+    import sqlite3
+
+    source = tmp_path / "legacy.csv"
+    source.write_text("Measure,Value\nWater,2\n", encoding="utf-8")
+    artifact = extract_dataset(source, tmp_path / "art", workspace_id="ws", document_id="doc")
+    db_path = tmp_path / "registry.db"
+    registry = DatasetRegistry(db_path)
+    reg = registry.register(artifact.directory, workspace_id="ws", document_id="doc",
+                            source_version=artifact.manifest.source_version)
+    registry.close()
+    with sqlite3.connect(db_path) as conn:
+        conn.execute("UPDATE datasets SET dense_ready = 1, lexical_ready = 1")
+    reopened = DatasetRegistry(db_path)
+    try:
+        active = reopened.get_dataset("ws", reg.dataset_id)
+        assert not active.dense_ready and not active.lexical_ready
+        assert not active.capabilities.dense_discovery and not active.capabilities.lexical_discovery
+    finally:
+        reopened.close()

@@ -262,30 +262,37 @@ Use allowlisted typed operations, explicit null/unit policies, registered immuta
 
 ### 4.4 Workspace Knowledge Map
 
-The Knowledge Map is authoritative routing metadata, not answer evidence. Store compact structured records in the existing metadata store (DynamoDB is a candidate), with a human-readable Markdown projection if useful. Do not require a separate graph database.
+Phase 2 publishes a versioned, workspace-scoped metadata directory in SQLite.
+`phase2.knowledge_map.builder` projects validated canonical headings, evidence
+locators and relationships, plus registered dataset schema and verified Dense
+and BM25 generation references. The map stores metadata and source references.
+Original content, rows and vectors stay in their existing artifacts and indexes.
 
-```mermaid
-flowchart TD
-    A[Workspace] --> B[Source A: Annual report PDF]
-    A --> C[Source B: Sales workbook]
-    A --> D[Source C: Unrelated research paper]
-    B --> E[Text, tables, figures and ready capabilities]
-    C --> F[Sheets, schema, typed rows and OKF metadata]
-    D --> G[Text and ready capabilities]
-    E --> H[Versioned workspace capability map]
-    F --> H
-    G --> H
-    H --> I[Select relevant authorized source and capability]
-    H -.-> J[Optional verified cross-source links]
-```
+`KnowledgeMapStore.stage` validates an immutable candidate against the current
+document revision. `publish` compares that revision before committing the map
+in one SQLite transaction. Concurrent replacement or deletion invalidates old
+staging. Local links resolve to published endpoints. Explicit cross-document
+links require caller-provided verification provenance, matching source and
+publication versions, valid endpoints and a single authorized workspace.
+Source replacement and deletion remove affected links. Canonical chunk
+adjacency remains proximity metadata.
 
-Registry records include workspace/source/version, content types, source locators, artifact references, model and pipeline versions, readiness, coverage and exclusions. Publish atomically after mandatory capabilities are validated. Optional enrichment may publish later without blocking baseline readiness.
+Discovery lists sources, resolves exact document and sheet references, and
+finds sections and authorized columns using bounded metadata pages. Use
+`capabilities` to check snapshot references against current index stores and the
+dataset registry. The map accepts workspace identity and source artifact paths
+from an authorized caller. Dataset schema lookups fail closed when the active
+registry generation changes. SQLite publication covers the map alone. Combined
+atomic publication across source artifacts, dataset registration and indexes
+is a future slice.
 
-Do not infer a semantic relationship merely because files share a workspace or similar keywords. A PDF and a sales workbook may be related only when supported by reliable identifiers, aligned entities/periods or verified evidence. Unrelated documents remain independently searchable. Cross-source links are optional, source-versioned and invalidated when supporting sources change or are deleted.
+Metadata matches are candidate preferences. An explicit user restriction can
+narrow the authorized scope. Otherwise the caller keeps a broader-search
+fallback, including when there are no matching headings or schema labels.
 
 ## 5. Phase 3: Retrieval
 
-Start with deterministic requirement-aware routing, hybrid retrieval and structured execution. No mandatory PageIndex, OKF fact extraction, graph traversal or LAYA call.
+Start with deterministic requirement-aware routing, hybrid retrieval and structured execution. Candidate-scoped BM25 optimization, selective context resolution and retrieval benchmarks are planned Phase 3 work. No mandatory PageIndex, OKF fact extraction, graph traversal or LAYA call.
 
 ```mermaid
 flowchart TD
@@ -435,7 +442,7 @@ for the current compatibility commands and frozen output comparison.
 
 ## Post-refactor decisions and deferred enhancements
 
-Phase 2 (embedding preparation, indexing, and dataset registration) and the Workspace Knowledge Map remain the immediate priority. The items below are **proposed or deferred enhancements**, not implemented capabilities, and do not replace the core five-phase roadmap above.
+Phase 2 includes embedding preparation, indexing, dataset registration and the Workspace Knowledge Map. The items below are **proposed or deferred enhancements**, not implemented capabilities, and do not replace the core five-phase roadmap above.
 
 ### After Phase 2 (planned, not implemented)
 

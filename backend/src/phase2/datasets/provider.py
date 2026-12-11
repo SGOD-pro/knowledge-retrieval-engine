@@ -12,6 +12,7 @@ from phase1.datasets.artifact import DatasetArtifact, load_dataset
 from phase1.datasets.contracts import Cell, ColumnProfile, DatasetManifest, RowRecord, SheetProfile
 from phase2.datasets.contracts import (
     ColumnSelector,
+    DatasetDiscoveryRef,
     DatasetProvider,
     DatasetRegistration,
     RecordPage,
@@ -20,6 +21,7 @@ from phase2.datasets.contracts import (
 )
 from phase2.datasets.registry import DatasetRegistry
 
+MAX_DATASET_PAGE_SIZE = 1000
 
 def _cursor_integrity_checksum(payload: dict[str, object]) -> str:
     """Compute an unkeyed SHA-256 integrity checksum for cursor fields (not authentication)."""
@@ -231,7 +233,7 @@ class JsonlDatasetProvider(DatasetProvider):
         *,
         expected_artifact_id: str | None = None,
         expected_source_version: str | None = None,
-    ) -> tuple[DatasetRegistration, SheetProfile]:
+    ) -> tuple[DatasetDiscoveryRef, SheetProfile]:
         registration, artifact, sheet = self._resolve_open_sheet(
             workspace_id,
             dataset_id,
@@ -239,7 +241,7 @@ class JsonlDatasetProvider(DatasetProvider):
             expected_artifact_id=expected_artifact_id,
             expected_source_version=expected_source_version,
         )
-        return registration, redact_sheet_profile(artifact.manifest, sheet)
+        return registration.discovery_ref(), redact_sheet_profile(artifact.manifest, sheet)
 
     def get_schema(
         self,
@@ -250,7 +252,7 @@ class JsonlDatasetProvider(DatasetProvider):
         expected_artifact_id: str | None = None,
         expected_source_version: str | None = None,
     ) -> tuple[SheetProfile, tuple[str, ...]]:
-        registration, sheet = self.resolve_sheet(
+        _, sheet = self.resolve_sheet(
             workspace_id,
             dataset_id,
             sheet_ref,
@@ -310,8 +312,8 @@ class JsonlDatasetProvider(DatasetProvider):
         expected_artifact_id: str | None = None,
         expected_source_version: str | None = None,
     ) -> RecordPage:
-        if type(page_size) is not int or page_size < 1:
-            raise ValueError("page_size must be a positive integer")
+        if type(page_size) is not int or not 1 <= page_size <= MAX_DATASET_PAGE_SIZE:
+            raise ValueError(f"page_size must be between 1 and {MAX_DATASET_PAGE_SIZE}")
         registration, artifact, sheet = self._resolve_open_sheet(
             workspace_id,
             dataset_id,

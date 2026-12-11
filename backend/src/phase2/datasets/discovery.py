@@ -269,48 +269,36 @@ def index_registered_dataset_lexical(
     registration: DatasetRegistration,
     *,
     store: BM25LexicalIndexStore,
-    registry: DatasetRegistry | None = None,
+    registry: DatasetRegistry,
     config: LexicalIndexConfig | None = None,
 ) -> DocumentLexicalResult:
     """Publish authorized dataset schema records atomically to BM25LexicalIndexStore."""
     _ = config
     t0 = time.perf_counter()
     generation_id = uuid.uuid4().hex[:16]
-    records = build_dataset_lexical_records(registration, index_generation=generation_id)
-    excluded_unavailable = sum(1 for sheet in registration.manifest.sheets if sheet.coverage == "unavailable")
-
-    if registry is not None:
-        with registry.lock_active_dataset(
-            registration.workspace_id,
-            registration.dataset_id,
-            artifact_id=registration.artifact_id,
-            source_version=registration.source_version,
-        ):
-            with store.document_lock(registration.workspace_id, registration.document_id):
-                store.stage_generation(
-                    registration.workspace_id, registration.document_id, generation_id, records,
-                )
-                store.activate_generation(registration.workspace_id, registration.document_id, generation_id)
-                deleted_stale = store.delete_stale_generations(
-                    registration.workspace_id, registration.document_id, generation_id,
-                )
-                registry.set_discovery_readiness(
-                    registration.workspace_id,
-                    registration.dataset_id,
-                    artifact_id=registration.artifact_id,
-                    lexical_ready=bool(records),
-                )
-    else:
-        with store.document_lock(registration.workspace_id, registration.document_id):
-            store.stage_generation(registration.workspace_id, registration.document_id, generation_id, records)
-            store.activate_generation(registration.workspace_id, registration.document_id, generation_id)
-            deleted_stale = store.delete_stale_generations(
-                registration.workspace_id, registration.document_id, generation_id,
+    with registry.lock_active_dataset(
+        registration.workspace_id,
+        registration.dataset_id,
+        artifact_id=registration.artifact_id,
+        source_version=registration.source_version,
+        published_generation=registration.published_generation,
+    ) as active:
+        workspace = active.workspace_id
+        document = active.document_id
+        records = build_dataset_lexical_records(active, index_generation=generation_id)
+        excluded_unavailable = sum(1 for sheet in active.manifest.sheets if sheet.coverage == "unavailable")
+        with store.document_lock(workspace, document):
+            store.stage_generation(workspace, document, generation_id, records)
+            store.activate_generation(workspace, document, generation_id)
+            registry.set_discovery_readiness(
+                workspace, active.dataset_id, artifact_id=active.artifact_id,
+                lexical_ready=bool(records), lexical_store=store, lexical_generation=generation_id,
             )
+            deleted_stale = store.delete_stale_generations(workspace, document, generation_id)
     digest_material = "|".join(f"{r.input_id}:{r.payload_sha256}" for r in records)
     index_sha256 = sha256(digest_material.encode("utf-8")).hexdigest() if records else None
     build_ms = round((time.perf_counter() - t0) * 1000.0, 2)
-    status = "UNAVAILABLE" if not records else ("PARTIAL" if registration.readiness == "PARTIAL" else "INDEXED")
+    status = "UNAVAILABLE" if not records else ("PARTIAL" if active.readiness == "PARTIAL" else "INDEXED")
     return DocumentLexicalResult(
         document=registration.document_id,
         workspace_id=registration.workspace_id,
