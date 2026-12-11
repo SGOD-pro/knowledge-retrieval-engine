@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from datetime import datetime
 import logging
 from pathlib import Path
-from typing import Any, NoReturn
+from typing import Any, BinaryIO, NoReturn
 
 from botocore.exceptions import BotoCoreError, ClientError
 from config import settings
@@ -228,13 +228,13 @@ class S3Client:
     def put(
         self,
         key: str,
-        body: bytes | str,
+        body: bytes | str | BinaryIO,
         *,
         content_type: str | None = None,
         metadata: dict[str, str] | None = None,
         bucket_name: str | None = None,
     ) -> S3PutResult:
-        """Upload bytes or UTF-8 text to S3 and return object metadata."""
+        """Upload bytes, UTF-8 text, or a seekable binary stream to S3."""
         bucket, key = self._resolve_target(key, bucket_name)
         payload = body.encode("utf-8") if isinstance(body, str) else body
 
@@ -254,7 +254,8 @@ class S3Client:
             logger.exception("aws.s3.put_failed bucket=%s key=%s", bucket, key)
             raise S3Error(f"Failed to put s3://{bucket}/{key}: {exc}") from exc
 
-        logger.info("aws.s3.put bucket=%s key=%s bytes=%d", bucket, key, len(payload))
+        logger.info("aws.s3.put bucket=%s key=%s bytes=%s", bucket, key,
+                    len(payload) if isinstance(payload, bytes) else "streamed")
         return S3PutResult(
             bucket=bucket,
             key=key,

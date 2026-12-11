@@ -192,53 +192,59 @@ flowchart TD
 - Never embed documents during Q&A. Only the question or bounded rewrites may be embedded at query time.
 - If dense indexing fails, expose that capability as unavailable and retain a valid lexical baseline where possible. Never substitute pseudo-embeddings as if they were real model vectors.
 
-### 4.2 CSV / Excel: OKF metadata and complete data
+### 4.2 CSV and Excel dataset artifacts
 
-OKF (Open Knowledge Format) is a Markdown-based knowledge representation, not a calculation engine. Use an OKF-style dataset descriptor to make datasets discoverable, and keep the actual rows separately. The exact OKF version/schema must be validated before claiming conformance.
+Phase 1 extracts CSV, XLSX, XLSM and XLS into a versioned dataset artifact.
+The local CLI emits it directly. S3 upload completion streams the source into
+temporary storage, extracts once, uploads the artifact files and commits the
+manifest key to the existing document version metadata. These entry points
+bypass the legacy OKF fact builder and the legacy TableStore ingestion path.
+TableStore remains the authority for callers of the earlier structured retrieval
+implementation.
 
-```mermaid
-flowchart TD
-    A[CSV or Excel] --> B[Native parser and validation]
-    B --> C[Complete typed dataset]
-    B --> D[Schema and dataset profile]
-    D --> E[OKF-style Markdown descriptor]
-    E --> F[Embed and index metadata only]
-    C --> G[Versioned dataset storage]
-    F --> H[Workspace Knowledge Map]
-    G --> H
-    H --> I[Dataset and sheet selection]
-    I --> J[Restricted structured operation]
-    G --> J
-    J --> K[Exact result and durable lineage]
-```
+Each artifact contains a deterministic `dataset.md` concept and `index.md`,
+a typed `dataset.json` manifest, and one complete JSON Lines record stream per
+sheet. The descriptor follows the [OKF v0.3 specification][okf-spec]. It contains
+source facts, schema and coverage, with up to five bounded sample rows only
+when a trusted caller authorizes samples. Upload defaults to no samples.
+The Markdown and typed rows stay separate, and a sheet with no supported cell
+grid is marked unavailable. There are no model calls for these formats.
 
-Descriptor fields: title, source ID/version, dataset/sheet names, headers, data types, units, row count, null/quality summary, source references and up to five representative sample rows where authorized. Use deterministic sampling and redact sensitive fields when required. Samples describe schema and data shape; they never prove exhaustive answers or calculations.
+Workspace, document, source version and source SHA-256 bind the artifact.
+Sheet and column identities are positional within the source, and row identities
+use physical source coordinates. An inferred header is retained as a typed header
+record and has a separate count from data rows. Duplicate labels retain separate
+column IDs. Mixed types remain visible. CSV empty strings and absent cells have
+distinct representations. Native formula metadata stays separate from typed
+values and source caches remain unverified. XLS reports unavailable expression
+and cache provenance.
 
-Illustrative descriptor (not a validated OKF schema):
+The JSON Lines encoding is a local interchange choice, with tagged numeric
+strings to preserve decimal precision and large integers. The logical contract
+keeps schema, row coordinates, value tags, units, nulls and cache state
+independent of the physical representation. Phase 2 can consume artifacts
+through the Phase 1 manifest and integrity reader without reparsing the source.
 
-```markdown
----
-title: Annual Sales
-type: Dataset
-resource: sales.csv
----
+#### Future DatasetProvider capabilities
 
-# Schema
+A future provider resolves a workspace-authorized, immutable source and
+sheet reference, then returns its schema and coverage. It must expose ordered
+typed records with stable row and column IDs and declare support for
+projection (SELECT), FILTER, SORT and pagination. Pushdown is optional and
+must preserve the observable result and coverage. JSON line storage, Parquet and
+databases can implement the same contract. A cursor must bind to the source
+version, sheet and requested order, with a stable row ID tie breaker.
 
-| Column | Type | Unit |
-| --- | --- | --- |
-| Region | String | - |
-| Revenue | Decimal | INR |
-| Year | Integer | - |
+The provider must represent unavailable values separately from explicit nulls
+and empty strings, and declare source types, units, precision and formula
+provenance. COUNT must distinguish rows from non-null values. SUM, AVG, MIN, MAX
+and GROUP BY must define accepted types, unit compatibility, null and error
+behavior and deterministic ordering. A provider must surface incomplete
+selections before reporting exhaustive operations. Phase 1 supplies the
+metadata and rows required for these operations. Dataset registration, pushdown
+and query execution are separate phases.
 
-# Examples
-
-Up to five deterministic sample rows, if permitted.
-
-# Coverage
-
-50,000 rows in the registered dataset (illustrative).
-```
+[okf-spec]: https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md
 
 ### 4.3 Structured execution on Lambda
 
@@ -350,8 +356,8 @@ flowchart TD
 
 | Phase | Deliverable / gate |
 |---|---|
-| 1 | Unified extraction output; validate source fidelity, coverage, order and failure states |
-| 2 | Canonical storage, context-aware chunks, one model, BM25, dataset descriptors and Knowledge Map; verify readiness and version isolation |
+| 1 | Unified extraction output and deterministic OKF dataset descriptors. Validate source fidelity, coverage, order and failure states. |
+| 2 | Canonical storage, context-aware chunks, one model, BM25, dataset registration and Knowledge Map. Verify readiness and version isolation. |
 | 3 | Hybrid search, exact structured execution, evidence joins and verified answers; test mixed requirements |
 | 4 | Reproducible benchmark with quality/cost/latency evidence and blind cases |
 | 5 | Bounded routing/enrichment experiments with an ablation proving incremental value |
@@ -398,7 +404,7 @@ External references discussed previously (recheck exact versions during implemen
 
 - [OpenDataLoader PDF](https://github.com/opendataloader-project/opendataloader-pdf)
 - [ODL JSON schema](https://opendataloader.org/docs/reference/json-schema)
-- [OKF specification](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
+- [Open Knowledge Format specification][okf-spec]
 - [Anthropic contextual retrieval](https://www.anthropic.com/news/contextual-retrieval)
 - [AWS Lambda Python packaging](https://docs.aws.amazon.com/lambda/latest/dg/python-package.html)
 

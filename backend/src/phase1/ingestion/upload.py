@@ -3,12 +3,15 @@
 import logging
 from datetime import datetime, timezone
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from aws.infra import AWSClient
 from aws.s3 import S3Client, S3Error, S3NotFoundError, S3ObjectTooLargeError
 from botocore.exceptions import BotoCoreError, ClientError
 from config import settings
+from phase1.datasets import TABULAR_EXTENSIONS
+from phase1.ingestion.datasets import extract_s3_dataset, publish_s3_dataset
 from phase1.ingestion.validation import (
     ALLOWED_PDF_MIME_TYPES,
     ALLOWED_UPLOAD_EXTENSIONS,
@@ -148,6 +151,24 @@ class DocumentUploadService:
                 )
 
         try:
+            if Path(safe_name).suffix.lower() in TABULAR_EXTENSIONS:
+                with TemporaryDirectory(prefix="phase1-datasets-") as temporary:
+                    dataset = extract_s3_dataset(
+                        self.s3_client, Path(temporary), bucket=bucket, key=s3_key,
+                        workspace_id=workspace_id, document_id=document_id, max_bytes=settings.PDF_MAX_SIZE_BYTES,
+                    )
+                    try:
+                        manifest_key = publish_s3_dataset(self.s3_client, dataset.artifact)
+                    except S3Error as exc:
+                        raise RuntimeError(f"Failed to publish dataset artifacts: {exc}") from exc
+                manifest = dataset.artifact.manifest
+                return self.save_document_metadata(
+                    workspace_id=workspace_id, document_id=document_id, filename=safe_name,
+                    s3_key=s3_key, s3_bucket=bucket,
+                    content_type=content_type or dataset.source.content_type or head.content_type,
+                    size_bytes=manifest.source_bytes, version_id=manifest.source_version, sha256=manifest.source_sha256,
+                    status="completed", dataset_id=manifest.dataset_id, dataset_manifest_key=manifest_key,
+                )
             obj = self.s3_client.get_bounded(
                 s3_key,
                 max_bytes=settings.PDF_MAX_SIZE_BYTES,
@@ -225,6 +246,8 @@ class DocumentUploadService:
         sha256: str | None = None,
         page_count: int | None = None,
         status: str = "uploaded",
+        dataset_id: str | None = None,
+        dataset_manifest_key: str | None = None,
     ) -> dict:
         """Persist uploaded document metadata to DynamoDB and return the saved record."""
         bucket = s3_bucket or self.bucket_name
@@ -248,6 +271,8 @@ class DocumentUploadService:
             ("version_id", version_id),
             ("job_id", job_id),
             ("sha256", sha256),
+            ("dataset_id", dataset_id),
+            ("dataset_manifest_key", dataset_manifest_key),
         ):
             if val:
                 item[key] = {"S": val}
@@ -281,6 +306,8 @@ class DocumentUploadService:
                 ("job_id", job_id),
                 ("sha256", sha256),
                 ("page_count", page_count),
+                ("dataset_id", dataset_id),
+                ("dataset_manifest_key", dataset_manifest_key),
             ):
                 if val is not None:
                     record[key] = val

@@ -3,19 +3,17 @@
 import logging
 from dataclasses import dataclass, field
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any, Literal
 
 from aws.infra import AWSClient
 from aws.s3 import S3Client
 from config import settings
+from phase1.datasets import TABULAR_EXTENSIONS
 from phase1.extraction.odl import ODLExtractionResult, PDFExtractor
 from phase1.extraction.office import _extract_docx, _extract_pptx
-from phase1.extraction.tabular import (
-    _decode_text,
-    _extract_csv,
-    _extract_xls,
-    _extract_xlsx,
-)
+from phase1.extraction.tabular import _decode_text
+from phase1.ingestion.datasets import extract_s3_dataset, publish_s3_dataset
 from phase1.ingestion.validation import PLAIN_TEXT_EXTENSIONS, validate_file_bytes
 
 __all__ = [
@@ -46,6 +44,8 @@ class ExtractedDocument:
     unresolved_images: tuple[dict[str, Any], ...] = ()
     extraction_status: Literal["complete", "incomplete", "failed"] = "complete"
     incomplete_reasons: tuple[str, ...] = ()
+    dataset_manifest_path: str | None = None
+    dataset_manifest_key: str | None = None
 
 
 @dataclass
@@ -60,14 +60,21 @@ class DocumentExtractor:
     source_version: str | None = None
     confidential: bool = False
     max_size_bytes: int | None = None
+    workspace_id: str | None = None
+    dataset_output_root: Path | None = None
+    expected_source_sha256: str | None = None
     extension: str = field(init=False)
 
     def __post_init__(self) -> None:
         self.extension = Path(self.s3_key).suffix.lower()
-        self.s3_bucket = self.s3_bucket or settings.S3_BUCKET_NAME
+        tabular = self.extension in TABULAR_EXTENSIONS
+        default_bucket = (
+            self.s3_client.bucket_name if tabular and self.s3_client is not None else settings.S3_BUCKET_NAME
+        )
+        self.s3_bucket = self.s3_bucket or default_bucket
         if self.s3_client is None:
             s3_boto = self.aws_client.s3() if self.aws_client is not None else None
-            self.s3_client = S3Client(s3_client=s3_boto, bucket_name=self.s3_bucket)
+            self.s3_client = S3Client(s3_client=s3_boto, bucket_name=default_bucket if tabular else self.s3_bucket)
 
     def extract_pdf(
         self,
@@ -102,18 +109,45 @@ class DocumentExtractor:
             return text, {"format": ext.lstrip("."), "encoding": encoding}, (
                 {"id": "text-1", "type": "text", "content": text},
             )
-        if ext == ".csv":
-            return _extract_csv(raw)
-        if ext in {".xlsx", ".xlsm"}:
-            return _extract_xlsx(raw)
-        if ext == ".xls":
-            return _extract_xls(raw)
         if ext == ".docx":
             return _extract_docx(raw)
         if ext == ".pptx":
             return _extract_pptx(raw)
 
         raise ValueError(f"Unsupported file extension: {ext}")
+
+    def _extract_tabular(self, limit: int) -> ExtractedDocument:
+        with TemporaryDirectory(prefix="phase1-datasets-") as temporary:
+            dataset = extract_s3_dataset(
+                self.s3_client, self.dataset_output_root or Path(temporary),
+                bucket=self.s3_bucket, key=self.s3_key, workspace_id=self.workspace_id,
+                document_id=self.document_id, max_bytes=limit, source_version=self.source_version,
+                expected_sha256=self.expected_source_sha256,
+            )
+            artifact = dataset.artifact
+            if self.dataset_output_root is None:
+                manifest_key = publish_s3_dataset(self.s3_client, artifact)
+                manifest_path = None
+            else:
+                manifest_key = None
+                manifest_path = str(artifact.directory / "dataset.json")
+            complete = artifact.manifest.coverage == "complete"
+            return ExtractedDocument(
+                s3_key=dataset.source.key,
+                s3_bucket=dataset.source.bucket,
+                extension=self.extension,
+                content=artifact.markdown,
+                document_id=artifact.manifest.document_id,
+                content_type=dataset.source.content_type,
+                size_bytes=artifact.manifest.source_bytes,
+                source_version=artifact.manifest.source_version,
+                native_structure=artifact.manifest.model_dump(mode="json"),
+                ordered_blocks=artifact.ordered_blocks(),
+                extraction_status="complete" if complete else "incomplete",
+                incomplete_reasons=() if complete else ("dataset_partial_coverage",),
+                dataset_manifest_path=manifest_path,
+                dataset_manifest_key=manifest_key,
+            )
 
     def extract(self) -> ExtractedDocument:
         """Validate, extract content from S3, and return it in ExtractedDocument format."""
@@ -147,6 +181,8 @@ class DocumentExtractor:
             )
 
         limit = self.max_size_bytes if self.max_size_bytes is not None else settings.PDF_MAX_SIZE_BYTES
+        if self.extension in TABULAR_EXTENSIONS:
+            return self._extract_tabular(limit)
         obj = self.s3_client.get_bounded(self.s3_key, max_bytes=limit, bucket_name=self.s3_bucket)
         validated = validate_file_bytes(
             obj.body,

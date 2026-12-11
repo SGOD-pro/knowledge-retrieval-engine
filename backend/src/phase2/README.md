@@ -50,5 +50,15 @@ handlers, with no CLI or `argparse` dependencies in `src/phase2`.
 
 Benchmark-specific qualification scripts live outside `src/phase2` under
 `backend/scripts/qualify_titan_embeddings.py` and
-`backend/scripts/titan_qualification_specs.py`. Hybrid RRF, reranking, OKF, and
-the Workspace Knowledge Map belong to later features.
+`backend/scripts/titan_qualification_specs.py`. Hybrid RRF and the Workspace Knowledge Map belong to later features.
+
+## Structured dataset handoff
+
+Phase 1 owns extraction and the OKF descriptor. A Phase 2 consumer can use
+`phase1.datasets.load_dataset` with the authorized workspace, document and source
+version to verify the artifact hashes, then read the schema or stream typed
+records from the artifact. The consumer uses the descriptor for schema discovery.
+The record stream carries the complete typed source for future execution.
+Existing chunking, embedding, dense and BM25 code paths are independent of this
+handoff. See the [DatasetProvider contract](../../REFACTOR.md#future-datasetprovider-capabilities)
+for future registration and connector requirements.

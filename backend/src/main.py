@@ -15,6 +15,7 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Any
+from uuid import NAMESPACE_URL, uuid5
 
 import requests
 
@@ -26,6 +27,7 @@ if str(_SRC_DIR) not in sys.path:
 from aws.bedrock import BedrockClient
 from aws.infra import AWSClient
 from aws.payroll import Usage, UsageLedger
+from phase1.datasets import TABULAR_EXTENSIONS, extract_dataset
 from phase1.extraction.service import DocumentExtractor
 from phase1.ingestion.upload import DocumentUploadService
 from phase1.publication import publication_version
@@ -57,14 +59,10 @@ SUPPORTED_EXTENSIONS = frozenset(
         ".pdf",
         ".txt",
         ".md",
-        ".csv",
-        ".xlsx",
-        ".xlsm",
-        ".xls",
         ".docx",
         ".pptx",
     }
-)
+) | TABULAR_EXTENSIONS
 
 
 def _resolve_input_path(path: Path, data_dir: Path) -> Path:
@@ -211,6 +209,25 @@ def replay_document(source: Path, output: Path, *, source_pdf: Path | None = Non
     return {**_publish_artifacts(output, markdown, blocks), "llm_calls": 0}
 
 
+def _process_local_dataset(file_path: Path, output_dir: Path, workspace_id: str) -> dict[str, Any]:
+    document_id = str(uuid5(NAMESPACE_URL, f"local:{workspace_id}:{file_path.resolve()}"))
+    artifact = extract_dataset(
+        file_path, output_dir / "datasets", workspace_id=workspace_id, document_id=document_id,
+    )
+    manifest = artifact.manifest
+    return {
+        "filename": file_path.name,
+        "document_id": document_id,
+        "dataset_id": manifest.dataset_id,
+        "source_version": manifest.source_version,
+        "status": "COMPLETE" if manifest.coverage == "complete" else "PARTIAL",
+        "dataset_manifest_path": str(artifact.directory / "dataset.json"),
+        "markdown_path": str(artifact.directory / "dataset.md"),
+        "index_path": str(artifact.directory / "index.md"),
+        "llm_calls": 0,
+    }
+
+
 def process_document(
     file_path: Path,
     *,
@@ -227,7 +244,10 @@ def process_document(
     upload_cache: dict[str, dict[str, Any]] | None = None,
     upload_cache_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Run upload -> extract -> repair -> save outputs for a single document."""
+    """Extract a local dataset or run upload, extraction and publication for a document."""
+    if file_path.suffix.lower() in TABULAR_EXTENSIONS:
+        return _process_local_dataset(file_path, output_dir, workspace_id)
+
     cache = upload_cache if upload_cache is not None else {}
     file_digest = sha256(file_path.read_bytes()).hexdigest()
     cache_key = f"{workspace_id}:{file_digest}"
@@ -394,38 +414,41 @@ def orchestrate_phase1(
         return []
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    aws = aws_client or AWSClient()
-    uploader = upload_service or DocumentUploadService(aws_client=aws)
-    factory = bedrock_factory or (lambda: BedrockClient(aws.bedrock()))
-
+    aws, uploader = aws_client, upload_service
     cache_path = output_dir / "uploaded_docs.json"
     upload_cache = _load_upload_cache(cache_path)
 
     summaries: list[dict[str, Any]] = []
     for file_path in target_files:
         logger.info("orchestrate.processing file=%s", file_path)
-        summary = process_document(
-            file_path,
-            output_dir=output_dir,
-            workspace_id=workspace_id,
-            aws_client=aws,
-            upload_service=uploader,
-            bedrock_factory=factory,
-            budget=budget,
-            deterministic_only=deterministic_only,
-            hybrid=hybrid,
-            save_images=save_images,
-            confidential=confidential,
-            upload_cache=upload_cache,
-            upload_cache_path=cache_path,
-        )
+        if file_path.suffix.lower() in TABULAR_EXTENSIONS:
+            summary = _process_local_dataset(file_path, output_dir, workspace_id)
+        else:
+            aws = aws or AWSClient()
+            uploader = uploader or DocumentUploadService(aws_client=aws)
+            factory = bedrock_factory or (lambda: BedrockClient(aws.bedrock()))
+            summary = process_document(
+                file_path,
+                output_dir=output_dir,
+                workspace_id=workspace_id,
+                aws_client=aws,
+                upload_service=uploader,
+                bedrock_factory=factory,
+                budget=budget,
+                deterministic_only=deterministic_only,
+                hybrid=hybrid,
+                save_images=save_images,
+                confidential=confidential,
+                upload_cache=upload_cache,
+                upload_cache_path=cache_path,
+            )
         summaries.append(summary)
         logger.info(
-            "orchestrate.completed file=%s status=%s md=%s blocks=%s",
+            "orchestrate.completed file=%s status=%s md=%s artifact=%s",
             file_path.name,
             summary["status"],
             summary["markdown_path"],
-            summary["blocks_path"],
+            summary.get("dataset_manifest_path") or summary["blocks_path"],
         )
     return summaries
 
@@ -435,7 +458,7 @@ def main(argv: list[str] | None = None) -> None:
         level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
     )
     parser = argparse.ArgumentParser(
-        description="Run upload, extraction, repair and context-aware chunking.",
+        description="Extract local tabular datasets or upload, repair and chunk documents.",
     )
     parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
     parser.add_argument(
