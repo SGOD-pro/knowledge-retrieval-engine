@@ -101,32 +101,76 @@ class KnowledgeMapStore(Discovery):
             _compact(edge.model_dump_json())
         digest = sha256(validated.model_dump_json().encode()).hexdigest()
         with self._write():
-            self._conn.execute(
-                """INSERT INTO map_snapshots_v1 VALUES (?, ?, ?, ?, ?, ?, ?)
-                   ON CONFLICT(workspace, document, source_version, publication) DO UPDATE SET
-                   digest=excluded.digest, summary=excluded.summary, document_json=excluded.document_json""",
-                (
-                    validated.workspace_id,
-                    validated.document_id,
-                    validated.source_version,
-                    validated.published_version,
-                    digest,
-                    summary_json,
-                    validated.model_dump_json(),
-                ),
-            )
+            existing = self._conn.execute(
+                "SELECT document_json FROM map_snapshots_v1 "
+                "WHERE workspace=? AND document=? AND source_version=? AND publication=? AND digest=?",
+                (validated.workspace_id, validated.document_id, validated.source_version,
+                 validated.published_version, digest),
+            ).fetchone()
+            if existing is None:
+                self._conn.execute(
+                    "INSERT INTO map_snapshots_v1 VALUES (?, ?, ?, ?, ?, ?, ?)",
+                    (
+                        validated.workspace_id,
+                        validated.document_id,
+                        validated.source_version,
+                        validated.published_version,
+                        digest,
+                        summary_json,
+                        validated.model_dump_json(),
+                    ),
+                )
         return StagedMap(validated, row["revision"] if row else 0)
 
     def get_snapshot(
-        self, workspace_id: str, document_id: str, source_version: str, published_version: str,
+        self,
+        workspace_id: str,
+        document_id: str,
+        source_version: str,
+        published_version: str,
+        *,
+        digest: str | None = None,
     ) -> SourceSummary | None:
-        """Read a committed generation snapshot directly without requiring map_sources_v1 promotion."""
+        """Read an immutable generation snapshot without requiring map_sources_v1 promotion."""
         with self._lock:
-            row = self._conn.execute(
-                "SELECT summary FROM map_snapshots_v1 WHERE workspace=? AND document=? AND source_version=? AND publication=?",
-                (workspace_id, document_id, source_version, published_version),
-            ).fetchone()
+            if digest is not None:
+                row = self._conn.execute(
+                    "SELECT summary FROM map_snapshots_v1 "
+                    "WHERE workspace=? AND document=? AND source_version=? AND publication=? AND digest=?",
+                    (workspace_id, document_id, source_version, published_version, digest),
+                ).fetchone()
+            else:
+                row = self._conn.execute(
+                    "SELECT summary FROM map_snapshots_v1 "
+                    "WHERE workspace=? AND document=? AND source_version=? AND publication=? LIMIT 1",
+                    (workspace_id, document_id, source_version, published_version),
+                ).fetchone()
             return SourceSummary.model_validate_json(row["summary"]) if row else None
+
+    def get_snapshot_document(
+        self,
+        workspace_id: str,
+        document_id: str,
+        source_version: str,
+        published_version: str,
+        *,
+        digest: str | None = None,
+    ) -> DocumentMap | None:
+        """Read a committed generation DocumentMap directly from immutable snapshot storage."""
+        with self._lock:
+            if digest is not None:
+                row = self._conn.execute(
+                    "SELECT document_json FROM map_snapshots_v1 "
+                    "WHERE workspace=? AND document=? AND source_version=? AND publication=? AND digest=?",
+                    (workspace_id, document_id, source_version, published_version, digest),
+                ).fetchone()
+            else:
+                row = self._conn.execute(
+                    "SELECT document_json FROM map_snapshots_v1 "
+                    "WHERE workspace=? AND document=? AND source_version=? AND publication=? LIMIT 1",
+                    (workspace_id, document_id, source_version, published_version),
+                ).fetchone()
+            return DocumentMap.model_validate_json(row["document_json"]) if row else None
 
     def publish(self, staged: StagedMap) -> SourceSummary:
         """Publish only if its staged document revision still matches the database."""

@@ -185,6 +185,7 @@ def _build_env(tmp_path: Path):
         dense_store=dense_store,
         lexical_store=lexical_store,
         dataset_provider=provider,
+        dataset_registry=registry,
     )
     return {
         "commits": commit_store,
@@ -648,3 +649,130 @@ def test_dataset_restart_recovery_idempotent_replay_and_bm25_generation_cache(tm
     assert env2["reader"].search_lexical("ws-a", "Throughput") == []
     assert bm25_builds["count"] == 1
     _close_env(env2)
+
+
+def test_immutable_snapshots_reject_conflicting_upsert_and_keep_committed_intact(tmp_path):
+    env = _build_env(tmp_path)
+    d1 = _prepare_cached_doc_dir(
+        tmp_path / "v1", name="doc_imm", source_version="sv1", published_version="pv1",
+        body_text="Immutable snapshot v1.", cache_path=env["cache"],
+    )
+    pub1 = env["pipeline"].publish_document(d1, workspace_id="ws-a")
+    assert pub1.status == "PUBLISHED"
+
+    # Staging a DIFFERENT DocumentMap under the same (sv1, pv1) never modifies pub1's committed snapshot.
+    from phase2.knowledge_map.builder import build_document_map
+
+    dmap = build_document_map(
+        d1, workspace_id="ws-a", dense_result=pub1.dense_result, dense_store=env["dense"],
+        lexical_result=pub1.bm25_result, lexical_store=env["lexical"],
+    )
+    altered_sec = dmap.sections[0].model_copy(update={"title": "Tampered", "heading_path": ("Tampered",)})
+    env["map"].stage(dmap.model_copy(update={"sections": (altered_sec,)}))
+
+    # Original committed snapshot referenced by CommitPointer remains 100% untouched.
+    snap = env["map"].get_snapshot_document(
+        "ws-a", "doc_imm", "sv1", "pv1", digest=pub1.commit_pointer.knowledge_map_digest,
+    )
+    assert snap is not None and snap.sections[0].title == "Financial Summary"
+
+    # Attempt to overwrite an existing dataset_generations entry with different content fails.
+    csv1 = tmp_path / "imm.csv"
+    csv1.write_text("A,B\n1,2\n", encoding="utf-8")
+    ds1 = env["pipeline"].publish_dataset(
+        workspace_id="ws-a", document_id="ds_imm", source_path=csv1,
+        artifact_output_root=tmp_path / "art", header_policy="first_row",
+    )
+    assert ds1.status == "DEGRADED"
+    with pytest.raises(ValueError, match="Immutable"):
+        env["registry"].stage_generation(
+            ds1.dataset_registration.artifact_dir,
+            workspace_id="ws-a",
+            document_id="ds_imm",
+            source_version=ds1.commit_pointer.source_version,
+            published_generation="different-gen",
+        )
+    _close_env(env)
+
+
+def test_commit_aware_knowledge_map_discovery_without_post_commit_promotion(tmp_path, monkeypatch):
+    env = _build_env(tmp_path)
+    d1 = _prepare_cached_doc_dir(
+        tmp_path / "d1", name="doc_disc", source_version="sv1", published_version="pv1",
+        body_text="Discoverable narrative body.", cache_path=env["cache"],
+    )
+    csv1 = tmp_path / "disc.csv"
+    csv1.write_text("Revenue,Quarter\n100,Q1\n", encoding="utf-8")
+
+    # Block post-commit map.publish and registry.register completely.
+    monkeypatch.setattr(env["map"], "publish", lambda *a, **kw: (_ for _ in ()).throw(RuntimeError("no map.publish")))
+    monkeypatch.setattr(env["registry"], "register", lambda *a, **kw: (_ for _ in ()).throw(RuntimeError("no register")))
+
+    pub_doc = env["pipeline"].publish_document(d1, workspace_id="ws-a")
+    pub_ds = env["pipeline"].publish_dataset(
+        workspace_id="ws-a", document_id="ds_disc", source_path=csv1,
+        artifact_output_root=tmp_path / "art", header_policy="first_row",
+    )
+    assert pub_doc.status == "PUBLISHED" and pub_ds.status == "DEGRADED"
+
+    reader = env["reader"]
+    assert len(reader.find_sections("ws-a", "Financial").items) == 1
+    assert len(reader.find_columns("ws-a", "Revenue").items) == 1
+    assert len(reader.list_sheets("ws-a", "ds_disc").items) == 1
+    assert len(reader.list_evidence("ws-a", "doc_disc").items) == 1
+    assert reader.resolve_sheet("ws-a", "ds_disc", 1) is not None
+    assert reader.capabilities("ws-a", "ds_disc").dataset.capabilities.schema_discovery is True
+    _close_env(env)
+
+
+def test_automatic_reader_pin_and_post_commit_restart_reconciliation(tmp_path, monkeypatch):
+    env = _build_env(tmp_path)
+    d1 = _prepare_cached_doc_dir(
+        tmp_path / "p1", name="doc_rec", source_version="sv1", published_version="pv1",
+        body_text="Initial commit text.", cache_path=env["cache"],
+    )
+
+    # Simulate process crash (BaseException) right after CommitPointer.commit before ExecutionState settles.
+    real_save_state = env["commits"].save_execution_state
+    committed_once = {"done": False}
+
+    def _commit_then_crash_state(state):
+        if state.status == "COMMITTED" and not committed_once["done"]:
+            committed_once["done"] = True
+            raise SystemExit("crash before execution state settlement")
+        return real_save_state(state)
+
+    monkeypatch.setattr(env["commits"], "save_execution_state", _commit_then_crash_state)
+    with pytest.raises(SystemExit, match="crash before execution state settlement"):
+        env["pipeline"].publish_document(d1, workspace_id="ws-a")
+    monkeypatch.undo()
+
+    # Restart: ExecutionState is still IN_PROGRESS, but CommitPointer is already committed.
+    _close_env(env)
+    reopened = _build_env(tmp_path)
+    stage_calls = {"n": 0}
+
+    def _should_not_redo(state):
+        stage_calls["n"] += 1
+
+    reconciled = reopened["pipeline"].publish_document(d1, workspace_id="ws-a", stage_runner=_should_not_redo)
+    assert reconciled.status == "PUBLISHED"
+    assert stage_calls["n"] == 0
+
+    # Automatic reader pin acquisition & release during CommittedSnapshotReader reads.
+    pins_observed = []
+    real_pin = reopened["commits"].pinned_pointer
+
+    from contextlib import contextmanager
+
+    @contextmanager
+    def _spy_pin(workspace_id, document_id):
+        with real_pin(workspace_id, document_id) as ptr:
+            pins_observed.append(reopened["commits"].protected_generations(workspace_id, document_id))
+            yield ptr
+
+    monkeypatch.setattr(reopened["commits"], "pinned_pointer", _spy_pin)
+    assert reopened["reader"].get_source("ws-a", "doc_rec") is not None
+    assert len(pins_observed) == 1
+    assert reconciled.commit_pointer.bm25_generation in pins_observed[0]
+    _close_env(reopened)

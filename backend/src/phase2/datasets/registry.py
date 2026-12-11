@@ -216,14 +216,28 @@ class DatasetRegistry:
             "registered_at": reg.registered_at,
         })
         with self._lock, self._write_transaction():
+            existing = self._conn.execute(
+                """
+                SELECT published_generation, registration_json FROM dataset_generations
+                WHERE workspace_id = ? AND dataset_id = ? AND artifact_id = ? AND source_version = ?
+                """,
+                (workspace_id, reg.dataset_id, reg.artifact_id, reg.source_version),
+            ).fetchone()
+            if existing is not None:
+                prev_raw = json.loads(existing["registration_json"])
+                new_raw = json.loads(payload)
+                prev_raw.pop("registered_at", None)
+                new_raw.pop("registered_at", None)
+                if existing["published_generation"] != reg.published_generation or prev_raw != new_raw:
+                    raise ValueError(
+                        "Immutable dataset generation already exists with different generation or metadata"
+                    )
+                return reg
             self._conn.execute(
                 """
                 INSERT INTO dataset_generations
                     (workspace_id, dataset_id, artifact_id, source_version, published_generation, registration_json)
                 VALUES (?, ?, ?, ?, ?, ?)
-                ON CONFLICT(workspace_id, dataset_id, artifact_id, source_version) DO UPDATE SET
-                    published_generation = excluded.published_generation,
-                    registration_json = excluded.registration_json
                 """,
                 (workspace_id, reg.dataset_id, reg.artifact_id, reg.source_version, reg.published_generation, payload),
             )

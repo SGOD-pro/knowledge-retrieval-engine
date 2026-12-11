@@ -262,10 +262,15 @@ class CombinedBaselinePipeline:
                 failure_reason="Document publication is blocked by deletion or revocation fence",
             )
         if (
-            state.status == "COMMITTED"
-            and previous_pointer is not None
+            previous_pointer is not None
+            and previous_pointer.status != "DELETED"
             and (previous_pointer.source_version, previous_pointer.published_version) == (source_version, published_version)
+            and (state.status == "COMMITTED" or previous_pointer.publication_id == state.publication_id)
         ):
+            if state.status != "COMMITTED":
+                state.status = "COMMITTED"
+                state.updated_at = _utc_now()
+                self._commits.save_execution_state(state)
             summary = self._map.get_snapshot(workspace_id, document_id, source_version, published_version)
             return PipelineResult(
                 status="DEGRADED" if previous_pointer.status == "DEGRADED" else "PUBLISHED",

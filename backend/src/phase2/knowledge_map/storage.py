@@ -54,6 +54,6 @@ CREATE TABLE IF NOT EXISTS map_snapshots_v1 (
     digest TEXT NOT NULL,
     summary TEXT NOT NULL,
     document_json TEXT NOT NULL,
-    PRIMARY KEY (workspace, document, source_version, publication)
+    PRIMARY KEY (workspace, document, source_version, publication, digest)
 );
 """

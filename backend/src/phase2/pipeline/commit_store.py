@@ -4,19 +4,30 @@ from __future__ import annotations
 
 import sqlite3
 import threading
+import uuid
+from collections.abc import Iterator
+from contextlib import contextmanager
+from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
 
 from phase2.datasets.contracts import RecordPage, SheetProfile
 from phase2.datasets.provider import JsonlDatasetProvider
+from phase2.datasets.registry import DatasetRegistry
 from phase2.indexing.contracts import DenseIndexConfig, DenseIndexSearchHit
 from phase2.indexing.lexical_contracts import LexicalSearchHit
 from phase2.indexing.lexical_service import search_lexical_index
 from phase2.indexing.lexical_store import BM25LexicalIndexStore
 from phase2.indexing.service import search_dense_index
 from phase2.indexing.store import QdrantDenseIndexStore
-from phase2.knowledge_map.contracts import SourceSummary
+from phase2.knowledge_map.contracts import (
+    DocumentMap,
+    EndpointRef,
+    IndexRef,
+    SourceSummary,
+    VersionedEndpoint,
+)
+from phase2.knowledge_map.discovery import NodeHit, Page, RelationshipHit
 from phase2.knowledge_map.store import KnowledgeMapStore
 from phase2.pipeline.contracts import (
     CommitPointer,
@@ -299,6 +310,89 @@ class PublicationCommitStore:
                         protected.add(st.staged_bm25_gen)
             return protected
 
+    @contextmanager
+    def pinned_pointer(self, workspace_id: str, document_id: str) -> Iterator[CommitPointer | None]:
+        """Atomically acquire CommitPointer and pin its generations before yielding."""
+        pin_ids: list[str] = []
+        with self._lock:
+            self._conn.execute("BEGIN IMMEDIATE")
+            try:
+                row = self._conn.execute(
+                    "SELECT pointer_json FROM commit_pointers_v1 WHERE workspace_id=? AND document_id=?",
+                    (workspace_id, document_id),
+                ).fetchone()
+                pointer = None if row is None else CommitPointer.model_validate_json(row["pointer_json"])
+                if pointer is not None and pointer.status != "DELETED":
+                    now = _utc_now()
+                    for gen in (pointer.dense_generation, pointer.bm25_generation):
+                        if gen:
+                            pid = f"auto:{uuid.uuid4().hex[:16]}"
+                            pin_ids.append(pid)
+                            self._conn.execute(
+                                "INSERT INTO reader_pins_v1 (pin_id, workspace_id, document_id, generation, pinned_at) "
+                                "VALUES (?, ?, ?, ?, ?)",
+                                (pid, workspace_id, document_id, gen, now),
+                            )
+                self._conn.commit()
+            except BaseException:
+                self._conn.rollback()
+                raise
+        try:
+            yield pointer
+        finally:
+            if pin_ids:
+                with self._lock:
+                    self._conn.execute("BEGIN IMMEDIATE")
+                    try:
+                        self._conn.executemany("DELETE FROM reader_pins_v1 WHERE pin_id=?", [(pid,) for pid in pin_ids])
+                        self._conn.commit()
+                    except BaseException:
+                        self._conn.rollback()
+                        raise
+
+    @contextmanager
+    def pinned_workspace_pointers(self, workspace_id: str) -> Iterator[tuple[CommitPointer, ...]]:
+        """Atomically acquire active workspace CommitPointers and pin all their generations."""
+        pin_ids: list[str] = []
+        with self._lock:
+            self._conn.execute("BEGIN IMMEDIATE")
+            try:
+                rows = self._conn.execute(
+                    "SELECT pointer_json FROM commit_pointers_v1 WHERE workspace_id=? ORDER BY document_id",
+                    (workspace_id,),
+                ).fetchall()
+                pointers = tuple(
+                    p for p in (CommitPointer.model_validate_json(r["pointer_json"]) for r in rows)
+                    if p.status != "DELETED"
+                )
+                now = _utc_now()
+                for pointer in pointers:
+                    for gen in (pointer.dense_generation, pointer.bm25_generation):
+                        if gen:
+                            pid = f"auto:{uuid.uuid4().hex[:16]}"
+                            pin_ids.append(pid)
+                            self._conn.execute(
+                                "INSERT INTO reader_pins_v1 (pin_id, workspace_id, document_id, generation, pinned_at) "
+                                "VALUES (?, ?, ?, ?, ?)",
+                                (pid, workspace_id, pointer.document_id, gen, now),
+                            )
+                self._conn.commit()
+            except BaseException:
+                self._conn.rollback()
+                raise
+        try:
+            yield pointers
+        finally:
+            if pin_ids:
+                with self._lock:
+                    self._conn.execute("BEGIN IMMEDIATE")
+                    try:
+                        self._conn.executemany("DELETE FROM reader_pins_v1 WHERE pin_id=?", [(pid,) for pid in pin_ids])
+                        self._conn.commit()
+                    except BaseException:
+                        self._conn.rollback()
+                        raise
+
 
 class CommittedSnapshotReader:
     """Resolves Knowledge Map, Dense, BM25, and Dataset reads strictly through CommitPointer."""
@@ -311,6 +405,7 @@ class CommittedSnapshotReader:
         dense_store: QdrantDenseIndexStore | None = None,
         lexical_store: BM25LexicalIndexStore | None = None,
         dataset_provider: JsonlDatasetProvider | None = None,
+        dataset_registry: DatasetRegistry | None = None,
         dense_config: DenseIndexConfig | None = None,
     ) -> None:
         self._commits = commit_store
@@ -318,23 +413,37 @@ class CommittedSnapshotReader:
         self._dense = dense_store
         self._lexical = lexical_store
         self._provider = dataset_provider
+        self._registry = dataset_registry
         self._dense_config = dense_config or DenseIndexConfig()
 
-    def get_source(self, workspace_id: str, document_id: str) -> SourceSummary | None:
-        pointer = self._commits.get_pointer(workspace_id, document_id)
-        if pointer is None or pointer.status == "DELETED":
-            return None
-        snapshot = self._map.get_snapshot(
-            workspace_id, document_id, pointer.source_version, pointer.published_version,
+    def _snapshot_doc(self, pointer: CommitPointer) -> DocumentMap | None:
+        return self._map.get_snapshot_document(
+            pointer.workspace_id,
+            pointer.document_id,
+            pointer.source_version,
+            pointer.published_version,
+            digest=pointer.knowledge_map_digest,
         )
-        if snapshot is not None:
-            return snapshot
-        source = self._map.get_source(workspace_id, document_id)
-        if source is None:
-            return None
-        if (source.source_version, source.published_version) != (pointer.source_version, pointer.published_version):
-            return None
-        return source
+
+    def get_source(self, workspace_id: str, document_id: str) -> SourceSummary | None:
+        with self._commits.pinned_pointer(workspace_id, document_id) as pointer:
+            if pointer is None or pointer.status == "DELETED":
+                return None
+            snapshot = self._map.get_snapshot(
+                workspace_id,
+                document_id,
+                pointer.source_version,
+                pointer.published_version,
+                digest=pointer.knowledge_map_digest,
+            )
+            if snapshot is not None:
+                return snapshot
+            source = self._map.get_source(workspace_id, document_id)
+            if source is None:
+                return None
+            if (source.source_version, source.published_version) != (pointer.source_version, pointer.published_version):
+                return None
+            return source
 
     def search_dense(
         self,
@@ -345,49 +454,303 @@ class CommittedSnapshotReader:
     ) -> list[DenseIndexSearchHit]:
         if self._dense is None:
             return []
-        committed = [p.dense_generation for p in self._commits.list_active_pointers(workspace_id) if p.dense_generation]
-        if not committed:
-            return []
-        return search_dense_index(
-            query_vector,
-            workspace_id=workspace_id,
-            store=self._dense,
-            config=self._dense_config,
-            limit=top_k,
-            allowed_generations=committed,
-        )
+        with self._commits.pinned_workspace_pointers(workspace_id) as pointers:
+            committed = [p.dense_generation for p in pointers if p.dense_generation]
+            if not committed:
+                return []
+            return search_dense_index(
+                query_vector,
+                workspace_id=workspace_id,
+                store=self._dense,
+                config=self._dense_config,
+                limit=top_k,
+                allowed_generations=committed,
+            )
 
     def search_lexical(self, workspace_id: str, query: str, *, top_k: int = 10) -> list[LexicalSearchHit]:
         if self._lexical is None:
             return []
-        gen_by_doc = {
-            p.search_key: p.bm25_generation
-            for p in self._commits.list_active_pointers(workspace_id)
-            if p.bm25_generation
-        }
-        if not gen_by_doc:
-            return []
-        return search_lexical_index(
-            query,
-            workspace_id=workspace_id,
-            store=self._lexical,
-            limit=top_k,
-            generation_by_document=gen_by_doc,
-        )
+        with self._commits.pinned_workspace_pointers(workspace_id) as pointers:
+            gen_by_doc = {p.search_key: p.bm25_generation for p in pointers if p.bm25_generation}
+            if not gen_by_doc:
+                return []
+            return search_lexical_index(
+                query,
+                workspace_id=workspace_id,
+                store=self._lexical,
+                limit=top_k,
+                generation_by_document=gen_by_doc,
+            )
+
+    def find_sections(
+        self, workspace_id: str, query: str, *, document_id: str | None = None, limit: int = 50,
+    ) -> Page[NodeHit, tuple[str, str]]:
+        q = query.casefold()
+        hits: list[NodeHit] = []
+        with self._commits.pinned_workspace_pointers(workspace_id) as pointers:
+            for p in pointers:
+                if document_id is not None and p.document_id != document_id:
+                    continue
+                doc = self._snapshot_doc(p)
+                if doc is None:
+                    continue
+                for sec in doc.sections:
+                    if not q or q in sec.title.casefold():
+                        ref = VersionedEndpoint(
+                            workspace_id=workspace_id, document_id=doc.document_id,
+                            source_version=doc.source_version, published_version=doc.published_version,
+                            endpoint=EndpointRef(kind="section", id=sec.id),
+                        )
+                        hits.append(NodeHit(ref, sec))
+        return Page(tuple(hits[:limit]), None)
+
+    def find_columns(
+        self, workspace_id: str, query: str, *, document_id: str | None = None, limit: int = 50,
+    ) -> Page[NodeHit, tuple[str, str]]:
+        q = query.casefold()
+        hits: list[NodeHit] = []
+        with self._commits.pinned_workspace_pointers(workspace_id) as pointers:
+            for p in pointers:
+                if document_id is not None and p.document_id != document_id:
+                    continue
+                doc = self._snapshot_doc(p)
+                if doc is None:
+                    continue
+                for sheet in doc.sheets:
+                    for col in sheet.columns:
+                        if not q or q in col.name.casefold():
+                            ref = VersionedEndpoint(
+                                workspace_id=workspace_id, document_id=doc.document_id,
+                                source_version=doc.source_version, published_version=doc.published_version,
+                                endpoint=EndpointRef(kind="column", id=col.id),
+                            )
+                            hits.append(NodeHit(ref, col, sheet_id=sheet.id))
+        return Page(tuple(hits[:limit]), None)
+
+    def list_sheets(self, workspace_id: str, document_id: str, *, limit: int = 50) -> Page[NodeHit, tuple[str, str]]:
+        with self._commits.pinned_pointer(workspace_id, document_id) as pointer:
+            if pointer is None or pointer.status == "DELETED":
+                return Page((), None)
+            doc = self._snapshot_doc(pointer)
+            if doc is None:
+                return Page((), None)
+            hits = tuple(
+                NodeHit(
+                    VersionedEndpoint(
+                        workspace_id=workspace_id, document_id=doc.document_id,
+                        source_version=doc.source_version, published_version=doc.published_version,
+                        endpoint=EndpointRef(kind="sheet", id=sheet.id),
+                    ),
+                    sheet,
+                )
+                for sheet in doc.sheets[:limit]
+            )
+            return Page(hits, None)
+
+    def list_evidence(self, workspace_id: str, document_id: str, *, limit: int = 50) -> Page[NodeHit, tuple[str, str]]:
+        with self._commits.pinned_pointer(workspace_id, document_id) as pointer:
+            if pointer is None or pointer.status == "DELETED":
+                return Page((), None)
+            doc = self._snapshot_doc(pointer)
+            if doc is None:
+                return Page((), None)
+            hits = tuple(
+                NodeHit(
+                    VersionedEndpoint(
+                        workspace_id=workspace_id, document_id=doc.document_id,
+                        source_version=doc.source_version, published_version=doc.published_version,
+                        endpoint=EndpointRef(kind="evidence", id=ev.id),
+                    ),
+                    ev,
+                )
+                for ev in doc.evidence[:limit]
+            )
+            return Page(hits, None)
+
+    def resolve_sheet(self, workspace_id: str, document_id: str, reference: str | int | None) -> NodeHit | None:
+        with self._commits.pinned_pointer(workspace_id, document_id) as pointer:
+            if pointer is None or pointer.status == "DELETED":
+                return None
+            doc = self._snapshot_doc(pointer)
+            if doc is None:
+                return None
+            match = None
+            if reference is None:
+                if len(doc.sheets) == 1:
+                    match = doc.sheets[0]
+            elif type(reference) is int:
+                match = next((s for s in doc.sheets if s.source_sheet == reference), None)
+            elif isinstance(reference, str):
+                match = next((s for s in doc.sheets if s.id == reference or s.name == reference), None)
+            if match is None:
+                return None
+            return NodeHit(
+                VersionedEndpoint(
+                    workspace_id=workspace_id, document_id=doc.document_id,
+                    source_version=doc.source_version, published_version=doc.published_version,
+                    endpoint=EndpointRef(kind="sheet", id=match.id),
+                ),
+                match,
+            )
+
+    def resolve_evidence(self, workspace_id: str, reference: VersionedEndpoint) -> NodeHit | None:
+        if workspace_id != reference.workspace_id:
+            raise ValueError("Knowledge Map reference belongs to another workspace")
+        with self._commits.pinned_pointer(workspace_id, reference.document_id) as pointer:
+            if pointer is None or pointer.status == "DELETED":
+                return None
+            if (pointer.source_version, pointer.published_version) != (
+                reference.source_version, reference.published_version,
+            ):
+                return None
+            doc = self._snapshot_doc(pointer)
+            if doc is None:
+                return None
+            kind = reference.endpoint.kind
+            eid = reference.endpoint.id
+            if kind == "section":
+                node = next((s for s in doc.sections if s.id == eid), None)
+            elif kind == "evidence":
+                node = next((e for e in doc.evidence if e.id == eid), None)
+            elif kind == "block":
+                node = next((b for b in doc.blocks if b.id == eid), None)
+            elif kind == "sheet":
+                node = next((s for s in doc.sheets if s.id == eid), None)
+            elif kind == "column":
+                for sheet in doc.sheets:
+                    col = next((c for c in sheet.columns if c.id == eid), None)
+                    if col is not None:
+                        return NodeHit(reference, col, sheet_id=sheet.id)
+                return None
+            else:
+                return None
+            return None if node is None else NodeHit(reference, node)
+
+    def resolve_index_input(
+        self,
+        workspace_id: str,
+        document_id: str,
+        *,
+        source_version: str,
+        published_version: str,
+        input_id: str,
+        index_generation: str | None = None,
+    ) -> NodeHit | None:
+        with self._commits.pinned_pointer(workspace_id, document_id) as pointer:
+            if pointer is None or pointer.status == "DELETED":
+                return None
+            if (pointer.source_version, pointer.published_version) != (source_version, published_version):
+                return None
+            if index_generation is not None and index_generation not in {
+                pointer.dense_generation, pointer.bm25_generation,
+            }:
+                return None
+            doc = self._snapshot_doc(pointer)
+            if doc is None:
+                return None
+            ev = next((e for e in doc.evidence if input_id in e.embedding_input_ids), None)
+            if ev is None:
+                return None
+            ref = VersionedEndpoint(
+                workspace_id=workspace_id, document_id=doc.document_id,
+                source_version=doc.source_version, published_version=doc.published_version,
+                endpoint=EndpointRef(kind="evidence", id=ev.id),
+            )
+            return NodeHit(ref, ev)
+
+    def relationships(
+        self, workspace_id: str, reference: VersionedEndpoint, *, limit: int = 50,
+    ) -> Page[RelationshipHit, str]:
+        if self.resolve_evidence(workspace_id, reference) is None:
+            return Page((), None)
+        with self._commits.pinned_pointer(workspace_id, reference.document_id) as pointer:
+            if pointer is None or pointer.status == "DELETED":
+                return Page((), None)
+            doc = self._snapshot_doc(pointer)
+            if doc is None:
+                return Page((), None)
+            hits = tuple(
+                RelationshipHit(f"local:{idx}", edge)
+                for idx, edge in enumerate(doc.edges)
+                if edge.source == reference.endpoint or edge.target == reference.endpoint
+            )
+            return Page(hits[:limit], None)
+
+    def capabilities(self, workspace_id: str, document_id: str) -> SourceSummary | None:
+        """Resolve committed capabilities strictly from CommitPointer and pre-commit generations."""
+        with self._commits.pinned_pointer(workspace_id, document_id) as pointer:
+            if pointer is None or pointer.status == "DELETED":
+                return None
+            summary = self._map.get_snapshot(
+                workspace_id,
+                document_id,
+                pointer.source_version,
+                pointer.published_version,
+                digest=pointer.knowledge_map_digest,
+            )
+            if summary is None:
+                return None
+            dense = (
+                IndexRef(
+                    status=pointer.dense_status,
+                    generation=pointer.dense_generation,
+                    digest=pointer.dense_digest,
+                    indexed_count=summary.dense.indexed_count,
+                )
+                if pointer.dense_generation
+                else IndexRef(reason="dense_publication_unavailable")
+            )
+            bm25 = (
+                IndexRef(
+                    status=pointer.bm25_status,
+                    generation=pointer.bm25_generation,
+                    digest=pointer.bm25_digest,
+                    indexed_count=summary.bm25.indexed_count,
+                )
+                if pointer.bm25_generation
+                else IndexRef(reason="bm25_publication_unavailable")
+            )
+            dataset = summary.dataset
+            if dataset is not None and self._registry is not None and pointer.dataset_id is not None:
+                reg = self._registry.get_dataset_generation(
+                    workspace_id,
+                    pointer.dataset_id,
+                    artifact_id=pointer.dataset_artifact_id or dataset.artifact_id,
+                    source_version=pointer.source_version,
+                )
+                if reg is None:
+                    caps = replace(
+                        dataset.capabilities,
+                        schema_discovery=False,
+                        record_streaming=False,
+                        column_projection=False,
+                        pagination=False,
+                        dense_discovery=False,
+                        lexical_discovery=False,
+                        exact_calculations=False,
+                    )
+                else:
+                    caps = replace(
+                        reg.capabilities,
+                        dense_discovery=dense.generation is not None,
+                        lexical_discovery=bm25.generation is not None,
+                    )
+                dataset = dataset.model_copy(update={"capabilities": caps})
+            return summary.model_copy(update={"dense": dense, "bm25": bm25, "dataset": dataset})
 
     def get_dataset_schema(
         self, workspace_id: str, document_id: str, sheet_ref: str | int | None = None,
     ) -> tuple[SheetProfile, tuple[str, ...]] | None:
-        pointer = self._commits.get_pointer(workspace_id, document_id)
-        if pointer is None or pointer.status == "DELETED" or pointer.dataset_id is None or self._provider is None:
-            return None
-        return self._provider.get_schema(
-            workspace_id,
-            pointer.dataset_id,
-            sheet_ref,
-            expected_artifact_id=pointer.dataset_artifact_id,
-            expected_source_version=pointer.source_version,
-        )
+        with self._commits.pinned_pointer(workspace_id, document_id) as pointer:
+            if pointer is None or pointer.status == "DELETED" or pointer.dataset_id is None or self._provider is None:
+                return None
+            return self._provider.get_schema(
+                workspace_id,
+                pointer.dataset_id,
+                sheet_ref,
+                expected_artifact_id=pointer.dataset_artifact_id,
+                expected_source_version=pointer.source_version,
+            )
 
     def read_dataset_page(
         self,
@@ -398,18 +761,18 @@ class CommittedSnapshotReader:
         page_size: int = 100,
         cursor: str | None = None,
     ) -> RecordPage | None:
-        pointer = self._commits.get_pointer(workspace_id, document_id)
-        if pointer is None or pointer.status == "DELETED" or pointer.dataset_id is None or self._provider is None:
-            return None
-        return self._provider.read_page(
-            workspace_id,
-            pointer.dataset_id,
-            sheet_ref,
-            page_size=page_size,
-            cursor=cursor,
-            expected_artifact_id=pointer.dataset_artifact_id,
-            expected_source_version=pointer.source_version,
-        )
+        with self._commits.pinned_pointer(workspace_id, document_id) as pointer:
+            if pointer is None or pointer.status == "DELETED" or pointer.dataset_id is None or self._provider is None:
+                return None
+            return self._provider.read_page(
+                workspace_id,
+                pointer.dataset_id,
+                sheet_ref,
+                page_size=page_size,
+                cursor=cursor,
+                expected_artifact_id=pointer.dataset_artifact_id,
+                expected_source_version=pointer.source_version,
+            )
 
 
 __all__ = ["CommittedSnapshotReader", "PublicationCommitStore"]
