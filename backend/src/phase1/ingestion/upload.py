@@ -4,13 +4,14 @@ import logging
 from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from typing import Mapping
 from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from aws.infra import AWSClient
 from aws.s3 import S3Client, S3Error, S3NotFoundError, S3ObjectTooLargeError
 from botocore.exceptions import BotoCoreError, ClientError
 from config import settings
-from phase1.datasets import TABULAR_EXTENSIONS
+from phase1.datasets import HeaderPolicy, TABULAR_EXTENSIONS
 from phase1.ingestion.datasets import extract_s3_dataset, publish_s3_dataset
 from phase1.ingestion.validation import (
     ALLOWED_PDF_MIME_TYPES,
@@ -112,6 +113,10 @@ class DocumentUploadService:
         *,
         s3_bucket: str | None = None,
         content_type: str | None = None,
+        header_policy: HeaderPolicy = "auto",
+        sheet_header_policies: Mapping[str | int, HeaderPolicy] | None = None,
+        schema_authorized: bool = True,
+        include_samples: bool = False,
     ) -> dict:
         """Steps 4-5: Verify bound S3 object, validate actual type/size, and save DynamoDB metadata."""
         bucket = s3_bucket or self.bucket_name
@@ -156,6 +161,10 @@ class DocumentUploadService:
                     dataset = extract_s3_dataset(
                         self.s3_client, Path(temporary), bucket=bucket, key=s3_key,
                         workspace_id=workspace_id, document_id=document_id, max_bytes=settings.PDF_MAX_SIZE_BYTES,
+                        header_policy=header_policy,
+                        sheet_header_policies=sheet_header_policies,
+                        schema_authorized=schema_authorized,
+                        include_samples=include_samples,
                     )
                     try:
                         manifest_key = publish_s3_dataset(self.s3_client, dataset.artifact)

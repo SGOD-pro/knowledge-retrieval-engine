@@ -4,12 +4,12 @@ import logging
 from dataclasses import dataclass, field
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import Any, Literal
+from typing import Any, Literal, Mapping
 
 from aws.infra import AWSClient
 from aws.s3 import S3Client
 from config import settings
-from phase1.datasets import TABULAR_EXTENSIONS
+from phase1.datasets import HeaderPolicy, TABULAR_EXTENSIONS
 from phase1.extraction.odl import ODLExtractionResult, PDFExtractor
 from phase1.extraction.office import _extract_docx, _extract_pptx
 from phase1.extraction.tabular import _decode_text
@@ -63,6 +63,10 @@ class DocumentExtractor:
     workspace_id: str | None = None
     dataset_output_root: Path | None = None
     expected_source_sha256: str | None = None
+    header_policy: HeaderPolicy = "auto"
+    sheet_header_policies: Mapping[str | int, HeaderPolicy] | None = None
+    schema_authorized: bool = True
+    include_samples: bool = False
     extension: str = field(init=False)
 
     def __post_init__(self) -> None:
@@ -123,6 +127,10 @@ class DocumentExtractor:
                 bucket=self.s3_bucket, key=self.s3_key, workspace_id=self.workspace_id,
                 document_id=self.document_id, max_bytes=limit, source_version=self.source_version,
                 expected_sha256=self.expected_source_sha256,
+                header_policy=self.header_policy,
+                sheet_header_policies=self.sheet_header_policies,
+                schema_authorized=self.schema_authorized,
+                include_samples=self.include_samples,
             )
             artifact = dataset.artifact
             if self.dataset_output_root is None:

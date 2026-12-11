@@ -154,7 +154,7 @@ def test_source_integrity_and_empty_csv_records(tmp_path):
     assert sheet.row_count == 3
     assert sheet.columns[1].null_count == 1
     assert len((artifact.directory / "dataset.json").read_bytes()) < 8192
-    assert json.loads((artifact.directory / "dataset.json").read_bytes())["schema_version"] == 1
+    assert json.loads((artifact.directory / "dataset.json").read_bytes())["schema_version"] == 2
 
 
 def test_expanded_record_budget_fails_before_publication(tmp_path, monkeypatch):
@@ -309,3 +309,84 @@ def test_duplicate_headers_and_multi_sheet_workbook_policies(tmp_path):
     assert m_conf.row_count == 1 and m_conf.record_count == 2
     assert confirmed_artifact.ordered_blocks()[0]["headers"] == ["Score", "Score", "Note"]
     assert len({col.column_id for col in m_conf.columns}) == 3
+
+
+def test_per_sheet_header_policies_and_unknown_sheet_rejection(tmp_path):
+    from openpyxl import Workbook
+
+    source = tmp_path / "mixed_sheets.xlsx"
+    wb = Workbook()
+    ws1 = wb.active
+    ws1.title = "Metrics"
+    ws1.append(["Metric", "Score"])
+    ws1.append(["latency", 12])
+    ws2 = wb.create_sheet("Headerless")
+    ws2.append(["Jane Patient", "pending"])
+    ws2.append(["John Patient", 17])
+    wb.save(source)
+
+    artifact = extract_dataset(
+        source,
+        tmp_path / "out",
+        workspace_id="ws",
+        document_id="wb",
+        header_policy="auto",
+        sheet_header_policies={"Metrics": "first_row", "Headerless": "none"},
+    )
+    metrics, headerless = artifact.manifest.sheets
+    assert metrics.header_policy == "first_row" and metrics.header_detection == "confirmed"
+    assert metrics.row_count == 1 and metrics.record_count == 2
+    assert headerless.header_policy == "none" and headerless.header_detection == "none"
+    assert headerless.row_count == 2 and headerless.record_count == 2
+    assert artifact.manifest.coverage == "complete"
+    blocks = artifact.ordered_blocks()
+    assert blocks[0]["headers"] == ["Metric", "Score"]
+    assert blocks[1]["headers"] == ["Column 1", "Column 2"]
+    assert "Jane Patient" not in artifact.markdown
+
+    with pytest.raises(ValueError, match="Unknown sheet header policy"):
+        extract_dataset(
+            source,
+            tmp_path / "out",
+            workspace_id="ws",
+            document_id="wb",
+            sheet_header_policies={"DoesNotExist": "first_row"},
+        )
+
+
+def test_legacy_schema_v1_artifact_is_rejected_with_regeneration_guidance(tmp_path):
+    from phase1.datasets.artifact import stable_id
+
+    source = tmp_path / "legacy.csv"
+    source.write_text("Name,Value\nAlice,1\n", encoding="utf-8")
+    current = extract_dataset(
+        source, tmp_path / "out", workspace_id="ws", document_id="doc", header_policy="first_row",
+    )
+    legacy_dir = tmp_path / "legacy_v1"
+    legacy_dir.mkdir()
+    for path in current.directory.iterdir():
+        (legacy_dir / path.name).write_bytes(path.read_bytes())
+
+    legacy_manifest = json.loads((legacy_dir / "dataset.json").read_bytes())
+    legacy_manifest["schema_version"] = 1
+    legacy_manifest.pop("header_policy", None)
+    legacy_manifest.pop("sheet_header_policies", None)
+    legacy_manifest.pop("schema_authorized", None)
+    legacy_manifest["sheets"][0].pop("header_policy", None)
+    legacy_manifest["artifact_id"] = stable_id(
+        legacy_manifest["dataset_id"],
+        legacy_manifest["source_version"],
+        legacy_manifest["source_sha256"],
+        legacy_manifest["filename"],
+        "1",
+        str(legacy_manifest["include_samples"]),
+    )
+    (legacy_dir / "dataset.json").write_text(json.dumps(legacy_manifest), encoding="utf-8")
+
+    with pytest.raises(ValueError, match=r"schema_version=1.*regenerate"):
+        load_dataset(
+            legacy_dir,
+            workspace_id="ws",
+            document_id="doc",
+            source_version=legacy_manifest["source_version"],
+        )

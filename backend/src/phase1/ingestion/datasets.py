@@ -4,10 +4,11 @@ from dataclasses import dataclass
 from hashlib import file_digest
 from pathlib import Path, PurePosixPath
 from tempfile import TemporaryDirectory
+from typing import Mapping
 from uuid import NAMESPACE_URL, uuid5
 
 from aws.s3 import S3Client, S3ObjectMetadata
-from phase1.datasets import DatasetArtifact, extract_dataset
+from phase1.datasets import DatasetArtifact, HeaderPolicy, extract_dataset
 from phase1.ingestion.validation import sanitize_filename, validate_s3_upload_binding
 
 
@@ -28,6 +29,10 @@ def extract_s3_dataset(
     max_bytes: int,
     source_version: str | None = None,
     expected_sha256: str | None = None,
+    header_policy: HeaderPolicy = "auto",
+    sheet_header_policies: Mapping[str | int, HeaderPolicy] | None = None,
+    schema_authorized: bool = True,
+    include_samples: bool = False,
 ) -> ExtractedS3Dataset:
     """Extract from a bounded private copy of the source object."""
     parts = key.split("/")
@@ -54,6 +59,10 @@ def extract_s3_dataset(
             document_id=document_id,
             source_version=upload_version if source_version is None else source_version,
             expected_sha256=digest if expected_sha256 is None else expected_sha256,
+            include_samples=include_samples,
+            header_policy=header_policy,
+            sheet_header_policies=sheet_header_policies,
+            schema_authorized=schema_authorized,
         )
         return ExtractedS3Dataset(artifact, metadata)
 

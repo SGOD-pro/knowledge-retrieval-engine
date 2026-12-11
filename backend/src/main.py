@@ -8,13 +8,13 @@ import mimetypes
 import os
 import sys
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import asdict
 from decimal import Decimal
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import Any
+from typing import Any, cast
 from uuid import NAMESPACE_URL, uuid5
 
 import requests
@@ -27,7 +27,7 @@ if str(_SRC_DIR) not in sys.path:
 from aws.bedrock import BedrockClient
 from aws.infra import AWSClient
 from aws.payroll import Usage, UsageLedger
-from phase1.datasets import TABULAR_EXTENSIONS, extract_dataset
+from phase1.datasets import HeaderPolicy, TABULAR_EXTENSIONS, extract_dataset
 from phase1.extraction.service import DocumentExtractor
 from phase1.ingestion.upload import DocumentUploadService
 from phase1.publication import publication_version
@@ -209,10 +209,26 @@ def replay_document(source: Path, output: Path, *, source_pdf: Path | None = Non
     return {**_publish_artifacts(output, markdown, blocks), "llm_calls": 0}
 
 
-def _process_local_dataset(file_path: Path, output_dir: Path, workspace_id: str) -> dict[str, Any]:
+def _process_local_dataset(
+    file_path: Path,
+    output_dir: Path,
+    workspace_id: str,
+    *,
+    header_policy: HeaderPolicy = "auto",
+    sheet_header_policies: Mapping[str | int, HeaderPolicy] | None = None,
+    schema_authorized: bool = True,
+    include_samples: bool = False,
+) -> dict[str, Any]:
     document_id = str(uuid5(NAMESPACE_URL, f"local:{workspace_id}:{file_path.resolve()}"))
     artifact = extract_dataset(
-        file_path, output_dir / "datasets", workspace_id=workspace_id, document_id=document_id,
+        file_path,
+        output_dir / "datasets",
+        workspace_id=workspace_id,
+        document_id=document_id,
+        include_samples=include_samples,
+        header_policy=header_policy,
+        sheet_header_policies=sheet_header_policies,
+        schema_authorized=schema_authorized,
     )
     manifest = artifact.manifest
     return {
@@ -243,10 +259,22 @@ def process_document(
     confidential: bool = False,
     upload_cache: dict[str, dict[str, Any]] | None = None,
     upload_cache_path: Path | None = None,
+    header_policy: HeaderPolicy = "auto",
+    sheet_header_policies: Mapping[str | int, HeaderPolicy] | None = None,
+    schema_authorized: bool = True,
+    include_samples: bool = False,
 ) -> dict[str, Any]:
     """Extract a local dataset or run upload, extraction and publication for a document."""
     if file_path.suffix.lower() in TABULAR_EXTENSIONS:
-        return _process_local_dataset(file_path, output_dir, workspace_id)
+        return _process_local_dataset(
+            file_path,
+            output_dir,
+            workspace_id,
+            header_policy=header_policy,
+            sheet_header_policies=sheet_header_policies,
+            schema_authorized=schema_authorized,
+            include_samples=include_samples,
+        )
 
     cache = upload_cache if upload_cache is not None else {}
     file_digest = sha256(file_path.read_bytes()).hexdigest()
@@ -406,6 +434,10 @@ def orchestrate_phase1(
     aws_client: AWSClient | None = None,
     upload_service: DocumentUploadService | None = None,
     bedrock_factory: Callable[[], BedrockClient] | None = None,
+    header_policy: HeaderPolicy = "auto",
+    sheet_header_policies: Mapping[str | int, HeaderPolicy] | None = None,
+    schema_authorized: bool = True,
+    include_samples: bool = False,
 ) -> list[dict[str, Any]]:
     """Orchestrate Phase 1 for all selected files from data_dir and save outputs."""
     target_files = discover_files(data_dir=data_dir, files=files)
@@ -422,7 +454,15 @@ def orchestrate_phase1(
     for file_path in target_files:
         logger.info("orchestrate.processing file=%s", file_path)
         if file_path.suffix.lower() in TABULAR_EXTENSIONS:
-            summary = _process_local_dataset(file_path, output_dir, workspace_id)
+            summary = _process_local_dataset(
+                file_path,
+                output_dir,
+                workspace_id,
+                header_policy=header_policy,
+                sheet_header_policies=sheet_header_policies,
+                schema_authorized=schema_authorized,
+                include_samples=include_samples,
+            )
         else:
             aws = aws or AWSClient()
             uploader = uploader or DocumentUploadService(aws_client=aws)
@@ -480,7 +520,26 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--max-calls", type=int, default=None)
     parser.add_argument("--max-cost-usd", default=None)
     parser.add_argument("--deterministic-only", action="store_true", help="Run deterministic repair only with zero LLM calls")
+    parser.add_argument("--header-policy", choices=("auto", "first_row", "none"), default="auto")
+    parser.add_argument(
+        "--sheet-header-policy", action="append", default=[], metavar="SHEET=POLICY",
+        help="Override header policy for an individual sheet (auto|first_row|none)",
+    )
+    parser.add_argument(
+        "--schema-authorized", action=argparse.BooleanOptionalAction, default=True,
+        help="Expose confirmed schema column names in dataset descriptors",
+    )
+    parser.add_argument("--include-samples", action="store_true", help="Include authorized sample rows in dataset descriptors")
     args = parser.parse_args(argv)
+
+    sheet_header_policies: dict[str, HeaderPolicy] = {}
+    for entry in args.sheet_header_policy:
+        if "=" not in entry:
+            parser.error(f"--sheet-header-policy must use SHEET=POLICY syntax, got {entry!r}")
+        sheet_key, raw_policy = entry.rsplit("=", 1)
+        if not sheet_key.strip() or raw_policy not in {"auto", "first_row", "none"}:
+            parser.error(f"Invalid --sheet-header-policy {entry!r}; policy must be auto, first_row or none")
+        sheet_header_policies[sheet_key.strip()] = cast(HeaderPolicy, raw_policy)
 
     budget = None
     if args.max_calls is not None or args.max_cost_usd is not None:
@@ -519,6 +578,10 @@ def main(argv: list[str] | None = None) -> None:
         hybrid=args.hybrid,
         save_images=args.save_images,
         confidential=args.confidential,
+        header_policy=cast(HeaderPolicy, args.header_policy),
+        sheet_header_policies=sheet_header_policies or None,
+        schema_authorized=args.schema_authorized,
+        include_samples=args.include_samples,
     )
     session_totals = summarize_session_usage(summaries)
     print(json.dumps(summaries, indent=2))

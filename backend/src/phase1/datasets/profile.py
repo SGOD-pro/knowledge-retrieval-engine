@@ -165,7 +165,7 @@ def profile_sheet(
     coverage = "unavailable" if unavailable else ("partial" if header_detection in {"inferred", "unresolved"} else "complete")
     return SheetProfile(
         sheet_id=sheet_id, source_sheet=source_sheet, name=name, visibility=visibility,
-        header_row=header, header_detection=header_detection,
+        header_row=header, header_policy=header_policy, header_detection=header_detection,
         row_count=row_count, record_count=record_count, columns=tuple(columns),
         coverage=coverage, limitations=tuple(limitations),
         formula_availability="source_metadata" if reports_formulas else (

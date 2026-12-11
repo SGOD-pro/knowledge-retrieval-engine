@@ -64,6 +64,7 @@ class SheetProfile(DatasetModel):
     name: str
     visibility: str
     header_row: int | None = Field(default=None, ge=1)
+    header_policy: HeaderPolicy = "auto"
     header_detection: HeaderDetection
     row_count: int = Field(ge=0)
     record_count: int = Field(ge=0)
@@ -100,7 +101,7 @@ class DatasetSourceRef(DatasetModel):
 
 
 class DatasetManifest(DatasetModel):
-    schema_version: Literal[1] = 1
+    schema_version: Literal[2] = 2
     record_encoding: Literal["kre-typed-jsonl-v1"] = "kre-typed-jsonl-v1"
     workspace_id: str
     document_id: str
@@ -115,6 +116,7 @@ class DatasetManifest(DatasetModel):
     coverage: Literal["complete", "partial"]
     limitations: tuple[str, ...]
     header_policy: HeaderPolicy = "auto"
+    sheet_header_policies: dict[str, HeaderPolicy] = Field(default_factory=dict)
     schema_authorized: bool = True
     include_samples: bool
     sheets: tuple[SheetProfile, ...] = Field(min_length=1)

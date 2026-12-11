@@ -67,13 +67,28 @@ def load_dataset(
     manifest_path = directory / "dataset.json"
     if directory.is_symlink() or manifest_path.is_symlink():
         raise ValueError("Dataset artifact must be local to its storage directory")
-    manifest = DatasetManifest.model_validate_json(manifest_path.read_bytes())
+    raw_manifest = json.loads(manifest_path.read_bytes())
+    version = raw_manifest.get("schema_version")
+    if version == 1:
+        raise ValueError(
+            "Legacy dataset artifact schema_version=1 is no longer supported; regenerate the artifact "
+            "from the original source using extract_dataset(..., header_policy=...)."
+        )
+    if version != 2:
+        raise ValueError(
+            f"Unsupported dataset artifact schema_version={version!r}; expected 2. "
+            "Regenerate the artifact from the original source."
+        )
+    manifest = DatasetManifest.model_validate(raw_manifest)
     if (manifest.workspace_id, manifest.document_id, manifest.source_version) != (
         workspace_id, document_id, source_version,
     ) or manifest.dataset_id != stable_id(workspace_id, document_id):
         raise ValueError("Dataset identity does not match the requested workspace, document and version")
+    policies_key = json.dumps(
+        sorted(manifest.sheet_header_policies.items()), ensure_ascii=True, separators=(",", ":"),
+    )
     expected_id = stable_id(manifest.dataset_id, source_version, manifest.source_sha256, manifest.filename,
-                            str(manifest.schema_version), manifest.header_policy,
+                            str(manifest.schema_version), manifest.header_policy, policies_key,
                             str(manifest.schema_authorized), str(manifest.include_samples))
     if manifest.artifact_id != expected_id:
         raise ValueError("Dataset artifact identity mismatch")

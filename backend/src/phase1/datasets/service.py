@@ -2,11 +2,12 @@
 
 import codecs
 import errno
+import json
 from contextlib import nullcontext
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import Literal, cast
+from typing import Literal, Mapping, cast
 
 from config import settings
 from phase1.ingestion.validation import sanitize_filename
@@ -56,10 +57,46 @@ def _snapshot(source: Path, copy: Path, *, csv: bool) -> tuple[str, int, Encodin
     return digest.hexdigest(), size, encoding
 
 
+def _normalize_sheet_policies(
+    sheet_header_policies: Mapping[str | int, HeaderPolicy] | None,
+) -> dict[str, HeaderPolicy]:
+    if not sheet_header_policies:
+        return {}
+    valid = {"auto", "first_row", "none"}
+    normalized: dict[str, HeaderPolicy] = {}
+    for raw_key, policy in sheet_header_policies.items():
+        if policy not in valid:
+            raise ValueError(f"Unsupported sheet header policy: {policy!r}")
+        key = str(raw_key).strip()
+        if not key:
+            raise ValueError("Sheet header policy key must not be empty")
+        if key in normalized and normalized[key] != policy:
+            raise ValueError(f"Conflicting sheet header policy for {key!r}")
+        normalized[key] = policy
+    return normalized
+
+
+def _resolve_sheet_policy(
+    *,
+    sheet_id: str,
+    name: str,
+    index: int,
+    default_policy: HeaderPolicy,
+    sheet_policies: dict[str, HeaderPolicy],
+    matched: set[str],
+) -> HeaderPolicy:
+    for candidate in (sheet_id, name, str(index)):
+        if candidate in sheet_policies:
+            matched.add(candidate)
+            return sheet_policies[candidate]
+    return default_policy
+
+
 def extract_dataset(
     path: Path, output_root: Path, *, workspace_id: str, document_id: str,
     source_version: str | None = None, expected_sha256: str | None = None,
     include_samples: bool = False, header_policy: HeaderPolicy = "auto",
+    sheet_header_policies: Mapping[str | int, HeaderPolicy] | None = None,
     schema_authorized: bool = True,
 ) -> DatasetArtifact:
     """Produce an immutable descriptor, typed row streams and a source-bound manifest.
@@ -68,6 +105,10 @@ def extract_dataset(
     """
     if not workspace_id.strip() or not document_id.strip() or (source_version is not None and not source_version.strip()):
         raise ValueError("Dataset extraction needs workspace, document and valid source version identity")
+    if header_policy not in {"auto", "first_row", "none"}:
+        raise ValueError(f"Unsupported header_policy: {header_policy!r}")
+    normalized_policies = _normalize_sheet_policies(sheet_header_policies)
+    policies_key = json.dumps(sorted(normalized_policies.items()), ensure_ascii=True, separators=(",", ":"))
     filename = sanitize_filename(path.name)
     suffix = path.suffix.lower()
     if suffix not in TABULAR_EXTENSIONS:
@@ -84,8 +125,8 @@ def extract_dataset(
         if expected_sha256 is not None and digest != expected_sha256:
             raise ValueError("Dataset source digest does not match the validated upload")
         version = source_version or digest
-        artifact_id = stable_id(dataset_id, version, digest, filename, "1", header_policy,
-                                str(schema_authorized), str(include_samples))
+        artifact_id = stable_id(dataset_id, version, digest, filename, "2", header_policy,
+                                policies_key, str(schema_authorized), str(include_samples))
         target = parent / artifact_id
         if not target.exists():
             if encoding is not None:
@@ -100,12 +141,21 @@ def extract_dataset(
             columns_remaining = MAX_PROFILE_COLUMNS
             record_bytes_remaining = MAX_RECORD_ARTIFACT_BYTES
             samples_remaining = MAX_DESCRIPTOR_SAMPLE_ROWS if include_samples else 0
+            matched_policies: set[str] = set()
             with sheets as inputs:
                 for index, (name, visibility, rows, unavailable) in enumerate(inputs, 1):
+                    sheet_policy = _resolve_sheet_policy(
+                        sheet_id=f"{dataset_id}:s{index}",
+                        name=name,
+                        index=index,
+                        default_policy=header_policy,
+                        sheet_policies=normalized_policies,
+                        matched=matched_policies,
+                    )
                     profile, sample, record_bytes = profile_sheet(
                         stage, dataset_id, index, name, visibility, rows, unavailable, source_format,
                         samples_remaining, columns_remaining, record_bytes_remaining,
-                        header_policy=header_policy,
+                        header_policy=sheet_policy,
                     )
                     profiles.append(profile)
                     columns_remaining -= len(profile.columns)
@@ -113,6 +163,11 @@ def extract_dataset(
                     if sample:
                         samples[profile.sheet_id] = sample
                         samples_remaining -= len(sample)
+            unmatched_policies = set(normalized_policies) - matched_policies
+            if unmatched_policies:
+                raise ValueError(
+                    f"Unknown sheet header policy target(s): {', '.join(sorted(unmatched_policies))}"
+                )
             source.unlink()
             limitations = ["csv_null_convention"] if encoding is not None else []
             if encoding == "latin-1":
@@ -122,6 +177,7 @@ def extract_dataset(
                 source_version=version, source_sha256=digest, source_bytes=size, format=source_format, filename=filename,
                 encoding=encoding, coverage="partial" if any(s.coverage != "complete" for s in profiles) else "complete",
                 limitations=tuple(limitations), header_policy=header_policy,
+                sheet_header_policies=normalized_policies,
                 schema_authorized=schema_authorized, include_samples=include_samples, sheets=tuple(profiles),
                 descriptor_sha256="0" * 64, index_sha256="0" * 64,
             )
