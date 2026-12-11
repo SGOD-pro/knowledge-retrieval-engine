@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "qualified_at": "2026-12-11T18:45:00Z",
+  "commit_head": "66074e4c0a74b5e8fe137f44a1702f65bf9199ab",
+  "branch": "rebuild",
+  "laya_enabled": false,
+  "approved_max_budget_usd": "0.15000000",
+  "actual_titan_v2_cost_usd": "0.00121084",
+  "odl_lambda": {
+    "function_name": "odl-parser-lambda-prod",
+    "region": "ap-south-1",
+    "code_sha256_prefix": "4e67b288bb165b07",
+    "hybrid": true,
+    "save_images": false,
+    "total_pages": 98
+  },
+  "unseen_sources": [
+    {
+      "document_id": "arxiv_2305_18290_dpo",
+      "source_url": "https://arxiv.org/pdf/2305.18290",
+      "sha256": "92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a",
+      "pages": 27,
+      "document_status": "PARTIAL",
+      "admitted_inputs": 84,
+      "rejected_inputs": 0,
+      "structural_exclusions": 117,
+      "genuine_unresolved": 30,
+      "titan_embedded": 84,
+      "titan_actual_input_tokens": 26043,
+      "titan_cost_usd": "0.00052086",
+      "dense_indexed": 84,
+      "bm25_indexed": 84,
+      "pipeline_status": "PUBLISHED"
+    },
+    {
+      "document_id": "fed_fsr_2024_11",
+      "source_url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20241122.pdf",
+      "sha256": "1cbe90304b0ab35a9fedee57146d734b3cb88304959f31b4ec9e3c5e69c3003c",
+      "pages": 69,
+      "document_status": "PARTIAL",
+      "admitted_inputs": 150,
+      "rejected_inputs": 0,
+      "structural_exclusions": 182,
+      "genuine_unresolved": 53,
+      "titan_embedded": 147,
+      "titan_dedup_reused": 3,
+      "titan_actual_input_tokens": 31545,
+      "titan_cost_usd": "0.00063090",
+      "dense_indexed": 150,
+      "bm25_indexed": 150,
+      "pipeline_status": "PUBLISHED"
+    },
+    {
+      "document_id": "usgs_fs2023_3015",
+      "source_url": "https://pubs.usgs.gov/fs/2023/3015/fs20233015.pdf",
+      "sha256": "309aeec192124eab3b812d1dd9018534d2cbe159cb08c75c9d2f270c3cfe146b",
+      "pages": 2,
+      "document_status": "PARTIAL",
+      "odl_ms": 21930.16,
+      "repair_ms": 113.69,
+      "admitted_inputs": 9,
+      "rejected_inputs": 0,
+      "structural_exclusions": 6,
+      "genuine_unresolved": 3,
+      "titan_embedded": 9,
+      "titan_actual_input_tokens": 1865,
+      "titan_cost_usd": "0.00003730",
+      "dense_indexed": 9,
+      "bm25_indexed": 9,
+      "pipeline_status": "PUBLISHED"
+    },
+    {
+      "document_id": "readxl_datasets",
+      "source_url": "https://raw.githubusercontent.com/tidyverse/readxl/main/inst/extdata/datasets.xlsx",
+      "sha256": "da638855596fc026e3e208e48a51525c41a3d941e8d9e1d8254eeda58b7d2651",
+      "sheets": 3,
+      "schema_descriptors_embedded": 3,
+      "titan_actual_input_tokens": 659,
+      "titan_cost_usd": "0.00001318",
+      "bm25_indexed": 3,
+      "pipeline_status": "DEGRADED"
+    },
+    {
+      "document_id": "world_bank_population",
+      "source_url": "https://raw.githubusercontent.com/datasets/population/master/data/population.csv",
+      "sha256": "6d7c008acfdb28e920e268b10a15e64839d4308c3e24d767e84635e5a5e895f6",
+      "sheets": 1,
+      "rows": 17460,
+      "schema_descriptors_embedded": 1,
+      "titan_actual_input_tokens": 178,
+      "titan_cost_usd": "0.00000356",
+      "bm25_indexed": 1,
+      "pipeline_status": "DEGRADED"
+    }
+  ],
+  "retrieval_evaluation": {
+    "query_count": 8,
+    "dense": {"recall_at_1": 1.0, "recall_at_3": 1.0, "mrr": 1.0, "p50_ms": 7.818},
+    "bm25": {"recall_at_1": 1.0, "recall_at_3": 1.0, "mrr": 1.0, "p50_ms": 2.897}
+  }
+}
