@@ -45,6 +45,12 @@ handlers, with no CLI or `argparse` dependencies in `src/phase2`.
     `lexical_store.py`, and `lexical_service.py`, with independent admission
     screening, generation-scoped atomic `active_lexical_generations.json`
     switching, and process-local thread safety (`threading.RLock`).
+- `phase2.datasets`: SQLite-backed `DatasetRegistry`, storage-neutral
+  `DatasetProvider` / `JsonlDatasetProvider` (schema lookup, column projection,
+  typed streaming, and cursor pagination), and schema-only discovery adapters
+  (`build_dataset_embedding_inputs`, `build_dataset_lexical_records`,
+  `index_registered_dataset_lexical`) under `contracts.py`, `registry.py`,
+  `provider.py`, and `discovery.py`.
 
 ## Evaluation tooling
 
@@ -54,11 +60,12 @@ Benchmark-specific qualification scripts live outside `src/phase2` under
 
 ## Structured dataset handoff
 
-Phase 1 owns extraction and the OKF descriptor. A Phase 2 consumer can use
-`phase1.datasets.load_dataset` with the authorized workspace, document and source
-version to verify the artifact hashes, then read the schema or stream typed
-records from the artifact. The consumer uses the descriptor for schema discovery.
-The record stream carries the complete typed source for future execution.
-Existing chunking, embedding, dense and BM25 code paths are independent of this
-handoff. See the [DatasetProvider contract](../../REFACTOR.md#future-datasetprovider-capabilities)
-for future registration and connector requirements.
+Phase 1 owns extraction (`schema_version=2` manifests) and the OKF descriptor.
+Phase 2 registers validated artifacts in `DatasetRegistry`, serves typed rows
+through `JsonlDatasetProvider`, and adapts authorized schema metadata to
+`EmbeddingManifest` (`dataset_schema`) and `BM25LexicalIndexStore` without
+reparsing source files or embedding raw data rows. Legacy `schema_version=1`
+artifacts are rejected by `load_dataset` with regeneration guidance. Existing
+PDF chunking, embedding, dense and BM25 paths are independent of this handoff.
+See [Future DatasetProvider capabilities](../../REFACTOR.md#future-datasetprovider-capabilities)
+for future connector and query execution requirements.

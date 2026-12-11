@@ -212,8 +212,7 @@ grid is marked unavailable. There are no model calls for these formats.
 
 Workspace, document, source version and source SHA-256 bind the artifact.
 Sheet and column identities are positional within the source, and row identities
-use physical source coordinates. An inferred header is retained as a typed header
-record and has a separate count from data rows. Duplicate labels retain separate
+use physical source coordinates. Under the conservative `auto` header policy, inferred labels remain data records so no legitimate row is excluded from `row_count`, while explicit `first_row` promotes row 1 to a confirmed `header` record with a separate count from data rows and `none` marks all rows as records. Duplicate labels retain separate
 column IDs. Mixed types remain visible. CSV empty strings and absent cells have
 distinct representations. Native formula metadata stays separate from typed
 values and source caches remain unverified. XLS reports unavailable expression
