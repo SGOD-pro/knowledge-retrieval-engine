@@ -185,20 +185,33 @@ class CombinedBaselinePipeline:
     def _post_commit_cleanup(
         self,
         workspace_id: str,
+        document_id: str,
         search_key: str,
         *,
         keep_dense_gen: str | None,
         keep_bm25_gen: str | None,
     ) -> tuple[str, ...]:
-        """Best-effort cleanup after authoritative commit; failures never roll back commit."""
+        """Best-effort cleanup after authoritative commit; deletes only proven unreachable generations."""
         warnings: list[str] = []
         try:
+            protected = self._commits.protected_generations(workspace_id, document_id)
             if self._dense is not None and keep_dense_gen is not None:
                 with self._dense.document_lock(workspace_id, search_key):
-                    self._dense.delete_stale_generations(self._dense_config, workspace_id, search_key, keep_dense_gen)
+                    self._dense.delete_stale_generations(
+                        self._dense_config,
+                        workspace_id,
+                        search_key,
+                        keep_dense_gen,
+                        protected_generations=protected,
+                    )
             if self._lexical is not None and keep_bm25_gen is not None:
                 with self._lexical.document_lock(workspace_id, search_key):
-                    self._lexical.delete_stale_generations(workspace_id, search_key, keep_bm25_gen)
+                    self._lexical.delete_stale_generations(
+                        workspace_id,
+                        search_key,
+                        keep_bm25_gen,
+                        protected_generations=protected,
+                    )
         except Exception:
             warnings.append("post_commit_cleanup_failed")
         return tuple(warnings)
@@ -247,6 +260,24 @@ class CombinedBaselinePipeline:
                 failed_stage="commit",
                 failure_kind="permanent",
                 failure_reason="Document publication is blocked by deletion or revocation fence",
+            )
+        if (
+            state.status == "COMMITTED"
+            and previous_pointer is not None
+            and (previous_pointer.source_version, previous_pointer.published_version) == (source_version, published_version)
+        ):
+            summary = self._map.get_snapshot(workspace_id, document_id, source_version, published_version)
+            return PipelineResult(
+                status="DEGRADED" if previous_pointer.status == "DEGRADED" else "PUBLISHED",
+                commit_pointer=previous_pointer,
+                previous_pointer=previous_pointer,
+                knowledge_map_summary=summary,
+                dense_result=None,
+                bm25_result=None,
+                dataset_registration=None,
+                stage_timings_ms={},
+                attempts=tuple(state.attempts),
+                limitations=previous_pointer.limitations,
             )
 
         max_attempts = self._max_retries + 1
@@ -452,6 +483,8 @@ class CombinedBaselinePipeline:
                         cleanup_stale=False,
                     )
                     new_dense_gen = dense_result.index_generation or None
+                    state.staged_dense_gen = new_dense_gen
+                    self._commits.save_execution_state(state)
                     timings["dense_indexing"] = round((time.perf_counter() - t0) * 1000.0, 2)
                 elif not allow_degraded_lexical:
                     raise ValueError("Dense indexing is required and unavailable")
@@ -472,6 +505,8 @@ class CombinedBaselinePipeline:
                         cleanup_stale=False,
                     )
                     new_bm25_gen = bm25_result.index_generation or None
+                    state.staged_bm25_gen = new_bm25_gen
+                    self._commits.save_execution_state(state)
                     timings["bm25_indexing"] = round((time.perf_counter() - t0) * 1000.0, 2)
 
                 stage = "knowledge_map"
@@ -536,19 +571,26 @@ class CombinedBaselinePipeline:
                 setattr(exc, "_staged_bm25_gen", new_bm25_gen)
                 raise
 
-            # Commit succeeded: activate staged generations and publish map, then best-effort cleanup.
-            if self._dense is not None and new_dense_gen is not None:
-                with self._dense.document_lock(workspace_id, doc_dir.name):
-                    self._dense.activate_generation(workspace_id, doc_dir.name, new_dense_gen)
-            if self._lexical is not None and new_bm25_gen is not None:
-                with self._lexical.document_lock(workspace_id, doc_dir.name):
-                    self._lexical.activate_generation(workspace_id, doc_dir.name, new_bm25_gen)
-            summary = self._map.publish(staged_map)
+            # Commit succeeded: post-commit activation/maintenance never rolls back or retries commit.
+            maintenance_warnings: list[str] = []
+            summary: SourceSummary | None = self._map.get_snapshot(
+                workspace_id, document_id, source_version, published_version,
+            )
+            try:
+                if self._dense is not None and new_dense_gen is not None:
+                    with self._dense.document_lock(workspace_id, doc_dir.name):
+                        self._dense.activate_generation(workspace_id, doc_dir.name, new_dense_gen)
+                if self._lexical is not None and new_bm25_gen is not None:
+                    with self._lexical.document_lock(workspace_id, doc_dir.name):
+                        self._lexical.activate_generation(workspace_id, doc_dir.name, new_bm25_gen)
+                summary = self._map.publish(staged_map)
+            except Exception:
+                maintenance_warnings.append("post_commit_maintenance_incomplete")
             cleanup_warnings = self._post_commit_cleanup(
-                workspace_id, doc_dir.name, keep_dense_gen=new_dense_gen, keep_bm25_gen=new_bm25_gen,
+                workspace_id, document_id, doc_dir.name, keep_dense_gen=new_dense_gen, keep_bm25_gen=new_bm25_gen,
             )
             timings["commit"] = round((time.perf_counter() - t0) * 1000.0, 2)
-            all_lims = tuple(dict.fromkeys([*committed.limitations, *cleanup_warnings]))
+            all_lims = tuple(dict.fromkeys([*committed.limitations, *maintenance_warnings, *cleanup_warnings]))
             return (
                 PipelineResult(
                     status="DEGRADED" if degraded else "PUBLISHED",
@@ -626,7 +668,7 @@ class CombinedBaselinePipeline:
             resolved_dir = artifact.directory
             resolved_version = source_version
 
-        published_generation = uuid.uuid4().hex[:16]
+        published_generation = f"ds:{artifact.manifest.artifact_id[:16]}"
 
         def _run_once(
             state: ExecutionState,
@@ -659,6 +701,16 @@ class CombinedBaselinePipeline:
                     with self._lexical.document_lock(workspace_id, document_id):
                         self._lexical.stage_generation(workspace_id, document_id, gen_id, records)
                         new_bm25_gen = gen_id
+                    state.staged_bm25_gen = new_bm25_gen
+                    self._commits.save_execution_state(state)
+                    reg = self._registry.stage_generation(
+                        resolved_dir,
+                        workspace_id=workspace_id,
+                        document_id=document_id,
+                        source_version=resolved_version,
+                        published_generation=published_generation,
+                        lexical_ready=bool(records),
+                    )
                     digest_material = "|".join(f"{r.input_id}:{r.payload_sha256}" for r in records)
                     bm25_result = DocumentLexicalResult(
                         document=document_id,
@@ -676,6 +728,15 @@ class CombinedBaselinePipeline:
                         index_generation=gen_id,
                     )
                     timings["bm25_indexing"] = bm25_result.build_ms
+                else:
+                    reg = self._registry.stage_generation(
+                        resolved_dir,
+                        workspace_id=workspace_id,
+                        document_id=document_id,
+                        source_version=resolved_version,
+                        published_generation=published_generation,
+                        lexical_ready=False,
+                    )
 
                 stage = "knowledge_map"
                 t0 = time.perf_counter()
@@ -734,38 +795,45 @@ class CombinedBaselinePipeline:
                 setattr(exc, "_staged_bm25_gen", new_bm25_gen)
                 raise
 
-            # Commit succeeded: activate registry, BM25 generation, and publish map; cleanup separately.
-            reg = self._registry.register(
-                resolved_dir,
-                workspace_id=workspace_id,
-                document_id=document_id,
-                source_version=resolved_version,
-                published_generation=reg.published_generation,
+            # Commit succeeded: post-commit activation/maintenance never rolls back or retries commit.
+            maintenance_warnings: list[str] = []
+            summary: SourceSummary | None = self._map.get_snapshot(
+                workspace_id, document_id, reg.source_version, reg.published_generation,
             )
-            if self._lexical is not None and new_bm25_gen is not None:
-                with self._registry.lock_active_dataset(
-                    workspace_id,
-                    reg.dataset_id,
-                    artifact_id=reg.artifact_id,
-                    source_version=reg.source_version,
+            try:
+                reg = self._registry.register(
+                    resolved_dir,
+                    workspace_id=workspace_id,
+                    document_id=document_id,
+                    source_version=resolved_version,
                     published_generation=reg.published_generation,
-                ):
-                    with self._lexical.document_lock(workspace_id, document_id):
-                        self._lexical.activate_generation(workspace_id, document_id, new_bm25_gen)
-                        reg = self._registry.set_discovery_readiness(
-                            workspace_id,
-                            reg.dataset_id,
-                            artifact_id=reg.artifact_id,
-                            lexical_ready=bool(bm25_result and bm25_result.indexed_count > 0),
-                            lexical_store=self._lexical,
-                            lexical_generation=new_bm25_gen,
-                        )
-            summary = self._map.publish(staged_map)
+                )
+                if self._lexical is not None and new_bm25_gen is not None:
+                    with self._registry.lock_active_dataset(
+                        workspace_id,
+                        reg.dataset_id,
+                        artifact_id=reg.artifact_id,
+                        source_version=reg.source_version,
+                        published_generation=reg.published_generation,
+                    ):
+                        with self._lexical.document_lock(workspace_id, document_id):
+                            self._lexical.activate_generation(workspace_id, document_id, new_bm25_gen)
+                            reg = self._registry.set_discovery_readiness(
+                                workspace_id,
+                                reg.dataset_id,
+                                artifact_id=reg.artifact_id,
+                                lexical_ready=bool(bm25_result and bm25_result.indexed_count > 0),
+                                lexical_store=self._lexical,
+                                lexical_generation=new_bm25_gen,
+                            )
+                summary = self._map.publish(staged_map)
+            except Exception:
+                maintenance_warnings.append("post_commit_maintenance_incomplete")
             cleanup_warnings = self._post_commit_cleanup(
-                workspace_id, document_id, keep_dense_gen=None, keep_bm25_gen=new_bm25_gen,
+                workspace_id, document_id, document_id, keep_dense_gen=None, keep_bm25_gen=new_bm25_gen,
             )
             timings["commit"] = round((time.perf_counter() - t0) * 1000.0, 2)
-            all_lims = tuple(dict.fromkeys([*committed.limitations, *cleanup_warnings]))
+            all_lims = tuple(dict.fromkeys([*committed.limitations, *maintenance_warnings, *cleanup_warnings]))
             return (
                 PipelineResult(
                     status="DEGRADED",

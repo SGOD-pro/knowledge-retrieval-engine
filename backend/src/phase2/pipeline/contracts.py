@@ -104,6 +104,8 @@ class ExecutionState(BaseModel):
     kind: PipelineMode
     completed_stages: list[PipelineStage] = Field(default_factory=list)
     stage_digests: dict[str, str] = Field(default_factory=dict)
+    staged_dense_gen: str | None = None
+    staged_bm25_gen: str | None = None
     artifact_dir: str | None = None
     dataset_id: str | None = None
     dataset_artifact_id: str | None = None

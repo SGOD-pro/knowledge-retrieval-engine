@@ -46,4 +46,14 @@ CREATE TABLE IF NOT EXISTS map_links_v1 (
 );
 CREATE INDEX IF NOT EXISTS map_outgoing_v1 ON map_links_v1 (workspace, src_doc, src_kind, src_node, link);
 CREATE INDEX IF NOT EXISTS map_incoming_v1 ON map_links_v1 (workspace, dst_doc, dst_kind, dst_node, link);
+CREATE TABLE IF NOT EXISTS map_snapshots_v1 (
+    workspace TEXT NOT NULL,
+    document TEXT NOT NULL,
+    source_version TEXT NOT NULL,
+    publication TEXT NOT NULL,
+    digest TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    document_json TEXT NOT NULL,
+    PRIMARY KEY (workspace, document, source_version, publication)
+);
 """

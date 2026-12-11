@@ -514,3 +514,137 @@ def test_deletion_before_first_commit_dataset_replacement_failure_and_restart_re
     assert calls_after_restart["n"] == 0
     assert len(second_run.attempts) == 3
     _close_env(reopened)
+
+
+def test_post_commit_interruption_zero_visibility_gap_and_pinned_cleanup_fencing(tmp_path, monkeypatch):
+    env = _build_env(tmp_path)
+
+    # 1. Document replacement: crash/error right after CommitPointer.commit before map.publish or activation.
+    d1 = _prepare_cached_doc_dir(
+        tmp_path / "doc_v1", name="doc_gap", source_version="sv1", published_version="pv1",
+        body_text="Version one baseline.", cache_path=env["cache"],
+    )
+    pub1 = env["pipeline"].publish_document(d1, workspace_id="ws-a")
+    assert pub1.status == "PUBLISHED"
+    pin_id = "reader-pin-1"
+    env["commits"].pin_generation(pin_id, "ws-a", "doc_gap", pub1.commit_pointer.bm25_generation)
+    env["commits"].pin_generation("reader-pin-dense", "ws-a", "doc_gap", pub1.commit_pointer.dense_generation)
+
+    d2 = _prepare_cached_doc_dir(
+        tmp_path / "doc_v2", name="doc_gap", source_version="sv2", published_version="pv2",
+        body_text="Version two committed.", cache_path=env["cache"],
+    )
+
+    def _fail_map_publish(*args, **kwargs):
+        raise RuntimeError("simulated crash before map.publish")
+
+    monkeypatch.setattr(env["map"], "publish", _fail_map_publish)
+    pub2 = env["pipeline"].publish_document(d2, workspace_id="ws-a")
+    assert pub2.status == "PUBLISHED"
+    assert "post_commit_maintenance_incomplete" in pub2.limitations
+    # Immediately readable through CommittedSnapshotReader without map.publish or index activation!
+    assert env["reader"].get_source("ws-a", "doc_gap").published_version == "pv2"
+    assert env["reader"].search_dense("ws-a", [1.0] + [0.0] * 1023)[0].published_version == "pv2"
+    assert env["reader"].search_lexical("ws-a", "committed")[0].published_version == "pv2"
+    # Pinned v1 generations were NOT deleted by post-commit cleanup.
+    assert len(env["lexical"].list_generation_records("ws-a", "doc_gap", pub1.commit_pointer.bm25_generation)) == 1
+    assert len(env["dense"].list_document_points(
+        DenseIndexConfig(), "ws-a", "doc_gap", index_generation=pub1.commit_pointer.dense_generation,
+    )) == 1
+    monkeypatch.undo()
+
+    # 2. Dataset replacement: error right after CommitPointer.commit before registry.register / map.publish.
+    csv1 = tmp_path / "ds1.csv"
+    csv1.write_text("City,Pop\nDelhi,10\n", encoding="utf-8")
+    ds1 = env["pipeline"].publish_dataset(
+        workspace_id="ws-a", document_id="cities", source_path=csv1,
+        artifact_output_root=tmp_path / "ds_art", header_policy="first_row",
+    )
+    assert ds1.status == "DEGRADED"
+
+    csv2 = tmp_path / "ds2.csv"
+    csv2.write_text("City,PopNew\nMumbai,20\n", encoding="utf-8")
+
+    def _fail_reg_promote(*args, **kwargs):
+        raise RuntimeError("simulated crash before registry.register")
+
+    monkeypatch.setattr(env["registry"], "register", _fail_reg_promote)
+    ds2 = env["pipeline"].publish_dataset(
+        workspace_id="ws-a", document_id="cities", source_path=csv2,
+        artifact_output_root=tmp_path / "ds_art", header_policy="first_row",
+    )
+    assert ds2.status == "DEGRADED"
+    assert "post_commit_maintenance_incomplete" in ds2.limitations
+    assert env["reader"].get_source("ws-a", "cities").published_version == ds2.commit_pointer.published_version
+    assert env["reader"].get_dataset_schema("ws-a", "cities")[1] == ("City", "PopNew")
+    page2 = env["reader"].read_dataset_page("ws-a", "cities")
+    assert page2.records[0].cells[0].value == "Mumbai"
+    assert env["reader"].search_lexical("ws-a", "PopNew")[0].document == "cities"
+    _close_env(env)
+
+
+def test_dataset_restart_recovery_idempotent_replay_and_bm25_generation_cache(tmp_path, monkeypatch):
+    import phase2.indexing.lexical_store as lex_mod
+
+    env = _build_env(tmp_path)
+    csv_path = tmp_path / "metrics.csv"
+    csv_path.write_text("Metric,Score\nLatency,5\n", encoding="utf-8")
+
+    # Fail once on dataset publication, reopen stores, then succeed on resume (within budget).
+    attempts_seen = {"n": 0}
+
+    def _fail_once(state):
+        attempts_seen["n"] += 1
+        if attempts_seen["n"] == 1:
+            raise TransientStorageError("transient dataset staging error")
+
+    # Use max_retries=0 on first instance? No, fail twice on first instance, reopen, then 3rd succeeds!
+    def _fail_twice(state):
+        attempts_seen["n"] += 1
+        if attempts_seen["n"] <= 2:
+            raise TransientStorageError("transient dataset staging error")
+
+    # 1. Dataset retry exhaustion holds across restarts.
+    env["pipeline"]._max_retries = 1
+    r1 = env["pipeline"].publish_dataset(
+        workspace_id="ws-a", document_id="metrics-ds", source_path=csv_path,
+        artifact_output_root=tmp_path / "art", header_policy="first_row", stage_runner=_fail_twice,
+    )
+    assert r1.status == "FAILED" and len(r1.attempts) == 2
+    _close_env(env)
+
+    env2 = _build_env(tmp_path)
+    env2["pipeline"]._max_retries = 1
+    r2 = env2["pipeline"].publish_dataset(
+        workspace_id="ws-a", document_id="metrics-ds", source_path=csv_path,
+        artifact_output_root=tmp_path / "art", header_policy="first_row",
+    )
+    assert r2.status == "FAILED" and len(r2.attempts) == 2
+
+    # 2. Idempotent replay on committed dataset & BM25 generation-set cache.
+    csv_b = tmp_path / "metrics_b.csv"
+    csv_b.write_text("Metric,Score\nThroughput,100\n", encoding="utf-8")
+    pub = env2["pipeline"].publish_dataset(
+        workspace_id="ws-a", document_id="metrics-b", source_path=csv_b,
+        artifact_output_root=tmp_path / "art", header_policy="first_row",
+    )
+    assert pub.status == "DEGRADED"
+    replay = env2["pipeline"].publish_dataset(
+        workspace_id="ws-a", document_id="metrics-b", source_path=csv_b,
+        artifact_output_root=tmp_path / "art", header_policy="first_row",
+    )
+    assert replay.commit_pointer.publication_id == pub.commit_pointer.publication_id
+
+    bm25_builds = {"count": 0}
+    orig_bm25 = lex_mod.BM25Plus
+
+    def _counting_bm25(*args, **kwargs):
+        bm25_builds["count"] += 1
+        return orig_bm25(*args, **kwargs)
+
+    monkeypatch.setattr(lex_mod, "BM25Plus", _counting_bm25)
+    assert len(env2["reader"].search_lexical("ws-a", "Metric")) == 1
+    assert len(env2["reader"].search_lexical("ws-a", "Metric Score")) == 1
+    assert env2["reader"].search_lexical("ws-a", "Throughput") == []
+    assert bm25_builds["count"] == 1
+    _close_env(env2)

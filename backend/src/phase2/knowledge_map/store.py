@@ -90,16 +90,43 @@ class KnowledgeMapStore(Discovery):
         ).fetchone()
 
     def stage(self, document: DocumentMap, *, staged_registration=None) -> StagedMap:
-        """Validate input without publishing and capture the current document revision."""
+        """Validate input, persist immutable generation snapshot, and capture current revision."""
         with self._lock:
             row = self._state(document.workspace_id, document.document_id)
         validated = self._validate(document, staged_registration=staged_registration)
-        _compact(_summary(validated).model_dump_json())
+        summary_json = _compact(_summary(validated).model_dump_json())
         for *_, payload in _nodes(validated):
             _compact(payload)
         for edge in validated.edges:
             _compact(edge.model_dump_json())
+        digest = sha256(validated.model_dump_json().encode()).hexdigest()
+        with self._write():
+            self._conn.execute(
+                """INSERT INTO map_snapshots_v1 VALUES (?, ?, ?, ?, ?, ?, ?)
+                   ON CONFLICT(workspace, document, source_version, publication) DO UPDATE SET
+                   digest=excluded.digest, summary=excluded.summary, document_json=excluded.document_json""",
+                (
+                    validated.workspace_id,
+                    validated.document_id,
+                    validated.source_version,
+                    validated.published_version,
+                    digest,
+                    summary_json,
+                    validated.model_dump_json(),
+                ),
+            )
         return StagedMap(validated, row["revision"] if row else 0)
+
+    def get_snapshot(
+        self, workspace_id: str, document_id: str, source_version: str, published_version: str,
+    ) -> SourceSummary | None:
+        """Read a committed generation snapshot directly without requiring map_sources_v1 promotion."""
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT summary FROM map_snapshots_v1 WHERE workspace=? AND document=? AND source_version=? AND publication=?",
+                (workspace_id, document_id, source_version, published_version),
+            ).fetchone()
+            return SourceSummary.model_validate_json(row["summary"]) if row else None
 
     def publish(self, staged: StagedMap) -> SourceSummary:
         """Publish only if its staged document revision still matches the database."""
@@ -165,6 +192,10 @@ class KnowledgeMapStore(Discovery):
 
     def delete(self, workspace_id: str, document_id: str) -> bool:
         with self._write():
+            self._conn.execute(
+                "DELETE FROM map_snapshots_v1 WHERE workspace=? AND document=?",
+                (workspace_id, document_id),
+            )
             self._conn.execute(
                 "DELETE FROM map_links_v1 WHERE workspace=? AND (src_doc=? OR dst_doc=?)",
                 (workspace_id, document_id, document_id),

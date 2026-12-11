@@ -192,12 +192,15 @@ class QdrantDenseIndexStore:
         workspace_id: str,
         document: str,
         keep_generation_id: str,
+        *,
+        protected_generations: set[str] | frozenset[str] = frozenset(),
     ) -> int:
-        """Delete points for (workspace_id, document) belonging to older or unpublished generations."""
+        """Delete points for (workspace_id, document) belonging to unreachable older generations."""
+        keep = {keep_generation_id, *protected_generations}
         existing = self.list_document_points(config, workspace_id, document)
         stale_ids = [
             str(pt.id) for pt in existing
-            if str((pt.payload or {}).get("index_generation", "")) != keep_generation_id
+            if str((pt.payload or {}).get("index_generation", "")) not in keep
         ]
         if stale_ids:
             with self._client_lock:

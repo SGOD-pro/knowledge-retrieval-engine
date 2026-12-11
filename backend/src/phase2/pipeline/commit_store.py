@@ -60,6 +60,13 @@ class PublicationCommitStore:
                     updated_at TEXT NOT NULL,
                     PRIMARY KEY (workspace_id, document_id, source_version, published_version)
                 );
+                CREATE TABLE IF NOT EXISTS reader_pins_v1 (
+                    pin_id TEXT PRIMARY KEY,
+                    workspace_id TEXT NOT NULL,
+                    document_id TEXT NOT NULL,
+                    generation TEXT NOT NULL,
+                    pinned_at TEXT NOT NULL
+                );
                 """
             )
 
@@ -238,6 +245,60 @@ class PublicationCommitStore:
             ).fetchone()
             return None if row is None else ExecutionState.model_validate_json(row["state_json"])
 
+    def pin_generation(self, pin_id: str, workspace_id: str, document_id: str, generation: str) -> None:
+        with self._lock:
+            self._conn.execute("BEGIN IMMEDIATE")
+            try:
+                self._conn.execute(
+                    """
+                    INSERT INTO reader_pins_v1 (pin_id, workspace_id, document_id, generation, pinned_at)
+                    VALUES (?, ?, ?, ?, ?)
+                    ON CONFLICT(pin_id) DO UPDATE SET generation=excluded.generation, pinned_at=excluded.pinned_at
+                    """,
+                    (pin_id, workspace_id, document_id, generation, _utc_now()),
+                )
+                self._conn.commit()
+            except BaseException:
+                self._conn.rollback()
+                raise
+
+    def unpin_generation(self, pin_id: str) -> None:
+        with self._lock:
+            self._conn.execute("BEGIN IMMEDIATE")
+            try:
+                self._conn.execute("DELETE FROM reader_pins_v1 WHERE pin_id=?", (pin_id,))
+                self._conn.commit()
+            except BaseException:
+                self._conn.rollback()
+                raise
+
+    def protected_generations(self, workspace_id: str, document_id: str) -> set[str]:
+        """Return committed, in-progress staged, and reader-pinned generations that must not be deleted."""
+        with self._lock:
+            protected: set[str] = set()
+            pointer = self.get_pointer(workspace_id, document_id)
+            if pointer is not None:
+                if pointer.dense_generation:
+                    protected.add(pointer.dense_generation)
+                if pointer.bm25_generation:
+                    protected.add(pointer.bm25_generation)
+            for row in self._conn.execute(
+                "SELECT generation FROM reader_pins_v1 WHERE workspace_id=? AND document_id=?",
+                (workspace_id, document_id),
+            ).fetchall():
+                protected.add(str(row["generation"]))
+            for row in self._conn.execute(
+                "SELECT state_json FROM execution_states_v1 WHERE workspace_id=? AND document_id=?",
+                (workspace_id, document_id),
+            ).fetchall():
+                st = ExecutionState.model_validate_json(row["state_json"])
+                if st.status == "IN_PROGRESS":
+                    if st.staged_dense_gen:
+                        protected.add(st.staged_dense_gen)
+                    if st.staged_bm25_gen:
+                        protected.add(st.staged_bm25_gen)
+            return protected
+
 
 class CommittedSnapshotReader:
     """Resolves Knowledge Map, Dense, BM25, and Dataset reads strictly through CommitPointer."""
@@ -263,6 +324,11 @@ class CommittedSnapshotReader:
         pointer = self._commits.get_pointer(workspace_id, document_id)
         if pointer is None or pointer.status == "DELETED":
             return None
+        snapshot = self._map.get_snapshot(
+            workspace_id, document_id, pointer.source_version, pointer.published_version,
+        )
+        if snapshot is not None:
+            return snapshot
         source = self._map.get_source(workspace_id, document_id)
         if source is None:
             return None

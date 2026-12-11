@@ -57,6 +57,11 @@ class BM25LexicalIndexStore:
         self._staged: dict[tuple[str, str, str], tuple[list[LexicalIndexRecord], list[list[str]]]] = {}
         # workspace_id -> (cfg_key, BM25Plus, records, token_sets)
         self._bm25_cache: dict[str, tuple[tuple[str, float, float, float], BM25Plus | None, list[LexicalIndexRecord], list[frozenset[str]]]] = {}
+        # (workspace_id, sorted_gen_pairs, cfg_key) -> (BM25Plus, records, token_sets)
+        self._gen_bm25_cache: dict[
+            tuple[str, tuple[tuple[str, str], ...], tuple[str, float, float, float]],
+            tuple[BM25Plus, list[LexicalIndexRecord], list[frozenset[str]]],
+        ] = {}
 
         if self._registry_path is not None and self._registry_path.is_file():
             raw = json.loads(self._registry_path.read_text(encoding="utf-8"))
@@ -127,12 +132,20 @@ class BM25LexicalIndexStore:
             self._save_registry()
             self._bm25_cache.pop(workspace_id, None)
 
-    def delete_stale_generations(self, workspace_id: str, document: str, keep_generation_id: str) -> int:
-        """Remove superseded or unpublished generations for (workspace_id, document)."""
+    def delete_stale_generations(
+        self,
+        workspace_id: str,
+        document: str,
+        keep_generation_id: str,
+        *,
+        protected_generations: set[str] | frozenset[str] = frozenset(),
+    ) -> int:
+        """Remove unreachable superseded generations for (workspace_id, document)."""
+        keep = {keep_generation_id, *protected_generations}
         with self._lock:
             stale_keys = [
                 k for k in list(self._staged)
-                if k[0] == workspace_id and k[1] == document and k[2] != keep_generation_id
+                if k[0] == workspace_id and k[1] == document and k[2] not in keep
             ]
             for k in stale_keys:
                 self._staged.pop(k, None)
@@ -238,19 +251,25 @@ class BM25LexicalIndexStore:
         q_unique = list(dict.fromkeys(q_tokens))
 
         if generation_by_document is not None:
-            records: list[LexicalIndexRecord] = []
-            toks_list: list[list[str]] = []
+            gen_key = tuple(sorted(generation_by_document.items()))
+            cfg_key = (config.index_name, config.k1, config.b, config.delta)
+            cache_id = (workspace_id, gen_key, cfg_key)
             with self._lock:
-                for doc, gen in sorted(generation_by_document.items()):
-                    if document is not None and doc != document:
-                        continue
-                    recs, toks = self._staged.get((workspace_id, doc, gen), ([], []))
-                    records.extend(recs)
-                    toks_list.extend(toks)
-            if not records:
-                return []
-            bm25 = BM25Plus(toks_list, k1=config.k1, b=config.b, delta=config.delta)
-            tok_sets = [frozenset(t) for t in toks_list]
+                cached_gen = self._gen_bm25_cache.get(cache_id)
+                if cached_gen is not None:
+                    bm25, records, tok_sets = cached_gen
+                else:
+                    records = []
+                    toks_list: list[list[str]] = []
+                    for doc, gen in gen_key:
+                        recs, toks = self._staged.get((workspace_id, doc, gen), ([], []))
+                        records.extend(recs)
+                        toks_list.extend(toks)
+                    if not records:
+                        return []
+                    bm25 = BM25Plus(toks_list, k1=config.k1, b=config.b, delta=config.delta)
+                    tok_sets = [frozenset(t) for t in toks_list]
+                    self._gen_bm25_cache[cache_id] = (bm25, records, tok_sets)
         else:
             bm25, records, tok_sets = self._get_or_build_bm25(workspace_id, config)
             if bm25 is None or not records:

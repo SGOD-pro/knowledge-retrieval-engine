@@ -148,8 +148,133 @@ class DatasetRegistry:
                     REFERENCES datasets (workspace_id, dataset_id)
                     ON DELETE CASCADE
             );
+
+            CREATE TABLE IF NOT EXISTS dataset_generations (
+                workspace_id TEXT NOT NULL,
+                dataset_id TEXT NOT NULL,
+                artifact_id TEXT NOT NULL,
+                source_version TEXT NOT NULL,
+                published_generation TEXT NOT NULL,
+                registration_json TEXT NOT NULL,
+                PRIMARY KEY (workspace_id, dataset_id, artifact_id, source_version)
+            );
             """
         )
+
+    def stage_generation(
+        self,
+        artifact_dir: Path,
+        *,
+        workspace_id: str,
+        document_id: str,
+        source_version: str,
+        published_generation: str,
+        lexical_ready: bool = False,
+    ) -> DatasetRegistration:
+        """Persist an immutable generation-scoped DatasetRegistration before commit without overwriting active."""
+        reg = self.preview_registration(
+            artifact_dir,
+            workspace_id=workspace_id,
+            document_id=document_id,
+            source_version=source_version,
+            published_generation=published_generation,
+        )
+        if lexical_ready:
+            readiness, caps = _assess_capabilities(reg.manifest, dense_ready=False, lexical_ready=True)
+            reg = DatasetRegistration(
+                workspace_id=reg.workspace_id,
+                document_id=reg.document_id,
+                dataset_id=reg.dataset_id,
+                artifact_id=reg.artifact_id,
+                artifact_dir=reg.artifact_dir,
+                source_version=reg.source_version,
+                source_sha256=reg.source_sha256,
+                published_generation=reg.published_generation,
+                coverage=reg.coverage,
+                readiness=readiness,
+                dense_ready=False,
+                lexical_ready=True,
+                capabilities=caps,
+                manifest=reg.manifest,
+                registered_at=reg.registered_at,
+            )
+        payload = json.dumps({
+            "workspace_id": reg.workspace_id,
+            "document_id": reg.document_id,
+            "dataset_id": reg.dataset_id,
+            "artifact_id": reg.artifact_id,
+            "artifact_dir": str(reg.artifact_dir),
+            "source_version": reg.source_version,
+            "source_sha256": reg.source_sha256,
+            "published_generation": reg.published_generation,
+            "coverage": reg.coverage,
+            "readiness": reg.readiness,
+            "dense_ready": reg.dense_ready,
+            "lexical_ready": reg.lexical_ready,
+            "capabilities": asdict(reg.capabilities),
+            "manifest_json": reg.manifest.model_dump_json(),
+            "registered_at": reg.registered_at,
+        })
+        with self._lock, self._write_transaction():
+            self._conn.execute(
+                """
+                INSERT INTO dataset_generations
+                    (workspace_id, dataset_id, artifact_id, source_version, published_generation, registration_json)
+                VALUES (?, ?, ?, ?, ?, ?)
+                ON CONFLICT(workspace_id, dataset_id, artifact_id, source_version) DO UPDATE SET
+                    published_generation = excluded.published_generation,
+                    registration_json = excluded.registration_json
+                """,
+                (workspace_id, reg.dataset_id, reg.artifact_id, reg.source_version, reg.published_generation, payload),
+            )
+        return reg
+
+    def get_dataset_generation(
+        self,
+        workspace_id: str,
+        dataset_id: str,
+        *,
+        artifact_id: str,
+        source_version: str,
+    ) -> DatasetRegistration | None:
+        with self._lock:
+            row = self._conn.execute(
+                """
+                SELECT registration_json FROM dataset_generations
+                WHERE workspace_id = ? AND dataset_id = ? AND artifact_id = ? AND source_version = ?
+                """,
+                (workspace_id, dataset_id, artifact_id, source_version),
+            ).fetchone()
+            if row is None:
+                return None
+            raw = json.loads(row["registration_json"])
+            cap_raw = raw["capabilities"]
+            return DatasetRegistration(
+                workspace_id=raw["workspace_id"],
+                document_id=raw["document_id"],
+                dataset_id=raw["dataset_id"],
+                artifact_id=raw["artifact_id"],
+                artifact_dir=Path(raw["artifact_dir"]),
+                source_version=raw["source_version"],
+                source_sha256=raw["source_sha256"],
+                published_generation=raw["published_generation"],
+                coverage=raw["coverage"],
+                readiness=raw["readiness"],
+                dense_ready=bool(raw["dense_ready"]),
+                lexical_ready=bool(raw["lexical_ready"]),
+                capabilities=CapabilitySet(
+                    schema_discovery=bool(cap_raw["schema_discovery"]),
+                    record_streaming=bool(cap_raw["record_streaming"]),
+                    column_projection=bool(cap_raw["column_projection"]),
+                    pagination=bool(cap_raw["pagination"]),
+                    dense_discovery=bool(cap_raw["dense_discovery"]),
+                    lexical_discovery=bool(cap_raw["lexical_discovery"]),
+                    exact_calculations=bool(cap_raw["exact_calculations"]),
+                    limitations=tuple(cap_raw.get("limitations", ())),
+                ),
+                manifest=DatasetManifest.model_validate_json(raw["manifest_json"]),
+                registered_at=raw["registered_at"],
+            )
 
     def preview_registration(
         self,
@@ -470,6 +595,10 @@ class DatasetRegistry:
         with self._lock:
             self._conn.execute("BEGIN IMMEDIATE")
             try:
+                self._conn.execute(
+                    "DELETE FROM dataset_generations WHERE workspace_id = ? AND dataset_id = ?",
+                    (workspace_id, dataset_id),
+                )
                 cur = self._conn.execute(
                     "DELETE FROM datasets WHERE workspace_id = ? AND dataset_id = ?",
                     (workspace_id, dataset_id),

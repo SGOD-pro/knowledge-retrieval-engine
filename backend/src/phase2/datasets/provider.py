@@ -170,7 +170,16 @@ class JsonlDatasetProvider(DatasetProvider):
         expected_artifact_id: str | None = None,
         expected_source_version: str | None = None,
     ) -> tuple[DatasetRegistration, DatasetArtifact]:
-        registration = self._registry.get_dataset(workspace_id, dataset_id)
+        registration = None
+        if expected_artifact_id is not None and expected_source_version is not None:
+            registration = self._registry.get_dataset_generation(
+                workspace_id,
+                dataset_id,
+                artifact_id=expected_artifact_id,
+                source_version=expected_source_version,
+            )
+        if registration is None:
+            registration = self._registry.get_dataset(workspace_id, dataset_id)
         if registration is None:
             raise KeyError(f"Dataset not registered for workspace={workspace_id!r}: {dataset_id}")
         if expected_artifact_id is not None and registration.artifact_id != expected_artifact_id:
