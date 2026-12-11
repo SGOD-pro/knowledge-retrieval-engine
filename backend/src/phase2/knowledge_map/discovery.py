@@ -139,7 +139,21 @@ class Discovery:
         return self._find(workspace_id, "sheet", "", document_id, limit, after)
 
     def resolve_index_input(self, workspace_id: str, document_id: str, *, source_version: str,
-                            published_version: str, input_id: str) -> NodeHit | None:
+                            published_version: str, input_id: str, index_generation: str | None = None,
+                            index_kind: str | None = None, dense_store=None, lexical_store=None) -> NodeHit | None:
+        source = self.get_source(workspace_id, document_id)
+        if source is None or (source.source_version, source.published_version) != (source_version, published_version):
+            return None
+        if index_generation is not None:
+            valid_generations = set()
+            if index_kind in (None, "dense") and source.dense.generation is not None:
+                if dense_store is None or dense_store.get_active_generation(workspace_id, source.search_key) == source.dense.generation:
+                    valid_generations.add(source.dense.generation)
+            if index_kind in (None, "bm25") and source.bm25.generation is not None:
+                if lexical_store is None or lexical_store.get_active_generation(workspace_id, source.search_key) == source.bm25.generation:
+                    valid_generations.add(source.bm25.generation)
+            if index_generation not in valid_generations:
+                return None
         rows = self._rows(
             _NODE_QUERY + " AND n.document=? AND n.kind='evidence' AND s.source_version=? AND s.publication=?"
             " AND EXISTS (SELECT 1 FROM json_each(n.payload, '$.embedding_input_ids') WHERE value=?) LIMIT 2",

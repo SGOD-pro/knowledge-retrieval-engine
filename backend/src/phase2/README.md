@@ -54,6 +54,15 @@ handlers, with no CLI or `argparse` dependencies in `src/phase2`.
   (`build_dataset_embedding_inputs` with wide-schema token-budget partitioning,
   `build_dataset_lexical_records`, `index_registered_dataset_lexical`) under
   `contracts.py`, `registry.py`, `provider.py`, and `discovery.py`.
+- `phase2.knowledge_map`: SQLite-backed `KnowledgeMapStore` and builders
+  (`build_document_map`, `build_dataset_map`) binding `resolve_index_input` to
+  committed index generations, requiring new publication identities on
+  content-changing replacements, and invalidating stale relationship links.
+- `phase2.pipeline`: `CombinedBaselinePipeline`, `PublicationCommitStore`, and
+  `CommittedSnapshotReader` under `contracts.py`, `commit_store.py`, and
+  `service.py` coordinating staged validation, bounded retry/recovery,
+  degraded lexical fallback, rollback/abandoned-generation cleanup, and a
+  single authoritative SQLite commit pointer across all participating stores.
 
 ## Evaluation tooling
 

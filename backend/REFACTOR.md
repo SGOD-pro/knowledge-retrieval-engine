@@ -282,9 +282,10 @@ finds sections and authorized columns using bounded metadata pages. Use
 `capabilities` to check snapshot references against current index stores and the
 dataset registry. The map accepts workspace identity and source artifact paths
 from an authorized caller. Dataset schema lookups fail closed when the active
-registry generation changes. SQLite publication covers the map alone. Combined
-atomic publication across source artifacts, dataset registration and indexes
-is a future slice.
+registry generation changes. Combined atomic publication across source artifacts,
+dataset registration, dense/BM25 index generations, and the Knowledge Map is
+coordinated through a single SQLite `PublicationCommitStore` pointer and
+`CommittedSnapshotReader` under `phase2.pipeline`.
 
 Metadata matches are candidate preferences. An explicit user restriction can
 narrow the authorized scope. Otherwise the caller keeps a broader-search

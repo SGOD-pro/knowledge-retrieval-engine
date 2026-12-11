@@ -137,6 +137,7 @@ def index_document(
     store: QdrantDenseIndexStore,
     config: DenseIndexConfig | None = None,
     index_state_dir: Path | None = None,
+    cleanup_stale: bool = True,
 ) -> DocumentIndexResult:
     """Atomically publish a new generation of verified vectors without exposing unpublished data."""
     cfg = config or DenseIndexConfig()
@@ -176,8 +177,12 @@ def index_document(
         ]
         index_sha = sha256(json.dumps(digest_payload, sort_keys=True).encode("utf-8")).hexdigest()
 
-        # 3. Clean up superseded generations after atomic activation.
-        deleted_stale = store.delete_stale_generations(cfg, workspace_id, doc_dir.name, generation_id)
+        # 3. Clean up superseded generations after atomic activation when requested.
+        deleted_stale = (
+            store.delete_stale_generations(cfg, workspace_id, doc_dir.name, generation_id)
+            if cleanup_stale
+            else 0
+        )
 
         result = DocumentIndexResult(
             document=doc_dir.name,

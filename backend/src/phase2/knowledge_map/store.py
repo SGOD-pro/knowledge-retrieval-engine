@@ -84,7 +84,8 @@ class KnowledgeMapStore(Discovery):
 
     def _state(self, workspace: str, document: str):
         return self._conn.execute(
-            "SELECT revision, digest, source_version, publication FROM map_sources_v1 WHERE workspace=? AND document=?",
+            "SELECT revision, digest, content_digest, source_version, publication FROM map_sources_v1 "
+            "WHERE workspace=? AND document=?",
             (workspace, document),
         ).fetchone()
 
@@ -106,6 +107,7 @@ class KnowledgeMapStore(Discovery):
         workspace, identifier = document.workspace_id, document.document_id
         summary = _summary(document)
         digest = sha256(document.model_dump_json().encode()).hexdigest()
+        content_digest = _content_digest(document)
         with self._write():
             current = self._state(workspace, identifier)
             if current and current["digest"] == digest:
@@ -117,6 +119,10 @@ class KnowledgeMapStore(Discovery):
                 document.source_version, document.published_version,
             )
             if same_version:
+                if current["content_digest"] is not None and current["content_digest"] != content_digest:
+                    raise ValueError(
+                        "Content-changing replacement requires a new source_version or published_version"
+                    )
                 endpoints = document.endpoint_ids()
                 existing = self._conn.execute(
                     "SELECT kind,node FROM map_nodes_v1 WHERE workspace=? AND document=?", (workspace, identifier),
@@ -130,14 +136,18 @@ class KnowledgeMapStore(Discovery):
                 )
             else:
                 self._conn.execute("DELETE FROM map_nodes_v1 WHERE workspace=? AND document=?", (workspace, identifier))
+                self._conn.execute(
+                    "DELETE FROM map_links_v1 WHERE workspace=? AND (src_doc=? OR dst_doc=?)",
+                    (workspace, identifier, identifier),
+                )
             self._conn.execute(
-                """INSERT INTO map_sources_v1 VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """INSERT INTO map_sources_v1 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                    ON CONFLICT(workspace, document) DO UPDATE SET
                    revision=excluded.revision, source_version=excluded.source_version,
                    publication=excluded.publication, filename_key=excluded.filename_key,
-                   digest=excluded.digest, summary=excluded.summary""",
+                   digest=excluded.digest, content_digest=excluded.content_digest, summary=excluded.summary""",
                 (workspace, identifier, revision + 1, document.source_version, document.published_version,
-                 document.filename.casefold(), digest, _compact(summary.model_dump_json())),
+                 document.filename.casefold(), digest, content_digest, _compact(summary.model_dump_json())),
             )
             self._conn.executemany(
                 """INSERT INTO map_nodes_v1 VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -155,9 +165,13 @@ class KnowledgeMapStore(Discovery):
 
     def delete(self, workspace_id: str, document_id: str) -> bool:
         with self._write():
+            self._conn.execute(
+                "DELETE FROM map_links_v1 WHERE workspace=? AND (src_doc=? OR dst_doc=?)",
+                (workspace_id, document_id, document_id),
+            )
             self._conn.execute("DELETE FROM map_nodes_v1 WHERE workspace=? AND document=?", (workspace_id, document_id))
             result = self._conn.execute(
-                """UPDATE map_sources_v1 SET summary=NULL, digest=NULL, revision=revision+1,
+                """UPDATE map_sources_v1 SET summary=NULL, digest=NULL, content_digest=NULL, revision=revision+1,
                    source_version='', publication='', filename_key=''
                    WHERE workspace=? AND document=? AND summary IS NOT NULL""", (workspace_id, document_id),
             )
@@ -209,6 +223,18 @@ class KnowledgeMapStore(Discovery):
             (workspace, key, src_doc, source.kind, source.id, dst_doc, target.kind, target.id, verified, payload),
         )
         return key
+
+
+def _content_digest(document: DocumentMap) -> str:
+    payload = document.model_dump_json(
+        exclude={
+            "dense": True,
+            "bm25": True,
+            "limitations": True,
+            "dataset": {"capabilities": {"dense_discovery", "lexical_discovery"}},
+        }
+    )
+    return sha256(payload.encode()).hexdigest()
 
 
 def _summary(document: DocumentMap) -> SourceSummary:

@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS map_sources_v1 (
     publication TEXT NOT NULL,
     filename_key TEXT NOT NULL,
     digest TEXT,
+    content_digest TEXT,
     summary TEXT,
     PRIMARY KEY (workspace, document)
 );
