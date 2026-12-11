@@ -151,6 +151,43 @@ class DatasetRegistry:
             """
         )
 
+    def preview_registration(
+        self,
+        artifact_dir: Path,
+        *,
+        workspace_id: str,
+        document_id: str,
+        source_version: str,
+        published_generation: str | None = None,
+    ) -> DatasetRegistration:
+        """Verify artifact integrity and coverage and build a staged DatasetRegistration without writing."""
+        resolved_dir = artifact_dir.resolve()
+        artifact = _verify_complete_artifact(
+            resolved_dir,
+            workspace_id=workspace_id,
+            document_id=document_id,
+            source_version=source_version,
+        )
+        manifest = artifact.manifest
+        readiness, capabilities = _assess_capabilities(manifest, dense_ready=False, lexical_ready=False)
+        return DatasetRegistration(
+            workspace_id=workspace_id,
+            document_id=document_id,
+            dataset_id=manifest.dataset_id,
+            artifact_id=manifest.artifact_id,
+            artifact_dir=resolved_dir,
+            source_version=manifest.source_version,
+            source_sha256=manifest.source_sha256,
+            published_generation=published_generation or uuid.uuid4().hex[:16],
+            coverage=manifest.coverage,
+            readiness=readiness,
+            dense_ready=False,
+            lexical_ready=False,
+            capabilities=capabilities,
+            manifest=manifest,
+            registered_at=_utc_now(),
+        )
+
     def register(
         self,
         artifact_dir: Path,
@@ -159,6 +196,7 @@ class DatasetRegistry:
         document_id: str,
         source_version: str,
         lexical_ready: bool = False,
+        published_generation: str | None = None,
     ) -> DatasetRegistration:
         """Verify artifact integrity and record coverage, then atomically register or replace."""
         if lexical_ready:
@@ -186,7 +224,7 @@ class DatasetRegistry:
             ):
                 return self._row_to_registration(existing)
 
-            generation = uuid.uuid4().hex[:16]
+            generation = published_generation or uuid.uuid4().hex[:16]
             readiness, capabilities = _assess_capabilities(
                 manifest,
                 dense_ready=dense_ready,

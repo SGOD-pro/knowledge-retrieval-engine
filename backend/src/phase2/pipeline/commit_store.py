@@ -89,8 +89,9 @@ class PublicationCommitStore:
         pointer: CommitPointer,
         *,
         expected_previous_publication_id: str | None = None,
+        expected_fence_revision: int | None = None,
     ) -> CommitPointer:
-        """Atomically publish the single authoritative commit pointer using CAS."""
+        """Atomically publish the single authoritative commit pointer using CAS + monotonic fencing."""
         with self._lock:
             self._conn.execute("BEGIN IMMEDIATE")
             try:
@@ -100,11 +101,19 @@ class PublicationCommitStore:
                 ).fetchone()
                 current = None if row is None else CommitPointer.model_validate_json(row["pointer_json"])
                 current_pub_id = None if current is None else current.publication_id
+                current_fence = 0 if current is None else current.fence_revision
+                if expected_fence_revision is not None and current_fence != expected_fence_revision:
+                    raise PublicationConflictError(
+                        f"Fencing revision conflict for {pointer.workspace_id}:{pointer.document_id}: "
+                        f"expected fence {expected_fence_revision}, found {current_fence} "
+                        f"(status={current.status if current else 'NONE'})"
+                    )
                 if expected_previous_publication_id != current_pub_id:
                     raise PublicationConflictError(
                         f"Concurrent publication conflict for {pointer.workspace_id}:{pointer.document_id}: "
                         f"expected {expected_previous_publication_id!r}, found {current_pub_id!r}"
                     )
+                next_pointer = pointer.model_copy(update={"fence_revision": current_fence + 1})
                 self._conn.execute(
                     """
                     INSERT INTO commit_pointers_v1 (workspace_id, document_id, pointer_json, updated_at)
@@ -113,10 +122,10 @@ class PublicationCommitStore:
                         pointer_json=excluded.pointer_json,
                         updated_at=excluded.updated_at
                     """,
-                    (pointer.workspace_id, pointer.document_id, pointer.model_dump_json(), _utc_now()),
+                    (next_pointer.workspace_id, next_pointer.document_id, next_pointer.model_dump_json(), _utc_now()),
                 )
                 self._conn.commit()
-                return pointer
+                return next_pointer
             except BaseException:
                 self._conn.rollback()
                 raise
@@ -127,8 +136,8 @@ class PublicationCommitStore:
         document_id: str,
         *,
         reason: str = "deleted",
-    ) -> CommitPointer | None:
-        """Atomically override any prior publication with a DELETED tombstone pointer."""
+    ) -> CommitPointer:
+        """Atomically fence and override any prior or in-flight publication with a DELETED tombstone."""
         with self._lock:
             self._conn.execute("BEGIN IMMEDIATE")
             try:
@@ -136,26 +145,48 @@ class PublicationCommitStore:
                     "SELECT pointer_json FROM commit_pointers_v1 WHERE workspace_id=? AND document_id=?",
                     (workspace_id, document_id),
                 ).fetchone()
+                now = _utc_now()
                 if row is None:
-                    self._conn.commit()
-                    return None
-                prev = CommitPointer.model_validate_json(row["pointer_json"])
-                tombstone = prev.model_copy(
-                    update={
-                        "status": "DELETED",
-                        "dense_generation": None,
-                        "dense_status": "UNAVAILABLE",
-                        "dense_digest": None,
-                        "bm25_generation": None,
-                        "bm25_status": "UNAVAILABLE",
-                        "bm25_digest": None,
-                        "limitations": (reason,),
-                        "committed_at": _utc_now(),
-                    }
-                )
+                    tombstone = CommitPointer(
+                        workspace_id=workspace_id,
+                        document_id=document_id,
+                        search_key=document_id,
+                        source_version="",
+                        published_version="",
+                        publication_id=f"deleted:{document_id}:1",
+                        kind="document",
+                        status="DELETED",
+                        fence_revision=1,
+                        limitations=(reason,),
+                        committed_at=now,
+                    )
+                else:
+                    prev = CommitPointer.model_validate_json(row["pointer_json"])
+                    next_fence = prev.fence_revision + 1
+                    tombstone = prev.model_copy(
+                        update={
+                            "status": "DELETED",
+                            "publication_id": f"deleted:{document_id}:{next_fence}",
+                            "fence_revision": next_fence,
+                            "dense_generation": None,
+                            "dense_status": "UNAVAILABLE",
+                            "dense_digest": None,
+                            "bm25_generation": None,
+                            "bm25_status": "UNAVAILABLE",
+                            "bm25_digest": None,
+                            "limitations": (reason,),
+                            "committed_at": now,
+                        }
+                    )
                 self._conn.execute(
-                    "UPDATE commit_pointers_v1 SET pointer_json=?, updated_at=? WHERE workspace_id=? AND document_id=?",
-                    (tombstone.model_dump_json(), _utc_now(), workspace_id, document_id),
+                    """
+                    INSERT INTO commit_pointers_v1 (workspace_id, document_id, pointer_json, updated_at)
+                    VALUES (?, ?, ?, ?)
+                    ON CONFLICT(workspace_id, document_id) DO UPDATE SET
+                        pointer_json=excluded.pointer_json,
+                        updated_at=excluded.updated_at
+                    """,
+                    (workspace_id, document_id, tombstone.model_dump_json(), now),
                 )
                 self._conn.commit()
                 return tombstone
@@ -248,30 +279,35 @@ class CommittedSnapshotReader:
     ) -> list[DenseIndexSearchHit]:
         if self._dense is None:
             return []
-        committed = {p.search_key: p for p in self._commits.list_active_pointers(workspace_id) if p.dense_generation}
+        committed = [p.dense_generation for p in self._commits.list_active_pointers(workspace_id) if p.dense_generation]
         if not committed:
             return []
-        raw_hits = search_dense_index(
-            query_vector, workspace_id=workspace_id, store=self._dense, config=self._dense_config, limit=top_k * 2,
+        return search_dense_index(
+            query_vector,
+            workspace_id=workspace_id,
+            store=self._dense,
+            config=self._dense_config,
+            limit=top_k,
+            allowed_generations=committed,
         )
-        filtered = [
-            h for h in raw_hits
-            if h.document in committed and h.index_generation == committed[h.document].dense_generation
-        ]
-        return filtered[:top_k]
 
     def search_lexical(self, workspace_id: str, query: str, *, top_k: int = 10) -> list[LexicalSearchHit]:
         if self._lexical is None:
             return []
-        committed = {p.search_key: p for p in self._commits.list_active_pointers(workspace_id) if p.bm25_generation}
-        if not committed:
+        gen_by_doc = {
+            p.search_key: p.bm25_generation
+            for p in self._commits.list_active_pointers(workspace_id)
+            if p.bm25_generation
+        }
+        if not gen_by_doc:
             return []
-        raw_hits = search_lexical_index(query, workspace_id=workspace_id, store=self._lexical, limit=top_k * 2)
-        filtered = [
-            h for h in raw_hits
-            if h.document in committed and h.index_generation == committed[h.document].bm25_generation
-        ]
-        return filtered[:top_k]
+        return search_lexical_index(
+            query,
+            workspace_id=workspace_id,
+            store=self._lexical,
+            limit=top_k,
+            generation_by_document=gen_by_doc,
+        )
 
     def get_dataset_schema(
         self, workspace_id: str, document_id: str, sheet_ref: str | int | None = None,

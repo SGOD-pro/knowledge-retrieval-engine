@@ -48,6 +48,7 @@ def index_document_lexical(
     config: LexicalIndexConfig | None = None,
     gate: ApprovedInputGate | None = None,
     index_state_dir: Path | None = None,
+    activate: bool = True,
     cleanup_stale: bool = True,
 ) -> DocumentLexicalResult:
     """Independently screen canonical evidence and atomically publish a BM25 lexical generation."""
@@ -98,8 +99,13 @@ def index_document_lexical(
 
     with store.document_lock(workspace_id, doc_dir.name):
         store.stage_generation(workspace_id, doc_dir.name, generation_id, records)
-        store.activate_generation(workspace_id, doc_dir.name, generation_id)
-        deleted_stale = store.delete_stale_generations(workspace_id, doc_dir.name, generation_id) if cleanup_stale else 0
+        if activate:
+            store.activate_generation(workspace_id, doc_dir.name, generation_id)
+        deleted_stale = (
+            store.delete_stale_generations(workspace_id, doc_dir.name, generation_id)
+            if activate and cleanup_stale
+            else 0
+        )
 
         if not records:
             status: LexicalIndexStatus = "UNAVAILABLE"
@@ -195,8 +201,9 @@ def search_lexical_index(
     limit: int = 10,
     document: str | None = None,
     evidence_type: str | None = None,
+    generation_by_document: dict[str, str] | None = None,
 ) -> list[LexicalSearchHit]:
-    """Search the active BM25 lexical generations for workspace_id."""
+    """Search the active or committed BM25 lexical generations for workspace_id."""
     cfg = config or LexicalIndexConfig()
     return store.search(
         cfg,
@@ -205,4 +212,5 @@ def search_lexical_index(
         limit=limit,
         document=document,
         evidence_type=evidence_type,
+        generation_by_document=generation_by_document,
     )

@@ -208,6 +208,24 @@ class QdrantDenseIndexStore:
                 )
         return len(stale_ids)
 
+    def delete_generation(
+        self,
+        config: DenseIndexConfig,
+        workspace_id: str,
+        document: str,
+        generation_id: str,
+    ) -> int:
+        """Delete points belonging only to a single staged/abandoned generation."""
+        existing = self.list_document_points(config, workspace_id, document, index_generation=generation_id)
+        if existing:
+            with self._client_lock:
+                self.client.delete(
+                    collection_name=config.collection_name,
+                    points_selector=qmodels.PointIdsList(points=[str(pt.id) for pt in existing]),
+                    wait=True,
+                )
+        return len(existing)
+
     def delete_document(self, config: DenseIndexConfig, workspace_id: str, document: str) -> int:
         """Delete every point scoped to (workspace_id, document)."""
         existing = self.list_document_points(config, workspace_id, document)
@@ -230,12 +248,17 @@ class QdrantDenseIndexStore:
         limit: int = 10,
         document: str | None = None,
         evidence_type: str | None = None,
+        allowed_generations: list[str] | None = None,
     ) -> list[DenseIndexSearchHit]:
-        """Run cosine search strictly restricted to authorized active published generations."""
+        """Run cosine search strictly restricted to authorized active or committed generations."""
         with self._client_lock:
             if not self.client.collection_exists(config.collection_name):
                 return []
-            active_gens = self.get_workspace_active_generations(workspace_id, document=document)
+            active_gens = (
+                list(allowed_generations)
+                if allowed_generations is not None
+                else self.get_workspace_active_generations(workspace_id, document=document)
+            )
             if not active_gens:
                 return []
             flt = _build_filter(

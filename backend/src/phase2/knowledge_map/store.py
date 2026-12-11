@@ -89,11 +89,11 @@ class KnowledgeMapStore(Discovery):
             (workspace, document),
         ).fetchone()
 
-    def stage(self, document: DocumentMap) -> StagedMap:
+    def stage(self, document: DocumentMap, *, staged_registration=None) -> StagedMap:
         """Validate input without publishing and capture the current document revision."""
         with self._lock:
             row = self._state(document.workspace_id, document.document_id)
-        validated = self._validate(document)
+        validated = self._validate(document, staged_registration=staged_registration)
         _compact(_summary(validated).model_dump_json())
         for *_, payload in _nodes(validated):
             _compact(payload)
@@ -191,11 +191,11 @@ class KnowledgeMapStore(Discovery):
             return self._write_link(workspace_id, checked.source.document_id, checked.source.endpoint,
                                     checked.target.document_id, checked.target.endpoint, checked, verified=True)
 
-    def _validate(self, document: DocumentMap) -> DocumentMap:
+    def _validate(self, document: DocumentMap, *, staged_registration=None) -> DocumentMap:
         checked = DocumentMap.model_validate(document.model_dump())
         if checked.dataset is None:
             return checked
-        active = _current_dataset(checked, self._registry)
+        active = staged_registration if staged_registration is not None else _current_dataset(checked, self._registry)
         if active is None:
             raise StaleKnowledgeMap("Dataset map requires the current registry generation")
         manifest = active.manifest

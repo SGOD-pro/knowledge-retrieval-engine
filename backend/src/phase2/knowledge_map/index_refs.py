@@ -29,6 +29,7 @@ def dense_reference(
     config: DenseIndexConfig | None,
     *,
     doc_dir: Path,
+    allow_staged: bool = False,
 ) -> IndexRef:
     if result is None:
         return IndexRef(reason="dense_publication_unavailable")
@@ -40,7 +41,7 @@ def dense_reference(
     if store is None:
         raise ValueError("Dense index publication requires the active index store")
     with store.document_lock(workspace, key):
-        if store.get_active_generation(workspace, key) != result.index_generation:
+        if not allow_staged and store.get_active_generation(workspace, key) != result.index_generation:
             raise ValueError("Stale dense index generation")
         points = store.list_document_points(cfg, workspace, key, index_generation=result.index_generation)
         digest_material = {}
@@ -75,6 +76,7 @@ def lexical_reference(
     store: BM25LexicalIndexStore | None,
     *,
     dataset: DatasetRegistration | None = None,
+    allow_staged: bool = False,
 ) -> IndexRef:
     if result is None:
         return IndexRef(reason="bm25_publication_unavailable")
@@ -85,9 +87,13 @@ def lexical_reference(
     if store is None:
         raise ValueError("BM25 publication requires the active index store")
     with store.document_lock(workspace, key):
-        if store.get_active_generation(workspace, key) != result.index_generation:
+        if not allow_staged and store.get_active_generation(workspace, key) != result.index_generation:
             raise ValueError("Stale BM25 index generation")
-        rows = store.list_active_records(workspace, document=key)
+        rows = (
+            store.list_generation_records(workspace, key, result.index_generation)
+            if allow_staged
+            else store.list_active_records(workspace, document=key)
+        )
         if len(rows) != result.indexed_count or any(
             (r.workspace_id, r.document, r.source_version, r.published_version, r.index_generation)
             != (*identity, result.index_generation) for r in rows

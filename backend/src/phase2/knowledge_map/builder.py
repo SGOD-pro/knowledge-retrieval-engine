@@ -144,6 +144,7 @@ def build_document_map(
     dense_result: DocumentIndexResult | None = None, dense_store: QdrantDenseIndexStore | None = None,
     dense_config: DenseIndexConfig | None = None,
     lexical_result: DocumentLexicalResult | None = None, lexical_store: BM25LexicalIndexStore | None = None,
+    allow_staged: bool = False,
 ) -> DocumentMap:
     """Build from an authorized canonical artifact directory and optional active indexes."""
     raw = json.loads((doc_dir / "chunked.json").read_bytes(), object_pairs_hook=_unique_object)
@@ -172,8 +173,122 @@ def build_document_map(
         document_type=Path(document.filename).suffix.lower().lstrip(".") or "unknown", search_key=doc_dir.name,
         sections=sections, evidence=evidence, blocks=blocks, edges=_relationships(document, sections, evidence, records),
         coverage=coverage, limitations=limitations,
-        dense=dense_reference(identity, dense_result, dense_store, dense_config, doc_dir=doc_dir),
-        bm25=lexical_reference(identity, lexical_result, lexical_store),
+        dense=dense_reference(identity, dense_result, dense_store, dense_config, doc_dir=doc_dir, allow_staged=allow_staged),
+        bm25=lexical_reference(identity, lexical_result, lexical_store, allow_staged=allow_staged),
+    )
+
+
+def build_dataset_map_for_registration(
+    registration,
+    provider: DatasetProvider | None = None,
+    *,
+    dense_result: DocumentIndexResult | None = None,
+    dense_store: QdrantDenseIndexStore | None = None,
+    dense_config: DenseIndexConfig | None = None,
+    dense_max_input_tokens: int | None = None,
+    lexical_result: DocumentLexicalResult | None = None,
+    lexical_store: BM25LexicalIndexStore | None = None,
+    allow_staged: bool = False,
+) -> DocumentMap:
+    """Build a DocumentMap from a verified DatasetRegistration without requiring active overwrite."""
+    workspace_id = registration.workspace_id
+    dataset_id = registration.dataset_id
+    manifest = registration.manifest
+    sheets = []
+    evidence = []
+    edges = []
+    dense = IndexRef(reason="dense_publication_unavailable")
+    dense_ids = defaultdict(list)
+    if dense_result is not None and dense_result.status != "UNAVAILABLE":
+        if dense_store is None:
+            raise ValueError("Dense dataset publication requires its active index store")
+        verify_dense_dataset_publication(
+            registration, dense_result, dense_store, dense_config, max_input_tokens=dense_max_input_tokens,
+        )
+        dense = IndexRef(
+            status=dense_result.status,
+            generation=dense_result.index_generation,
+            digest=dense_result.index_sha256,
+            indexed_count=dense_result.indexed_count,
+        )
+        options = {} if dense_max_input_tokens is None else {"max_input_tokens": dense_max_input_tokens}
+        for row in build_dataset_embedding_inputs(registration, **options)["inputs"]:
+            if row["status"] == "eligible":
+                dense_ids[row["source"]["anchor_id"]].append(row["id"])
+    for registered in manifest.sheets:
+        if provider is not None and not allow_staged:
+            sheet, _ = provider.get_schema(
+                workspace_id,
+                dataset_id,
+                registered.sheet_id,
+                expected_artifact_id=registration.artifact_id,
+                expected_source_version=registration.source_version,
+            )
+            if sheet != redact_sheet_profile(manifest, registered):
+                raise ValueError("Dataset provider did not return the authorized active sheet schema")
+        else:
+            sheet = redact_sheet_profile(manifest, registered)
+        columns = tuple(
+            ColumnRef(
+                id=c.column_id,
+                name=c.name,
+                source_column=c.source_column,
+                types=c.types,
+                units=c.units,
+            )
+            for c in sheet.columns
+        )
+        sheets.append(
+            SheetRef(
+                id=sheet.sheet_id,
+                name=sheet.name,
+                source_sheet=sheet.source_sheet,
+                row_count=sheet.row_count,
+                coverage=sheet.coverage,
+                limitations=sheet.limitations,
+                columns=columns,
+            )
+        )
+        sheet_endpoint = EndpointRef(kind="sheet", id=sheet.sheet_id)
+        edges.extend(_edge(sheet_endpoint, "column", column.id, RelationshipKind.CHILD) for column in columns)
+        if sheet.coverage != "unavailable":
+            anchor = f"dataset:{sheet.sheet_id}:schema"
+            evidence.append(
+                EvidenceRef(
+                    id=anchor,
+                    type=EvidenceType.DATASET_SCHEMA,
+                    embedding_input_ids=tuple(dict.fromkeys([anchor, *dense_ids[sheet.sheet_id]])),
+                )
+            )
+            edges.append(_edge(EndpointRef(kind="evidence", id=anchor), "sheet", sheet.sheet_id, RelationshipKind.PARENT))
+    identity = workspace_id, registration.document_id, registration.source_version, registration.published_generation
+    bm25 = lexical_reference(identity, lexical_result, lexical_store, dataset=registration, allow_staged=allow_staged)
+    capabilities = replace(
+        registration.capabilities,
+        dense_discovery=dense.status != "UNAVAILABLE",
+        lexical_discovery=bm25.status != "UNAVAILABLE",
+    )
+    coverage_status = {"READY": "COMPLETE", "PARTIAL": "PARTIAL", "UNAVAILABLE": "UNAVAILABLE"}
+    return DocumentMap(
+        workspace_id=workspace_id,
+        document_id=registration.document_id,
+        source_version=identity[2],
+        published_version=identity[3],
+        filename=manifest.filename,
+        document_type=manifest.format,
+        search_key=registration.document_id,
+        dataset=DatasetRef(id=dataset_id, artifact_id=registration.artifact_id, capabilities=capabilities),
+        sheets=tuple(sheets),
+        evidence=tuple(evidence),
+        edges=tuple(edges),
+        dense=dense,
+        bm25=bm25,
+        coverage=Coverage(
+            status=coverage_status[registration.readiness],
+            evidence=len(evidence),
+            unresolved=sum(sheet.coverage != "complete" for sheet in sheets),
+        ),
+        limitations=capabilities.limitations,
     )
 
 
@@ -182,6 +297,7 @@ def build_dataset_map(
     dense_result: DocumentIndexResult | None = None, dense_store: QdrantDenseIndexStore | None = None,
     dense_config: DenseIndexConfig | None = None, dense_max_input_tokens: int | None = None,
     lexical_result: DocumentLexicalResult | None = None, lexical_store: BM25LexicalIndexStore | None = None,
+    allow_staged: bool = False,
 ) -> DocumentMap:
     """Reuse the authorized dataset schema projection for each active registered sheet."""
     registration = registry.get_dataset(workspace_id, dataset_id)
@@ -191,55 +307,14 @@ def build_dataset_map(
         workspace_id, dataset_id, artifact_id=registration.artifact_id, source_version=registration.source_version,
         published_generation=registration.published_generation,
     ) as registration:
-        manifest = registration.manifest
-        sheets = []
-        evidence = []
-        edges = []
-        dense = IndexRef(reason="dense_publication_unavailable")
-        dense_ids = defaultdict(list)
-        if dense_result is not None and dense_result.status != "UNAVAILABLE":
-            if dense_store is None:
-                raise ValueError("Dense dataset publication requires its active index store")
-            verify_dense_dataset_publication(registration, dense_result, dense_store, dense_config,
-                                             max_input_tokens=dense_max_input_tokens)
-            dense = IndexRef(status=dense_result.status, generation=dense_result.index_generation,
-                             digest=dense_result.index_sha256, indexed_count=dense_result.indexed_count)
-            options = {} if dense_max_input_tokens is None else {"max_input_tokens": dense_max_input_tokens}
-            for row in build_dataset_embedding_inputs(registration, **options)["inputs"]:
-                if row["status"] == "eligible":
-                    dense_ids[row["source"]["anchor_id"]].append(row["id"])
-        for registered in manifest.sheets:
-            sheet, _ = provider.get_schema(
-                workspace_id, dataset_id, registered.sheet_id, expected_artifact_id=registration.artifact_id,
-                expected_source_version=registration.source_version,
-            )
-            if sheet != redact_sheet_profile(manifest, registered):
-                raise ValueError("Dataset provider did not return the authorized active sheet schema")
-            columns = tuple(ColumnRef(id=c.column_id, name=c.name, source_column=c.source_column,
-                                      types=c.types, units=c.units) for c in sheet.columns)
-            sheets.append(SheetRef(id=sheet.sheet_id, name=sheet.name, source_sheet=sheet.source_sheet,
-                                   row_count=sheet.row_count, coverage=sheet.coverage,
-                                   limitations=sheet.limitations, columns=columns))
-            sheet_endpoint = EndpointRef(kind="sheet", id=sheet.sheet_id)
-            edges.extend(_edge(sheet_endpoint, "column", column.id, RelationshipKind.CHILD) for column in columns)
-            if sheet.coverage != "unavailable":
-                anchor = f"dataset:{sheet.sheet_id}:schema"
-                evidence.append(EvidenceRef(id=anchor, type=EvidenceType.DATASET_SCHEMA,
-                                            embedding_input_ids=tuple(dict.fromkeys([anchor, *dense_ids[sheet.sheet_id]]))))
-                edges.append(_edge(EndpointRef(kind="evidence", id=anchor), "sheet", sheet.sheet_id,
-                                   RelationshipKind.PARENT))
-        identity = workspace_id, registration.document_id, registration.source_version, registration.published_generation
-        bm25 = lexical_reference(identity, lexical_result, lexical_store, dataset=registration)
-        capabilities = replace(registration.capabilities, dense_discovery=dense.status != "UNAVAILABLE",
-                               lexical_discovery=bm25.status != "UNAVAILABLE")
-        coverage_status = {"READY": "COMPLETE", "PARTIAL": "PARTIAL", "UNAVAILABLE": "UNAVAILABLE"}
-        return DocumentMap(
-            workspace_id=workspace_id, document_id=registration.document_id, source_version=identity[2],
-            published_version=identity[3], filename=manifest.filename, document_type=manifest.format,
-            search_key=registration.document_id,
-            dataset=DatasetRef(id=dataset_id, artifact_id=registration.artifact_id, capabilities=capabilities),
-            sheets=tuple(sheets), evidence=tuple(evidence), edges=tuple(edges), dense=dense, bm25=bm25,
-            coverage=Coverage(status=coverage_status[registration.readiness], evidence=len(evidence),
-                              unresolved=sum(sheet.coverage != "complete" for sheet in sheets)),
-            limitations=capabilities.limitations,
+        return build_dataset_map_for_registration(
+            registration,
+            provider,
+            dense_result=dense_result,
+            dense_store=dense_store,
+            dense_config=dense_config,
+            dense_max_input_tokens=dense_max_input_tokens,
+            lexical_result=lexical_result,
+            lexical_store=lexical_store,
+            allow_staged=allow_staged,
         )

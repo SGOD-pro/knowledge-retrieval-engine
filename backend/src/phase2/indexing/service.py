@@ -137,6 +137,7 @@ def index_document(
     store: QdrantDenseIndexStore,
     config: DenseIndexConfig | None = None,
     index_state_dir: Path | None = None,
+    activate: bool = True,
     cleanup_stale: bool = True,
 ) -> DocumentIndexResult:
     """Atomically publish a new generation of verified vectors without exposing unpublished data."""
@@ -161,8 +162,9 @@ def index_document(
         if len(stored_points) != len(records):
             raise RuntimeError(f"Dense index verification mismatch for {doc_dir.name}: {len(stored_points)} != {len(records)}")
 
-        # 2. Atomically flip active generation so readers only ever see complete generations.
-        store.activate_generation(workspace_id, doc_dir.name, generation_id)
+        # 2. Atomically flip active generation when requested so readers only ever see complete generations.
+        if activate:
+            store.activate_generation(workspace_id, doc_dir.name, generation_id)
 
         if not records:
             status: DenseIndexStatus = "UNAVAILABLE"
@@ -180,7 +182,7 @@ def index_document(
         # 3. Clean up superseded generations after atomic activation when requested.
         deleted_stale = (
             store.delete_stale_generations(cfg, workspace_id, doc_dir.name, generation_id)
-            if cleanup_stale
+            if activate and cleanup_stale
             else 0
         )
 
@@ -275,6 +277,7 @@ def search_dense_index(
     limit: int = 10,
     document: str | None = None,
     evidence_type: str | None = None,
+    allowed_generations: list[str] | None = None,
 ) -> list[DenseIndexSearchHit]:
     """Validate query vector dimensions/normalization and run workspace-isolated cosine search."""
     cfg = config or DenseIndexConfig()
@@ -290,4 +293,5 @@ def search_dense_index(
         limit=limit,
         document=document,
         evidence_type=evidence_type,
+        allowed_generations=allowed_generations,
     )

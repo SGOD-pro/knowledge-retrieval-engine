@@ -285,17 +285,13 @@ def test_retry_classification_exhaustion_resume_and_rollback(tmp_path, monkeypat
 
     # 2. Permanent/uncertain failure stops immediately with 1 attempt and preserves prior publication.
     doc_v2 = _prepare_cached_doc_dir(
-        tmp_path,
-        name="doc_a_v2",
+        tmp_path / "v2",
+        name="doc_a",
         source_version="sv2",
         published_version="pv2",
         body_text="Updated revenue 99 million USD.",
         cache_path=env["cache"],
     )
-    # Give doc_v2 same document_id="doc_a" so it attempts replacement of doc_a.
-    b2 = json.loads((doc_v2 / "blocks.json").read_text())
-    b2["document_id"] = "doc_a"
-    (doc_v2 / "blocks.json").write_text(json.dumps(b2))
 
     def _uncertain(_state):
         raise UncertainProviderOutcomeError("provider response lost after dispatch")
@@ -315,16 +311,13 @@ def test_retry_classification_exhaustion_resume_and_rollback(tmp_path, monkeypat
 
     monkeypatch.setattr(env["commits"], "commit", _always_fail_commit)
     doc_v3 = _prepare_cached_doc_dir(
-        tmp_path,
-        name="doc_a_v3",
+        tmp_path / "v3",
+        name="doc_a",
         source_version="sv3",
         published_version="pv3",
         body_text="Third version content.",
         cache_path=env["cache"],
     )
-    b3 = json.loads((doc_v3 / "blocks.json").read_text())
-    b3["document_id"] = "doc_a"
-    (doc_v3 / "blocks.json").write_text(json.dumps(b3))
 
     exhausted = env["pipeline"].publish_document(doc_v3, workspace_id="ws-a")
     assert exhausted.status == "FAILED"
@@ -338,16 +331,13 @@ def test_retry_classification_exhaustion_resume_and_rollback(tmp_path, monkeypat
     # 4. Resume from persisted ExecutionState without repeating already completed stages.
     monkeypatch.undo()
     doc_v4 = _prepare_cached_doc_dir(
-        tmp_path,
-        name="doc_a_v4",
+        tmp_path / "v4",
+        name="doc_a",
         source_version="sv4",
         published_version="pv4",
         body_text="Fourth version content.",
         cache_path=env["cache"],
     )
-    b4 = json.loads((doc_v4 / "blocks.json").read_text())
-    b4["document_id"] = "doc_a"
-    (doc_v4 / "blocks.json").write_text(json.dumps(b4))
 
     seen_completed_on_retry = []
 
@@ -408,3 +398,119 @@ def test_dataset_combined_pipeline_and_knowledge_map_content_identity(tmp_path):
         )
     assert env["reader"].get_source("ws-a", "unauth") is None
     _close_env(env)
+
+
+def test_concurrent_reader_during_staging_pre_scoring_filter_and_cleanup_isolation(tmp_path, monkeypatch):
+    env = _build_env(tmp_path)
+    doc_v1 = _prepare_cached_doc_dir(
+        tmp_path / "v1",
+        name="doc_a",
+        source_version="sv1",
+        published_version="pv1",
+        body_text="Committed baseline alpha report.",
+        cache_path=env["cache"],
+    )
+    pub1 = env["pipeline"].publish_document(doc_v1, workspace_id="ws-a")
+    assert pub1.status == "PUBLISHED"
+
+    # During v2 staging (before commit), CommittedSnapshotReader must still see only v1 even with top_k=1.
+    doc_v2 = _prepare_cached_doc_dir(
+        tmp_path / "v2",
+        name="doc_a",
+        source_version="sv2",
+        published_version="pv2",
+        body_text="Committed baseline alpha report staged alpha alpha alpha.",
+        cache_path=env["cache"],
+    )
+    observed_during_staging = {}
+    real_map_stage = env["map"].stage
+
+    def _stage_and_observe(doc_map, **kwargs):
+        staged = real_map_stage(doc_map, **kwargs)
+        observed_during_staging["source"] = env["reader"].get_source("ws-a", "doc_a").published_version
+        observed_during_staging["dense"] = [
+            h.published_version for h in env["reader"].search_dense("ws-a", [1.0] + [0.0] * 1023, top_k=1)
+        ]
+        observed_during_staging["lexical"] = [
+            h.published_version for h in env["reader"].search_lexical("ws-a", "alpha", top_k=1)
+        ]
+        return staged
+
+    # Inject a post-commit cleanup failure and ensure v2 stays committed without rollback.
+    def _fail_cleanup(*args, **kwargs):
+        raise RuntimeError("cleanup permission denied")
+
+    monkeypatch.setattr(env["map"], "stage", _stage_and_observe)
+    monkeypatch.setattr(env["lexical"], "delete_stale_generations", _fail_cleanup)
+    pub2 = env["pipeline"].publish_document(doc_v2, workspace_id="ws-a")
+    assert observed_during_staging == {"source": "pv1", "dense": ["pv1"], "lexical": ["pv1"]}
+    assert pub2.status == "PUBLISHED"
+    assert "post_commit_cleanup_failed" in pub2.limitations
+    assert env["reader"].get_source("ws-a", "doc_a").published_version == "pv2"
+    assert env["reader"].search_lexical("ws-a", "alpha", top_k=1)[0].published_version == "pv2"
+    _close_env(env)
+
+
+def test_deletion_before_first_commit_dataset_replacement_failure_and_restart_retry_limit(tmp_path, monkeypatch):
+    env = _build_env(tmp_path)
+
+    # 1. Deletion before first successful publication fences any in-flight commit.
+    doc_new = _prepare_cached_doc_dir(tmp_path / "new", name="doc_fenced", cache_path=env["cache"])
+
+    def _delete_mid_flight(state):
+        env["pipeline"].revoke_or_delete("ws-a", "doc_fenced", reason="revoked_early")
+
+    fenced = env["pipeline"].publish_document(doc_new, workspace_id="ws-a", stage_runner=_delete_mid_flight)
+    assert fenced.status == "FAILED"
+    assert len(fenced.attempts) == 1
+    assert env["reader"].get_source("ws-a", "doc_fenced") is None
+    assert env["reader"].search_dense("ws-a", [1.0] + [0.0] * 1023) == []
+    assert env["reader"].search_lexical("ws-a", "Quarterly") == []
+
+    # 2. Failed dataset replacement preserves previous valid dataset registration, map, and BM25.
+    csv1 = tmp_path / "d1.csv"
+    csv1.write_text("Region,Revenue\nNorth,100\n", encoding="utf-8")
+    ds1 = env["pipeline"].publish_dataset(
+        workspace_id="ws-a", document_id="sales-ds", source_path=csv1,
+        artifact_output_root=tmp_path / "ds_art", header_policy="first_row",
+    )
+    assert ds1.status == "DEGRADED"
+
+    def _fail_commit(*args, **kwargs):
+        raise TransientStorageError("commit failure")
+
+    monkeypatch.setattr(env["commits"], "commit", _fail_commit)
+    csv2 = tmp_path / "d2.csv"
+    csv2.write_text("Region,Revenue\nSouth,200\n", encoding="utf-8")
+    ds2 = env["pipeline"].publish_dataset(
+        workspace_id="ws-a", document_id="sales-ds", source_path=csv2,
+        artifact_output_root=tmp_path / "ds_art", header_policy="first_row",
+    )
+    assert ds2.status == "FAILED"
+    assert len(ds2.attempts) == 3
+    page = env["reader"].read_dataset_page("ws-a", "sales-ds")
+    assert page.records[0].cells[0].value == "North"
+    monkeypatch.undo()
+
+    # 3. Retry limits hold across process restarts (reopening PublicationCommitStore).
+    doc_r = _prepare_cached_doc_dir(tmp_path / "r", name="doc_retry", cache_path=env["cache"])
+
+    def _fail_twice_then_pass(state):
+        raise TransientStorageError("persistent storage outage")
+
+    first_fail = env["pipeline"].publish_document(doc_r, workspace_id="ws-a", stage_runner=_fail_twice_then_pass)
+    assert first_fail.status == "FAILED"
+    assert len(first_fail.attempts) == 3
+    _close_env(env)
+
+    reopened = _build_env(tmp_path)
+    calls_after_restart = {"n": 0}
+
+    def _should_not_run(state):
+        calls_after_restart["n"] += 1
+
+    second_run = reopened["pipeline"].publish_document(doc_r, workspace_id="ws-a", stage_runner=_should_not_run)
+    assert second_run.status == "FAILED"
+    assert calls_after_restart["n"] == 0
+    assert len(second_run.attempts) == 3
+    _close_env(reopened)

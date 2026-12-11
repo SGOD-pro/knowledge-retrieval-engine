@@ -157,6 +157,26 @@ class BM25LexicalIndexStore:
                     gp.unlink(missing_ok=True)
             return removed
 
+    def list_generation_records(
+        self,
+        workspace_id: str,
+        document: str,
+        generation_id: str,
+    ) -> list[LexicalIndexRecord]:
+        with self._lock:
+            recs, _ = self._staged.get((workspace_id, document, generation_id), ([], []))
+            return list(recs)
+
+    def delete_generation(self, workspace_id: str, document: str, generation_id: str) -> int:
+        """Delete a single staged/abandoned generation without affecting active generations."""
+        with self._lock:
+            removed = self._staged.pop((workspace_id, document, generation_id), None)
+            if self._base_dir is not None:
+                p = self._gen_path(workspace_id, document, generation_id)
+                if p is not None:
+                    p.unlink(missing_ok=True)
+            return len(removed[0]) if removed else 0
+
     def list_active_records(self, workspace_id: str, *, document: str | None = None) -> list[LexicalIndexRecord]:
         with self._lock:
             out: list[LexicalIndexRecord] = []
@@ -207,19 +227,34 @@ class BM25LexicalIndexStore:
         limit: int = 10,
         document: str | None = None,
         evidence_type: str | None = None,
+        generation_by_document: dict[str, str] | None = None,
     ) -> list[LexicalSearchHit]:
-        """Run deterministic workspace-isolated BM25Plus search over active generations."""
+        """Run deterministic workspace-isolated BM25Plus search over active or committed generations."""
         if not workspace_id:
             raise ValueError("workspace_id is required for lexical search")
         q_tokens = tokenize_lexical(query)
         if not q_tokens:
             return []
         q_unique = list(dict.fromkeys(q_tokens))
-        q_set = frozenset(q_unique)
 
-        bm25, records, tok_sets = self._get_or_build_bm25(workspace_id, config)
-        if bm25 is None or not records:
-            return []
+        if generation_by_document is not None:
+            records: list[LexicalIndexRecord] = []
+            toks_list: list[list[str]] = []
+            with self._lock:
+                for doc, gen in sorted(generation_by_document.items()):
+                    if document is not None and doc != document:
+                        continue
+                    recs, toks = self._staged.get((workspace_id, doc, gen), ([], []))
+                    records.extend(recs)
+                    toks_list.extend(toks)
+            if not records:
+                return []
+            bm25 = BM25Plus(toks_list, k1=config.k1, b=config.b, delta=config.delta)
+            tok_sets = [frozenset(t) for t in toks_list]
+        else:
+            bm25, records, tok_sets = self._get_or_build_bm25(workspace_id, config)
+            if bm25 is None or not records:
+                return []
 
         scores = bm25.get_scores(q_unique)
         scored: list[tuple[float, str, str, LexicalIndexRecord, tuple[str, ...]]] = []

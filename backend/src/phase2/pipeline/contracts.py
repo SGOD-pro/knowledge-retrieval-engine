@@ -88,6 +88,7 @@ class CommitPointer(BaseModel):
     bm25_digest: str | None = None
     knowledge_map_revision: int | None = None
     knowledge_map_digest: str | None = None
+    fence_revision: int = Field(default=1, ge=1)
     limitations: tuple[str, ...] = ()
     committed_at: str
 
@@ -102,6 +103,7 @@ class ExecutionState(BaseModel):
     publication_id: str
     kind: PipelineMode
     completed_stages: list[PipelineStage] = Field(default_factory=list)
+    stage_digests: dict[str, str] = Field(default_factory=dict)
     artifact_dir: str | None = None
     dataset_id: str | None = None
     dataset_artifact_id: str | None = None
