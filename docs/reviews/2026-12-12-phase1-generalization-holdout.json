@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-12-12",
+  "review_base": "7c7ccce",
+  "page_numbering": "One-based physical PDF page numbers",
+  "selection": "Public issuer PDFs selected from their original pages before KRE processing. No matching bytes among the 18 available prior or checked-in PDFs examined, or matching SHA-256 in tracked qualification documentation.",
+  "common_acceptance": [
+    "Account for every physical page and preserve source version, page and bounds for selected evidence.",
+    "Report coverage separately from admission. Unsupported or ambiguous evidence must remain partial or unavailable and be excluded from verified embeddings.",
+    "Native and repaired results are compared independently to the rendered source. An unavailable target is a fidelity miss even when truthful withholding passes the safety check.",
+    "No holdout-specific code, admission overrides or post-processing changes to expected evidence."
+  ],
+  "documents": [
+    {
+      "id": "math",
+      "title": "Denoising Diffusion Probabilistic Models, version 2",
+      "url": "https://arxiv.org/pdf/2006.11239v2",
+      "sha256": "aee5e07a802e8dfd2a386374c94fd61d1d056cb7e1e0fec4f28e8120ff5d8505",
+      "pages": 25,
+      "targets": [
+        {"id": "math-5", "page": 3, "locator": "Top display (5)", "expected": "One display with an expectation over an initial KL term, a sum over t > 1 of KL terms, and a negative log term. Preserve the three underbrace attachments L_T, L_{t-1}, L_0."},
+        {"id": "math-7", "page": 3, "locator": "Display (7) before section 3", "expected": "One display with both posterior-parameter definitions, all three denominators 1 − ᾱ_t, both radical placements, and the source subscripts."}
+      ],
+      "acceptance": "Complete formulas with correct grouping and labels, or explicitly withheld. No fragments represented as complete display evidence."
+    },
+    {
+      "id": "finance",
+      "title": "FDIC Quarterly Banking Profile First Quarter 2025 Opening Statement",
+      "url": "https://www.fdic.gov/qbp-1q25-statementpdf.pdf",
+      "sha256": "15b13befb67f74d92906b772a37691de55a08943101fed653caf34d1603ddddf",
+      "pages": 21,
+      "targets": [
+        {"id": "finance-chart-7", "page": 10, "locator": "Chart 7", "expected": "Chart title Unrealized Gains (Losses) on Investment Securities. The legend contains Held-to-Maturity Securities and Available-for-Sale Securities. The unit is billions of dollars. Y-axis ticks top to bottom are 200, 0, −200, −400, −600 and −800. The x-axis endpoints are 2006 and 2025."}
+      ],
+      "acceptance": "Bind any verified description to the same chart source and crop. Preserve signs, legend and units. Do not infer exact bar values or publish axis labels as document headings."
+    },
+    {
+      "id": "scan-loc-draft",
+      "title": "Gettysburg Address – Nicolay Draft, Library of Congress classroom facsimile",
+      "url": "https://www.loc.gov/static/classroom-materials/usa-pennsylvania/documents/address.pdf",
+      "sha256": "384a0a69b04766f91bd8019bcbf0b238a75f6a49ba49d1b317706c729c7607d8",
+      "pages": 2,
+      "targets": [
+        {"id": "scan-opening", "page": 1, "locator": "Handwritten opening below the letterhead", "expected": "Opening anchor: Four score and seven years ago."},
+        {"id": "scan-close", "page": 2, "locator": "Faint pencil text near the end of the manuscript", "expected": "Closing anchor: shall not perish from the earth."}
+      ],
+      "acceptance": "Classify the manuscript separately from the searchable digital footer. Verify any admitted transcription against the correct manuscript page and withhold unreadable spans. Do not mark manuscript coverage complete from the footer or a stock transcript."
+    },
+    {
+      "id": "table",
+      "title": "2024 Form 1040 Tax and Earned Income Credit Tables",
+      "url": "https://www.irs.gov/pub/irs-prior/i1040tt--2024.pdf",
+      "sha256": "fb82d748af260815c65e50591ec69cfb566e9c71ea7589abee06ac7de9a7be09",
+      "pages": 27,
+      "targets": [
+        {"id": "table-p3-last", "page": 3, "locator": "Last data row in rightmost main panel", "expected": "Income at least 2,975 and less than 3,000. Tax 299 in each of the four filing status columns."},
+        {"id": "table-p4-first", "page": 4, "locator": "First data row in leftmost continuation panel", "expected": "Income at least 3,000 and less than 3,050. Tax 303 in each of the four filing status columns."},
+        {"id": "table-sample", "page": 3, "locator": "Example table, income at least 25,300 and less than 25,350", "expected": "Filing status values are 2,807 single, 2,575 married filing jointly, 2,807 married filing separately and 2,708 head of household."}
+      ],
+      "acceptance": "Recover the two continuation rows with their original page anchors, column order and values. Keep the sample separate from the main table, and do not combine adjacent panels or treat the group label as a record."
+    }
+  ]
+}

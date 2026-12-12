@@ -31,6 +31,7 @@ class PageLayout:
     rows: tuple[tuple[SourceText, ...], ...]
     horizontal_rules: tuple[tuple[float, float, float], ...] = ()
     math_rules: tuple[tuple[float, float, float], ...] = ()
+    proof_strokes: tuple[tuple[float, float, float, float], ...] = ()
 
 
 @dataclass(frozen=True, slots=True)

@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
+from typing import Any
 
 from phase1.repair.contracts import (
     FigureDescriptionRecord,
@@ -24,6 +25,7 @@ class RepairPlan:
     source_headings: dict[str, _Heading] = field(default_factory=dict)
     consumed_lines: set[int] = field(default_factory=set)
     formula_source: dict[str, tuple[tuple[str, str, str], ...]] = field(default_factory=dict)
+    source_displays: dict[str, dict[str, Any]] = field(default_factory=dict)
     local_table_candidates: dict[str, SourceTable] = field(default_factory=dict)
     positioned_tables: dict[str, tuple[int, list[int]]] = field(default_factory=dict)
     unresolved_table_fragments: dict[int, str] = field(default_factory=dict)
@@ -38,6 +40,7 @@ class FigureTargets:
     image_eligible: set[str] = field(default_factory=set)
     images: dict[_ImageAsset, list[RepairIssue]] = field(default_factory=lambda: defaultdict(list))
     source_figures: dict[str, SourceFigureTarget] = field(default_factory=dict)
+    axis_checks: dict[str, SourceFigureTarget] = field(default_factory=dict)
     source_figure_assets: dict[str, _ImageAsset] = field(default_factory=dict)
     table_image_lines: set[int] = field(default_factory=set)
 

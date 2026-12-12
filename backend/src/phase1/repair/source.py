@@ -14,6 +14,7 @@ from phase1.publication import (
     FIGURE_TYPES,
     native_blocks,
 )
+from phase1.publication.source_proofs import proof_square_boxes, proof_stroke_collector
 from phase1.repair.contracts import (
     BoundingBox,
     _ImageAsset,
@@ -90,17 +91,21 @@ def read_source(extraction: ODLExtractionResult, source_pdf: Path | None) -> Rep
     physical_pages: dict[int, PdfPageInfo] = {}
     independent_page_texts: dict[int, str] = {}
     page_rules: dict[int, tuple[tuple[float, float, float], ...]] = {}
+    page_strokes: dict[int, tuple[tuple[float, float, float, float], ...]] = {}
     source_sha256: str | None = None
     if source_pdf is not None:
         source_sha256 = hashlib.sha256(source_pdf.read_bytes()).hexdigest()
         physical_pages = inspect_pdf_pages(source_pdf)
+        proof_boxes = proof_square_boxes(structured)
         try:
             from pypdf import PdfReader as _PdfReader
             _reader = _PdfReader(str(source_pdf), strict=False)
             for p_idx, p_obj in enumerate(_reader.pages, start=1):
-                rules, visit = rule_collector(float(p_obj.mediabox.top), min_width=3)
+                strokes, proof_visitor = proof_stroke_collector(proof_boxes[p_idx]) if p_idx in proof_boxes else ((), None)
+                rules, visit = rule_collector(float(p_obj.mediabox.top), min_width=3, extra_visitor=proof_visitor)
                 independent_page_texts[p_idx] = p_obj.extract_text(visitor_operand_before=visit) or ""
                 page_rules[p_idx] = tuple(rules)
+                page_strokes[p_idx] = tuple(strokes)
         except Exception:
             independent_page_texts = {}
 
@@ -117,11 +122,13 @@ def read_source(extraction: ODLExtractionResult, source_pdf: Path | None) -> Rep
             return None
         if page not in source_layouts:
             layout = read_page_layout(source_pdf, page)
+            rules = page_rules.get(page, ())
             source_layouts[page] = replace(
                 layout,
-                horizontal_rules=tuple(rule for rule in page_rules[page] if rule[2] - rule[0] >= 40),
-                math_rules=tuple(rule for rule in page_rules[page] if rule[2] - rule[0] < 40),
-            ) if layout is not None and page_rules.get(page) else layout
+                horizontal_rules=tuple(rule for rule in rules if rule[2] - rule[0] >= 40),
+                math_rules=tuple(rule for rule in rules if rule[2] - rule[0] < 40),
+                proof_strokes=page_strokes.get(page, ()),
+            ) if layout is not None else layout
         return source_layouts[page]
 
     active = list(_active_lines(lines))

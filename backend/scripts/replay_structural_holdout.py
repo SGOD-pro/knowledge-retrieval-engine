@@ -175,7 +175,8 @@ def replay(output):
                 and record.get("crop_sha256") == crop_sha):
             record["verification"] = {
                 "kind": "source_transcription", "pdf_sha256": PDF_SHA,
-                "crop_sha256": crop_sha, "bbox": figure_boxes[ident],
+                "crop_sha256": crop_sha, "bbox": figure_boxes[ident], "figure_id": ident, "page": record["page"],
+                "description_sha256": digest(transcription.encode("utf-8")),
             }
     data = ground_publication(result.markdown, data, PDF)
     write_json(run / "blocks.json", data)

@@ -3,6 +3,7 @@ import hashlib
 import logging
 import re
 from collections.abc import Callable
+from dataclasses import dataclass
 from html import escape
 from threading import Event, Lock
 
@@ -50,6 +51,12 @@ def _download_image(url: str) -> bytes:
     return bytes(data)
 
 
+@dataclass(frozen=True, slots=True)
+class GeneratedDescription:
+    text: str
+    image_sha256: str
+
+
 class FigureDescription:
     def __init__(self, load_image: Callable[[str], bytes]) -> None:
         self._load_image = load_image
@@ -63,7 +70,7 @@ class FigureDescription:
         image_cache: dict[str, tuple[str | None, str | None]] | None = None,
         image_inflight: dict[str, Event] | None = None,
         image_cache_lock: Lock | None = None,
-    ) -> str | None:
+    ) -> GeneratedDescription | None:
         try:
             raw = self._load_image(asset.url)
         except (OSError, ValueError):
@@ -84,7 +91,7 @@ class FigureDescription:
         image_cache: dict[str, tuple[str | None, str | None]] | None = None,
         image_inflight: dict[str, Event] | None = None,
         image_cache_lock: Lock | None = None,
-    ) -> str | None:
+    ) -> GeneratedDescription | None:
         if is_blank_or_uniform_image(raw):
             adapter.record_reason(target_ids, "blank_or_uniform_image")
             return None
@@ -111,7 +118,7 @@ class FigureDescription:
             description, reason = cached
             if reason:
                 adapter.record_reason(target_ids, reason)
-            return description
+            return GeneratedDescription(description, digest) if description is not None else None
         try:
             image = BedrockImage.from_bytes(raw)
             reply = adapter.invoke(
@@ -129,7 +136,7 @@ class FigureDescription:
                 if image_cache is not None and image_cache_lock is not None:
                     with image_cache_lock:
                         image_cache[digest] = (escaped, None)
-                return escaped
+                return GeneratedDescription(escaped, digest)
             reason = "model_reported_unreadable" if unreadable(text) else "empty_vision_response"
             adapter.record_reason(target_ids, reason)
             if reason == "model_reported_unreadable" and image_cache is not None and image_cache_lock is not None:

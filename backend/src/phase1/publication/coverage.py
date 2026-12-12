@@ -1,6 +1,7 @@
 """Shared publication states for structured source evidence."""
 
 import re
+from hashlib import sha256
 from unicodedata import category
 
 from phase1.publication import DESCRIPTION_LABEL, FIGURE_TYPES
@@ -32,14 +33,23 @@ def _has_meaningful_table_content(block):
 
 def verified_visual_description(record, block, source_version, source_sha256):
     verification = record.get("verification")
-    return (source_sha256 is not None and isinstance(verification, dict)
+    description = record.get("description")
+    bbox = block.get("bbox")
+    return (isinstance(source_sha256, str) and bool(re.fullmatch(r"[0-9a-f]{64}", source_sha256))
+            and isinstance(verification, dict)
+            and record.get("generation_origin") == "source_crop"
             and verification.get("kind") == "source_transcription"
-            and all(isinstance(verification.get(key), str) and re.fullmatch(r"[0-9a-f]{64}", verification[key])
-                    for key in ("pdf_sha256", "crop_sha256"))
-            and verification["pdf_sha256"] == source_sha256
+            and verification.get("pdf_sha256") == source_sha256
             and record.get("source_version") == source_version
-            and record.get("crop_sha256") == verification["crop_sha256"]
-            and bool(block.get("bbox")) and list(block["bbox"]) == verification.get("bbox"))
+            and verification.get("figure_id") == record.get("figure_id") == str(block.get("figure_id", block["id"]))
+            and verification.get("page") == record.get("page") == block["page"]
+            and isinstance(crop_digest := verification.get("crop_sha256"), str)
+            and bool(re.fullmatch(r"[0-9a-f]{64}", crop_digest))
+            and record.get("crop_sha256") == record.get("image_sha256") == crop_digest
+            and isinstance(bbox, (list, tuple)) and len(bbox) == 4
+            and list(bbox) == record.get("crop_bbox") == verification.get("bbox")
+            and isinstance(description, str)
+            and verification.get("description_sha256") == sha256(description.encode("utf-8")).hexdigest())
 
 
 def source_text_issue(block):
@@ -70,6 +80,8 @@ def classify_block(block, figures, source_version, *, attach_description=False, 
     if kind in FIGURE_TYPES:
         if attach_description:
             block.pop("description", None)
+            block.pop("description_provenance", None)
+            block.pop("description_verification", None)
             if has_text and content.startswith(DESCRIPTION_LABEL):
                 block.pop("content")
         if block.get("unverified_tick_glyphs"):
@@ -92,13 +104,15 @@ def classify_block(block, figures, source_version, *, attach_description=False, 
                 and source_version == accepted.get("source_version", source_version)
                 and isinstance(description, str) and description.strip() and not unreadable(description)
             ):
-                if attach_description:
+                if attach_description or source_sha256 is not None:
                     if verified_visual_description(accepted, block, source_version, source_sha256):
-                        block["description"] = description
-                        block["description_provenance"] = "source_transcription"
-                        block["description_verification"] = accepted["verification"]
+                        if attach_description:
+                            block["description"] = description
+                            block["description_provenance"] = "source_transcription"
+                            block["description_verification"] = accepted["verification"]
                         return "evidence", None
-                    block["description_provenance"] = "generated_unverified"
+                    if attach_description:
+                        block["description_provenance"] = "generated_unverified"
                     unverified_description = True
                 else:
                     return "evidence", None
@@ -116,19 +130,6 @@ def classify_block(block, figures, source_version, *, attach_description=False, 
         if not block.get("rows") and not (block.get("headers") and block.get("row_count") == 0):
             return "unresolved", "table_grid_missing"
         if block.get("rows") and not _has_meaningful_table_content(block):
-            rows = block.get("rows") or ()
-            bbox = block.get("bbox")
-            if (
-                len(rows) == 1
-                and isinstance(rows[0], dict)
-                and len(rows[0].get("cells") or ()) == 1
-                and isinstance(bbox, (list, tuple))
-                and len(bbox) == 4
-                and 0 < (bbox[2] - bbox[0]) <= 14.0
-                and 0 < (bbox[3] - bbox[1]) <= 14.0
-                and bbox[0] >= 400.0
-            ):
-                return "excluded", "proof_end_symbol"
             return "unresolved", "table_cells_empty"
         if block.get("table_provenance") == "markdown" and not block.get("grid_verified"):
             return "unresolved", "native_table_structure_unverified"
@@ -145,9 +146,13 @@ def classify_block(block, figures, source_version, *, attach_description=False, 
 
 
 
-def annotate_blocks(blocks, figures, source_version):
+def annotate_blocks(blocks, figures, source_version, *, source_sha256=None, attach_description=False):
     for block in blocks:
-        status, reason = classify_block(block, figures, source_version)
+        if block.get("reason") == "visual_description_unverified":
+            block.pop("reason")
+        status, reason = classify_block(
+            block, figures, source_version, attach_description=attach_description, source_sha256=source_sha256,
+        )
         block["status"] = status
         if reason:
             block["reason"] = reason

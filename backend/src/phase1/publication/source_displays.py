@@ -94,8 +94,11 @@ def recover_numbered_displays(blocks, page_layout):
                         block["exclusion_reason"] = "source_display_component"
                         block["formula_id"] = ident
                 continue
-            if any(block["type"] in {"formula", "equation"} and not block.get("structural_unresolved_reason")
-                   for _, block in contained):
+            if any(
+                block["type"] in {"formula", "equation"} and block.get("content") and not block.get("damaged")
+                and not block.get("structural_unresolved_reason")
+                for _, block in contained
+            ):
                 continue
             for _, block in contained:
                 block["exclusion_reason"] = "source_display_component"

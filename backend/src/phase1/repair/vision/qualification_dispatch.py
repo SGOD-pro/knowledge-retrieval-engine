@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import time
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
@@ -12,6 +13,7 @@ from decimal import Decimal
 from hashlib import sha256
 from pathlib import Path
 from typing import Any
+from xml.etree import ElementTree
 
 from aws.bedrock import BedrockClient, BedrockError, BedrockImage, BedrockModelName
 from aws.payroll import BudgetExceeded, Scope, Usage, UsageLedger
@@ -25,7 +27,6 @@ from phase1.repair.dispatch import (
     reserve_image_tokens,
 )
 from phase1.repair.provider_responses import parse_repair_json
-from phase1.repair.structure.layout import read_page_layout
 from phase1.repair.verification import verify_source_patch
 from phase1.repair.vision.eligibility import unreadable
 from phase1.repair.vision.qualification import (
@@ -253,23 +254,27 @@ def load_qualification_manifest(manifest_path: Path) -> dict[str, QualificationP
 
 
 def _extract_crop_source_text(pdf_path: Path, crop: QualificationCrop) -> str:
-    pages = inspect_pdf_pages(pdf_path)
-    page_info = pages.get(crop.region.page)
-    layout = read_page_layout(pdf_path, crop.region.page)
-    if page_info is None or layout is None:
+    page = crop.region.page
+    page_info = inspect_pdf_pages(pdf_path).get(page)
+    if page_info is None or (norm := normalize_odl_bbox(crop.region.bbox, page_info)) is None:
         return ""
-    norm = normalize_odl_bbox(crop.region.bbox, page_info)
-    if norm is None:
+    try:
+        result = subprocess.run(
+            ["pdftotext", "-cropbox", "-bbox", "-f", str(page), "-l", str(page), str(pdf_path.resolve()), "-"],
+            check=True, capture_output=True, timeout=15,
+        )
+        layout = ElementTree.fromstring(result.stdout).find(".//{*}page")
+        if layout is None:
+            return ""
+        width, height = float(layout.attrib["width"]), float(layout.attrib["height"])
+        coords = [(norm[0] * width, norm[2] * width), (norm[1] * height, norm[3] * height)]
+        words = [
+            word.text for word in layout.findall("{*}word") if word.text
+            and all(low <= (float(word.attrib[f"{axis}Min"]) + float(word.attrib[f"{axis}Max"])) / 2 <= high
+                    for axis, (low, high) in zip(("x", "y"), coords, strict=True))
+        ]
+    except (OSError, subprocess.SubprocessError, ElementTree.ParseError, KeyError, ValueError):
         return ""
-    pw = page_info.cropbox[2] - page_info.cropbox[0]
-    ph = layout.height
-    x0, y0, x1, y1 = norm[0] * pw - 4.0, norm[1] * ph - 4.0, norm[2] * pw + 4.0, norm[3] * ph + 4.0
-    words = [
-        item.text
-        for row in layout.rows
-        for item in row
-        if item.center >= x0 and item.center <= x1 and (item.y + item.height / 2) >= y0 and (item.y + item.height / 2) <= y1
-    ]
     return " ".join(words)
 
 

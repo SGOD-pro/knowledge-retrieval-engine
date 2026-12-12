@@ -2,6 +2,7 @@
 
 from dataclasses import replace
 import gzip
+from hashlib import sha256
 from io import BytesIO
 import json
 from pathlib import Path
@@ -144,6 +145,7 @@ def load_paper_extraction():
 class PaperReplayRuntime:
     def __init__(self, formula=FRACTION_PROPOSAL):
         self.formula = formula
+        self.fragment_images = {}
 
     def converse(self, **kwargs):
         prompt = kwargs["messages"][0]["content"][0]["text"]
@@ -159,6 +161,8 @@ class PaperReplayRuntime:
             return _text_response("Boxes and arrows connect the labeled stages.", in_tok=1400, out_tok=20)
         meta = json.loads(prompt)
         if "fragments" in meta:
+            image = kwargs["messages"][0]["content"][1]["image"]["source"]["bytes"]
+            self.fragment_images[meta["page"]] = sha256(image).hexdigest()
             descriptions = {
                 13: "Colored lines fan out from ‘making’ toward ‘more’ and ‘difficult’.",
                 14: "The upper plot shows many connections. The lower plot links ‘its’ strongly to ‘Law’ and ‘application’.",
@@ -280,8 +284,14 @@ def assert_visible_figure_details(result):
 
 
 def test_paper_publishes_one_description_per_source_caption(paper_replay):
-    assert_paper_figures(paper_replay[0])
-    assert_visible_figure_details(paper_replay[0])
+    result, runtime = paper_replay
+    assert_paper_figures(result)
+    assert_visible_figure_details(result)
+    for record in result.figure_descriptions.values():
+        if record["page"] in CAPTION_STARTS:
+            assert record["generation_origin"] == "source_page"
+            assert record["image_sha256"] == runtime.fragment_images[record["page"]]
+            assert "crop_sha256" not in record and "verification" not in record
 
 
 def assert_paper_headings(result):

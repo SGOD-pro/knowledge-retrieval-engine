@@ -37,7 +37,7 @@ def review_structure(
     changes: RepairChanges, adapter: _LedgerAdapter, renderable_regions: list[_DamagedRegion],
     proposals: dict[str, HeadingProposal | None], resolved_region_patches: dict[str, RepairPatch | None],
     workspace_id: str, active_version: str, verify_patch: Callable[[RepairPatch, str], bool] | None,
-    published_regions: dict[str, str],
+    published_regions: dict[str, str], *, fragment_page_hashes: dict[int, str],
 ) -> None:
     for heading in headings:
         replacement = heading.repair_with(proposals.get(str(heading.line)))
@@ -115,11 +115,13 @@ def review_structure(
         else:
             replacement = patch.replacement
             if figure:
+                assert reg.page is not None
                 description = _escape_description(" ".join(replacement.split()))
                 replacement = f"{DESCRIPTION_LABEL} {description}"
                 changes.figure_descriptions[reg.target_id] = {
                     "figure_id": reg.target_id, "page": reg.page, "caption": figure.caption,
                     "description": description, "source_version": active_version,
+                    "generation_origin": "source_page", "image_sha256": fragment_page_hashes[reg.page],
                 }
                 for start, end in figure.covered_ranges:
                     changes.range_edits.append((start, end, ""))

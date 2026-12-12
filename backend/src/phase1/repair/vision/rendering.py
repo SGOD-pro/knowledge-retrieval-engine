@@ -193,6 +193,7 @@ def render_page_crops(
         prefix = Path(tmpdir) / f"page-{page}"
         cmd = [
             "pdftoppm",
+            "-cropbox",
             "-png",
             "-r",
             str(dpi),

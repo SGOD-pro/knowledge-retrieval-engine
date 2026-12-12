@@ -6,6 +6,7 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
 from functools import partial
+from hashlib import sha256
 from threading import Event, Lock
 
 from aws.bedrock import (
@@ -133,13 +134,16 @@ def run_model_repairs(
                 )
                 for reg in single_regions
             }
+            fragment_page_images = {
+                pg: rendered_crops[regs[0].target_id] for pg, regs in fragment_by_page.items()
+            }
             fragment_batch_jobs = {
                 pg: pool.submit(
                     _repair_fragment_batch,
                     adapter,
                     pg,
                     regs,
-                    rendered_crops[regs[0].target_id],
+                    fragment_page_images[pg],
                     captions=[caption[:800] for _, caption in source.figure_captions[pg]],
                     figure_targets={reg.target_id: plan.fragment_figures[reg.target_id] for reg in regs if reg.target_id in plan.fragment_figures},
                     workspace_id=run.workspace_id,
@@ -183,11 +187,12 @@ def run_model_repairs(
             review_structure(
                 source, plan, pending.pending_headings, changes, adapter, renderable_regions,
                 proposals, resolved_region_patches, run.workspace_id, run.active_version, verify_patch, published_regions,
+                fragment_page_hashes={page: sha256(image).hexdigest() for page, image in fragment_page_images.items()},
             )
             verify_ms = (time.perf_counter() - t_ver0) * 1000.0
             apply_descriptions(
                 source, figures_to_repair, changes, resolved, adapter, image_jobs, source_fig_jobs, run.active_version,
-                rendered_crops,
+                crop_batch.paths,
             )
 
     # Release rendered crops immediately

@@ -327,6 +327,27 @@ def test_figure_grid_and_axis_labels_publish_once_without_rendering(tmp_path, mo
     assert published["published_version"] == result.published_version
     assert published["blocks"] == list(result.blocks)
 
+    unsigned = ODLExtractionResult(
+        "paper", extraction.markdown.replace("0 +1", "0 1"),
+        [{**block, "content": "0 1"} if block["id"] == "axis" else block for block in elements],
+        [], {}, {"pages": [1]}, source_version="v1",
+    )
+    glyphs = (layout.rows[1][0], SourceText("1", 150, 145, 12, 10))
+    unsigned_layout = PageLayout(layout.height, (layout.rows[0], glyphs, *layout.rows[2:]))
+    monkeypatch.setattr("phase1.repair.source.read_page_layout", lambda *_: unsigned_layout)
+    monkeypatch.setattr("phase1.repair.reconcile.read_positioned_words", lambda *_: glyphs)
+    result = PDFRepair(factory).repair(unsigned, source_pdf=source)
+    factory.assert_not_called()
+    render.assert_not_called()
+    axis = [outcome for outcome in result.target_outcomes if outcome["target_id"] == "axis-panel"]
+    assert len(axis) == 1
+    assert axis[0]["path"] == "independent_visual_check"
+    assert axis[0]["bbox"] == [100, 635, 340, 684]
+    assert axis[0]["unresolved"] and not axis[0]["sent"]
+    assert result.document_status == "PARTIAL"
+    plot = next(block for block in result.blocks if block["id"] == "panel")
+    assert plot["status"] == "unresolved" and plot["reason"] == "axis_tick_glyphs_need_visual_verification"
+
 
 def test_conflicted_structural_proposal_leaves_source_blocks_and_retirements_untouched():
     report = run_deterministic_repair(
@@ -582,7 +603,7 @@ def test_bedrock_retries_on_throttling_and_single_flight_dedup(monkeypatch):
             ),
             range(4),
         ))
-    assert all(r == "Diagonal line chart." for r in results)
+    assert all(r.text == "Diagonal line chart." for r in results)
     assert invocations["count"] == 1
 
 

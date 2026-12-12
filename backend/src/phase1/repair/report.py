@@ -47,7 +47,7 @@ def publish_repair(
         positioned_tables=plan.positioned_tables, geometric_figures=resolved.geometric_figures,
         figure_blocks=source.figure_blocks, page_layout=source.page_layout if source.source_pdf else None,
         figure_descriptions=changes.figure_descriptions, document_id=extraction.document_id,
-        active_version=run.active_version, issues=changes.issues,
+        active_version=run.active_version, issues=changes.issues, source_sha256=source.source_sha256,
     )
     final_markdown = projection.markdown
     blocks = projection.blocks
@@ -140,6 +140,12 @@ def publish_repair(
     for fig_id, reason in figures_to_repair.image_skips.items():
         targets[fig_id] = {"kind": "image", "page": source.figure_blocks.get(fig_id, {}).get("page"),
                            "skip_reason": reason}
+    for tid, display in plan.source_displays.items():
+        targets[tid] = {"kind": "formula", "page": display["page"], "bbox": display["bbox"],
+                        "path": "source_word_positions"}
+    for tid, check in figures_to_repair.axis_checks.items():
+        targets[tid] = {"kind": "image", "page": check.page, "bbox": check.bbox,
+                        "path": "independent_visual_check"}
     for heading in resolved.all_headings:
         if heading.line - 1 in resolved.resolved_lines or heading.target_id in changes.verified_unchanged_headings:
             targets[heading.target_id]["skip_reason"] = (
@@ -160,7 +166,7 @@ def publish_repair(
     for tid, row in targets.items():
         issue = failed.get(tid)
         reason = issue.reason if issue else None
-        if row["kind"] in {"table", "formula", "missing_page", "key_value"} and tid not in changes.local_tables and tid not in model.published_regions and not reason:
+        if row["kind"] in {"table", "formula", "missing_page", "key_value"} and tid not in plan.source_displays and tid not in changes.local_tables and tid not in model.published_regions and not reason:
             if tid not in pending_region_ids:
                 row["skip_reason"] = "superseded_by_source_repair"
             else:

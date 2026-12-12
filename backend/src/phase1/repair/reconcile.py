@@ -7,6 +7,8 @@ from typing import Any
 from phase1.publication import (
     align_lines,
 )
+from phase1.publication.coverage import source_text_issue
+from phase1.publication.source_displays import recover_numbered_displays
 from phase1.repair.contracts import (
     RepairIssue,
     SourceFigureTarget,
@@ -39,6 +41,21 @@ class ResolvedTargets:
     deterministic_formulas: dict[str, str]
     resolved_lines: set[int]
     geometric_figures: dict[str, dict[str, Any]]
+
+
+def _covered_by_source_display(
+    reg: _DamagedRegion, source: RepairSource, anchors: dict[int, dict],
+    verified_components: dict[tuple[int, str], str],
+) -> bool:
+    if reg.kind != "formula":
+        return False
+    if reg.start_line == reg.end_line:
+        return (reg.page, reg.target_id) in verified_components
+    lines = [line for line in range(reg.start_line, reg.end_line) if source.lines[line].strip()]
+    if not lines or any(line not in anchors for line in lines):
+        return False
+    displays = {verified_components.get((reg.page, str(anchors[line]["id"]))) for line in lines}
+    return len(displays) == 1 and None not in displays
 
 
 def reconcile_targets(
@@ -109,8 +126,19 @@ def reconcile_targets(
         for proposal in accepted_figures if proposal.reason == "source_geometric_figure_components_attached"
     }
     all_regions = plan.damaged_regions
+    if source.source_pdf:
+        displays = recover_numbered_displays([dict(block) for block in source.structured], source.page_layout)
+        plan.source_displays.update(
+            (str(block["id"]), block) for block in displays if block.get("formula_provenance")
+        )
+    verified_components = {
+        (block["page"], str(component)): tid
+        for tid, block in plan.source_displays.items() if source_text_issue(block) is None
+        for component in block["source_block_ids"]
+    }
     plan.damaged_regions = [
         reg for reg in all_regions if reg.target_id not in det_report.resolved_target_ids
+        and not _covered_by_source_display(reg, source, source_anchors, verified_components)
         and not (reg.start_line < reg.end_line and any(
             proposal.start_line <= reg.start_line and reg.end_line <= proposal.end_line
             for proposal in accepted_figures
@@ -134,6 +162,21 @@ def reconcile_targets(
             figures_to_repair.image_eligible.add(tid)
     changes.issues = [issue for issue in changes.issues if issue.target_id not in handled_figures
               and issue.target_id not in det_report.resolved_target_ids]
+    for tid, display in plan.source_displays.items():
+        if reason := source_text_issue(display):
+            changes.issues.append(RepairIssue(
+                "formula", page=display["page"], target_id=tid, reason=reason,
+            ))
+    for proposal in accepted_figures:
+        figure = proposal.block_updates[proposal.target_id]
+        if figure.get("unverified_tick_glyphs"):
+            # A model description cannot establish missing signs. Preserve a
+            # localized independent-check target without sending a description call.
+            tid = f"axis-{proposal.target_id}"
+            issue = RepairIssue("image", page=proposal.page, target_id=tid,
+                                reason="axis_tick_glyphs_need_visual_verification")
+            figures_to_repair.axis_checks[tid] = SourceFigureTarget(proposal.page, figure["bbox"], [issue])
+            changes.issues.append(issue)
 
     return ResolvedTargets(
         all_regions=all_regions,

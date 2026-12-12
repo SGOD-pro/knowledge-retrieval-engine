@@ -38,7 +38,7 @@ def project_repair(
     geometric_figures: dict[str, dict[str, Any]], figure_blocks: dict[str, dict[str, Any]],
     page_layout: Callable[[int | None], PageLayout | None] | None,
     figure_descriptions: dict[str, FigureDescriptionRecord], document_id: str, active_version: str,
-    issues: list[RepairIssue],
+    issues: list[RepairIssue], source_sha256: str | None = None,
 ) -> RepairProjection:
     # Project the verified replacements without dropping source structure and identity.
     retired_blocks: set[int] = set()
@@ -168,7 +168,7 @@ def project_repair(
     )
     if page_layout is not None:
         blocks = ground_source_blocks(blocks, page_layout)
-    annotate_blocks(blocks, figure_descriptions, active_version)
+    annotate_blocks(blocks, figure_descriptions, active_version, source_sha256=source_sha256)
     published_version = publication_version(
         document_id, active_version, final_markdown, blocks, figure_descriptions,
     )
@@ -176,8 +176,9 @@ def project_repair(
         {**block, "source_version": active_version, "published_version": published_version} for block in blocks
     )
     versioned_headings = tuple(canonical_headings(final_markdown, blocks, active_version, published_version))
+    reported = {issue.target_id for issue in issues}
     for block in blocks:
-        if block.get("unverified_tick_glyphs"):
+        if block.get("unverified_tick_glyphs") and f"axis-{block['id']}" not in reported:
             issues.append(RepairIssue(
                 "image", block.get("markdown_line"), block["page"], f"axis-{block['id']}",
                 "axis_tick_glyphs_need_visual_verification",

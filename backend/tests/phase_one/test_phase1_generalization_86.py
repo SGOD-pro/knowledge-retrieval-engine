@@ -42,8 +42,11 @@ def test_subtitle_heading_nfkc_caption_value_panel_and_anti_hallucination() -> N
     blocks = [
         {"id": "h-cap", "type": "heading", "level": "Subtitle", "page": 1, "content": "Figure 1. Credit spreads", "bbox": [72.0, height - 110.0, 192.0, height - 100.0]},
         {"id": "h-val", "type": "heading", "level": "Subtitle", "page": 1, "content": "42.5%", "bbox": [72.0, height - 150.0, 107.0, height - 140.0]},
-        {"id": "h-box", "type": "heading", "level": "Subtitle", "page": 1, "content": "Box 5.1. Survey", "bbox": [72.0, height - 190.0, 167.0, height - 180.0]},
+        {"id": "h-box", "type": "heading", "level": "Subtitle", "page": 1, "content": "Box 5.1. Survey",
+         "bbox": [72.0, height - 190.0, 167.0, height - 180.0], "parent_id": "box"},
         {"id": "h-unmatched", "type": "heading", "level": "Subtitle", "page": 1, "content": "Invented Title", "bbox": [72.0, height - 250.0, 167.0, height - 240.0]},
+        {"id": "box", "type": "text block", "page": 1, "bbox": [60.0, 470.0, 200.0, 630.0],
+         "child_ids": ["h-box"]},
     ]
     out = restore_source_sections(blocks, lambda _p: layout)
     assert out[0]["type"] == "caption" and "level" not in out[0]
@@ -98,7 +101,7 @@ def test_numbered_display_gap_pua_brackets_and_fabricated_operands() -> None:
     assert ok is False and reason is not None
 
 
-def test_proof_end_square_reclassification_and_borderless_prose_table() -> None:
+def test_empty_right_edge_cell_without_source_context_and_borderless_prose_table() -> None:
     proof_sq = {
         "id": "tbl-proof",
         "type": "table",
@@ -106,7 +109,7 @@ def test_proof_end_square_reclassification_and_borderless_prose_table() -> None:
         "bbox": [496.7, 475.2, 503.5, 482.0],
         "rows": [{"type": "table row", "cells": [{"type": "table cell", "kids": []}]}],
     }
-    assert classify_block(proof_sq, {}, "sv1") == ("excluded", "proof_end_symbol")
+    assert classify_block(proof_sq, {}, "sv1") == ("unresolved", "table_cells_empty")
     assert "proof_end_symbol" in STRUCTURAL_EXCLUSION_REASONS
 
     large_empty = {
@@ -142,8 +145,8 @@ def test_unaligned_image_crop_scheduling_and_fragment_bbox_preservation(tmp_path
         source_pdf=pdf_path,
         physical_pages={1: PdfPageInfo(page=1, mediabox=(0.0, 0.0, 612.0, 792.0), cropbox=(0.0, 0.0, 612.0, 792.0), rotation=0)},
         figure_blocks={
-            "fig-onpage": {"id": "fig-onpage", "type": "image", "page": 1, "bounding box": [72.0, 200.0, 300.0, 400.0], "content": ""},
-            "fig-offpage": {"id": "fig-offpage", "type": "image", "page": 1, "bounding box": [-50.0, 200.0, -10.0, 400.0], "content": ""},
+            "fig-onpage": {"id": "fig-onpage", "type": "image", "page": 1, "bbox": [72.0, 200.0, 300.0, 400.0], "content": ""},
+            "fig-offpage": {"id": "fig-offpage", "type": "image", "page": 1, "bbox": [-50.0, 200.0, -10.0, 400.0], "content": ""},
         },
         page_layout=lambda _p: None,
     )

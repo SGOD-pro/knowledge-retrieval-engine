@@ -177,7 +177,7 @@ def record_unaligned_figures(
                 native_figure["exclusion_reason"] = reason
             elif not native_figure.get("content"):
                 figures_to_repair.image_eligible.add(fig_id)
-                fig_bbox = native_figure.get("bounding box")
+                fig_bbox = native_figure.get("bbox")
                 if (
                     source.source_pdf is not None
                     and pg is not None

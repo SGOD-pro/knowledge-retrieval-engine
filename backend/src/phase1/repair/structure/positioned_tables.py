@@ -13,13 +13,15 @@ from phase1.repair.structure.layout import (
 )
 
 
-def rule_collector(page_height, *, min_width=40):
+def rule_collector(page_height, *, min_width=40, extra_visitor=None):
     """Collect stroked, horizontal source rules in Poppler's top-down coordinates."""
     rules = []
     segment = []
     pending = []
 
-    def visit(operator, args, matrix, _text_matrix):
+    def visit(operator, args, matrix, text_matrix):
+        if extra_visitor is not None:
+            extra_visitor(operator, args, matrix, text_matrix)
         if operator in (b"m", b"l"):
             x, y = args
             a, b, c, d, e, f = matrix
